@@ -277,23 +277,28 @@ enum AlarmScheduler {
         }
         let actions = AlarmReconciler.plan(desired: desired, live: liveModels)
         let liveIDs = Set(live.map(\.id))
+        let needed = Set(actions.filter { $0.kind == .schedule }.map(\.id))
+        var scheduled = Set<UUID>()
         var failed = false
         var keptPrevious = false
-        for action in actions {
-            switch action.kind {
-            case .leave, .stop:
-                continue
-            case .cancel:
-                guard !isAlerting(action.id) else { continue }
-                try? manager.cancel(id: action.id)
-            case .schedule:
-                guard let plan = plans.first(where: { $0.id == action.id }) else { continue }
-                let scheduled = await register(plan, in: store)
-                if !scheduled {
-                    failed = true
-                    if liveIDs.contains(plan.id) { keptPrevious = true }
-                }
+        for action in actions where action.kind == .schedule {
+            guard let plan = plans.first(where: { $0.id == action.id }) else { continue }
+            if await register(plan, in: store) {
+                scheduled.insert(plan.id)
+            } else {
+                failed = true
+                if liveIDs.contains(plan.id) { keptPrevious = true }
             }
+        }
+        let protected = Set(store.alarms.flatMap(\.backupIDs))
+        let cancel = BackupChainGuard.cancellable(
+            proposed: actions.filter { $0.kind == .cancel }.map(\.id),
+            protected: protected,
+            needed: needed,
+            scheduled: scheduled
+        )
+        for id in cancel where !isAlerting(id) {
+            try? manager.cancel(id: id)
         }
         if failed && store.scheduleNotice != .permissionOff {
             store.scheduleNotice = .didNotSchedule(keptPrevious: keptPrevious)

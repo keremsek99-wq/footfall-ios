@@ -211,9 +211,61 @@ final class BackupArmingTests: XCTestCase {
             ],
             alerting: []
         )
-        XCTAssertEqual(merged.ids, [kept])
+        XCTAssertEqual(merged.ids, [kept, old])
+        XCTAssertEqual(merged.cancel, [])
+        XCTAssertEqual(merged.until, Date(timeIntervalSince1970: 100))
+    }
+
+    func testOldChainIsCancelledOnlyAfterEveryReplacementSucceeds() {
+        let old = UUID()
+        let first = UUID()
+        let second = UUID()
+        let firstFire = Date(timeIntervalSince1970: 900)
+        let secondFire = Date(timeIntervalSince1970: 1_020)
+        let merged = BackupArmingPlan.merge(
+            previous: [old],
+            previousUntil: Date(timeIntervalSince1970: 100),
+            desired: [
+                BackupAttempt(id: first, fire: firstFire, alerting: false, scheduled: true),
+                BackupAttempt(id: second, fire: secondFire, alerting: false, scheduled: true)
+            ],
+            alerting: []
+        )
+        XCTAssertEqual(merged.ids, [first, second])
         XCTAssertEqual(merged.cancel, [old])
-        XCTAssertEqual(merged.until, fire)
+        XCTAssertEqual(merged.until, secondFire)
+    }
+
+    func testOpenKeepsAStoredChainWhenTheReplacementScheduleFails() {
+        let oldBackup = UUID()
+        let newBackup = UUID()
+        let main = UUID()
+        let desired = [
+            DesiredAlarm(id: main, fingerprint: "main|8:0|2"),
+            DesiredAlarm(id: newBackup, fingerprint: "backup|2026-12-02|8:0|1")
+        ]
+        let live = [
+            LiveAlarm(id: main, fingerprint: "main|8:0|2", isAlerting: false),
+            LiveAlarm(id: oldBackup, fingerprint: ScheduleMatch.unmatched, isAlerting: false)
+        ]
+        let actions = AlarmReconciler.plan(desired: desired, live: live)
+        let proposed = actions.filter { $0.kind == .cancel }.map(\.id)
+        XCTAssertEqual(proposed, [oldBackup])
+        XCTAssertEqual(actions.first { $0.id == newBackup }?.kind, .schedule)
+        let held = BackupChainGuard.cancellable(
+            proposed: proposed,
+            protected: [oldBackup],
+            needed: [newBackup],
+            scheduled: []
+        )
+        XCTAssertEqual(held, [])
+        let released = BackupChainGuard.cancellable(
+            proposed: proposed,
+            protected: [oldBackup],
+            needed: [newBackup],
+            scheduled: [newBackup]
+        )
+        XCTAssertEqual(released, [oldBackup])
     }
 
     func testAnEmptyPlanCancelsQuietBackupsAndLeavesARingingOne() {

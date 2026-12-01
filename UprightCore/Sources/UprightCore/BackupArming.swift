@@ -48,6 +48,15 @@ public enum BackupArmingPlan {
             return BackupArming(ids: previous, cancel: [], until: previousUntil)
         }
 
+        let outstanding = desired.contains { !$0.alerting && !$0.scheduled }
+        if outstanding {
+            var ids = desired.filter { $0.scheduled || $0.alerting }.map(\.id)
+            for id in previous where !ids.contains(id) {
+                ids.append(id)
+            }
+            return BackupArming(ids: ids, cancel: [], until: previousUntil)
+        }
+
         var ids = desired.filter { $0.scheduled || $0.alerting }.map(\.id)
         for id in previous where alerting.contains(id) && !ids.contains(id) {
             ids.append(id)
@@ -56,6 +65,23 @@ public enum BackupArmingPlan {
         let cancel = previous.filter { !kept.contains($0) && !alerting.contains($0) }
         let until = desired.filter { $0.scheduled || $0.alerting }.map(\.fire).max()
         return BackupArming(ids: ids, cancel: cancel, until: until)
+    }
+}
+
+public enum BackupChainGuard {
+    /// Stored backup ids stay until every replacement that still needs a schedule has succeeded.
+    /// `proposed` must already exclude ringing alarms.
+    public static func cancellable(
+        proposed: [UUID],
+        protected: Set<UUID>,
+        needed: Set<UUID>,
+        scheduled: Set<UUID>
+    ) -> [UUID] {
+        let ready = needed.isSubset(of: scheduled)
+        return proposed.filter { id in
+            if protected.contains(id) && !ready { return false }
+            return true
+        }
     }
 }
 
