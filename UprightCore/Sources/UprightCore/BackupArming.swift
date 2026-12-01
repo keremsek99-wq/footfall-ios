@@ -29,8 +29,8 @@ public struct BackupArming: Equatable, Sendable {
 
 public enum BackupArmingPlan {
     /// Decides which backup ids are armed and which previous ids may be cancelled.
-    /// Nothing is cancelled until at least one new backup schedule succeeds, unless
-    /// the desired set is empty. A ringing id is never cancelled.
+    /// Nothing is cancelled until every new backup schedule has succeeded, unless
+    /// the desired set is empty. A partial failure keeps the previous ids. A ringing id is never cancelled.
     public static func merge(
         previous: [UUID],
         previousUntil: Date?,
