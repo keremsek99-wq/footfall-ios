@@ -136,7 +136,11 @@ enum AlarmScheduler {
         guard AppStore.shared.isPro else { return }
         let alert = AlarmPresentation.Alert(
             title: LocalizedStringResource(stringLiteral: title),
-            stopButton: .stopButton,
+            stopButton: AlarmButton(
+                text: "Stop",
+                textColor: Theme.dawnInk,
+                systemImageName: "stop.circle"
+            ),
             secondaryButton: AlarmButton(
                 text: "Start mission",
                 textColor: Theme.dawnInk,
@@ -204,7 +208,9 @@ enum AlarmScheduler {
     }
 
     private static func isAlerting(_ id: UUID) -> Bool {
-        manager.alarms.contains { $0.id == id && $0.state == .alerting }
+        // Reading the system list can throw. If it does, leave the alarm alone.
+        guard let alarms = try? manager.alarms else { return true }
+        return alarms.contains { $0.id == id && $0.state == .alerting }
     }
 
     private static func localeWeekday(_ calendarWeekday: Int) -> Locale.Weekday? {
