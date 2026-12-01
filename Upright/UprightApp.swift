@@ -1,5 +1,6 @@
 import StoreKit
 import SwiftUI
+import UprightCore
 
 @main
 struct UprightApp: App {
