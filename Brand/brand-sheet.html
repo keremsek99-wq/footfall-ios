@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Footfall: brand sheet v0.1</title>
+<style>
+  :root { --night:#0B0B0F; --surface:#16171E; --ink:#fff; --dim:rgba(255,255,255,.58);
+          --sun:#FF6A2B; --dawn:#FFF3E5; --dawn-ink:#1C1712; --line:rgba(255,255,255,.09); }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--night); color:var(--ink); padding:40px 28px 56px; line-height:1.5;
+         font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif; }
+  main { max-width:1040px; margin:0 auto; }
+  h1 { font-size:15px; letter-spacing:.24em; text-transform:uppercase; color:var(--dim); font-weight:700; }
+  h2 { font-size:13px; letter-spacing:.2em; text-transform:uppercase; color:var(--sun); font-weight:800; margin:44px 0 14px; }
+  p { color:var(--dim); font-size:15px; max-width:68ch; }
+  .hero { display:grid; grid-template-columns:auto 1fr; gap:36px; align-items:center; margin-top:22px; }
+  .icon { border-radius:22.5%; display:block; }
+  .word { font-size:76px; font-weight:900; letter-spacing:-.035em; line-height:1; }
+  .tag { font-size:22px; font-weight:700; margin-top:14px; color:var(--ink); }
+  .grid { display:grid; gap:14px; }
+  .g3 { grid-template-columns:repeat(3,1fr); } .g2 { grid-template-columns:repeat(2,1fr); }
+  .tile { border-radius:22px; border:1px solid var(--line); background:var(--surface); padding:22px; }
+  .tile.dawn { background:var(--dawn); color:var(--dawn-ink); border-color:transparent; }
+  .tile.dawn p { color:rgba(28,23,18,.62); }
+  .tile b { display:block; font-size:16px; margin-bottom:6px; }
+  .sizes { display:flex; align-items:flex-end; gap:22px; }
+  .sizes div { text-align:center; font-size:12px; color:var(--dim); }
+  .sizes .icon { margin:0 auto 8px; }
+  .sw { height:86px; border-radius:16px; margin-bottom:10px; border:1px solid var(--line); }
+  .hex { font-size:13px; font-variant-numeric:tabular-nums; color:var(--dim); }
+  .lock { display:flex; align-items:center; gap:16px; }
+  .lock span { font-size:34px; font-weight:900; letter-spacing:-.03em; }
+  .num { font-size:60px; font-weight:900; letter-spacing:-.02em; line-height:1; font-variant-numeric:tabular-nums; }
+  ul { padding-left:18px; color:var(--dim); font-size:15px; } li { margin:4px 0; }
+  .yes { color:var(--ink); } .no { text-decoration:line-through; }
+  @media (max-width:760px) { .hero,.g3,.g2 { grid-template-columns:1fr; } .word { font-size:54px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Brand sheet v0.1 · working name</h1>
+
+  <div class="hero">
+    <svg class="icon" width="220" height="220" viewBox="0 0 1024 1024" role="img" aria-label="Footfall app icon">
+      <defs><radialGradient id="g" cx="512" cy="470" r="420" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#FF6A2B" stop-opacity=".30"/><stop offset="1" stop-color="#FF6A2B" stop-opacity="0"/></radialGradient></defs>
+      <rect width="1024" height="1024" fill="#0B0B0F"/><rect width="1024" height="1024" fill="url(#g)"/>
+      <circle cx="512" cy="446" r="194" fill="#FF6A2B"/><rect x="222" y="640" width="580" height="76" rx="38" fill="#FFF3E5"/>
+    </svg>
+    <div>
+      <div class="word">footfall</div>
+      <div class="tag">The alarm ends when your feet hit the floor.</div>
+    </div>
+  </div>
+
+  <h2>Idea</h2>
+  <div class="grid g3">
+    <div class="tile"><b>Name</b><p>A footfall is the sound of a foot landing. That is the moment the product exists for: not waking up, getting up.</p></div>
+    <div class="tile"><b>Mark</b><p>A circle resting on a line. It reads as a sun on the horizon and as a heel landing on the floor. Two shapes, no detail to lose at small sizes.</p></div>
+    <div class="tile"><b>Promise</b><p>You can stop the sound. You cannot end the alarm from bed. Proof, then silence.</p></div>
+  </div>
+
+  <h2>Mark</h2>
+  <div class="grid g2">
+    <div class="tile">
+      <div class="sizes">
+        <div><svg class="icon" width="120" height="120" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#0B0B0F"/><circle cx="512" cy="446" r="194" fill="#FF6A2B"/><rect x="222" y="640" width="580" height="76" rx="38" fill="#FFF3E5"/></svg>120</div>
+        <div><svg class="icon" width="60" height="60" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#0B0B0F"/><circle cx="512" cy="446" r="194" fill="#FF6A2B"/><rect x="222" y="640" width="580" height="76" rx="38" fill="#FFF3E5"/></svg>60</div>
+        <div><svg class="icon" width="40" height="40" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#0B0B0F"/><circle cx="512" cy="446" r="194" fill="#FF6A2B"/><rect x="222" y="640" width="580" height="76" rx="38" fill="#FFF3E5"/></svg>40</div>
+        <div><svg class="icon" width="29" height="29" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#0B0B0F"/><circle cx="512" cy="446" r="194" fill="#FF6A2B"/><rect x="222" y="640" width="580" height="76" rx="38" fill="#FFF3E5"/></svg>29</div>
+      </div>
+      <p style="margin-top:16px">Night version. Default for the app icon and all dark surfaces.</p>
+    </div>
+    <div class="tile dawn">
+      <div class="lock">
+        <svg width="64" height="52" viewBox="222 252 580 464"><circle cx="512" cy="446" r="194" fill="#FF6A2B"/><rect x="222" y="640" width="580" height="76" rx="38" fill="#1C1712"/></svg>
+        <span>footfall</span>
+      </div>
+      <p style="margin-top:16px">Dawn version. Used only where the product itself turns light: the success screen and its marketing stills.</p>
+    </div>
+  </div>
+
+  <h2>Colour</h2>
+  <div class="grid" style="grid-template-columns:repeat(5,1fr)">
+    <div><div class="sw" style="background:#0B0B0F"></div><b>Night</b><div class="hex">#0B0B0F</div></div>
+    <div><div class="sw" style="background:#16171E"></div><b>Surface</b><div class="hex">#16171E</div></div>
+    <div><div class="sw" style="background:#FF6A2B"></div><b>Sun</b><div class="hex">#FF6A2B</div></div>
+    <div><div class="sw" style="background:#FFF3E5"></div><b>Dawn</b><div class="hex">#FFF3E5</div></div>
+    <div><div class="sw" style="background:#1C1712"></div><b>Dawn ink</b><div class="hex">#1C1712</div></div>
+  </div>
+  <p style="margin-top:14px">One accent only. Sun marks the single thing to do next. Dawn is reserved for success; it never appears as a background anywhere else.</p>
+
+  <h2>Type</h2>
+  <div class="grid g2">
+    <div class="tile"><div class="num">06:30</div><p style="margin-top:12px">In the app: SF Pro Rounded, Heavy for numerals, Bold for titles, Regular for body. Tabular figures so the clock does not jitter.</p></div>
+    <div class="tile"><div style="font-size:34px;font-weight:900;letter-spacing:-.03em">footfall</div><p style="margin-top:12px">Outside the app (wordmark, web, video): Nunito Black, lowercase, tight tracking. SF Pro is licensed for Apple-platform interfaces, so it should not be used for the logo or marketing.</p></div>
+  </div>
+
+  <h2>Voice</h2>
+  <div class="grid g2">
+    <div class="tile"><b>Sounds like</b><ul>
+      <li class="yes">You don't oversleep. You dismiss it.</li>
+      <li class="yes">Get up and scan your anchor.</li>
+      <li class="yes">You're up. Day 13.</li>
+      <li class="yes">Still in bed. Finish your mission.</li></ul></div>
+    <div class="tile"><b>Never sounds like</b><ul>
+      <li class="no">Rise and shine, superstar!</li>
+      <li class="no">Unlock your best self every morning.</li>
+      <li class="no">Oops, looks like you snoozed again.</li>
+      <li class="no">Our AI-powered wake engine.</li></ul></div>
+  </div>
+  <p style="margin-top:14px">Short, flat, second person. States facts about the morning. No cheerleading, no guilt, no exclamation marks.</p>
+
+  <h2>Open items</h2>
+  <ul>
+    <li>"Footfall" is unverified. A web search found no consumer app with this exact name, which is not proof. Reserve it in App Store Connect and run a trademark search before using it.</li>
+    <li>The mark is original but the sun-on-horizon idea is common. Compare against the alarm category's icons side by side before committing.</li>
+    <li>App icon exported at 1024 px without rounded corners; iOS applies the mask.</li>
+  </ul>
+</main>
+</body>
+</html>

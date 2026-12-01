@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Footfall app icon</title>
+  <defs>
+    <radialGradient id="glow" cx="512" cy="470" r="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF6A2B" stop-opacity=".30"/>
+      <stop offset="1" stop-color="#FF6A2B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="#0B0B0F"/>
+  <rect width="1024" height="1024" fill="url(#glow)"/>
+  <circle cx="512" cy="446" r="194" fill="#FF6A2B"/>
+  <rect x="222" y="640" width="580" height="76" rx="38" fill="#FFF3E5"/>
+</svg>

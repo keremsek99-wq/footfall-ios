@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission alarm: design board v0.1</title>
+<style>
+  :root {
+    --night: #0B0B0F; --surface: #16171E; --line: rgba(255,255,255,.08);
+    --ink: #fff; --dim: rgba(255,255,255,.55); --sun: #FF6A2B;
+    --dawn: #FFF3E5; --dawn-ink: #1C1712;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #050507; color: var(--ink); padding: 32px 24px 48px;
+         font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif; }
+  h1 { font-size: 22px; font-weight: 800; }
+  .sub { color: var(--dim); font-size: 14px; margin: 6px 0 28px; max-width: 70ch; line-height: 1.5; }
+  .board { display: flex; gap: 22px; overflow-x: auto; padding-bottom: 12px; }
+  figure { flex: 0 0 auto; }
+  figcaption { margin-top: 12px; width: 270px; }
+  figcaption b { display: block; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--sun); }
+  figcaption span { display: block; color: var(--dim); font-size: 13px; line-height: 1.45; margin-top: 4px; }
+  .phone { width: 270px; height: 585px; border-radius: 40px; background: var(--night);
+           border: 1px solid rgba(255,255,255,.14); padding: 46px 20px 22px; position: relative;
+           display: flex; flex-direction: column; overflow: hidden; }
+  .phone::before { content: ""; position: absolute; top: 12px; left: 50%; width: 84px; height: 24px;
+                   margin-left: -42px; border-radius: 14px; background: #000; }
+  .phone.dawn { background: var(--dawn); color: var(--dawn-ink); border-color: rgba(0,0,0,.1); }
+  .grow { flex: 1; }
+  .label { font-size: 11px; font-weight: 700; letter-spacing: .22em; color: var(--dim); }
+  .label.sun { color: var(--sun); }
+  .row { display: flex; justify-content: space-between; align-items: center; }
+  .title { font-size: 25px; font-weight: 800; line-height: 1.15; }
+  .body { font-size: 14px; color: var(--dim); line-height: 1.45; margin-top: 10px; }
+  .num { font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: -.02em; line-height: 1; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 15px; margin-top: 12px; }
+  .btn { height: 52px; border-radius: 17px; background: var(--sun); color: var(--night);
+         font-weight: 800; font-size: 16px; display: grid; place-items: center; }
+  .btn.off { opacity: .3; }
+  .days { display: flex; gap: 6px; font-size: 11px; font-weight: 700; margin-top: 8px; color: rgba(255,255,255,.28); }
+  .days i { font-style: normal; } .days .on { color: var(--sun); }
+  .bar { height: 4px; border-radius: 2px; background: rgba(255,255,255,.12); margin-bottom: 26px; }
+  .bar div { height: 100%; width: 20%; border-radius: 2px; background: var(--sun); }
+  .dash { height: 46px; border-radius: 17px; border: 1px dashed rgba(255,106,43,.45); color: var(--sun);
+          font-size: 12px; font-weight: 700; display: grid; place-items: center; margin-top: 12px; }
+  .cam { position: absolute; inset: 0; background: linear-gradient(160deg, #23252e, #0d0e12 70%); }
+  .reticle { position: absolute; left: 45px; right: 45px; top: 210px; height: 110px; border-radius: 16px;
+             border: 2px solid var(--sun); }
+  .codebars { position: absolute; left: 70px; right: 70px; top: 235px; height: 60px; opacity: .5;
+              background: repeating-linear-gradient(90deg, #fff 0 3px, transparent 3px 7px, #fff 7px 8px, transparent 8px 13px); }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 20px 28px; text-align: center;
+           background: rgba(22,23,30,.82); backdrop-filter: blur(12px); font-weight: 700; font-size: 15px; }
+  .sunmark { width: 74px; height: 74px; border-radius: 50%; background: var(--sun); margin: 0 auto 18px;
+             box-shadow: 0 0 0 14px rgba(255,106,43,.16), 0 0 0 30px rgba(255,106,43,.07); }
+  .center { text-align: center; }
+  .tick { color: var(--sun); font-weight: 800; margin-right: 8px; }
+  .plan { display: flex; justify-content: space-between; align-items: center; }
+  .radio { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--sun); }
+  .radio.on { background: var(--sun); box-shadow: inset 0 0 0 3px var(--surface); }
+  .note { margin-top: 28px; color: var(--dim); font-size: 13px; line-height: 1.5; max-width: 80ch; }
+</style>
+</head>
+<body>
+  <h1>Mission alarm: design board v0.1</h1>
+  <p class="sub">Static mock of the six key screens, drawn from the same tokens as <code>Theme.swift</code>. Working name on screen is footfall. It is not reserved. Prices on this board are placeholders; the app reads them from StoreKit.</p>
+
+  <div class="board">
+    <figure>
+      <div class="phone">
+        <div class="bar"><div></div></div>
+        <div class="grow"></div>
+        <div class="title">You don't oversleep.<br>You dismiss it.</div>
+        <div class="body">An alarm that only ends when you prove you are out of bed.</div>
+        <div class="grow"></div>
+        <div class="btn">Continue</div>
+      </div>
+      <figcaption><b>1 · Hook</b><span>First onboarding screen. Names the real problem in one line.</span></figcaption>
+    </figure>
+
+    <figure>
+      <div class="phone">
+        <div class="row"><span class="label" style="letter-spacing:-0.03em;text-transform:lowercase;font-weight:900">footfall</span><span class="label sun">▲ 12</span></div>
+        <div class="num" style="font-size:78px;margin-top:14px">06:30</div>
+        <div class="body" style="margin-top:6px">Next alarm in 8 hours</div>
+        <div class="card" style="margin-top:22px">
+          <div class="row"><span class="num" style="font-size:32px">06:30</span><span class="label sun">ANCHOR</span></div>
+          <div class="row"><div class="days"><i>S</i><i class="on">M</i><i class="on">T</i><i class="on">W</i><i class="on">T</i><i class="on">F</i><i>S</i></div><span class="label" style="font-size:9px">WAKE CHECK</span></div>
+        </div>
+        <div class="card">
+          <div class="row"><span class="num" style="font-size:32px;color:var(--dim)">09:00</span><span class="label">MATH</span></div>
+          <div class="days"><i class="on">S</i><i>M</i><i>T</i><i>W</i><i>T</i><i>F</i><i class="on">S</i></div>
+        </div>
+        <div class="dash">+ Add alarm</div>
+      </div>
+      <figcaption><b>2 · Home</b><span>Next alarm dominates. Streak top right. One accent colour only.</span></figcaption>
+    </figure>
+
+    <figure>
+      <div class="phone">
+        <div class="cam"></div><div class="codebars"></div><div class="reticle"></div>
+        <div class="sheet">Get up and scan your anchor</div>
+      </div>
+      <figcaption><b>3 · Mission</b><span>Full screen, no close button. The anchor barcode lives away from the bed.</span></figcaption>
+    </figure>
+
+    <figure>
+      <div class="phone dawn">
+        <div class="grow"></div>
+        <div class="center">
+          <div class="sunmark"></div>
+          <div class="title">You're up.</div>
+          <div class="num" style="font-size:52px;margin-top:10px">Day 13</div>
+          <div class="body" style="color:rgba(28,23,18,.6)">Wake check in 5 minutes.<br>Stay on your feet.</div>
+        </div>
+        <div class="grow"></div>
+        <div class="btn">Start the day</div>
+      </div>
+      <figcaption><b>4 · Dawn</b><span>The only light screen in the app. Night turns to dawn when the mission is done.</span></figcaption>
+    </figure>
+
+    <figure>
+      <div class="phone">
+        <div class="row"><span class="label" style="letter-spacing:-0.03em;text-transform:lowercase;font-weight:900">footfall</span><span class="label sun">▲ 13</span></div>
+        <div class="card" style="margin-top:22px">
+          <div class="label sun">WAKE CHECK</div>
+          <div class="num" style="font-size:44px;margin:12px 0 4px">3:41</div>
+          <div class="body" style="margin:0 0 14px">Come back in the last 2 minutes to confirm you're still up.</div>
+          <div class="btn off">I'm still up</div>
+        </div>
+        <div class="card">
+          <div class="row"><span class="num" style="font-size:32px">06:30</span><span class="label sun">ANCHOR</span></div>
+        </div>
+      </div>
+      <figcaption><b>5 · Wake check</b><span>Early confirmation is locked, so confirming and going back to bed does not work.</span></figcaption>
+    </figure>
+
+    <figure>
+      <div class="phone">
+        <div class="grow"></div>
+        <div class="title">Your alarm is set.<br>Make it count.</div>
+        <div class="body" style="color:var(--ink);margin-top:16px;line-height:1.9">
+          <span class="tick">✓</span>Rings through Silent and Focus<br>
+          <span class="tick">✓</span>Rings until the mission is done<br>
+          <span class="tick">✓</span>Wake check catches relapses
+        </div>
+        <div class="card"><div class="plan"><div><b>Yearly</b><div class="body" style="margin:2px 0 0">$29.99 / year</div></div><div class="radio on"></div></div></div>
+        <div class="card"><div class="plan"><div><b>Monthly</b><div class="body" style="margin:2px 0 0">$6.99 / month</div></div><div class="radio"></div></div></div>
+        <div class="grow"></div>
+        <div class="btn">Continue</div>
+      </div>
+      <figcaption><b>6 · Paywall</b><span>Shown after the first alarm is set. No free tier; yearly plan first.</span></figcaption>
+    </figure>
+  </div>
+
+  <p class="note">This is an HTML mock, not a capture of the running app. The SwiftUI code follows the same layout but has not been built yet, so the real screens will differ in detail.</p>
+</body>
+</html>

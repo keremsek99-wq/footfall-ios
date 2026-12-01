@@ -1,0 +1,71 @@
+name: Upright
+options:
+  bundleIdPrefix: app.upright
+  deploymentTarget:
+    iOS: "26.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.3.0"
+    CURRENT_PROJECT_VERSION: "3"
+    CODE_SIGN_STYLE: Automatic
+    TARGETED_DEVICE_FAMILY: "1"
+    IPHONEOS_DEPLOYMENT_TARGET: "26.0"
+packages:
+  UprightCore:
+    path: UprightCore
+targets:
+  Upright:
+    type: application
+    platform: iOS
+    sources:
+      - path: Upright
+      - path: Shared
+      - path: Brand/fonts/Nunito-Black.ttf
+        buildPhase: resources
+    dependencies:
+      - package: UprightCore
+        product: UprightCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.upright.ios
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_CFBundleDisplayName: Footfall
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: Upright/Info.plist
+        SWIFT_EMIT_LOC_STRINGS: YES
+        ENABLE_PREVIEWS: YES
+    scheme:
+      storeKitConfiguration: Upright.storekit
+      testTargets:
+        - UprightTests
+  UprightTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: UprightCore/Tests/UprightCoreTests
+    dependencies:
+      - target: Upright
+      - package: UprightCore
+        product: UprightCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.upright.tests
+        GENERATE_INFOPLIST_FILE: YES
+        IPHONEOS_DEPLOYMENT_TARGET: "26.0"
+schemes:
+  Upright:
+    build:
+      targets:
+        Upright: all
+        UprightTests: [test]
+    run:
+      config: Debug
+      storeKitConfiguration: Upright.storekit
+    test:
+      config: Debug
+      targets:
+        - UprightTests
+      gatherCoverageData: false

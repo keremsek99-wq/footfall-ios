@@ -1,0 +1,84 @@
+import StoreKit
+import SwiftUI
+
+@main
+struct UprightApp: App {
+    @State private var store = AppStore.shared
+
+    init() {
+        BackupHorizonTask.register()
+        BackupHorizonTask.onRefresh = {
+            await AlarmScheduler.rearmExpired(in: AppStore.shared)
+            BackupHorizonTask.scheduleIfNeeded()
+        }
+    }
+
+    var body: some Scene {
+        WindowGroup {
+            RootView()
+                .environment(store)
+                .tint(Theme.sun)
+        }
+    }
+}
+
+struct RootView: View {
+    @Environment(AppStore.self) private var store
+    @Environment(\.scenePhase) private var scenePhase
+
+    var body: some View {
+        Group {
+            if !store.onboarded {
+                OnboardingView()
+            } else if !store.isPro {
+                PaywallView()
+            } else {
+                HomeView()
+            }
+        }
+        // The mission always wins over whatever screen is showing.
+        .fullScreenCover(item: missionBinding) { alarm in
+            MissionView(alarm: alarm)
+        }
+        .onChange(of: scenePhase) { _, phase in
+            guard phase == .active, store.onboarded else { return }
+            Task {
+                await EntitlementRefresh.apply(to: store)
+                guard store.isPro else {
+                    for alarm in store.alarms { AlarmScheduler.cancelAll(for: alarm) }
+                    if let wake = store.wakeCheck {
+                        AlarmScheduler.cancelIfScheduled(wake.alarmID)
+                        store.wakeCheck = nil
+                    }
+                    return
+                }
+                await AlarmScheduler.rearmExpired(in: store)
+                BackupHorizonTask.scheduleIfNeeded()
+            }
+        }
+        .task {
+            for await update in Transaction.updates {
+                if case .verified(let transaction) = update {
+                    await transaction.finish()
+                }
+                await EntitlementRefresh.apply(to: store)
+            }
+        }
+        // Hard paywall: nothing is scheduled with AlarmKit until the user is subscribed.
+        .onChange(of: store.isPro) { _, isPro in
+            guard isPro else { return }
+            Task {
+                var synced: [AlarmItem] = []
+                for alarm in store.alarms { synced.append(await AlarmScheduler.sync(alarm)) }
+                store.alarms = synced
+            }
+        }
+    }
+
+    private var missionBinding: Binding<AlarmItem?> {
+        Binding(
+            get: { store.alarm(for: store.activeMissionAlarmID) },
+            set: { if $0 == nil { store.activeMissionAlarmID = nil } }
+        )
+    }
+}

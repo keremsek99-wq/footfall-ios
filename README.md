@@ -1,1 +1,85 @@
-# footfall-ios
+# Footfall
+
+The alarm ends when your feet hit the floor. You don't oversleep. You dismiss it.
+
+The name on screen is Footfall. The wordmark is lowercase `footfall`. The Xcode target is still Upright. The bundle id is `app.upright.ios`. StoreKit product ids are still `app.upright.pro.yearly` and `app.upright.pro.monthly`. That mismatch stays until the products exist in App Store Connect.
+
+**Footfall is unverified.** `Brand/brand-sheet.html` says a web search found no consumer app with this exact name. That is not proof the name is available. Reserve it in App Store Connect and run a trademark search before shipping it.
+
+**This has not been compiled.** There is no Xcode on the machine that produced this tree. Nothing here is a successful build.
+
+## What came from the newer prototype
+
+The second prototype (`Upright/` sources, design board v0.1, onboarding board v0.3) is the product. Taken from it:
+
+- Nine onboarding steps: hook, goal, snooze count, what goes wrong, time, mission, anchor, personal plan, permission. The quiz changes the mission advice. The plan's only number is `snoozes × 9 × 365 / 60` hours a year (4 snoozes is 219).
+- `UserProfile` and `reviewRequested` on `AppStore`.
+- Hard paywall: no close, no free tier. Price, trial, and renewal text come from StoreKit. The trial timeline appears only when the selected product has a free trial. No countdown and no made-up discount. The headline follows the stated goal. Restore, Terms, and Privacy are on the screen. Terms and Privacy still point at `example.com` on purpose. Replace them before submission. Do not invent URLs.
+- Alarms are registered with AlarmKit only after `isPro`. Coming back to the foreground also rearms only when `isPro`.
+- The system review sheet is requested once, on the dawn screen, after a 3-day streak. Not during onboarding. iOS decides whether the sheet appears.
+- A debug-only "DEBUG skip" button sets `isPro`. It is not a free plan.
+
+`design-board.html` is board v0.1. `onboarding-paywall-board.html` is board v0.3. The SwiftUI follows v0.3 for onboarding, the plan, and the paywall.
+
+## What was kept from the earlier fixes
+
+- `openAppWhenRun` is not set. `OpenMissionIntent` uses `supportedModes = .foreground(.immediate)`.
+- Backup alarms are registered for every occurrence in the next 7 days, with stable ids, not only the next morning. A ringing alarm is not cancelled by a later sync.
+- `BGAppRefreshTask` `app.upright.backup-horizon` may top the horizon up. `earliestBeginDate` is a lower bound of 6 hours. iOS can delay it, skip it, or drop it on an app update. It is not what makes tomorrow ring.
+- After 7 days with the app never opened, later mornings keep the repeating main alarm and lose the backup chain until the horizon is rebuilt.
+- `Upright.storekit` is attached to the Upright scheme. The ids above are the only products. They are not in App Store Connect. The paywall does not hard-code a price or a trial length.
+- There is no widget extension in the Xcode project. See below.
+- Accessibility: step progress, back, weekday names, streak and clock labels, a locked wake-check hint, the mission announced as a screen with no close, Reduce Motion on the dawn change, dark text on the sun-tinted alarm button.
+- `cd UprightCore && swift test` covers the backup horizon, wake-check window, mission rules, streak, reconcile, product ids, and the plan arithmetic (4 snoozes → 219). Swift 6.2 on Ubuntu (`x86_64-unknown-linux-gnu`), 1 Dec 2026 07:32 UTC: 20 tests, 0 failures. That run does not compile AlarmKit or SwiftUI.
+
+## Brand
+
+`Brand/` holds the v0.1 sheet, the night and dawn marks, and Nunito Black (OFL) for the wordmark. The 1024 night icon is the asset-catalog App Icon. iOS applies the mask. The dawn mark is only on the success screen. Dawn `#FFF3E5` is not used as a background anywhere else. Interface type is SF Pro Rounded.
+
+## Why there is no widget target
+
+Apple's page [Scheduling an alarm with AlarmKit](https://developer.apple.com/documentation/alarmkit/scheduling-an-alarm-with-alarmkit) says:
+
+> AlarmKit expects a widget extension if an app supports a countdown presentation. Otherwise, the system may unexpectedly dismiss alarms and fail to alert.
+
+The same page says an alarm with only an alert state does not include countdown or paused presentations. WWDC25 session 230 says the Live Activity is required when the alarm supports countdown. This app schedules with `AlarmConfiguration.alarm(schedule:attributes:stopIntent:secondaryIntent:sound:)`. It does not set a countdown duration, and the secondary button is `.custom`, not snooze. The ringing screen is the system alert built from `AlarmPresentation.Alert`. A widget target is not part of the project for that reason.
+
+Some device write-ups say that without an `ActivityConfiguration` the alert falls back to a banner. That is not what Apple's page says. The first iPhone test below is what decides it. If the locked phone shows only a banner, or the alarm is dismissed without alerting, add a widget extension with `ActivityConfiguration(for: AlarmAttributes<UprightMetadata>.self)` and set `NSSupportsLiveActivities` to true. `UprightMetadata` is already in `Shared/`.
+
+`OpenMissionIntent` lives in `AlarmScheduler.swift`. There is no separate `AlarmIntents.swift` or `MissionLaunch.swift`.
+
+## GitHub Actions
+
+`.github/workflows/build.yml` runs on `macos-15`, then selects Xcode 26.3 (or the newest `Xcode_26*` on that image, because the image default is Xcode 16.4 and cannot build an iOS 26 target). It generates the project and runs `xcodebuild build` and `xcodebuild test` for the Upright scheme against an iOS 26 iPhone simulator, with signing identity `-` and no development team. It does not upload to TestFlight.
+
+## First build on a Mac
+
+Needs Xcode 26 or later and a physical iPhone on iOS 26 or later. This repository has not been compiled.
+
+1. `brew install xcodegen`
+2. In this folder: `xcodegen generate`
+3. Open `Upright.xcodeproj`. Select the Upright target, Signing & Capabilities, and set your team. The bundle id is `app.upright.ios`.
+4. Scheme Upright, Run, Options: StoreKit configuration is `Upright.storekit`. Confirm that before running. Without it, StoreKit has no products and the app will treat the plan as inactive.
+5. Run on the iPhone, not the simulator. The simulator does not give a trustworthy AlarmKit alert or barcode scan.
+6. Finish onboarding. On the paywall, buy the yearly plan from the local StoreKit sheet. The price and any trial text must match that sheet. "DEBUG skip" is cleared the next time the app reads StoreKit entitlements, so it will not survive the overnight test. Terms and Privacy still open `example.com`. That is a placeholder, not a real policy.
+7. Allow the alarm permission. Confirm the next alarm on Home, then lock the phone and leave the app closed.
+
+Overnight pass for the 2-minute chain:
+
+- At the saved time the system alarm rings on the lock screen and breaks Silent or Focus.
+- Both buttons open Footfall on the mission. There is no close button. The mission ends only by scanning the anchor or solving the three additions.
+- If you tap Stop and do not finish the mission, another alarm rings about 2 minutes later, and that repeats for the five backups.
+- After the mission, the screen goes to the dawn mark and "You're up." About 5 minutes later the wake check rings. "I'm still up" does nothing until the last 2 minutes, then it cancels that check.
+- Quit the app the evening before. The next morning still has the backup chain, not only the main alarm. That covers the 7-day horizon. It does not prove a morning after those 7 days.
+
+Fail: only a banner, no ring on a locked phone, a backup missing inside the 2-minute chain, a confirm accepted earlier than 2 minutes, or the next morning having only the main alarm while still inside 7 days. Dense AlarmKit schedules are reported to drop. A fail here is a real result, not a reason to invent a fix without the phone.
+
+## Still open
+
+- First Xcode build. AlarmKit signatures were checked against Apple's docs on 1 Dec 2026 and were not compiled.
+- Locked-phone overnight test of the 2-minute chain. Dense AlarmKit alarms are reported to drop.
+- Force-quit and deleting the app still end the alarms. That is an iOS limit.
+- Real Terms and Privacy URLs. The paywall still uses `example.com`.
+- StoreKit products created in App Store Connect, and a decision about the `app.upright` ids versus the Footfall name.
+- Footfall reserved in App Store Connect, plus a trademark search.
+- The mark compared with other alarm icons. A sun on a horizon is a common idea.

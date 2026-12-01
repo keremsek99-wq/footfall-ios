@@ -1,0 +1,134 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - "*.md"
+  pull_request:
+    paths-ignore:
+      - "docs/**"
+      - "*.md"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  simulator-build:
+    # macos-15 matches the serum-ios runner. Its default Xcode is 16.4, which
+    # cannot build an iOS 26 deployment target, so the job selects an Xcode 26
+    # that is installed beside it (26.3 on the current macos-15 image).
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode 26
+        run: |
+          set -euo pipefail
+          echo "Installed Xcode apps:"
+          ls -d /Applications/Xcode*.app
+          if [ -d /Applications/Xcode_26.3.app ]; then
+            selected=/Applications/Xcode_26.3.app
+          else
+            selected=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          fi
+          echo "DEVELOPER_DIR=$selected/Contents/Developer" >> "$GITHUB_ENV"
+          echo "Selected $selected"
+          DEVELOPER_DIR="$selected/Contents/Developer" xcodebuild -version
+          DEVELOPER_DIR="$selected/Contents/Developer" xcodebuild -showsdks
+
+      - name: Generate Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Pick an iOS 26 iPhone simulator
+        run: |
+          set -euo pipefail
+          xcrun simctl list devices available
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json, re, sys
+          devices = json.load(sys.stdin)['devices']
+          best = None
+          for runtime, rows in devices.items():
+              match = re.search(r'iOS[- ](\d+)[-.](\d+)', runtime)
+              if not match:
+                  continue
+              version = (int(match.group(1)), int(match.group(2)))
+              if version[0] < 26:
+                  continue
+              for device in rows:
+                  if not device.get('isAvailable', True):
+                      continue
+                  if not device['name'].startswith('iPhone'):
+                      continue
+                  rank = (version, device['name'], device['udid'])
+                  if best is None or rank > best[0]:
+                      best = (rank, device['udid'], device['name'], runtime)
+          if best is None:
+              sys.exit('no iOS 26 iPhone simulator found')
+          print(best[1])
+          print(best[2] + ' on ' + best[3], file=sys.stderr)
+          ")
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          echo "Simulator: $UDID"
+
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project Upright.xcodeproj \
+            -scheme Upright \
+            -destination "id=$UDID" \
+            -configuration Debug \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=YES \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_STYLE=Manual \
+            "CODE_SIGN_IDENTITY=-" \
+            DEVELOPMENT_TEAM= \
+            | tee build.log
+
+      - name: Test
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project Upright.xcodeproj \
+            -scheme Upright \
+            -destination "id=$UDID" \
+            -configuration Debug \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=YES \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_STYLE=Manual \
+            "CODE_SIGN_IDENTITY=-" \
+            DEVELOPMENT_TEAM= \
+            | tee test.log
+
+      - name: Summarize warnings and errors
+        if: always()
+        run: |
+          {
+            echo '### Build log summary'
+            echo '```'
+            grep -E "(warning|error):" build.log test.log | sort -u | head -80 || true
+            grep -E "(Test Case .* (passed|failed)|\*\* TEST (SUCCEEDED|FAILED) \*\*|BUILD (SUCCEEDED|FAILED))" build.log test.log || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcode-logs
+          path: |
+            build.log
+            test.log
+          if-no-files-found: ignore

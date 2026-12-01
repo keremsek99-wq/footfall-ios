@@ -1,0 +1,285 @@
+import XCTest
+@testable import UprightCore
+
+final class AlarmIdentityTests: XCTestCase {
+    func testUUIDVersion5MatchesRFC4122Vector() {
+        let dns = UUID(uuidString: "6BA7B810-9DAD-11D1-80B4-00C04FD430C8")!
+        let derived = AlarmIdentity.uuidV5(namespace: dns, name: "www.example.com")
+        XCTAssertEqual(derived.uuidString.lowercased(), "2ed6657d-e927-568b-95e1-2665a8aea6a2")
+    }
+
+    func testBackupIdentityIsStableAndChangesWithTheMinute() {
+        let alarm = UUID(uuidString: "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE")!
+        let first = AlarmIdentity.backup(alarmID: alarm, dayKey: "2026-12-02", hour: 6, minute: 30, index: 1)
+        let again = AlarmIdentity.backup(alarmID: alarm, dayKey: "2026-12-02", hour: 6, minute: 30, index: 1)
+        let moved = AlarmIdentity.backup(alarmID: alarm, dayKey: "2026-12-02", hour: 6, minute: 31, index: 1)
+        XCTAssertEqual(first, again)
+        XCTAssertNotEqual(first, moved)
+    }
+}
+
+final class BackupPlannerTests: XCTestCase {
+    private var calendar: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+        return calendar
+    }
+
+    private func date(_ text: String) -> Date {
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime]
+        return formatter.date(from: text)!
+    }
+
+    func testTomorrowStillGetsABackupChainWhenTodayHasAlreadyFired() {
+        let now = date("2026-12-01T22:00:00Z")
+        let slots = BackupPlanner.occurrences(
+            hour: 6,
+            minute: 30,
+            weekdays: [1, 2, 3, 4, 5, 6, 7],
+            now: now,
+            calendar: calendar,
+            horizonDays: 7
+        )
+        let dayKeys = slots.map(\.dayKey)
+        XCTAssertFalse(dayKeys.contains("2026-12-01"))
+        XCTAssertEqual(dayKeys.first, "2026-12-02")
+        XCTAssertEqual(dayKeys, [
+            "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07"
+        ])
+
+        let plan = ArmingPlan.make(
+            alarmID: UUID(uuidString: "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE")!,
+            hour: 6,
+            minute: 30,
+            weekdays: [1, 2, 3, 4, 5, 6, 7],
+            now: now,
+            calendar: calendar,
+            lead: 0
+        )
+        let tuesdayBackups = plan.filter { $0.kind == .backup && $0.dayKey == "2026-12-02" }
+        XCTAssertEqual(tuesdayBackups.count, 5)
+        XCTAssertEqual(
+            tuesdayBackups.compactMap(\.fireDate),
+            [
+                date("2026-12-02T06:32:00Z"),
+                date("2026-12-02T06:34:00Z"),
+                date("2026-12-02T06:36:00Z"),
+                date("2026-12-02T06:38:00Z"),
+                date("2026-12-02T06:40:00Z")
+            ]
+        )
+    }
+
+    func testOneShotDoesNotFanOutAcrossTheHorizon() {
+        let now = date("2026-12-01T05:00:00Z")
+        let slots = BackupPlanner.occurrences(
+            hour: 6,
+            minute: 30,
+            weekdays: [],
+            now: now,
+            calendar: calendar
+        )
+        XCTAssertEqual(slots.map(\.dayKey), ["2026-12-01"])
+    }
+
+    func testPastBackupsKeepTheirIndexWhenLaterOnesRemain() {
+        let occurrence = date("2026-12-02T06:30:00Z")
+        let now = date("2026-12-02T06:33:00Z")
+        let remaining = BackupPlanner.backupDates(after: occurrence, now: now, lead: 0)
+        XCTAssertEqual(remaining.map(\.index), [2, 3, 4, 5])
+        XCTAssertEqual(remaining.first?.fire, date("2026-12-02T06:34:00Z"))
+    }
+
+    func testWeekdaysSkipDaysThatAreNotSelected() {
+        let now = date("2026-12-04T12:00:00Z") // Friday
+        let slots = BackupPlanner.occurrences(
+            hour: 7,
+            minute: 0,
+            weekdays: [2, 3, 4, 5, 6],
+            now: now,
+            calendar: calendar,
+            horizonDays: 7
+        )
+        XCTAssertEqual(slots.map(\.dayKey), ["2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10"])
+    }
+
+    func testCompletedMorningDropsThatDaysBackupsOnly() {
+        let now = date("2026-12-02T06:41:00Z")
+        let plan = ArmingPlan.make(
+            alarmID: UUID(),
+            hour: 6,
+            minute: 30,
+            weekdays: [1, 2, 3, 4, 5, 6, 7],
+            now: now,
+            calendar: calendar,
+            excludeBackupDayKeys: ["2026-12-02"],
+            lead: 0
+        )
+        XCTAssertFalse(plan.contains { $0.kind == .backup && $0.dayKey == "2026-12-02" })
+        XCTAssertTrue(plan.contains { $0.kind == .backup && $0.dayKey == "2026-12-03" })
+        XCTAssertEqual(plan.filter { $0.kind == .main }.count, 1)
+    }
+
+    func testCapKeepsTheSoonestFixedAlarmsAndEveryMain() {
+        let now = date("2026-12-01T00:00:00Z")
+        let first = UUID()
+        let second = UUID()
+        let combined = ArmingPlan.make(alarmID: first, hour: 6, minute: 0, weekdays: [1, 2, 3, 4, 5, 6, 7], now: now, calendar: calendar, lead: 0)
+            + ArmingPlan.make(alarmID: second, hour: 7, minute: 0, weekdays: [1, 2, 3, 4, 5, 6, 7], now: now, calendar: calendar, lead: 0)
+        let capped = ArmingPlan.capFixed(combined, limit: 3)
+        XCTAssertEqual(capped.kept.filter { $0.kind == .main }.count, 2)
+        XCTAssertEqual(capped.kept.filter { $0.kind != .main }.count, 3)
+        XCTAssertGreaterThan(capped.dropped, 0)
+        XCTAssertEqual(capped.kept.filter { $0.kind == .backup }.first?.fireDate, date("2026-12-01T06:02:00Z"))
+    }
+}
+
+final class AlarmReconcilerTests: XCTestCase {
+    func testAlertingAlarmIsNotCancelledDuringMaintenance() {
+        let ringing = UUID()
+        let stale = UUID()
+        let desired = DesiredAlarm(id: UUID(), fingerprint: "main|6:30|")
+        let actions = AlarmReconciler.plan(
+            desired: [desired],
+            live: [
+                LiveAlarm(id: ringing, fingerprint: "backup|old", isAlerting: true),
+                LiveAlarm(id: stale, fingerprint: "backup|old", isAlerting: false)
+            ]
+        )
+        XCTAssertEqual(actions.first { $0.id == ringing }?.kind, .leave)
+        XCTAssertEqual(actions.first { $0.id == stale }?.kind, .cancel)
+        XCTAssertEqual(actions.first { $0.id == desired.id }?.kind, .schedule)
+    }
+
+    func testUnchangedFingerprintIsLeftAlone() {
+        let id = UUID()
+        let actions = AlarmReconciler.plan(
+            desired: [DesiredAlarm(id: id, fingerprint: "main|6:30|2")],
+            live: [LiveAlarm(id: id, fingerprint: "main|6:30|2", isAlerting: false)]
+        )
+        XCTAssertEqual(actions, [ReconcileAction(id: id, kind: .leave)])
+    }
+
+    func testChangedFingerprintReschedulesTheSameID() {
+        let id = UUID()
+        let actions = AlarmReconciler.plan(
+            desired: [DesiredAlarm(id: id, fingerprint: "main|7:00|2")],
+            live: [LiveAlarm(id: id, fingerprint: "main|6:30|2", isAlerting: false)]
+        )
+        XCTAssertEqual(actions, [ReconcileAction(id: id, kind: .schedule)])
+    }
+
+    func testDismissStopsAlertingAlarmsAndCancelsTheRest() {
+        let ringing = UUID()
+        let waiting = UUID()
+        let actions = AlarmReconciler.dismiss([ringing, waiting], alerting: [ringing])
+        XCTAssertEqual(actions, [
+            ReconcileAction(id: ringing, kind: .stop),
+            ReconcileAction(id: waiting, kind: .cancel)
+        ])
+    }
+}
+
+final class WakeCheckTests: XCTestCase {
+    func testConfirmationOpensOnlyInTheLastTwoMinutes() {
+        let completed = Date(timeIntervalSince1970: 1_800_000_000)
+        let check = WakeCheck(missionCompletedAt: completed)
+        XCTAssertEqual(check.fireDate, completed.addingTimeInterval(300))
+        let opens = check.confirmationOpensAt
+        XCTAssertEqual(check.decision(at: opens.addingTimeInterval(-1)), .tooEarly(opensAt: opens))
+        XCTAssertEqual(check.decision(at: opens), .allowed)
+        XCTAssertEqual(check.decision(at: check.fireDate.addingTimeInterval(30)), .allowed)
+    }
+}
+
+final class MissionEngineTests: XCTestCase {
+    func testThreeCorrectAnswersFinishAndAWrongAnswerDoesNotAdvance() {
+        var mission = MathMission(seed: 42)
+        XCTAssertEqual(mission.problems.count, 3)
+        let again = MathMission(seed: 42)
+        XCTAssertEqual(mission.problems, again.problems)
+        guard let first = mission.current else {
+            return XCTFail("Missing first problem")
+        }
+        XCTAssertFalse(mission.submit(first.answer + 1))
+        XCTAssertEqual(mission.index, 0)
+        XCTAssertTrue(mission.submit(first.answer))
+        XCTAssertTrue(mission.submit(mission.current!.answer))
+        XCTAssertFalse(mission.isComplete)
+        XCTAssertTrue(mission.submit(mission.current!.answer))
+        XCTAssertTrue(mission.isComplete)
+        XCTAssertNil(mission.current)
+    }
+
+    func testBarcodeMatchIgnoresSpaceAndCase() {
+        XCTAssertEqual(BarcodeMatch.compare(scanned: " 012345678905 ", registered: "012345678905"), .match)
+        XCTAssertEqual(BarcodeMatch.compare(scanned: "abc", registered: "ABC"), .match)
+        XCTAssertEqual(BarcodeMatch.compare(scanned: "111", registered: "222"), .mismatch)
+        XCTAssertEqual(BarcodeMatch.compare(scanned: "   ", registered: "111"), .empty)
+    }
+}
+
+final class StreakBookTests: XCTestCase {
+    private var calendar: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+        return calendar
+    }
+
+    private func day(_ text: String) -> Date {
+        let formatter = ISO8601DateFormatter()
+        return formatter.date(from: text)!
+    }
+
+    func testStreakCountsTodayWhenItIsMarkedAndStopsAtAGap() {
+        var book = StreakBook()
+        book.mark(day("2026-12-01T06:40:00Z"), calendar: calendar)
+        book.mark(day("2026-12-02T06:40:00Z"), calendar: calendar)
+        XCTAssertEqual(book.currentStreak(asOf: day("2026-12-02T07:00:00Z"), calendar: calendar), 2)
+        XCTAssertEqual(book.currentStreak(asOf: day("2026-12-03T07:00:00Z"), calendar: calendar), 2)
+        XCTAssertEqual(book.currentStreak(asOf: day("2026-12-04T07:00:00Z"), calendar: calendar), 0)
+    }
+}
+
+final class StoreCatalogTests: XCTestCase {
+    func testYearlySortsAheadOfMonthly() {
+        XCTAssertEqual(
+            StoreCatalog.ordered([StoreCatalog.monthly, StoreCatalog.yearly]),
+            [StoreCatalog.yearly, StoreCatalog.monthly]
+        )
+    }
+
+    func testStoreKitConfigurationUsesTheSameProductIDs() throws {
+        let source = URL(fileURLWithPath: #filePath)
+        let root = source
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+        let file = root.appendingPathComponent("Upright.storekit")
+        let data = try Data(contentsOf: file)
+        let json = try JSONSerialization.jsonObject(with: data) as? [String: Any]
+        let groups = json?["subscriptionGroups"] as? [[String: Any]]
+        let subscriptions = groups?.flatMap { $0["subscriptions"] as? [[String: Any]] ?? [] } ?? []
+        let ids = Set(subscriptions.compactMap { $0["productID"] as? String })
+        XCTAssertEqual(ids, Set(StoreCatalog.all))
+    }
+}
+
+final class SnoozeMathTests: XCTestCase {
+    func testPlanScreenArithmeticUsesOnlyTheAnswer() {
+        XCTAssertEqual(SnoozeMath.hoursPerYear(snoozesPerMorning: 0), 0)
+        XCTAssertEqual(SnoozeMath.hoursPerYear(snoozesPerMorning: 4), 219)
+        XCTAssertEqual(SnoozeMath.hoursPerYear(snoozesPerMorning: 2), 109)
+    }
+}
+
+final class ClockTextTests: XCTestCase {
+    func testTwelveHourFormatting() {
+        XCTAssertEqual(ClockText.spoken(hour: 0, minute: 5), "12:05 AM")
+        XCTAssertEqual(ClockText.spoken(hour: 6, minute: 30), "6:30 AM")
+        XCTAssertEqual(ClockText.spoken(hour: 12, minute: 0), "12:00 PM")
+        XCTAssertEqual(ClockText.spoken(hour: 15, minute: 7), "3:07 PM")
+    }
+}

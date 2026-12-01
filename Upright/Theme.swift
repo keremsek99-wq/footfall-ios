@@ -1,0 +1,74 @@
+import SwiftUI
+
+/// Design system. One dark surface, one accent. The only light screen in the app
+/// is the "dawn" state shown after a mission is completed.
+enum Theme {
+    static let night = Color(red: 0.043, green: 0.043, blue: 0.059)      // #0B0B0F
+    static let surface = Color(red: 0.086, green: 0.090, blue: 0.118)    // #16171E
+    static let line = Color.white.opacity(0.08)
+    static let ink = Color.white
+    static let inkDim = Color.white.opacity(0.55)
+    static let sun = Color(red: 1.0, green: 0.416, blue: 0.169)          // #FF6A2B
+    static let dawn = Color(red: 1.0, green: 0.953, blue: 0.898)         // #FFF3E5
+    static let dawnInk = Color(red: 0.11, green: 0.09, blue: 0.07)
+
+    static func numeral(_ size: CGFloat) -> Font {
+        .system(size: size, weight: .heavy, design: .rounded).monospacedDigit()
+    }
+    static let title = Font.system(size: 30, weight: .bold, design: .rounded)
+    static let body = Font.system(size: 17, weight: .regular, design: .rounded)
+    static let label = Font.system(size: 13, weight: .semibold, design: .rounded)
+}
+
+struct Wordmark: View {
+    var size: CGFloat = 22
+
+    var body: some View {
+        Text("footfall")
+            .font(.custom("Nunito-Black", size: size))
+            .tracking(size * -0.035)
+            .foregroundStyle(Theme.ink)
+            .accessibilityLabel("Footfall")
+    }
+}
+
+struct PrimaryButton: View {
+    let title: String
+    var enabled: Bool = true
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Text(title)
+                .font(.system(size: 18, weight: .bold, design: .rounded))
+                .foregroundStyle(Theme.night)
+                .frame(maxWidth: .infinity)
+                .frame(height: 58)
+                .background(enabled ? Theme.sun : Theme.sun.opacity(0.3))
+                .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        }
+        .disabled(!enabled)
+    }
+}
+
+struct Card<Content: View>: View {
+    private let content: Content
+    init(@ViewBuilder content: () -> Content) { self.content = content() }
+    var body: some View {
+        content
+            .padding(18)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Theme.surface)
+            .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(Theme.line))
+    }
+}
+
+extension View {
+    func nightScreen() -> some View {
+        self
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(Theme.night.ignoresSafeArea())
+            .preferredColorScheme(.dark)
+    }
+}

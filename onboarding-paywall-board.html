@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onboarding, plan and paywall: design board v0.3</title>
+<style>
+  :root { --night:#0B0B0F; --surface:#16171E; --line:rgba(255,255,255,.08); --ink:#fff;
+          --dim:rgba(255,255,255,.55); --sun:#FF6A2B; --dawn:#FFF3E5; --dawn-ink:#1C1712; }
+  * { box-sizing:border-box; margin:0; }
+  body { background:#050507; color:var(--ink); padding:32px 24px 48px;
+         font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif; }
+  h1 { font-size:22px; font-weight:800; }
+  .sub { color:var(--dim); font-size:14px; margin:6px 0 28px; max-width:78ch; line-height:1.5; }
+  .board { display:flex; gap:22px; overflow-x:auto; padding-bottom:12px; }
+  figure { flex:0 0 auto; }
+  figcaption { margin-top:12px; width:270px; }
+  figcaption b { display:block; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--sun); }
+  figcaption span { display:block; color:var(--dim); font-size:13px; line-height:1.45; margin-top:4px; }
+  .phone { width:270px; height:672px; border-radius:40px; background:var(--night); border:1px solid rgba(255,255,255,.14);
+           padding:46px 18px 20px; position:relative; display:flex; flex-direction:column; overflow:hidden; }
+  .phone::before { content:""; position:absolute; top:12px; left:50%; width:84px; height:24px; margin-left:-42px; border-radius:14px; background:#000; }
+  .phone.dawn { background:var(--dawn); color:var(--dawn-ink); border-color:rgba(0,0,0,.1); }
+  .grow { flex:1; }
+  .bar { height:4px; border-radius:2px; background:rgba(255,255,255,.12); margin-bottom:22px; }
+  .bar div { height:100%; border-radius:2px; background:var(--sun); }
+  .title { font-size:22px; font-weight:800; line-height:1.18; }
+  .body { font-size:13px; color:var(--dim); line-height:1.45; margin-top:8px; }
+  .label { font-size:11px; font-weight:700; letter-spacing:.2em; color:var(--sun); }
+  .num { font-weight:900; font-variant-numeric:tabular-nums; letter-spacing:-.02em; line-height:1; }
+  .opt, .card { flex:none; }
+  .opt { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:14px;
+         margin-top:10px; display:flex; justify-content:space-between; align-items:center; font-size:14px; font-weight:600; }
+  .opt.on { border:1.5px solid var(--sun); }
+  .dot { width:17px; height:17px; border-radius:50%; border:2px solid var(--dim); flex:none; }
+  .on .dot { border-color:var(--sun); background:var(--sun); box-shadow:inset 0 0 0 3px var(--surface); }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:14px; margin-top:10px; }
+  .kv { display:flex; justify-content:space-between; font-size:13px; padding:5px 0; }
+  .kv span { color:var(--dim); }
+  .btn { height:50px; border-radius:16px; background:var(--sun); color:var(--night); font-weight:800; font-size:15px;
+         display:grid; place-items:center; margin-top:12px; flex:none; }
+  .tick { color:var(--sun); font-weight:800; margin-right:8px; }
+  .step { display:flex; gap:9px; font-size:12px; padding:4px 0; }
+  .step i { width:7px; height:7px; border-radius:50%; background:var(--sun); margin-top:5px; flex:none; }
+  .step small { display:block; color:var(--dim); font-size:11px; }
+  .fine { font-size:9.5px; color:var(--dim); text-align:center; margin-top:8px; line-height:1.4; }
+  .links { display:flex; justify-content:center; gap:16px; font-size:11px; color:var(--dim); margin-top:8px; }
+  .sys { margin:16px 0 0; border-radius:16px; background:rgba(28,23,18,.07); border:1px dashed rgba(28,23,18,.3);
+         padding:14px; text-align:center; font-size:12px; color:rgba(28,23,18,.7); line-height:1.45; }
+  .sunmark { width:64px; height:64px; border-radius:50%; background:var(--sun); margin:0 auto 14px;
+             box-shadow:0 0 0 12px rgba(255,106,43,.16); }
+  .center { text-align:center; }
+  .note { margin-top:28px; color:var(--dim); font-size:13px; line-height:1.55; max-width:86ch; }
+</style>
+</head>
+<body>
+  <h1>Onboarding, plan and paywall: design board v0.3</h1>
+  <p class="sub">Static mock. Prices and the trial length are placeholders: the real screen reads them from StoreKit and shows the trial timeline only if a trial exists. No testimonial screen is included because there are no real reviews yet.</p>
+
+  <div class="board">
+    <figure>
+      <div class="phone">
+        <div class="bar"><div style="width:33%"></div></div>
+        <div class="title">How often do you snooze on a normal morning?</div>
+        <div class="opt">I don't snooze<div class="dot"></div></div>
+        <div class="opt">1 to 2 times<div class="dot"></div></div>
+        <div class="opt on">3 to 5 times<div class="dot"></div></div>
+        <div class="opt">6 or more<div class="dot"></div></div>
+        <div class="grow"></div>
+        <div class="btn">Continue</div>
+      </div>
+      <figcaption><b>1 · Profile quiz</b><span>Three questions: goal, snooze count, what goes wrong. One tap each.</span></figcaption>
+    </figure>
+
+    <figure>
+      <div class="phone">
+        <div class="bar"><div style="width:66%"></div></div>
+        <div class="title">Pick your mission</div>
+        <div class="body">You said you stay in bed after the alarm. The anchor forces you to walk away from it.</div>
+        <div class="opt on"><div><div>Anchor scan</div><div class="body" style="margin-top:3px;font-weight:400">Walk to your anchor and scan it.</div></div><div class="dot"></div></div>
+        <div class="opt"><div><div>Math</div><div class="body" style="margin-top:3px;font-weight:400">Solve three sums. Works anywhere.</div></div><div class="dot"></div></div>
+        <div class="grow"></div>
+        <div class="btn">Continue</div>
+      </div>
+      <figcaption><b>2 · Answer used</b><span>The quiz changes the advice. An answer that changes nothing should not be asked.</span></figcaption>
+    </figure>
+
+    <figure>
+      <div class="phone">
+        <div class="bar"><div style="width:88%"></div></div>
+        <div class="label">YOUR PLAN</div>
+        <div class="num" style="font-size:64px;margin-top:10px">06:30</div>
+        <div class="card">
+          <div class="kv"><span>Goal</span>Stop snoozing</div>
+          <div class="kv"><span>Mission</span>Anchor scan</div>
+          <div class="kv"><span>Wake check</span>5 min after</div>
+        </div>
+        <div class="card">
+          <div class="num" style="font-size:26px">219 hours a year</div>
+          <div class="body">What 4 snoozes of 9 minutes every morning add up to. Estimated from your answer.</div>
+        </div>
+        <div class="grow"></div>
+        <div class="btn">Looks right</div>
+      </div>
+      <figcaption><b>3 · Personal plan</b><span>The only number shown is arithmetic on the user's own answer.</span></figcaption>
+    </figure>
+
+    <figure>
+      <div class="phone">
+        <div class="title">Stop snoozing.<br>Starting tomorrow.</div>
+        <div class="body">Your 06:30 alarm is set up. It is armed as soon as you subscribe.</div>
+        <div class="body" style="color:var(--ink);line-height:1.75">
+          <span class="tick">✓</span>Rings through Silent and Focus<br>
+          <span class="tick">✓</span>Rings until the mission is done<br>
+          <span class="tick">✓</span>Wake check catches relapses
+        </div>
+        <div class="opt on"><div><div>Yearly</div><div class="body" style="margin-top:2px;font-weight:400">$29.99</div></div><div class="dot"></div></div>
+        <div class="opt"><div><div>Monthly</div><div class="body" style="margin-top:2px;font-weight:400">$6.99</div></div><div class="dot"></div></div>
+        <div class="card" style="padding:10px 12px">
+          <div class="step"><i></i><div>Today<small>Full access. Your alarm is armed.</small></div></div>
+          <div class="step"><i></i><div>Before the trial ends<small>Cancel in Settings, no charge.</small></div></div>
+          <div class="step"><i></i><div>After 3 days<small>$29.99 is charged and the plan renews.</small></div></div>
+        </div>
+        <div class="grow"></div>
+        <div class="btn">Try free for 3 days</div>
+        <div class="fine">$29.99 per year. Renews automatically until cancelled.</div>
+        <div class="links"><span>Restore</span><span>Terms</span><span>Privacy</span></div>
+      </div>
+      <figcaption><b>4 · Hard paywall</b><span>No close button, no free tier. Headline follows the stated goal. No countdowns or fake discounts.</span></figcaption>
+    </figure>
+
+    <figure>
+      <div class="phone dawn">
+        <div class="grow"></div>
+        <div class="center">
+          <div class="sunmark"></div>
+          <div class="title">You're up.</div>
+          <div class="num" style="font-size:46px;margin-top:8px">Day 3</div>
+        </div>
+        <div class="sys">Apple's system rating sheet appears here, once, after the third successful morning. iOS decides whether it is actually shown.</div>
+        <div class="grow"></div>
+        <div class="btn">Start the day</div>
+      </div>
+      <figcaption><b>5 · Rating request</b><span>Asked after the product has worked three mornings in a row, not during onboarding.</span></figcaption>
+    </figure>
+  </div>
+
+  <p class="note">HTML mock, not a capture of the running app. The SwiftUI code has not been built yet.</p>
+</body>
+</html>

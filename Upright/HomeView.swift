@@ -1,0 +1,124 @@
+import SwiftUI
+import UprightCore
+
+struct HomeView: View {
+    @Environment(AppStore.self) private var store
+    @State private var editing: AlarmItem?
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                header
+                if let check = store.wakeCheck, check.fireDate > .now {
+                    WakeCheckCard(check: check)
+                }
+                ForEach(store.alarms) { alarm in
+                    Button { editing = alarm } label: { AlarmRow(alarm: alarm) }
+                }
+                Button {
+                    editing = AlarmItem()
+                } label: {
+                    Label("Add alarm", systemImage: "plus")
+                        .font(Theme.label).foregroundStyle(Theme.sun)
+                        .frame(maxWidth: .infinity).frame(height: 52)
+                        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous)
+                            .stroke(Theme.sun.opacity(0.4), style: StrokeStyle(lineWidth: 1, dash: [5])))
+                }
+            }
+            .padding(20)
+        }
+        .nightScreen()
+        .sheet(item: $editing) { alarm in
+            AlarmEditView(alarm: alarm)
+        }
+    }
+
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Wordmark()
+                Spacer()
+                Label("\(store.streak)", systemImage: "flame.fill")
+                    .font(Theme.label).foregroundStyle(Theme.sun)
+                    .accessibilityLabel("\(store.streak) day streak")
+            }
+            if let next = store.nextAlarm {
+                Text(next.item.timeText).font(Theme.numeral(84)).foregroundStyle(Theme.ink)
+                    .accessibilityLabel("Next alarm \(next.item.timeText)")
+                Text("Next alarm \(next.date.formatted(.relative(presentation: .named)))")
+                    .font(Theme.body).foregroundStyle(Theme.inkDim)
+            } else {
+                Text("--:--").font(Theme.numeral(84)).foregroundStyle(Theme.inkDim)
+                Text("No alarm set").font(Theme.body).foregroundStyle(Theme.inkDim)
+            }
+        }
+    }
+}
+
+private struct AlarmRow: View {
+    let alarm: AlarmItem
+    private let letters = ["S", "M", "T", "W", "T", "F", "S"]
+    private static func dayName(_ day: Int) -> String {
+        ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][day - 1]
+    }
+
+    var body: some View {
+        Card {
+            HStack {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(alarm.timeText).font(Theme.numeral(36))
+                        .foregroundStyle(alarm.enabled ? Theme.ink : Theme.inkDim)
+                    HStack(spacing: 6) {
+                        ForEach(1...7, id: \.self) { day in
+                            Text(letters[day - 1]).font(Theme.label)
+                                .foregroundStyle(alarm.weekdays.contains(day) ? Theme.sun : Theme.inkDim.opacity(0.5))
+                                .accessibilityLabel(Self.dayName(day))
+                                .accessibilityAddTraits(alarm.weekdays.contains(day) ? .isSelected : [])
+                        }
+                    }
+                }
+                Spacer()
+                VStack(alignment: .trailing, spacing: 8) {
+                    Image(systemName: alarm.mission.symbol).foregroundStyle(Theme.sun)
+                    if alarm.wakeCheck {
+                        Text("WAKE CHECK").font(.system(size: 10, weight: .bold, design: .rounded))
+                            .foregroundStyle(Theme.inkDim)
+                    }
+                }
+            }
+        }
+    }
+}
+
+/// After the mission the user has to confirm once more, shortly before the wake-check alarm.
+/// Confirming too early is not allowed, otherwise people confirm and go back to bed.
+private struct WakeCheckCard: View {
+    @Environment(AppStore.self) private var store
+    let check: PendingWakeCheck
+
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 1)) { context in
+            let remaining = max(0, check.fireDate.timeIntervalSince(context.date))
+            let open = context.date >= check.fireDate.addingTimeInterval(-WakeCheck.confirmationLead)
+            Card {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("WAKE CHECK").font(Theme.label).kerning(2).foregroundStyle(Theme.sun)
+                    Text(timeString(remaining)).font(Theme.numeral(44)).foregroundStyle(Theme.ink)
+                    Text(open ? "Confirm now or the alarm rings again."
+                              : "Come back in the last 2 minutes to confirm you're still up.")
+                        .font(Theme.body).foregroundStyle(Theme.inkDim)
+                    PrimaryButton(title: "I'm still up", enabled: open) {
+                        guard context.date >= check.fireDate.addingTimeInterval(-WakeCheck.confirmationLead) else { return }
+                        AlarmScheduler.cancel(id: check.alarmID)
+                        store.wakeCheck = nil
+                    }
+                    .accessibilityHint(open ? "Confirms you are still up." : "Unavailable until the last two minutes.")
+                }
+            }
+        }
+    }
+
+    private func timeString(_ t: TimeInterval) -> String {
+        String(format: "%d:%02d", Int(t) / 60, Int(t) % 60)
+    }
+}

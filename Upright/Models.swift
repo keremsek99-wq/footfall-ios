@@ -1,0 +1,161 @@
+import Foundation
+import Observation
+import UprightCore
+
+enum MissionKind: String, Codable, CaseIterable, Identifiable {
+    case anchor   // scan a barcode that lives away from the bed
+    case math     // solve three sums
+
+    var id: String { rawValue }
+    var title: String {
+        switch self {
+        case .anchor: return "Anchor scan"
+        case .math: return "Math"
+        }
+    }
+    var detail: String {
+        switch self {
+        case .anchor: return "Walk to your anchor (toothpaste, coffee jar) and scan it."
+        case .math: return "Solve three sums. Works anywhere, weaker than the anchor."
+        }
+    }
+    var symbol: String {
+        switch self {
+        case .anchor: return "barcode.viewfinder"
+        case .math: return "plus.forwardslash.minus"
+        }
+    }
+}
+
+struct AlarmItem: Codable, Identifiable, Equatable {
+    var id = UUID()
+    var hour = 7
+    var minute = 0
+    /// Calendar weekday numbers, 1 = Sunday ... 7 = Saturday. Empty = one-off.
+    var weekdays: Set<Int> = [2, 3, 4, 5, 6]
+    var mission: MissionKind = .anchor
+    var wakeCheck = true
+    var enabled = true
+    /// Fixed alarms that re-ring after the main one until the mission is done.
+    var backupIDs: [UUID] = []
+    /// Fire date of the last armed backup. When this is in the past the chain must be re-armed.
+    var backupUntil: Date?
+
+    var timeText: String { String(format: "%02d:%02d", hour, minute) }
+
+    /// Next date this alarm fires, strictly after `date`.
+    func nextFire(after date: Date = .now) -> Date? {
+        let cal = Calendar.current
+        var comps = DateComponents()
+        comps.hour = hour
+        comps.minute = minute
+        comps.second = 0
+        if weekdays.isEmpty {
+            return cal.nextDate(after: date, matching: comps, matchingPolicy: .nextTime)
+        }
+        return weekdays.compactMap { day -> Date? in
+            var c = comps
+            c.weekday = day
+            return cal.nextDate(after: date, matching: c, matchingPolicy: .nextTime)
+        }.min()
+    }
+}
+
+/// Answers from the onboarding quiz. Used to personalise the plan and the paywall copy.
+struct UserProfile: Codable, Equatable {
+    var goal = ""
+    var snoozesPerMorning = 0
+    var failureMode = ""
+
+    /// Estimate built only from the user's own answer and a 9-minute snooze.
+    var snoozeHoursPerYear: Int { SnoozeMath.hoursPerYear(snoozesPerMorning: snoozesPerMorning) }
+}
+
+struct PendingWakeCheck: Codable, Equatable {
+    var alarmID: UUID      // AlarmKit id of the wake-check alarm
+    var fireDate: Date
+}
+
+@Observable
+final class AppStore {
+    static let shared = AppStore()
+
+    var alarms: [AlarmItem] = [] { didSet { save() } }
+    var anchorCode: String? { didSet { save() } }
+    var onboarded = false { didSet { save() } }
+    var isPro = false { didSet { save() } }
+    var streak = 0 { didSet { save() } }
+    var lastSuccess: Date? { didSet { save() } }
+    var wakeCheck: PendingWakeCheck? { didSet { save() } }
+    var profile = UserProfile() { didSet { save() } }
+    var reviewRequested = false { didSet { save() } }
+
+    /// Set by the App Intent when the alarm alert opens the app. Not persisted.
+    var activeMissionAlarmID: UUID?
+
+    private struct Snapshot: Codable {
+        var alarms: [AlarmItem]
+        var anchorCode: String?
+        var onboarded: Bool
+        var isPro: Bool
+        var streak: Int
+        var lastSuccess: Date?
+        var wakeCheck: PendingWakeCheck?
+        var profile: UserProfile?
+        var reviewRequested: Bool?
+    }
+
+    @ObservationIgnored private let key = "upright.store.v1"
+    @ObservationIgnored private var loading = false
+
+    private init() { load() }
+
+    private func load() {
+        guard let data = UserDefaults.standard.data(forKey: key),
+              let s = try? JSONDecoder().decode(Snapshot.self, from: data) else { return }
+        loading = true
+        alarms = s.alarms
+        anchorCode = s.anchorCode
+        onboarded = s.onboarded
+        isPro = s.isPro
+        streak = s.streak
+        lastSuccess = s.lastSuccess
+        wakeCheck = s.wakeCheck
+        profile = s.profile ?? UserProfile()
+        reviewRequested = s.reviewRequested ?? false
+        loading = false
+    }
+
+    private func save() {
+        guard !loading else { return }
+        let s = Snapshot(alarms: alarms, anchorCode: anchorCode, onboarded: onboarded,
+                         isPro: isPro, streak: streak, lastSuccess: lastSuccess, wakeCheck: wakeCheck,
+                         profile: profile, reviewRequested: reviewRequested)
+        if let data = try? JSONEncoder().encode(s) {
+            UserDefaults.standard.set(data, forKey: key)
+        }
+    }
+
+    func alarm(for id: UUID?) -> AlarmItem? {
+        guard let id else { return nil }
+        return alarms.first { $0.id == id || $0.backupIDs.contains(id) }
+    }
+
+    var nextAlarm: (item: AlarmItem, date: Date)? {
+        alarms.filter(\.enabled)
+            .compactMap { a in a.nextFire().map { (a, $0) } }
+            .min { $0.1 < $1.1 }
+            .map { (item: $0.0, date: $0.1) }
+    }
+
+    func recordSuccess() {
+        let cal = Calendar.current
+        if let last = lastSuccess, cal.isDateInToday(last) { return }
+        if let last = lastSuccess, cal.isDateInYesterday(last) {
+            streak += 1
+        } else {
+            streak = 1
+        }
+        lastSuccess = .now
+    }
+}
