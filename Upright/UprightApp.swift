@@ -43,6 +43,7 @@ struct RootView: View {
         .onChange(of: scenePhase) { _, phase in
             guard phase == .active, store.onboarded else { return }
             Task {
+                AlarmScheduler.noteAuthorization(in: store)
                 await EntitlementRefresh.apply(to: store)
                 guard store.isPro else {
                     for alarm in store.alarms { AlarmScheduler.cancelAll(for: alarm) }
@@ -52,11 +53,14 @@ struct RootView: View {
                     }
                     return
                 }
-                await AlarmScheduler.rearmExpired(in: store)
+                if store.scheduleNotice != .permissionOff {
+                    await AlarmScheduler.rearmExpired(in: store)
+                }
                 BackupHorizonTask.scheduleIfNeeded()
             }
         }
         .task {
+            AlarmScheduler.noteAuthorization(in: store)
             for await update in Transaction.updates {
                 if case .verified(let transaction) = update {
                     await transaction.finish()
@@ -69,8 +73,18 @@ struct RootView: View {
             guard isPro else { return }
             Task {
                 var synced: [AlarmItem] = []
-                for alarm in store.alarms { synced.append(await AlarmScheduler.sync(alarm)) }
+                var notice: ScheduleNotice = .none
+                for alarm in store.alarms {
+                    let result = await AlarmScheduler.sync(alarm)
+                    if result.persist {
+                        synced.append(result.item)
+                    } else {
+                        synced.append(alarm)
+                        if notice == .none { notice = result.notice }
+                    }
+                }
                 store.alarms = synced
+                store.scheduleNotice = notice
             }
         }
     }

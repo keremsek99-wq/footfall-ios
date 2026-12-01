@@ -34,6 +34,13 @@ enum AlarmScheduler {
 
     private static var manager: AlarmManager { AlarmManager.shared }
 
+    struct SyncResult {
+        var item: AlarmItem
+        var notice: ScheduleNotice
+        /// False means the caller must keep the previously stored alarm.
+        var persist: Bool
+    }
+
     static func requestAuthorization() async -> Bool {
         switch manager.authorizationState {
         case .authorized:
@@ -49,25 +56,38 @@ enum AlarmScheduler {
     }
 
     /// Re-creates what AlarmKit holds for this alarm. Does nothing until the user is subscribed.
-    /// An alarm that is already ringing is left alone.
-    static func sync(_ item: AlarmItem) async -> AlarmItem {
-        guard AppStore.shared.isPro else { return item }
+    /// An alarm that is already ringing is left alone. A failed schedule does not cancel
+    /// the previous chain and is not recorded as armed.
+    static func sync(_ item: AlarmItem) async -> SyncResult {
+        guard AppStore.shared.isPro else {
+            return SyncResult(item: item, notice: .none, persist: true)
+        }
         var item = item
         guard item.enabled else {
             cancelAll(for: item)
             item.backupIDs = item.backupIDs.filter(isAlerting)
             if item.backupIDs.isEmpty { item.backupUntil = nil }
-            return item
+            return SyncResult(item: item, notice: .none, persist: true)
+        }
+        if authorizationDenied {
+            return SyncResult(item: item, notice: .permissionOff, persist: false)
         }
         if !isAlerting(item.id) {
-            try? manager.cancel(id: item.id)
             let days = item.weekdays.sorted().compactMap(localeWeekday)
             let repeats: Alarm.Schedule.Relative.Recurrence = days.isEmpty ? .never : .weekly(days)
             let time = Alarm.Schedule.Relative.Time(hour: item.hour, minute: item.minute)
             let schedule: Alarm.Schedule = .relative(Alarm.Schedule.Relative(time: time, repeats: repeats))
-            await register(id: item.id, schedule: schedule, title: "Time to get up", missionID: item.id)
+            let scheduled = await register(id: item.id, schedule: schedule, title: "Time to get up", missionID: item.id)
+            if !scheduled {
+                if authorizationDenied {
+                    return SyncResult(item: item, notice: .permissionOff, persist: false)
+                }
+                let kept = (try? manager.alarms)?.contains { $0.id == item.id } ?? false
+                return SyncResult(item: item, notice: .didNotSchedule(keptPrevious: kept), persist: false)
+            }
         }
-        return await withBackups(item, after: .now)
+        item = await withBackups(item, after: .now)
+        return SyncResult(item: item, notice: .none, persist: true)
     }
 
     /// Fixed backups for every occurrence inside the next week, not only tomorrow.
@@ -75,9 +95,6 @@ enum AlarmScheduler {
     static func withBackups(_ item: AlarmItem, after date: Date) async -> AlarmItem {
         guard AppStore.shared.isPro else { return item }
         var item = item
-        for id in item.backupIDs where !isAlerting(id) {
-            try? manager.cancel(id: id)
-        }
         let planned = ArmingPlan.make(
             alarmID: item.id,
             hour: item.hour,
@@ -87,24 +104,37 @@ enum AlarmScheduler {
             calendar: .current
         )
         let capped = ArmingPlan.capFixed(planned.filter { $0.kind == .backup })
-        item.backupIDs = []
-        item.backupUntil = nil
+        var alerting: Set<UUID> = []
+        for id in item.backupIDs where isAlerting(id) {
+            alerting.insert(id)
+        }
+        var attempts: [BackupAttempt] = []
         for plan in capped.kept {
             guard let fire = plan.fireDate else { continue }
             if isAlerting(plan.id) {
-                item.backupIDs.append(plan.id)
-                item.backupUntil = fire
+                alerting.insert(plan.id)
+                attempts.append(BackupAttempt(id: plan.id, fire: fire, alerting: true, scheduled: false))
                 continue
             }
-            await register(
+            let scheduled = await register(
                 id: plan.id,
                 schedule: .fixed(fire),
                 title: "Still in bed. Finish your mission.",
                 missionID: item.id
             )
-            item.backupIDs.append(plan.id)
-            item.backupUntil = fire
+            attempts.append(BackupAttempt(id: plan.id, fire: fire, alerting: false, scheduled: scheduled))
         }
+        let merged = BackupArmingPlan.merge(
+            previous: item.backupIDs,
+            previousUntil: item.backupUntil,
+            desired: attempts,
+            alerting: alerting
+        )
+        for id in merged.cancel where !isAlerting(id) {
+            try? manager.cancel(id: id)
+        }
+        item.backupIDs = merged.ids
+        item.backupUntil = merged.until
         return item
     }
 
@@ -113,6 +143,10 @@ enum AlarmScheduler {
     /// does not promise that refresh will run.
     static func rearmExpired(in store: AppStore) async {
         guard store.isPro else { return }
+        if authorizationDenied {
+            store.scheduleNotice = .permissionOff
+            return
+        }
         let soon = Date.now.addingTimeInterval(2 * 24 * 60 * 60)
         for alarm in store.alarms where alarm.enabled {
             let needsTopUp = alarm.backupUntil.map { $0 < soon } ?? true
@@ -128,15 +162,33 @@ enum AlarmScheduler {
         guard AppStore.shared.isPro else { return nil }
         let id = AlarmIdentity.wake(alarmID: item.id, dayKey: DayKey.make(.now, calendar: .current))
         let when = Date.now.addingTimeInterval(wakeCheckDelay)
-        await register(id: id, schedule: .fixed(when), title: "Wake check: are you still up?", missionID: item.id)
+        let scheduled = await register(id: id, schedule: .fixed(when), title: "Wake check: are you still up?", missionID: item.id)
+        guard scheduled else { return nil }
         return PendingWakeCheck(alarmID: id, fireDate: when)
     }
 
-    private static func register(id: UUID, schedule: Alarm.Schedule, title: String, missionID: UUID) async {
-        guard AppStore.shared.isPro else { return }
+    static func noteAuthorization(in store: AppStore) {
+        if authorizationDenied {
+            store.scheduleNotice = .permissionOff
+        } else if store.scheduleNotice == .permissionOff {
+            store.scheduleNotice = .none
+        }
+    }
+
+    private static var authorizationDenied: Bool {
+        if case .denied = manager.authorizationState { return true }
+        return false
+    }
+
+    private static func register(id: UUID, schedule: Alarm.Schedule, title: String, missionID: UUID) async -> Bool {
+        guard AppStore.shared.isPro else { return false }
         let alert = AlarmPresentation.Alert(
             title: LocalizedStringResource(stringLiteral: title),
-            stopButton: .stopButton,
+            stopButton: AlarmButton(
+                text: "Stop",
+                textColor: Theme.dawnInk,
+                systemImageName: "stop.circle"
+            ),
             secondaryButton: AlarmButton(
                 text: "Start mission",
                 textColor: Theme.dawnInk,
@@ -157,8 +209,12 @@ enum AlarmScheduler {
             secondaryIntent: intent,
             sound: .default
         )
-        do { _ = try await manager.schedule(id: id, configuration: configuration) }
-        catch { print("AlarmKit schedule failed: \(error)") }
+        do {
+            _ = try await manager.schedule(id: id, configuration: configuration)
+            return true
+        } catch {
+            return false
+        }
     }
 
     static func cancelAll(for item: AlarmItem) {
@@ -204,7 +260,9 @@ enum AlarmScheduler {
     }
 
     private static func isAlerting(_ id: UUID) -> Bool {
-        manager.alarms.contains { $0.id == id && $0.state == .alerting }
+        // Reading the system list can throw. If it does, leave the alarm alone.
+        guard let alarms = try? manager.alarms else { return true }
+        return alarms.contains { $0.id == id && $0.state == .alerting }
     }
 
     private static func localeWeekday(_ calendarWeekday: Int) -> Locale.Weekday? {

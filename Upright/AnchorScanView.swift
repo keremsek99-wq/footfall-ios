@@ -51,8 +51,9 @@ struct AnchorScanView: View {
         case .verify(let expected):
             if BarcodeMatch.compare(scanned: code, registered: expected) == .match {
                 onMatch(BarcodeMatch.normalize(code))
-            } else {
+            } else if !mismatch {
                 mismatch = true
+                AccessibilityNotification.Announcement("That's not your anchor.").post()
             }
         }
     }

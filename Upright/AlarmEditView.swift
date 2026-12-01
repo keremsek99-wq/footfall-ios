@@ -64,6 +64,10 @@ struct AlarmEditView: View {
                     }
                     Card { Toggle("Enabled", isOn: $alarm.enabled).foregroundStyle(Theme.ink) }
 
+                    if let notice = store.scheduleNotice.text {
+                        Text(notice).font(Theme.body).foregroundStyle(Theme.sun)
+                    }
+
                     if !isNew {
                         Button("Delete alarm", role: .destructive, action: delete)
                             .frame(maxWidth: .infinity)
@@ -98,16 +102,17 @@ struct AlarmEditView: View {
         alarm.hour = c.hour ?? alarm.hour
         alarm.minute = c.minute ?? alarm.minute
         Task {
-            // Cancel what AlarmKit holds for the stored version before re-syncing.
-            if let old = store.alarms.first(where: { $0.id == alarm.id }) {
-                AlarmScheduler.cancelAll(for: old)
+            let result = await AlarmScheduler.sync(alarm)
+            guard result.persist else {
+                store.scheduleNotice = result.notice
+                return
             }
-            let synced = await AlarmScheduler.sync(alarm)
-            if let i = store.alarms.firstIndex(where: { $0.id == synced.id }) {
-                store.alarms[i] = synced
+            if let i = store.alarms.firstIndex(where: { $0.id == result.item.id }) {
+                store.alarms[i] = result.item
             } else {
-                store.alarms.append(synced)
+                store.alarms.append(result.item)
             }
+            store.scheduleNotice = .none
             dismiss()
         }
     }

@@ -76,6 +76,26 @@ struct PendingWakeCheck: Codable, Equatable {
     var fireDate: Date
 }
 
+/// Session-only. Not stored. Home and the editor read it after a schedule attempt.
+enum ScheduleNotice: Equatable {
+    case none
+    case permissionOff
+    case didNotSchedule(keptPrevious: Bool)
+
+    var text: String? {
+        switch self {
+        case .none:
+            return nil
+        case .permissionOff:
+            return "Alarm permission is off. Enable it in Settings."
+        case .didNotSchedule(true):
+            return "That did not schedule. Your previous alarm is still set."
+        case .didNotSchedule(false):
+            return "That did not schedule."
+        }
+    }
+}
+
 @Observable
 final class AppStore {
     static let shared = AppStore()
@@ -89,6 +109,7 @@ final class AppStore {
     var wakeCheck: PendingWakeCheck? { didSet { save() } }
     var profile = UserProfile() { didSet { save() } }
     var reviewRequested = false { didSet { save() } }
+    var scheduleNotice: ScheduleNotice = .none
 
     /// Set by the App Intent when the alarm alert opens the app. Not persisted.
     var activeMissionAlarmID: UUID?

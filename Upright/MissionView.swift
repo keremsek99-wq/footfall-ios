@@ -42,8 +42,9 @@ struct MissionView: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: 148)
-                .accessibilityLabel("Footfall")
+                .accessibilityLabel("Dawn mark")
             Text("You're up.").font(Theme.title).foregroundStyle(Theme.dawnInk)
+                .accessibilityAddTraits(.isHeader)
             Text("Day \(store.streak)").font(Theme.numeral(56)).foregroundStyle(Theme.dawnInk)
                 .accessibilityLabel("Day \(store.streak)")
             if alarm.wakeCheck && store.wakeCheck != nil {
@@ -99,14 +100,18 @@ struct MathMissionView: View {
     var body: some View {
         VStack(spacing: 28) {
             Text("\(solved) / \(needed)").font(Theme.label).kerning(2).foregroundStyle(Theme.inkDim)
+                .accessibilityLabel("\(solved) of \(needed) solved")
             Text("\(a) + \(b)").font(Theme.numeral(72)).foregroundStyle(Theme.ink)
-            TextField("?", text: $answer)
+                .accessibilityLabel("\(a) plus \(b)")
+            TextField("Answer", text: $answer)
                 .keyboardType(.numberPad)
                 .multilineTextAlignment(.center)
                 .font(Theme.numeral(44))
                 .foregroundStyle(wrong ? Theme.sun : Theme.ink)
                 .padding().background(Theme.surface)
                 .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .accessibilityLabel("Answer")
+                .accessibilityHint(wrong ? "That answer is wrong." : "Type the sum.")
             PrimaryButton(title: "Check", enabled: !answer.isEmpty, action: check)
             Spacer()
         }
@@ -122,6 +127,7 @@ struct MathMissionView: View {
             b = Int.random(in: 12...49)
         } else {
             wrong = true
+            AccessibilityNotification.Announcement("Wrong answer.").post()
         }
         answer = ""
     }
