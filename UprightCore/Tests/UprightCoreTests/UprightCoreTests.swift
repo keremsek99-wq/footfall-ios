@@ -239,6 +239,73 @@ final class BackupArmingTests: XCTestCase {
     }
 }
 
+final class ScheduleMatchTests: XCTestCase {
+    private func main(hour: Int, minute: Int, weekdays: Set<Int>) -> PlannedAlarm {
+        let days = weekdays.sorted().map(String.init).joined(separator: ",")
+        return PlannedAlarm(
+            id: UUID(uuidString: "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE")!,
+            ownerID: UUID(uuidString: "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE")!,
+            kind: .main,
+            fingerprint: "main|\(hour):\(minute)|\(days)",
+            fireDate: nil,
+            dayKey: nil
+        )
+    }
+
+    func testAMatchingMainScheduleIsLeftAlone() {
+        let plan = main(hour: 7, minute: 0, weekdays: [2, 3, 4, 5, 6])
+        let shape = AlarmScheduleShape.relative(hour: 7, minute: 0, weekdays: [2, 3, 4, 5, 6])
+        let fingerprint = ScheduleMatch.fingerprint(id: plan.id, shape: shape, desired: [plan])
+        let actions = AlarmReconciler.plan(
+            desired: [DesiredAlarm(id: plan.id, fingerprint: plan.fingerprint)],
+            live: [LiveAlarm(id: plan.id, fingerprint: fingerprint, isAlerting: false)]
+        )
+        XCTAssertEqual(actions, [ReconcileAction(id: plan.id, kind: .leave)])
+    }
+
+    func testADriftedMainScheduleIsScheduledAgain() {
+        let plan = main(hour: 7, minute: 30, weekdays: [2])
+        let shape = AlarmScheduleShape.relative(hour: 6, minute: 30, weekdays: [2])
+        let fingerprint = ScheduleMatch.fingerprint(id: plan.id, shape: shape, desired: [plan])
+        XCTAssertEqual(fingerprint, ScheduleMatch.unmatched)
+        let actions = AlarmReconciler.plan(
+            desired: [DesiredAlarm(id: plan.id, fingerprint: plan.fingerprint)],
+            live: [LiveAlarm(id: plan.id, fingerprint: fingerprint, isAlerting: false)]
+        )
+        XCTAssertEqual(actions, [ReconcileAction(id: plan.id, kind: .schedule)])
+    }
+
+    func testAMissingDesiredAlarmIsScheduledAndAQuietOrphanIsCancelled() {
+        let wanted = UUID()
+        let orphan = UUID()
+        let actions = AlarmReconciler.plan(
+            desired: [DesiredAlarm(id: wanted, fingerprint: "backup|2026-12-02|7:0|1")],
+            live: [LiveAlarm(id: orphan, fingerprint: ScheduleMatch.unmatched, isAlerting: false)]
+        )
+        XCTAssertEqual(actions.first { $0.id == wanted }?.kind, .schedule)
+        XCTAssertEqual(actions.first { $0.id == orphan }?.kind, .cancel)
+    }
+
+    func testARingingOrphanIsLeftAlone() {
+        let orphan = UUID()
+        let actions = AlarmReconciler.plan(
+            desired: [],
+            live: [LiveAlarm(id: orphan, fingerprint: ScheduleMatch.unmatched, isAlerting: true)]
+        )
+        XCTAssertEqual(actions, [ReconcileAction(id: orphan, kind: .leave)])
+    }
+
+    func testAFixedBackupMatchesOnlyItsOwnFireDate() {
+        let id = UUID()
+        let fire = Date(timeIntervalSince1970: 1_700_000_000)
+        let plan = PlannedAlarm(id: id, ownerID: id, kind: .backup, fingerprint: "backup|2026-12-02|7:0|1", fireDate: fire, dayKey: "2026-12-02")
+        XCTAssertTrue(ScheduleMatch.matches(.fixed(fire.addingTimeInterval(0.2)), plan: plan))
+        XCTAssertFalse(ScheduleMatch.matches(.fixed(fire.addingTimeInterval(30)), plan: plan))
+        let fingerprint = ScheduleMatch.fingerprint(id: id, shape: .fixed(fire), desired: [plan])
+        XCTAssertEqual(fingerprint, plan.fingerprint)
+    }
+}
+
 final class WakeCheckTests: XCTestCase {
     func testConfirmationOpensOnlyInTheLastTwoMinutes() {
         let completed = Date(timeIntervalSince1970: 1_800_000_000)
