@@ -104,6 +104,7 @@ private struct WakeCheckCard: View {
                 VStack(alignment: .leading, spacing: 12) {
                     Text("WAKE CHECK").font(Theme.label).kerning(2).foregroundStyle(Theme.sun)
                     Text(timeString(remaining)).font(Theme.numeral(44)).foregroundStyle(Theme.ink)
+                        .accessibilityLabel(remainingLabel(remaining))
                     Text(open ? "Confirm now or the alarm rings again."
                               : "Come back in the last 2 minutes to confirm you're still up.")
                         .font(Theme.body).foregroundStyle(Theme.inkDim)
@@ -120,5 +121,10 @@ private struct WakeCheckCard: View {
 
     private func timeString(_ t: TimeInterval) -> String {
         String(format: "%d:%02d", Int(t) / 60, Int(t) % 60)
+    }
+
+    private func remainingLabel(_ t: TimeInterval) -> String {
+        let total = Int(t)
+        return "\(total / 60) minutes \(total % 60) seconds remaining"
     }
 }

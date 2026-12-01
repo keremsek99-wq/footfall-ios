@@ -23,6 +23,7 @@ struct PaywallView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     Text(headline).font(Theme.title).foregroundStyle(Theme.ink)
+                        .accessibilityAddTraits(.isHeader)
                     if let alarm = store.alarms.first {
                         Text("Your \(alarm.timeText) alarm is set up. It is armed as soon as you subscribe.")
                             .font(Theme.body).foregroundStyle(Theme.inkDim)
@@ -68,6 +69,7 @@ struct PaywallView: View {
         }
         .padding(24)
         .nightScreen()
+        .accessibilityHint("There is no close button. The alarm is armed after you subscribe.")
         .task {
             await EntitlementRefresh.apply(to: store)
             do {
@@ -144,7 +146,9 @@ struct PaywallView: View {
                     Text(product.displayPrice).font(.subheadline).foregroundStyle(Theme.inkDim)
                 }
                 Spacer()
-                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle").foregroundStyle(Theme.sun)
+                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                    .foregroundStyle(Theme.sun)
+                    .accessibilityHidden(true)
             }
             .padding(18)
             .background(Theme.surface)
@@ -152,11 +156,14 @@ struct PaywallView: View {
             .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous)
                 .stroke(isSelected ? Theme.sun : Theme.line, lineWidth: isSelected ? 1.5 : 1))
         }
+        .accessibilityLabel("\(product.displayName), \(product.displayPrice)")
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
     private func bullet(_ text: String) -> some View {
         HStack(spacing: 10) {
             Image(systemName: "checkmark").foregroundStyle(Theme.sun)
+                .accessibilityHidden(true)
             Text(text).font(Theme.body).foregroundStyle(Theme.ink)
         }
     }
