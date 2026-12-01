@@ -42,17 +42,26 @@ struct HomeView: View {
                     .font(Theme.label).foregroundStyle(Theme.sun)
                     .accessibilityLabel("\(store.streak) day streak")
             }
+            if let notice = store.scheduleNotice.text {
+                Text(notice).font(Theme.body).foregroundStyle(Theme.sun)
+            }
             if let next = store.nextAlarm {
                 Text(next.item.timeText).font(Theme.numeral(84)).foregroundStyle(Theme.ink)
                     .accessibilityLabel("Next alarm \(next.item.timeText)")
                 Text("Next alarm \(next.date.formatted(.relative(presentation: .named)))")
                     .font(Theme.body).foregroundStyle(Theme.inkDim)
+                if store.scheduleNotice == .none,
+                   !BackupCoverage.coversNextMorning(backupUntil: next.item.backupUntil, nextFire: next.date) {
+                    Text(backupGap).font(Theme.body).foregroundStyle(Theme.inkDim)
+                }
             } else {
                 Text("--:--").font(Theme.numeral(84)).foregroundStyle(Theme.inkDim)
                 Text("No alarm set").font(Theme.body).foregroundStyle(Theme.inkDim)
             }
         }
     }
+
+    private var backupGap: String { "Your backups are not covering the next morning." }
 }
 
 private struct AlarmRow: View {

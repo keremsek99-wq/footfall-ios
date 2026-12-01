@@ -24,7 +24,7 @@ The second prototype (`Upright/` sources, design board v0.1, onboarding board v0
 ## What was kept from the earlier fixes
 
 - `openAppWhenRun` is not set. `OpenMissionIntent` uses `supportedModes = .foreground(.immediate)`.
-- Backup alarms are registered for every occurrence in the next 7 days, with stable ids, not only the next morning. A ringing alarm is not cancelled by a later sync.
+- Backup alarms are registered for every occurrence in the next 7 days, with stable ids, not only the next morning. A ringing alarm is not cancelled by a later sync. A failed `schedule` is not recorded as armed, and the previous chain stays until a new backup schedule succeeds. Home says when alarm permission is off, when a save did not schedule, and when your backups are not covering the next morning.
 - `BGAppRefreshTask` `app.upright.backup-horizon` may top the horizon up. `earliestBeginDate` is a lower bound of 6 hours. iOS can delay it, skip it, or drop it on an app update. It is not what makes tomorrow ring.
 - After 7 days with the app never opened, later mornings keep the repeating main alarm and lose the backup chain until the horizon is rebuilt.
 - The Upright scheme Run action is Debug and references `Upright.storekit`. Xcode uses that file when you press Run, so the paywall can load `app.upright.pro.yearly` and `app.upright.pro.monthly` without App Store Connect products. A TestFlight build does not use this file. The paywall does not hard-code a price or a trial length.

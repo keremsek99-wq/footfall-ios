@@ -181,6 +181,64 @@ final class AlarmReconcilerTests: XCTestCase {
     }
 }
 
+final class BackupArmingTests: XCTestCase {
+    func testFailedScheduleKeepsThePreviousChain() {
+        let previous = UUID()
+        let wanted = UUID()
+        let until = Date(timeIntervalSince1970: 500)
+        let merged = BackupArmingPlan.merge(
+            previous: [previous],
+            previousUntil: until,
+            desired: [BackupAttempt(id: wanted, fire: Date(timeIntervalSince1970: 800), alerting: false, scheduled: false)],
+            alerting: []
+        )
+        XCTAssertEqual(merged.ids, [previous])
+        XCTAssertEqual(merged.cancel, [])
+        XCTAssertEqual(merged.until, until)
+    }
+
+    func testASuccessfulBackupCancelsOnlyTheOldIds() {
+        let old = UUID()
+        let kept = UUID()
+        let failed = UUID()
+        let fire = Date(timeIntervalSince1970: 900)
+        let merged = BackupArmingPlan.merge(
+            previous: [old, kept],
+            previousUntil: Date(timeIntervalSince1970: 100),
+            desired: [
+                BackupAttempt(id: kept, fire: fire, alerting: false, scheduled: true),
+                BackupAttempt(id: failed, fire: Date(timeIntervalSince1970: 1_000), alerting: false, scheduled: false)
+            ],
+            alerting: []
+        )
+        XCTAssertEqual(merged.ids, [kept])
+        XCTAssertEqual(merged.cancel, [old])
+        XCTAssertEqual(merged.until, fire)
+    }
+
+    func testAnEmptyPlanCancelsQuietBackupsAndLeavesARingingOne() {
+        let quiet = UUID()
+        let ringing = UUID()
+        let merged = BackupArmingPlan.merge(
+            previous: [quiet, ringing],
+            previousUntil: Date(timeIntervalSince1970: 100),
+            desired: [],
+            alerting: [ringing]
+        )
+        XCTAssertEqual(merged.ids, [ringing])
+        XCTAssertEqual(merged.cancel, [quiet])
+        XCTAssertNil(merged.until)
+    }
+
+    func testCoverageRequiresABackupAfterTheNextMainFire() {
+        let next = Date(timeIntervalSince1970: 1_000)
+        XCTAssertFalse(BackupCoverage.coversNextMorning(backupUntil: nil, nextFire: next))
+        XCTAssertFalse(BackupCoverage.coversNextMorning(backupUntil: next, nextFire: next))
+        XCTAssertFalse(BackupCoverage.coversNextMorning(backupUntil: next.addingTimeInterval(-1), nextFire: next))
+        XCTAssertTrue(BackupCoverage.coversNextMorning(backupUntil: next.addingTimeInterval(120), nextFire: next))
+    }
+}
+
 final class WakeCheckTests: XCTestCase {
     func testConfirmationOpensOnlyInTheLastTwoMinutes() {
         let completed = Date(timeIntervalSince1970: 1_800_000_000)
