@@ -40,24 +40,11 @@ struct RootView: View {
         .fullScreenCover(item: missionBinding) { alarm in
             MissionView(alarm: alarm)
         }
-        .onChange(of: scenePhase) { _, phase in
-            guard phase == .active, store.onboarded else { return }
-            Task {
-                AlarmScheduler.noteAuthorization(in: store)
-                await EntitlementRefresh.apply(to: store)
-                guard store.isPro else {
-                    for alarm in store.alarms { AlarmScheduler.cancelAll(for: alarm) }
-                    if let wake = store.wakeCheck {
-                        AlarmScheduler.cancelIfScheduled(wake.alarmID)
-                        store.wakeCheck = nil
-                    }
-                    return
-                }
-                if store.scheduleNotice != .permissionOff {
-                    await AlarmScheduler.rearmExpired(in: store)
-                }
-                BackupHorizonTask.scheduleIfNeeded()
-            }
+        // initial: true because onChange does not run for the phase the app
+        // launches with. A cold start is the usual way the app is opened.
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            guard phase == .active else { return }
+            Task { await maintainWhileActive() }
         }
         .task {
             AlarmScheduler.noteAuthorization(in: store)
@@ -69,9 +56,14 @@ struct RootView: View {
             }
         }
         // Hard paywall: nothing is scheduled with AlarmKit until the user is subscribed.
+        // Losing the plan while the app is already open has to drop the alarms then.
         .onChange(of: store.isPro) { _, isPro in
-            guard isPro else { return }
             Task {
+                if ProAlarmGate.shouldDisarm(onboarded: store.onboarded, isPro: isPro) {
+                    disarmRegisteredAlarms()
+                    return
+                }
+                guard isPro else { return }
                 var synced: [AlarmItem] = []
                 var notice: ScheduleNotice = .none
                 for alarm in store.alarms {
@@ -86,6 +78,28 @@ struct RootView: View {
                 store.alarms = synced
                 store.scheduleNotice = notice
             }
+        }
+    }
+
+    private func maintainWhileActive() async {
+        AlarmScheduler.noteAuthorization(in: store)
+        await EntitlementRefresh.apply(to: store)
+        guard store.onboarded else { return }
+        if ProAlarmGate.shouldDisarm(onboarded: store.onboarded, isPro: store.isPro) {
+            disarmRegisteredAlarms()
+            return
+        }
+        if store.scheduleNotice != .permissionOff {
+            await AlarmScheduler.rearmExpired(in: store)
+        }
+        BackupHorizonTask.scheduleIfNeeded()
+    }
+
+    private func disarmRegisteredAlarms() {
+        for alarm in store.alarms { AlarmScheduler.cancelAll(for: alarm) }
+        if let wake = store.wakeCheck {
+            AlarmScheduler.cancelIfScheduled(wake.alarmID)
+            store.wakeCheck = nil
         }
     }
 
