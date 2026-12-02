@@ -24,9 +24,9 @@ The second prototype (`Upright/` sources, design board v0.1, onboarding board v0
 ## What was kept from the earlier fixes
 
 - `openAppWhenRun` is not set. `OpenMissionIntent` uses `supportedModes = .foreground(.immediate)`.
-- Backup alarms are registered for every occurrence in the next 7 days, with stable ids, not only the next morning. A ringing alarm is not cancelled by a later sync. A failed `schedule` is not recorded as armed, and the previous chain stays until a new backup schedule succeeds. Home says when alarm permission is off, when a save did not schedule, and when your backups are not covering the next morning.
+- Backup alarms are registered for every occurrence in the next 7 days, with stable ids, not only the next morning. A ringing alarm is not cancelled by a later sync. A failed `schedule` is not recorded as armed, and the previous chain stays until every replacement backup has been scheduled. Opening the app does not cancel that kept chain when the new schedules fail. Home says when alarm permission is off, when a save did not schedule, and when your backups are not covering the next morning.
 - `BGAppRefreshTask` `app.upright.backup-horizon` may top the horizon up. `earliestBeginDate` is a lower bound of 6 hours. iOS can delay it, skip it, or drop it on an app update. It is not what makes tomorrow ring.
-- After 7 days with the app never opened, later mornings keep the repeating main alarm and lose the backup chain until the horizon is rebuilt.
+- After 7 days with the app never opened, later mornings keep the repeating main alarm and lose the backup chain until the horizon is rebuilt. Opening the app still tops the horizon up only when the last backup is inside two days. It also reads AlarmKit's id and schedule: a missing or changed alarm is scheduled again, and a ringing alarm is not cancelled. A green simulator log does not prove that on a locked phone.
 - The Upright scheme Run action is Debug and references `Upright.storekit`. Xcode uses that file when you press Run, so the paywall can load `app.upright.pro.yearly` and `app.upright.pro.monthly` without App Store Connect products. A TestFlight build does not use this file. The paywall does not hard-code a price or a trial length.
 - `Info.plist` sets the display name to Footfall and includes `NSAlarmKitUsageDescription` and `NSCameraUsageDescription`. `PrivacyInfo.xcprivacy` declares on-device UserDefaults (`CA92.1`) and no tracking. A signing team is still required before a device run.
 - There is no widget extension in the Xcode project. See below.
@@ -51,7 +51,11 @@ Some device write-ups say that without an `ActivityConfiguration` the alert fall
 
 ## GitHub Actions
 
-`.github/workflows/build.yml` runs on `macos-15`, then selects Xcode 26.3 (or the newest `Xcode_26*` on that image, because the image default is Xcode 16.4 and cannot build an iOS 26 target). It generates the project and runs `xcodebuild build` and `xcodebuild test` for the Upright scheme against an iOS 26 iPhone simulator, with signing identity `-` and no development team. It does not upload to TestFlight. The green run above is that job. A green simulator log is not the overnight pass.
+The Upright and UprightTests targets set `DEVELOPMENT_TEAM` to `Y2QMC43SDB` and `CODE_SIGN_STYLE` to Automatic. The bundle id stays `app.upright.ios`. StoreKit ids stay `app.upright.pro.yearly` and `app.upright.pro.monthly`.
+
+`.github/workflows/build.yml` runs on `macos-15`, then selects Xcode 26.3 (or the newest `Xcode_26*` on that image, because the image default is Xcode 16.4 and cannot build an iOS 26 target). It generates the project and runs `xcodebuild build` and `xcodebuild test` for the Upright scheme against an iOS 26 iPhone simulator, with signing identity `-` and an empty `DEVELOPMENT_TEAM`. That override keeps the simulator job unsigned. It does not upload to TestFlight. The green run above is that job. A green simulator log is not the overnight pass.
+
+`.github/workflows/testflight.yml` is manual (`workflow_dispatch`) and is not run by push or pull request. It uses `macos-26`. The current GitHub-hosted macOS 26 image includes Xcode 26.0.1 through 26.6 and the iOS 26 device SDK (`iphoneos26.0` through `iphoneos26.5`), so it can archive this app. The job selects Xcode 26.3 when that app is installed, otherwise the newest `Xcode_26*` on the image. If `ASC_KEY_ID`, `ASC_ISSUER_ID`, or `ASC_KEY_P8` is missing, it stops before archive or upload. It does not create an App Store Connect app record and does not register the bundle id. Footfall is still an unverified name, so that record and a name check are required before a real upload. Terms and Privacy are still `example.com`.
 
 ## First build on a Mac
 
@@ -59,7 +63,7 @@ Needs Xcode 26 or later, a signing team, and a physical iPhone on iOS 26 or late
 
 1. `brew install xcodegen`
 2. In this folder: `xcodegen generate`
-3. Open `Upright.xcodeproj`. Select the Upright target, Signing & Capabilities, and set your team. The bundle id is `app.upright.ios`.
+3. Open `Upright.xcodeproj`. The Upright target already uses team `Y2QMC43SDB`. The bundle id is `app.upright.ios`.
 4. Scheme Upright, Run, Options: StoreKit configuration is `Upright.storekit`. Confirm that before running. Without it, StoreKit has no products and the app will treat the plan as inactive.
 5. Run on the iPhone, not the simulator. The simulator does not give a trustworthy AlarmKit alert or barcode scan.
 6. Finish onboarding. On the paywall, buy the yearly plan from the local StoreKit sheet. The price and any trial text must match that sheet. "DEBUG skip" is cleared the next time the app reads StoreKit entitlements, so it will not survive the overnight test. Terms and Privacy still open `example.com`. That is a placeholder, not a real policy.
@@ -81,5 +85,6 @@ Fail: only a banner, no ring on a locked phone, a backup missing inside the 2-mi
 - Force-quit and deleting the app still end the alarms. That is an iOS limit.
 - Real Terms and Privacy URLs. The paywall still uses `example.com`.
 - StoreKit products created in App Store Connect, and a decision about the `app.upright` ids versus the Footfall name.
+- TestFlight upload. The workflow is in the repo, and it will not upload until `ASC_KEY_ID`, `ASC_ISSUER_ID`, and `ASC_KEY_P8` are set on this repo and an App Store Connect app record exists. Footfall is still an unverified name.
 - Footfall reserved in App Store Connect, plus a trademark search.
 - The mark compared with other alarm icons. A sun on a horizon is a common idea.
