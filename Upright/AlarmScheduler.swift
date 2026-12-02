@@ -147,6 +147,7 @@ enum AlarmScheduler {
             store.scheduleNotice = .permissionOff
             return
         }
+        await reconcileLive(in: store)
         let soon = Date.now.addingTimeInterval(2 * 24 * 60 * 60)
         for alarm in store.alarms where alarm.enabled {
             let needsTopUp = alarm.backupUntil.map { $0 < soon } ?? true
@@ -165,6 +166,50 @@ enum AlarmScheduler {
         let scheduled = await register(id: id, schedule: .fixed(when), title: "Wake check: are you still up?", missionID: item.id)
         guard scheduled else { return nil }
         return PendingWakeCheck(alarmID: id, fireDate: when)
+    }
+
+    /// Cancels a quiet wake-check alarm while the plan is off, and keeps a still-future record.
+    /// A ringing alarm is left alone. An empty entitlement scan still comes through here.
+    static func retainWakeCheck(_ check: PendingWakeCheck?) -> PendingWakeCheck? {
+        let held = check.map { HeldWakeCheck(alarmID: $0.alarmID, fireDate: $0.fireDate) }
+        let ringing = held.map { isAlerting($0.alarmID) } ?? false
+        let decision = WakeCheckRetention.revoke(held: held, now: .now, ringing: ringing)
+        if decision.cancelQuietAlarm, let id = held?.alarmID {
+            cancelIfScheduled(id)
+        }
+        return decision.kept.map { PendingWakeCheck(alarmID: $0.alarmID, fireDate: $0.fireDate) }
+    }
+
+    /// Puts a held wake check back when Pro is true and the fire time is still ahead.
+    /// The record stays even if scheduling fails, so the Home card is not lost.
+    static func restoreHeldWakeCheck(_ check: PendingWakeCheck?, alarmIDs: [UUID]) async -> PendingWakeCheck? {
+        let held = check.map { HeldWakeCheck(alarmID: $0.alarmID, fireDate: $0.fireDate) }
+        let ringing = held.map { isAlerting($0.alarmID) } ?? false
+        switch WakeCheckRetention.restore(held: held, now: .now, ringing: ringing) {
+        case .clear:
+            return nil
+        case .leaveRinging(let kept):
+            return PendingWakeCheck(alarmID: kept.alarmID, fireDate: kept.fireDate)
+        case .reschedule(let kept):
+            let record = PendingWakeCheck(alarmID: kept.alarmID, fireDate: kept.fireDate)
+            let scheduledAt = kept.fireDate.addingTimeInterval(-wakeCheckDelay)
+            guard let missionID = WakeCheckLink.parentID(
+                wakeID: kept.alarmID,
+                alarmIDs: alarmIDs,
+                scheduledAt: scheduledAt,
+                calendar: .current
+            ) else {
+                return record
+            }
+            guard !isAlerting(kept.alarmID) else { return record }
+            _ = await register(
+                id: kept.alarmID,
+                schedule: .fixed(kept.fireDate),
+                title: "Wake check: are you still up?",
+                missionID: missionID
+            )
+            return record
+        }
     }
 
     static func noteAuthorization(in store: AppStore) {
@@ -257,6 +302,138 @@ enum AlarmScheduler {
             return item
         }
         return await withBackups(item, after: horizon)
+    }
+
+    /// Compares AlarmKit's id and schedule with the stored plan. A missing or
+    /// changed alarm is scheduled again. A ringing alarm is not cancelled.
+    /// The two-day horizon top-up below is unchanged.
+    private static func reconcileLive(in store: AppStore) async {
+        guard store.activeMissionAlarmID == nil else { return }
+        guard let live = try? manager.alarms else { return }
+        let plans = desiredPlans(in: store)
+        let desired = plans.map { DesiredAlarm(id: $0.id, fingerprint: $0.fingerprint) }
+        let liveModels = live.map { alarm in
+            LiveAlarm(
+                id: alarm.id,
+                fingerprint: ScheduleMatch.fingerprint(id: alarm.id, shape: shape(of: alarm), desired: plans),
+                isAlerting: alarm.state == .alerting
+            )
+        }
+        let actions = AlarmReconciler.plan(desired: desired, live: liveModels)
+        let liveIDs = Set(live.map(\.id))
+        let needed = Set(actions.filter { $0.kind == .schedule }.map(\.id))
+        var scheduled = Set<UUID>()
+        var failed = false
+        var keptPrevious = false
+        for action in actions where action.kind == .schedule {
+            guard let plan = plans.first(where: { $0.id == action.id }) else { continue }
+            if await register(plan, in: store) {
+                scheduled.insert(plan.id)
+            } else {
+                failed = true
+                if liveIDs.contains(plan.id) { keptPrevious = true }
+            }
+        }
+        let protected = Set(store.alarms.flatMap(\.backupIDs))
+        let cancel = BackupChainGuard.cancellable(
+            proposed: actions.filter { $0.kind == .cancel }.map(\.id),
+            protected: protected,
+            needed: needed,
+            scheduled: scheduled
+        )
+        for id in cancel where !isAlerting(id) {
+            try? manager.cancel(id: id)
+        }
+        if failed && store.scheduleNotice != .permissionOff {
+            store.scheduleNotice = .didNotSchedule(keptPrevious: keptPrevious)
+        }
+    }
+
+    private static func desiredPlans(in store: AppStore) -> [PlannedAlarm] {
+        var plans: [PlannedAlarm] = []
+        let now = Date.now
+        let calendar = Calendar.current
+        for alarm in store.alarms where alarm.enabled {
+            let made = ArmingPlan.make(
+                alarmID: alarm.id,
+                hour: alarm.hour,
+                minute: alarm.minute,
+                weekdays: alarm.weekdays,
+                now: now,
+                calendar: calendar
+            )
+            plans.append(contentsOf: ArmingPlan.capFixed(made).kept)
+        }
+        if let wake = store.wakeCheck {
+            let parent = wakeParent(wake, in: store)
+            plans.append(PlannedAlarm(
+                id: wake.alarmID,
+                ownerID: parent ?? wake.alarmID,
+                kind: .wake,
+                fingerprint: "wake|\(wake.alarmID.uuidString.lowercased())",
+                fireDate: wake.fireDate,
+                dayKey: nil
+            ))
+        }
+        return plans
+    }
+
+    private static func wakeParent(_ wake: PendingWakeCheck, in store: AppStore) -> UUID? {
+        let calendar = Calendar.current
+        let moments = [wake.fireDate, wake.fireDate.addingTimeInterval(-WakeCheck.followUpDelay)]
+        let keys = Set(moments.map { DayKey.make($0, calendar: calendar) })
+        return store.alarms.map(\.id).first { id in
+            keys.contains { AlarmIdentity.wake(alarmID: id, dayKey: $0) == wake.alarmID }
+        }
+    }
+
+    private static func register(_ plan: PlannedAlarm, in store: AppStore) async -> Bool {
+        switch plan.kind {
+        case .wake:
+            guard plan.ownerID != plan.id, let fire = plan.fireDate else { return false }
+            return await register(id: plan.id, schedule: .fixed(fire), title: "Wake check: are you still up?", missionID: plan.ownerID)
+        case .main:
+            guard let item = store.alarms.first(where: { $0.id == plan.ownerID }) else { return false }
+            let days = item.weekdays.sorted().compactMap(localeWeekday)
+            let repeats: Alarm.Schedule.Relative.Recurrence = days.isEmpty ? .never : .weekly(days)
+            let time = Alarm.Schedule.Relative.Time(hour: item.hour, minute: item.minute)
+            let schedule: Alarm.Schedule = .relative(Alarm.Schedule.Relative(time: time, repeats: repeats))
+            return await register(id: plan.id, schedule: schedule, title: "Time to get up", missionID: item.id)
+        case .backup:
+            guard let fire = plan.fireDate else { return false }
+            return await register(id: plan.id, schedule: .fixed(fire), title: "Still in bed. Finish your mission.", missionID: plan.ownerID)
+        }
+    }
+
+    private static func shape(of alarm: Alarm) -> AlarmScheduleShape? {
+        switch alarm.schedule {
+        case .fixed(let date):
+            return .fixed(date)
+        case .relative(let relative):
+            let weekdays: Set<Int>
+            switch relative.repeats {
+            case .never:
+                weekdays = []
+            case .weekly(let days):
+                weekdays = Set(days.compactMap(calendarWeekday))
+            }
+            return .relative(hour: relative.time.hour, minute: relative.time.minute, weekdays: weekdays)
+        case nil:
+            return nil
+        }
+    }
+
+    private static func calendarWeekday(_ day: Locale.Weekday) -> Int? {
+        switch day {
+        case .sunday: 1
+        case .monday: 2
+        case .tuesday: 3
+        case .wednesday: 4
+        case .thursday: 5
+        case .friday: 6
+        case .saturday: 7
+        @unknown default: nil
+        }
     }
 
     private static func isAlerting(_ id: UUID) -> Bool {

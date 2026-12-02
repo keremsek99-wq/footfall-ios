@@ -81,6 +81,7 @@ jobs:
           echo "Simulator: $UDID"
 
       - name: Build
+        # project.yml sets DEVELOPMENT_TEAM. These flags keep this job unsigned.
         run: |
           set -o pipefail
           xcodebuild build \

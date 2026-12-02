@@ -211,9 +211,61 @@ final class BackupArmingTests: XCTestCase {
             ],
             alerting: []
         )
-        XCTAssertEqual(merged.ids, [kept])
+        XCTAssertEqual(merged.ids, [kept, old])
+        XCTAssertEqual(merged.cancel, [])
+        XCTAssertEqual(merged.until, Date(timeIntervalSince1970: 100))
+    }
+
+    func testOldChainIsCancelledOnlyAfterEveryReplacementSucceeds() {
+        let old = UUID()
+        let first = UUID()
+        let second = UUID()
+        let firstFire = Date(timeIntervalSince1970: 900)
+        let secondFire = Date(timeIntervalSince1970: 1_020)
+        let merged = BackupArmingPlan.merge(
+            previous: [old],
+            previousUntil: Date(timeIntervalSince1970: 100),
+            desired: [
+                BackupAttempt(id: first, fire: firstFire, alerting: false, scheduled: true),
+                BackupAttempt(id: second, fire: secondFire, alerting: false, scheduled: true)
+            ],
+            alerting: []
+        )
+        XCTAssertEqual(merged.ids, [first, second])
         XCTAssertEqual(merged.cancel, [old])
-        XCTAssertEqual(merged.until, fire)
+        XCTAssertEqual(merged.until, secondFire)
+    }
+
+    func testOpenKeepsAStoredChainWhenTheReplacementScheduleFails() {
+        let oldBackup = UUID()
+        let newBackup = UUID()
+        let main = UUID()
+        let desired = [
+            DesiredAlarm(id: main, fingerprint: "main|8:0|2"),
+            DesiredAlarm(id: newBackup, fingerprint: "backup|2026-12-02|8:0|1")
+        ]
+        let live = [
+            LiveAlarm(id: main, fingerprint: "main|8:0|2", isAlerting: false),
+            LiveAlarm(id: oldBackup, fingerprint: ScheduleMatch.unmatched, isAlerting: false)
+        ]
+        let actions = AlarmReconciler.plan(desired: desired, live: live)
+        let proposed = actions.filter { $0.kind == .cancel }.map(\.id)
+        XCTAssertEqual(proposed, [oldBackup])
+        XCTAssertEqual(actions.first { $0.id == newBackup }?.kind, .schedule)
+        let held = BackupChainGuard.cancellable(
+            proposed: proposed,
+            protected: [oldBackup],
+            needed: [newBackup],
+            scheduled: []
+        )
+        XCTAssertEqual(held, [])
+        let released = BackupChainGuard.cancellable(
+            proposed: proposed,
+            protected: [oldBackup],
+            needed: [newBackup],
+            scheduled: [newBackup]
+        )
+        XCTAssertEqual(released, [oldBackup])
     }
 
     func testAnEmptyPlanCancelsQuietBackupsAndLeavesARingingOne() {
@@ -236,6 +288,152 @@ final class BackupArmingTests: XCTestCase {
         XCTAssertFalse(BackupCoverage.coversNextMorning(backupUntil: next, nextFire: next))
         XCTAssertFalse(BackupCoverage.coversNextMorning(backupUntil: next.addingTimeInterval(-1), nextFire: next))
         XCTAssertTrue(BackupCoverage.coversNextMorning(backupUntil: next.addingTimeInterval(120), nextFire: next))
+    }
+}
+
+final class WakeCheckRetentionTests: XCTestCase {
+    private let alarmID = UUID(uuidString: "CCCCCCCC-BBBB-CCCC-DDDD-EEEEEEEEEEEE")!
+
+    private func held(fire: TimeInterval) -> HeldWakeCheck {
+        HeldWakeCheck(alarmID: alarmID, fireDate: Date(timeIntervalSince1970: fire))
+    }
+
+    func testRevokeKeepsAFutureWakeCheckAndCancelsTheQuietAlarm() {
+        let pending = held(fire: 1_800_000_300)
+        let now = pending.fireDate.addingTimeInterval(-120)
+        let decision = WakeCheckRetention.revoke(held: pending, now: now, ringing: false)
+        XCTAssertEqual(decision.kept, pending)
+        XCTAssertTrue(decision.cancelQuietAlarm)
+    }
+
+    func testReturnReschedulesTheSameFutureWakeCheck() {
+        let pending = held(fire: 1_800_000_300)
+        let now = pending.fireDate.addingTimeInterval(-30)
+        let decision = WakeCheckRetention.restore(held: pending, now: now, ringing: false)
+        XCTAssertEqual(decision, .reschedule(pending))
+    }
+
+    func testBriefLossOfProKeepsThePendingWakeCheckThenReschedulesIt() {
+        let pending = held(fire: 1_800_000_300)
+        let during = pending.fireDate.addingTimeInterval(-90)
+        let revoked = WakeCheckRetention.revoke(held: pending, now: during, ringing: false)
+        XCTAssertEqual(revoked.kept, pending)
+        XCTAssertTrue(revoked.cancelQuietAlarm)
+        let returned = WakeCheckRetention.restore(held: revoked.kept, now: during.addingTimeInterval(1), ringing: false)
+        XCTAssertEqual(returned, .reschedule(pending))
+    }
+
+    func testRingingWakeCheckIsLeftAlone() {
+        let pending = held(fire: 1_800_000_300)
+        let revoked = WakeCheckRetention.revoke(held: pending, now: pending.fireDate, ringing: true)
+        XCTAssertEqual(revoked.kept, pending)
+        XCTAssertFalse(revoked.cancelQuietAlarm)
+        XCTAssertEqual(
+            WakeCheckRetention.restore(held: revoked.kept, now: pending.fireDate, ringing: true),
+            .leaveRinging(pending)
+        )
+    }
+
+    func testExpiredQuietWakeCheckIsDropped() {
+        let pending = held(fire: 1_800_000_300)
+        let later = pending.fireDate.addingTimeInterval(1)
+        let revoked = WakeCheckRetention.revoke(held: pending, now: later, ringing: false)
+        XCTAssertNil(revoked.kept)
+        XCTAssertTrue(revoked.cancelQuietAlarm)
+        XCTAssertEqual(WakeCheckRetention.restore(held: pending, now: later, ringing: false), .clear)
+        let atFire = WakeCheckRetention.restore(held: pending, now: pending.fireDate, ringing: false)
+        XCTAssertEqual(atFire, .clear)
+    }
+
+    func testMissingWakeCheckIsLeftMissing() {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let revoked = WakeCheckRetention.revoke(held: nil, now: now, ringing: false)
+        XCTAssertNil(revoked.kept)
+        XCTAssertFalse(revoked.cancelQuietAlarm)
+        XCTAssertEqual(WakeCheckRetention.restore(held: nil, now: now, ringing: false), .clear)
+    }
+
+    func testParentAlarmIsTheOneThatDerivedTheWakeID() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+        let parent = UUID(uuidString: "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE")!
+        let other = UUID(uuidString: "BBBBBBBB-BBBB-CCCC-DDDD-EEEEEEEEEEEE")!
+        let scheduledAt = Date(timeIntervalSince1970: 1_800_000_000)
+        let wakeID = AlarmIdentity.wake(alarmID: parent, dayKey: DayKey.make(scheduledAt, calendar: calendar))
+        XCTAssertEqual(
+            WakeCheckLink.parentID(wakeID: wakeID, alarmIDs: [other, parent], scheduledAt: scheduledAt, calendar: calendar),
+            parent
+        )
+        XCTAssertNil(
+            WakeCheckLink.parentID(wakeID: wakeID, alarmIDs: [other], scheduledAt: scheduledAt, calendar: calendar)
+        )
+    }
+}
+
+final class ScheduleMatchTests: XCTestCase {
+    private func main(hour: Int, minute: Int, weekdays: Set<Int>) -> PlannedAlarm {
+        let days = weekdays.sorted().map(String.init).joined(separator: ",")
+        return PlannedAlarm(
+            id: UUID(uuidString: "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE")!,
+            ownerID: UUID(uuidString: "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE")!,
+            kind: .main,
+            fingerprint: "main|\(hour):\(minute)|\(days)",
+            fireDate: nil,
+            dayKey: nil
+        )
+    }
+
+    func testAMatchingMainScheduleIsLeftAlone() {
+        let plan = main(hour: 7, minute: 0, weekdays: [2, 3, 4, 5, 6])
+        let shape = AlarmScheduleShape.relative(hour: 7, minute: 0, weekdays: [2, 3, 4, 5, 6])
+        let fingerprint = ScheduleMatch.fingerprint(id: plan.id, shape: shape, desired: [plan])
+        let actions = AlarmReconciler.plan(
+            desired: [DesiredAlarm(id: plan.id, fingerprint: plan.fingerprint)],
+            live: [LiveAlarm(id: plan.id, fingerprint: fingerprint, isAlerting: false)]
+        )
+        XCTAssertEqual(actions, [ReconcileAction(id: plan.id, kind: .leave)])
+    }
+
+    func testADriftedMainScheduleIsScheduledAgain() {
+        let plan = main(hour: 7, minute: 30, weekdays: [2])
+        let shape = AlarmScheduleShape.relative(hour: 6, minute: 30, weekdays: [2])
+        let fingerprint = ScheduleMatch.fingerprint(id: plan.id, shape: shape, desired: [plan])
+        XCTAssertEqual(fingerprint, ScheduleMatch.unmatched)
+        let actions = AlarmReconciler.plan(
+            desired: [DesiredAlarm(id: plan.id, fingerprint: plan.fingerprint)],
+            live: [LiveAlarm(id: plan.id, fingerprint: fingerprint, isAlerting: false)]
+        )
+        XCTAssertEqual(actions, [ReconcileAction(id: plan.id, kind: .schedule)])
+    }
+
+    func testAMissingDesiredAlarmIsScheduledAndAQuietOrphanIsCancelled() {
+        let wanted = UUID()
+        let orphan = UUID()
+        let actions = AlarmReconciler.plan(
+            desired: [DesiredAlarm(id: wanted, fingerprint: "backup|2026-12-02|7:0|1")],
+            live: [LiveAlarm(id: orphan, fingerprint: ScheduleMatch.unmatched, isAlerting: false)]
+        )
+        XCTAssertEqual(actions.first { $0.id == wanted }?.kind, .schedule)
+        XCTAssertEqual(actions.first { $0.id == orphan }?.kind, .cancel)
+    }
+
+    func testARingingOrphanIsLeftAlone() {
+        let orphan = UUID()
+        let actions = AlarmReconciler.plan(
+            desired: [],
+            live: [LiveAlarm(id: orphan, fingerprint: ScheduleMatch.unmatched, isAlerting: true)]
+        )
+        XCTAssertEqual(actions, [ReconcileAction(id: orphan, kind: .leave)])
+    }
+
+    func testAFixedBackupMatchesOnlyItsOwnFireDate() {
+        let id = UUID()
+        let fire = Date(timeIntervalSince1970: 1_700_000_000)
+        let plan = PlannedAlarm(id: id, ownerID: id, kind: .backup, fingerprint: "backup|2026-12-02|7:0|1", fireDate: fire, dayKey: "2026-12-02")
+        XCTAssertTrue(ScheduleMatch.matches(.fixed(fire.addingTimeInterval(0.2)), plan: plan))
+        XCTAssertFalse(ScheduleMatch.matches(.fixed(fire.addingTimeInterval(30)), plan: plan))
+        let fingerprint = ScheduleMatch.fingerprint(id: id, shape: .fixed(fire), desired: [plan])
+        XCTAssertEqual(fingerprint, plan.fingerprint)
     }
 }
 
