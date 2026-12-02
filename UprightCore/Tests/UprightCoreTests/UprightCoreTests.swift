@@ -498,6 +498,26 @@ final class StreakBookTests: XCTestCase {
     }
 }
 
+final class ProAlarmGateTests: XCTestCase {
+    func testAlarmsStayUntilOnboardingAndDropWhenThePlanIsGone() {
+        XCTAssertFalse(ProAlarmGate.shouldDisarm(onboarded: false, isPro: false))
+        XCTAssertFalse(ProAlarmGate.shouldDisarm(onboarded: true, isPro: true))
+        XCTAssertTrue(ProAlarmGate.shouldDisarm(onboarded: true, isPro: false))
+    }
+
+    func testColdLaunchObservesTheInitialScenePhase() throws {
+        let source = URL(fileURLWithPath: #filePath)
+        let app = source
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .appendingPathComponent("Upright/UprightApp.swift")
+        let text = try String(contentsOf: app, encoding: .utf8)
+        XCTAssertTrue(text.contains("onChange(of: scenePhase, initial: true)"))
+    }
+}
+
 final class StoreCatalogTests: XCTestCase {
     func testYearlySortsAheadOfMonthly() {
         XCTAssertEqual(
