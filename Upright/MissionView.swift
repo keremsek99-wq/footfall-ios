@@ -16,16 +16,7 @@ struct MissionView: View {
             if done {
                 success
             } else {
-                switch alarm.mission {
-                case .anchor:
-                    if let code = store.anchorCode {
-                        AnchorScanView(mode: .verify(expected: code)) { _ in complete() }
-                    } else {
-                        MathMissionView(onSolved: complete)   // anchor missing: never trap the user
-                    }
-                case .math:
-                    MathMissionView(onSolved: complete)
-                }
+                MissionProof(mission: alarm.mission, onDone: complete)
             }
         }
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.9), value: done)
@@ -68,6 +59,7 @@ struct MissionView: View {
     private func complete() {
         guard !done else { return }
         done = true
+        store.settleMission()
         store.recordSuccess()
         Task {
             // If a wake check was pending, this mission was triggered by (or pre-empts) it:
@@ -88,14 +80,39 @@ struct MissionView: View {
     }
 }
 
+/// The proof a mission or a wake check asks for.
+/// The anchor scan is used when there is a saved anchor and a camera that works.
+/// Otherwise it is sums, so a denied camera or a missing anchor never traps anyone.
+/// Giving up on the scan costs more sums than picking math would have.
+struct MissionProof: View {
+    @Environment(AppStore.self) private var store
+    let mission: MissionKind
+    var sums = 3
+    var fallbackSums = 6
+    let onDone: () -> Void
+    @State private var gaveUpScan = false
+
+    var body: some View {
+        if mission == .anchor, !gaveUpScan, let code = store.anchorCode, AnchorScanView.scannerUsable {
+            AnchorScanView(
+                mode: .verify(expected: code),
+                onMatch: { _ in onDone() },
+                onFallback: { gaveUpScan = true }
+            )
+        } else {
+            MathMissionView(needed: gaveUpScan ? fallbackSums : sums, onSolved: onDone)
+        }
+    }
+}
+
 struct MathMissionView: View {
+    var needed = 3
     let onSolved: () -> Void
     @State private var a = Int.random(in: 12...49)
     @State private var b = Int.random(in: 12...49)
     @State private var answer = ""
     @State private var solved = 0
     @State private var wrong = false
-    private let needed = 3
 
     var body: some View {
         VStack(spacing: 28) {

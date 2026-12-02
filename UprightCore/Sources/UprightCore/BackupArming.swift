@@ -92,4 +92,12 @@ public enum BackupCoverage {
         guard let backupUntil else { return false }
         return backupUntil > nextFire
     }
+
+    /// True when the plan wants a backup later than the last one armed.
+    /// Nothing wanted means nothing to add.
+    public static func needsTopUp(backupUntil: Date?, wanted: Date?) -> Bool {
+        guard let wanted else { return false }
+        guard let backupUntil else { return true }
+        return wanted > backupUntil
+    }
 }

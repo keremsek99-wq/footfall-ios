@@ -138,9 +138,10 @@ enum AlarmScheduler {
         return item
     }
 
-    /// Extends the horizon when the furthest backup is inside two days.
+    /// Arms backups the plan wants beyond the last one armed.
     /// Opening the app does this. A background refresh may also call it, but iOS
-    /// does not promise that refresh will run.
+    /// does not promise that refresh will run. A chain that is ringing or about
+    /// to ring is left alone, so opening the app is not a way to drop it.
     static func rearmExpired(in store: AppStore) async {
         guard store.isPro else { return }
         if authorizationDenied {
@@ -148,13 +149,43 @@ enum AlarmScheduler {
             return
         }
         await reconcileLive(in: store)
-        let soon = Date.now.addingTimeInterval(2 * 24 * 60 * 60)
         for alarm in store.alarms where alarm.enabled {
-            let needsTopUp = alarm.backupUntil.map { $0 < soon } ?? true
-            guard needsTopUp, store.activeMissionAlarmID == nil else { continue }
+            guard store.activeMissionAlarmID == nil, !chainPending(alarm) else { continue }
+            let wanted = ArmingPlan.make(
+                alarmID: alarm.id,
+                hour: alarm.hour,
+                minute: alarm.minute,
+                weekdays: alarm.weekdays,
+                now: .now,
+                calendar: .current
+            )
+            .filter { $0.kind == .backup }
+            .compactMap(\.fireDate)
+            .max()
+            guard BackupCoverage.needsTopUp(backupUntil: alarm.backupUntil, wanted: wanted) else { continue }
             let updated = await withBackups(alarm, after: .now)
             if let index = store.alarms.firstIndex(where: { $0.id == updated.id }) {
                 store.alarms[index] = updated
+            }
+        }
+    }
+
+    /// True while this alarm is ringing or one of its backups is due inside the chain length.
+    /// If the system list cannot be read, assume a chain is pending and change nothing.
+    private static func chainPending(_ item: AlarmItem) -> Bool {
+        guard let live = try? manager.alarms else { return true }
+        let now = Date.now
+        let end = now.addingTimeInterval(Double(backupCount) * backupSpacing)
+        let backups = Set(item.backupIDs)
+        return live.contains { alarm in
+            guard alarm.id == item.id || backups.contains(alarm.id) else { return false }
+            if alarm.state == .alerting { return true }
+            guard backups.contains(alarm.id) else { return false }
+            switch alarm.schedule {
+            case .fixed(let date):
+                return date > now && date <= end
+            default:
+                return false
             }
         }
     }
@@ -165,7 +196,7 @@ enum AlarmScheduler {
         let when = Date.now.addingTimeInterval(wakeCheckDelay)
         let scheduled = await register(id: id, schedule: .fixed(when), title: "Wake check: are you still up?", missionID: item.id)
         guard scheduled else { return nil }
-        return PendingWakeCheck(alarmID: id, fireDate: when)
+        return PendingWakeCheck(alarmID: id, fireDate: when, parentID: item.id)
     }
 
     /// Cancels a quiet wake-check alarm while the plan is off, and keeps a still-future record.
@@ -177,7 +208,7 @@ enum AlarmScheduler {
         if decision.cancelQuietAlarm, let id = held?.alarmID {
             cancelIfScheduled(id)
         }
-        return decision.kept.map { PendingWakeCheck(alarmID: $0.alarmID, fireDate: $0.fireDate) }
+        return decision.kept.map { PendingWakeCheck(alarmID: $0.alarmID, fireDate: $0.fireDate, parentID: check?.parentID) }
     }
 
     /// Puts a held wake check back when Pro is true and the fire time is still ahead.
@@ -189,9 +220,9 @@ enum AlarmScheduler {
         case .clear:
             return nil
         case .leaveRinging(let kept):
-            return PendingWakeCheck(alarmID: kept.alarmID, fireDate: kept.fireDate)
+            return PendingWakeCheck(alarmID: kept.alarmID, fireDate: kept.fireDate, parentID: check?.parentID)
         case .reschedule(let kept):
-            let record = PendingWakeCheck(alarmID: kept.alarmID, fireDate: kept.fireDate)
+            let record = PendingWakeCheck(alarmID: kept.alarmID, fireDate: kept.fireDate, parentID: check?.parentID)
             let scheduledAt = kept.fireDate.addingTimeInterval(-wakeCheckDelay)
             guard let missionID = WakeCheckLink.parentID(
                 wakeID: kept.alarmID,

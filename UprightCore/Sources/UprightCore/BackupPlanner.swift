@@ -11,9 +11,16 @@ public struct FireSlot: Equatable, Sendable {
 }
 
 public enum BackupPlanner {
-    public static let backupCount = 5
-    public static let spacing: TimeInterval = 120
-    public static let defaultHorizonDays = 7
+    /// Ten backups three minutes apart: half an hour of ringing after the main alarm.
+    public static let backupCount = 10
+    public static let spacing: TimeInterval = 180
+    /// How far ahead to look for occurrences. Eight days reaches next week's
+    /// fire of a once-a-week alarm after today's has passed.
+    public static let defaultHorizonDays = 8
+    /// Backup chains are armed for this many upcoming mornings, not for every
+    /// morning in the horizon. Finishing a mission arms the next ones, and
+    /// fewer fixed alarms is the safer side of AlarmKit's undocumented limit.
+    public static let defaultMaxOccurrences = 2
     /// AlarmKit's concurrent limit is undocumented. Stay under the counts
     /// shipping apps report as a practical ceiling.
     public static let maxFixedAlarms = 40
@@ -26,7 +33,8 @@ public enum BackupPlanner {
         weekdays: Set<Int>,
         now: Date,
         calendar: Calendar,
-        horizonDays: Int = defaultHorizonDays
+        horizonDays: Int = defaultHorizonDays,
+        maxOccurrences: Int = defaultMaxOccurrences
     ) -> [FireSlot] {
         if weekdays.isEmpty {
             guard let next = nextSingleFire(hour: hour, minute: minute, now: now, calendar: calendar) else {
@@ -44,6 +52,7 @@ public enum BackupPlanner {
             let weekday = calendar.component(.weekday, from: day)
             guard weekdays.contains(weekday), fire > now else { continue }
             slots.append(FireSlot(fireDate: fire, dayKey: DayKey.make(fire, calendar: calendar)))
+            if slots.count >= max(maxOccurrences, 1) { break }
         }
         return slots
     }

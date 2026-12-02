@@ -6,7 +6,7 @@ The name on screen is Footfall. The wordmark is lowercase `footfall`. The Xcode 
 
 **Footfall is unverified.** `Brand/brand-sheet.html` says a web search found no consumer app with this exact name. That is not proof the name is available. Reserve it in App Store Connect and run a trademark search before shipping it.
 
-**Simulator build, not a phone proof.** GitHub Actions run [46602054735](https://github.com/keremsek99-wq/footfall-ios/actions/runs/46602054735) on this pull request used Xcode 26.3 (build 17C529) and the iOS 26.2 simulator (`iphonesimulator26.2`). The log shows `** BUILD SUCCEEDED **` and `** TEST SUCCEEDED **`: 20 unit tests, 0 failures. That run does not prove the locked-phone 2-minute AlarmKit backup chain. The overnight pass is in "First build on a Mac" below.
+**Simulator build, not a phone proof.** GitHub Actions run [46602054735](https://github.com/keremsek99-wq/footfall-ios/actions/runs/46602054735) on this pull request used Xcode 26.3 (build 17C529) and the iOS 26.2 simulator (`iphonesimulator26.2`). The log shows `** BUILD SUCCEEDED **` and `** TEST SUCCEEDED **`: 20 unit tests, 0 failures. That run does not prove the locked-phone AlarmKit backup chain. The overnight pass is in "First build on a Mac" below.
 
 ## What came from the newer prototype
 
@@ -24,9 +24,9 @@ The second prototype (`Upright/` sources, design board v0.1, onboarding board v0
 ## What was kept from the earlier fixes
 
 - `openAppWhenRun` is not set. `OpenMissionIntent` uses `supportedModes = .foreground(.immediate)`.
-- Backup alarms are registered for every occurrence in the next 7 days, with stable ids, not only the next morning. A ringing alarm is not cancelled by a later sync. A failed `schedule` is not recorded as armed, and the previous chain stays until every replacement backup has been scheduled. Opening the app does not cancel that kept chain when the new schedules fail. Home says when alarm permission is off, when a save did not schedule, and when your backups are not covering the next morning.
+- Backup alarms are registered for the next two mornings that have an alarm (a Friday covers Monday and Tuesday), with stable ids. Ten backups, 3 minutes apart: 30 minutes after the main alarm. It was every occurrence in 7 days, five backups 2 minutes apart; that was up to 35 fixed alarms per saved alarm, and dense AlarmKit schedules are reported to drop. A ringing alarm is not cancelled by a later sync. A failed `schedule` is not recorded as armed, and the previous chain stays until every replacement backup has been scheduled. Opening the app does not cancel that kept chain when the new schedules fail. Home says when alarm permission is off, when a save did not schedule, and when your backups are not covering the next morning.
 - `BGAppRefreshTask` `app.upright.backup-horizon` may top the horizon up. `earliestBeginDate` is a lower bound of 6 hours. iOS can delay it, skip it, or drop it on an app update. It is not what makes tomorrow ring. A cold launch runs the same entitlement check and horizon top-up as a return to the foreground. Losing the plan while the app is open removes the alarms then. A pending wake check is kept and put back if the plan returns before it fires. A green simulator log is not the locked-phone overnight proof.
-- After 7 days with the app never opened, later mornings keep the repeating main alarm and lose the backup chain until the horizon is rebuilt. Opening the app still tops the horizon up only when the last backup is inside two days. It also reads AlarmKit's id and schedule: a missing or changed alarm is scheduled again, and a ringing alarm is not cancelled. A green simulator log does not prove that on a locked phone.
+- After two alarm mornings with the app never opened, later mornings keep the repeating main alarm and lose the backup chain until the app is opened. Finishing a mission arms the next two. Opening the app tops up only when the plan reaches past the last armed backup, and not while a chain is ringing or due inside 30 minutes. It also reads AlarmKit's id and schedule: a missing or changed alarm is scheduled again, and a ringing alarm is not cancelled. A green simulator log does not prove that on a locked phone.
 - The Upright scheme Run action is Debug and references `Upright.storekit`. Xcode uses that file when you press Run, so the paywall can load `app.upright.pro.yearly` and `app.upright.pro.monthly` without App Store Connect products. A TestFlight build does not use this file. The paywall does not hard-code a price or a trial length.
 - `Info.plist` sets the display name to Footfall and includes `NSAlarmKitUsageDescription` and `NSCameraUsageDescription`. `PrivacyInfo.xcprivacy` declares on-device UserDefaults (`CA92.1`) and no tracking. A signing team is still required before a device run.
 - There is no widget extension in the Xcode project. See below.
@@ -69,19 +69,21 @@ Needs Xcode 26 or later, a signing team, and a physical iPhone on iOS 26 or late
 6. Finish onboarding. On the paywall, buy the yearly plan from the local StoreKit sheet. The price and any trial text must match that sheet. "DEBUG skip" is cleared the next time the app reads StoreKit entitlements, so it will not survive the overnight test. Terms and Privacy still open `example.com`. That is a placeholder, not a real policy.
 7. Allow the alarm permission. Confirm the next alarm on Home, then lock the phone and leave the app closed.
 
-Overnight pass for the 2-minute chain:
+Overnight pass for the 30-minute chain:
 
 - At the saved time the system alarm rings on the lock screen and breaks Silent or Focus.
 - Both buttons open Footfall on the mission. There is no close button. The mission ends only by scanning the anchor or solving the three additions.
-- If you tap Stop and do not finish the mission, another alarm rings about 2 minutes later, and that repeats for the five backups.
-- After the mission, the screen goes to the dawn mark and "You're up." About 5 minutes later the wake check rings. "I'm still up" does nothing until the last 2 minutes, then it cancels that check.
-- Quit the app the evening before. The next morning still has the backup chain, not only the main alarm. That covers the 7-day horizon. It does not prove a morning after those 7 days.
+- If you tap Stop and do not finish the mission, another alarm rings about 3 minutes later, and that repeats for the ten backups.
+- Force-quit Footfall with the mission open, then open it again: the mission is still there. It is dropped after 3 hours.
+- Deny the camera in Settings, or wait 45 seconds on the scan: the mission offers sums instead of trapping you.
+- After the mission, the screen goes to the dawn mark and "You're up." About 5 minutes later the wake check rings. "I'm still up" does nothing until the last 2 minutes, then it asks for the anchor scan again (one sum on a math alarm) and cancels that check.
+- Quit the app the evening before. The next morning still has the backup chain, not only the main alarm. That covers the next two alarm mornings. It does not prove a third.
 
-Fail: only a banner, no ring on a locked phone, a backup missing inside the 2-minute chain, a confirm accepted earlier than 2 minutes, or the next morning having only the main alarm while still inside 7 days. Dense AlarmKit schedules are reported to drop. A fail here is a real result, not a reason to invent a fix without the phone.
+Fail: only a banner, no ring on a locked phone, a backup missing inside the 30-minute chain, a confirm accepted earlier than 2 minutes, a mission gone after a force-quit, or the next morning having only the main alarm. Dense AlarmKit schedules are reported to drop. A fail here is a real result, not a reason to invent a fix without the phone.
 
 ## Still open
 
-- Locked-phone overnight test of the 2-minute chain. The Xcode 26.3 simulator run does not cover it. Dense AlarmKit alarms are reported to drop.
+- Locked-phone overnight test of the 30-minute chain. The Xcode 26.3 simulator run does not cover it. Dense AlarmKit alarms are reported to drop.
 - Force-quit and deleting the app still end the alarms. That is an iOS limit.
 - Real Terms and Privacy URLs. The paywall still uses `example.com`.
 - StoreKit products created in App Store Connect, and a decision about the `app.upright` ids versus the Footfall name.

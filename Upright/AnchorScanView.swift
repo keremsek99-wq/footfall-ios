@@ -10,13 +10,22 @@ struct AnchorScanView: View {
         case verify(expected: String)
     }
 
+    /// Shown in verify mode after this long, for an anchor that is gone or will not scan.
+    static let fallbackDelay: Duration = .seconds(45)
+
+    @MainActor static var scannerUsable: Bool {
+        DataScannerViewController.isSupported && DataScannerViewController.isAvailable
+    }
+
     let mode: Mode
     let onMatch: (String) -> Void
+    var onFallback: (() -> Void)? = nil
     @State private var mismatch = false
+    @State private var offerFallback = false
 
     var body: some View {
         ZStack(alignment: .bottom) {
-            if DataScannerViewController.isSupported && DataScannerViewController.isAvailable {
+            if Self.scannerUsable {
                 ScannerRepresentable { code in handle(code) }.ignoresSafeArea()
             } else {
                 VStack(spacing: 12) {
@@ -31,9 +40,19 @@ struct AnchorScanView: View {
                 if mismatch {
                     Text("That's not your anchor.").font(.subheadline).foregroundStyle(Theme.sun)
                 }
+                if offerFallback, let onFallback {
+                    Button("Anchor gone? Solve sums instead", action: onFallback)
+                        .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.sun)
+                        .frame(minHeight: 44)
+                }
             }
             .padding(18).frame(maxWidth: .infinity)
             .background(.ultraThinMaterial)
+        }
+        .task {
+            guard onFallback != nil else { return }
+            try? await Task.sleep(for: Self.fallbackDelay)
+            if !Task.isCancelled { offerFallback = true }
         }
     }
 
