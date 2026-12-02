@@ -1,6 +1,6 @@
 name: Upright
 options:
-  bundleIdPrefix: app.upright
+  bundleIdPrefix: com.keremsekerci
   deploymentTarget:
     iOS: "26.0"
   developmentLanguage: en
@@ -34,7 +34,7 @@ targets:
         product: UprightCore
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.upright.ios
+        PRODUCT_BUNDLE_IDENTIFIER: com.keremsekerci.footfall
         # The iOS platform preset writes 1,2 on the target and beats the project
         # value. iPhone-only has to be set here or the archive includes iPad.
         TARGETED_DEVICE_FAMILY: "1"
@@ -63,7 +63,7 @@ targets:
         product: UprightCore
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.upright.tests
+        PRODUCT_BUNDLE_IDENTIFIER: com.keremsekerci.footfall.tests
         DEVELOPMENT_TEAM: Y2QMC43SDB
         CODE_SIGN_STYLE: Automatic
         GENERATE_INFOPLIST_FILE: YES

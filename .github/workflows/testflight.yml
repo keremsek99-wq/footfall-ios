@@ -4,7 +4,7 @@
 #   ASC_KEY_P8      Full contents of the downloaded AuthKey file
 #
 # The key needs App Manager access to upload a build. This workflow does not
-# create the App Store Connect app record and does not register app.upright.ios.
+# create the App Store Connect app record and does not register com.keremsekerci.footfall.
 # Footfall is still an unverified name. Create the record and check the name
 # before a real upload. This workflow is not run on push or pull request.
 
@@ -38,7 +38,7 @@ jobs:
           if [ -z "${ASC_KEY_ID}" ] || [ -z "${ASC_ISSUER_ID}" ] || [ -z "${ASC_KEY_P8}" ]; then
             echo "App Store Connect secrets are not set."
             echo "Add ASC_KEY_ID, ASC_ISSUER_ID, and ASC_KEY_P8 under Settings → Secrets and variables → Actions, then run this workflow again."
-            echo "An App Store Connect app record for app.upright.ios is also required before a real upload. Footfall is still an unverified name."
+            echo "An App Store Connect app record for com.keremsekerci.footfall is also required before a real upload. Footfall is still an unverified name."
             echo "Until then this job does not archive or upload."
             echo "ready=false" >> "$GITHUB_OUTPUT"
             exit 0

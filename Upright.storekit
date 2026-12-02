@@ -75,11 +75,16 @@
           "codeOffers" : [
 
           ],
-          "displayPrice" : "29.99",
+          "displayPrice" : "39.99",
           "familyShareable" : false,
           "groupNumber" : 1,
           "internalID" : "UPRIGHT_YEARLY",
-          "introductoryOffer" : null,
+          "introductoryOffer" : {
+            "internalID" : "UPRIGHT_YEARLY_TRIAL",
+            "numberOfPeriods" : 1,
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P3D"
+          },
           "localizations" : [
             {
               "description" : "A year of mornings that end when you are actually up.",
@@ -87,7 +92,7 @@
               "locale" : "en_US"
             }
           ],
-          "productID" : "app.upright.pro.yearly",
+          "productID" : "com.keremsekerci.footfall.pro.yearly",
           "recurringSubscriptionPeriod" : "P1Y",
           "referenceName" : "Yearly",
           "subscriptionGroupID" : "2147483601",
@@ -100,7 +105,7 @@
           "codeOffers" : [
 
           ],
-          "displayPrice" : "4.99",
+          "displayPrice" : "9.99",
           "familyShareable" : false,
           "groupNumber" : 2,
           "internalID" : "UPRIGHT_MONTHLY",
@@ -112,7 +117,7 @@
               "locale" : "en_US"
             }
           ],
-          "productID" : "app.upright.pro.monthly",
+          "productID" : "com.keremsekerci.footfall.pro.monthly",
           "recurringSubscriptionPeriod" : "P1M",
           "referenceName" : "Monthly",
           "subscriptionGroupID" : "2147483601",
