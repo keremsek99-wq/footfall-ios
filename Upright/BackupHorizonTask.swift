@@ -16,7 +16,7 @@ private final class Completion: @unchecked Sendable {
 }
 
 enum BackupHorizonTask {
-    static let identifier = "app.upright.backup-horizon"
+    static let identifier = "com.keremsekerci.footfall.backup-horizon"
     static var onRefresh: (@Sendable () async -> Void)?
 
     static func register() {

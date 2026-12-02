@@ -1,6 +1,6 @@
 public enum StoreCatalog {
-    public static let yearly = "app.upright.pro.yearly"
-    public static let monthly = "app.upright.pro.monthly"
+    public static let yearly = "com.keremsekerci.footfall.pro.yearly"
+    public static let monthly = "com.keremsekerci.footfall.pro.monthly"
     public static let all = [yearly, monthly]
 
     /// Yearly is the plan the paywall selects first.

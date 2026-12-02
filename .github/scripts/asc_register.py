@@ -1,4 +1,4 @@
-"""Register app.upright.ios and report whether an App Store Connect app can be created.
+"""Register com.keremsekerci.footfall and report whether an App Store Connect app can be created.
 
 Reads ASC_KEY_ID, ASC_ISSUER_ID, and ASC_KEY_PATH. Never prints those values.
 """
@@ -11,9 +11,9 @@ import jwt
 import requests
 
 API = "https://api.appstoreconnect.apple.com"
-BUNDLE = "app.upright.ios"
-YEARLY = "app.upright.pro.yearly"
-MONTHLY = "app.upright.pro.monthly"
+BUNDLE = "com.keremsekerci.footfall"
+YEARLY = "com.keremsekerci.footfall.pro.yearly"
+MONTHLY = "com.keremsekerci.footfall.pro.monthly"
 NAMES = ["Footfall", "Footfall Alarm"]
 
 
@@ -244,7 +244,7 @@ def main():
         app_id = create_app(bundle_id)
     if app_id is None:
         print("subscriptions pending: no app record")
-        print("manual: App Store Connect → Apps → + → New App, iOS, name Footfall (or Footfall Alarm if that name is taken), bundle app.upright.ios, SKU app.upright.ios, primary language English (U.S.).")
+        print("manual: App Store Connect → Apps → + → New App, iOS, name Footfall (or Footfall Alarm if that name is taken), bundle com.keremsekerci.footfall, SKU com.keremsekerci.footfall, primary language English (U.S.).")
         return 0
     ensure_subscriptions(app_id)
     return 0

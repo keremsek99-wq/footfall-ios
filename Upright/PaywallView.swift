@@ -14,9 +14,9 @@ struct PaywallView: View {
     @State private var message: String?
 
     static let productIDs = StoreCatalog.all
-    // TODO: replace with real pages before submission. Apple requires both links on the paywall.
-    private let termsURL = URL(string: "https://example.com/terms")!
-    private let privacyURL = URL(string: "https://example.com/privacy")!
+    // Served by GitHub Pages from /docs on main. Apple requires both links on the paywall.
+    private let termsURL = URL(string: "https://keremsek99-wq.github.io/footfall-ios/terms.html")!
+    private let privacyURL = URL(string: "https://keremsek99-wq.github.io/footfall-ios/privacy.html")!
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {

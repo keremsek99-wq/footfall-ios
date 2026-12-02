@@ -4,7 +4,7 @@
 <dict>
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
-		<string>app.upright.backup-horizon</string>
+		<string>com.keremsekerci.footfall.backup-horizon</string>
 	</array>
 	<key>CFBundleDisplayName</key>
 	<string>Footfall</string>
