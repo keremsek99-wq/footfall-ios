@@ -426,9 +426,9 @@ def main():
             continue
         ids.append((sub_id, product))
         ensure_localization(sub_id, product)
+        ensure_availability(sub_id, product)
         ensure_prices(sub_id, product)
         ensure_trial(sub_id, product)
-        ensure_availability(sub_id, product)
     print("=== final state")
     for sub_id, product in ids:
         summarize(sub_id, product)
