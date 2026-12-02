@@ -45,6 +45,7 @@ struct HomeView: View {
             if let notice = store.scheduleNotice.text {
                 Text(notice).font(Theme.body).foregroundStyle(Theme.sun)
             }
+            floorLines
             if let next = store.nextAlarm {
                 Text(next.item.timeText).font(Theme.numeral(84)).foregroundStyle(Theme.ink)
                     .accessibilityLabel("Next alarm \(next.item.timeText)")
@@ -62,6 +63,20 @@ struct HomeView: View {
     }
 
     private var backupGap: String { "Your backups are not covering the next morning." }
+
+    @ViewBuilder
+    private var floorLines: some View {
+        let calendar = Calendar.current
+        if let today = FloorClock.today(store.floorMarks, now: .now, calendar: calendar) {
+            let parts = calendar.dateComponents([.hour, .minute], from: today)
+            Text("Your feet hit the floor at \(ClockText.spoken(hour: parts.hour ?? 0, minute: parts.minute ?? 0)).")
+                .font(Theme.body).foregroundStyle(Theme.inkDim)
+        }
+        if store.floorMarks.count >= 2, let usual = FloorClock.usualMinutes(from: store.floorMarks, calendar: calendar) {
+            Text("Your usual time is \(ClockText.spoken(hour: usual / 60, minute: usual % 60)).")
+                .font(Theme.body).foregroundStyle(Theme.inkDim)
+        }
+    }
 }
 
 private struct AlarmRow: View {
@@ -89,6 +104,10 @@ private struct AlarmRow: View {
                 Spacer()
                 VStack(alignment: .trailing, spacing: 8) {
                     Image(systemName: alarm.mission.symbol).foregroundStyle(Theme.sun)
+                    Text(alarm.missionLine)
+                        .font(.system(size: 10, weight: .bold, design: .rounded))
+                        .foregroundStyle(Theme.inkDim)
+                        .multilineTextAlignment(.trailing)
                     if alarm.wakeCheck {
                         Text("WAKE CHECK").font(.system(size: 10, weight: .bold, design: .rounded))
                             .foregroundStyle(Theme.inkDim)

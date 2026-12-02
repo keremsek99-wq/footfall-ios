@@ -16,6 +16,7 @@ The second prototype (`Upright/` sources, design board v0.1, onboarding board v0
 - `UserProfile` and `reviewRequested` on `AppStore`.
 - Hard paywall: no close, no free tier. Price, trial, and renewal text come from StoreKit. The trial timeline appears only when the selected product has a free trial. No countdown and no made-up discount. The headline follows the stated goal. Restore, Terms, and Privacy are on the screen. Terms and Privacy still point at `example.com` on purpose. Replace them before submission. Do not invent URLs.
 - Alarms are registered with AlarmKit only after `isPro`. Coming back to the foreground also rearms only when `isPro`. A pending wake check stays in the store when `isPro` drops, and the same alarm is scheduled again if the plan is back before that fire time. A ringing alarm is left alone. An empty entitlement read still clears Pro.
+- Each alarm can chain two missions. The anchor scan stays the default. Three sums stay the backup, including when a sensor is missing or permission is denied. The other missions are a step count, a spot photo, holding the phone upright, a memory sequence, and typing a sentence you set. Home shows the wake-up streak and the time your feet hit the floor.
 - The system review sheet is requested once, on the dawn screen, after a 3-day streak. Not during onboarding. iOS decides whether the sheet appears.
 - A debug-only "DEBUG skip" button sets `isPro`. It is not a free plan.
 

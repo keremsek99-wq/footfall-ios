@@ -551,6 +551,105 @@ final class SnoozeMathTests: XCTestCase {
     }
 }
 
+final class WakeMissionTests: XCTestCase {
+    func testStepsCompleteOnlyAtTheDifficultyTarget() {
+        XCTAssertEqual(StepMission.target(for: .light), 20)
+        XCTAssertEqual(StepMission.target(for: .steady), 40)
+        XCTAssertEqual(StepMission.target(for: .hard), 80)
+        var mission = StepMission(difficulty: .light)
+        mission.record(total: 19)
+        XCTAssertFalse(mission.isComplete)
+        mission.record(total: 12)
+        XCTAssertEqual(mission.count, 19)
+        mission.record(total: 20)
+        XCTAssertTrue(mission.isComplete)
+    }
+
+    func testSteadyHoldResetsWhenThePhoneTilts() {
+        XCTAssertTrue(SteadyHold.isUpright(x: 0.1, y: -0.92, z: 0.1))
+        XCTAssertFalse(SteadyHold.isUpright(x: 0, y: -0.2, z: -0.9))
+        var hold = SteadyHold(difficulty: .light)
+        XCTAssertEqual(hold.required, 8)
+        hold.apply(upright: true, dt: 5)
+        hold.apply(upright: false, dt: 0.2)
+        XCTAssertEqual(hold.held, 0)
+        hold.apply(upright: true, dt: 8)
+        XCTAssertTrue(hold.isComplete)
+    }
+
+    func testMemoryRoundRestartsOnAWrongPad() {
+        var round = MemoryRound(sequence: [0, 2, 1])
+        XCTAssertTrue(round.tap(0))
+        XCTAssertFalse(round.tap(1))
+        XCTAssertEqual(round.progress, 0)
+        XCTAssertFalse(round.isComplete)
+        XCTAssertTrue(round.tap(0))
+        XCTAssertTrue(round.tap(2))
+        XCTAssertTrue(round.tap(1))
+        XCTAssertTrue(round.isComplete)
+        let made = MemoryRound.make(difficulty: .light, seed: 7)
+        XCTAssertEqual(made.sequence.count, 3)
+        XCTAssertEqual(made.sequence, MemoryRound.make(difficulty: .light, seed: 7).sequence)
+        XCTAssertEqual(MemoryRound.length(for: .hard), 6)
+    }
+
+    func testCommitmentIgnoresCaseAndExtraSpace() {
+        XCTAssertFalse(CommitmentMatch.isUsable("get up"))
+        XCTAssertTrue(CommitmentMatch.isUsable("I will get up"))
+        XCTAssertTrue(CommitmentMatch.matches(typed: "  i   WILL get up ", expected: "I will get up"))
+        XCTAssertFalse(CommitmentMatch.matches(typed: "I will get up now", expected: "I will get up"))
+        XCTAssertFalse(CommitmentMatch.matches(typed: "get up", expected: "get up"))
+    }
+
+    func testPhotoMatchGetsStricterWithDifficulty() {
+        XCTAssertTrue(PhotoMatch.accepts(distance: 0.28, difficulty: .hard))
+        XCTAssertFalse(PhotoMatch.accepts(distance: 0.29, difficulty: .hard))
+        XCTAssertTrue(PhotoMatch.accepts(distance: 0.50, difficulty: .light))
+        XCTAssertFalse(PhotoMatch.accepts(distance: 0.50, difficulty: .steady))
+        XCTAssertFalse(PhotoMatch.accepts(distance: -0.1, difficulty: .light))
+    }
+
+    func testChainReplacesAnUnreadySensorWithMathAndDropsADuplicate() {
+        let recipe = MissionRecipe(primary: .steps, chained: .memory, difficulty: .steady)
+        let chain = MissionChain(recipe: recipe, ready: { $0 != .steps })
+        XCTAssertEqual(chain.steps, [.math, .memory])
+        var both = MissionChain(
+            recipe: MissionRecipe(primary: .steady, chained: .photo, difficulty: .hard),
+            ready: { _ in false }
+        )
+        XCTAssertEqual(both.steps, [.math])
+        both.sensorUnavailable()
+        XCTAssertEqual(both.steps, [.math])
+        both.finishCurrent()
+        XCTAssertTrue(both.isComplete)
+
+        var live = MissionChain(
+            recipe: MissionRecipe(primary: .anchor, chained: .steps, difficulty: .light),
+            ready: { _ in true }
+        )
+        live.sensorUnavailable()
+        XCTAssertEqual(live.current, .math)
+        live.finishCurrent()
+        XCTAssertEqual(live.current, .steps)
+        XCTAssertTrue(MissionRecipe(primary: .anchor, chained: .anchor, difficulty: .steady).lineup == [.anchor])
+        XCTAssertTrue(MissionRecipe(primary: .anchor, chained: nil, difficulty: .steady).blocksSave(hasAnchor: false))
+        XCTAssertFalse(MissionRecipe(primary: .memory, chained: nil, difficulty: .light).blocksSave(hasAnchor: false))
+    }
+
+    func testFloorClockReadsTodayAndTheUsualTime() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+        let formatter = ISO8601DateFormatter()
+        let first = formatter.date(from: "2026-12-01T06:40:00Z")!
+        let second = formatter.date(from: "2026-12-02T07:00:00Z")!
+        let marks = [first, second]
+        XCTAssertEqual(FloorClock.today(marks, now: second, calendar: calendar), second)
+        XCTAssertNil(FloorClock.today([first], now: second, calendar: calendar))
+        XCTAssertNil(FloorClock.usualMinutes(from: [second], calendar: calendar))
+        XCTAssertEqual(FloorClock.usualMinutes(from: marks, calendar: calendar), (6 * 60 + 40 + 7 * 60) / 2)
+    }
+}
+
 final class ClockTextTests: XCTestCase {
     func testTwelveHourFormatting() {
         XCTAssertEqual(ClockText.spoken(hour: 0, minute: 5), "12:05 AM")

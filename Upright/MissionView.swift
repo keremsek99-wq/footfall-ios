@@ -1,5 +1,7 @@
+import CoreMotion
 import SwiftUI
 import StoreKit
+import UprightCore
 
 /// Full-screen, no close button. The only way out is finishing the mission.
 /// On success the screen turns from night to dawn: the one light moment in the app.
@@ -9,26 +11,27 @@ struct MissionView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let alarm: AlarmItem
     @State private var done = false
+    @State private var chain: MissionChain?
 
     var body: some View {
         ZStack {
             (done ? Theme.dawn : Theme.night).ignoresSafeArea()
             if done {
                 success
-            } else {
-                switch alarm.mission {
-                case .anchor:
-                    if let code = store.anchorCode {
-                        AnchorScanView(mode: .verify(expected: code)) { _ in complete() }
-                    } else {
-                        MathMissionView(onSolved: complete)   // anchor missing: never trap the user
+            } else if let current = chain?.current {
+                VStack(spacing: 0) {
+                    if (chain?.steps.count ?? 0) > 1 {
+                        Text(chain?.positionLabel ?? "")
+                            .font(Theme.label).kerning(2).foregroundStyle(Theme.inkDim)
+                            .padding(.top, 18)
+                            .accessibilityLabel("Mission \(chain?.positionLabel ?? "")")
                     }
-                case .math:
-                    MathMissionView(onSolved: complete)
+                    step(current)
                 }
             }
         }
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.9), value: done)
+        .onAppear(perform: prepare)
         .interactiveDismissDisabled()
         .accessibilityAddTraits(.isModal)
         .accessibilityHint(done ? "The morning is counted." : "There is no close button. The alarm ends when the mission is finished.")
@@ -65,6 +68,65 @@ struct MissionView: View {
         .padding(24)
     }
 
+    private func prepare() {
+        guard chain == nil else { return }
+        chain = MissionChain(recipe: alarm.recipe) { id in
+            switch id {
+            case .math, .memory:
+                return true
+            case .anchor:
+                return store.anchorCode != nil
+            case .commitment:
+                return CommitmentMatch.isUsable(alarm.commitment)
+            case .photo:
+                return alarm.spotPhoto != nil
+            case .steps:
+                return CMPedometer.isStepCountingAvailable()
+                    && CMPedometer.authorizationStatus() != .denied
+                    && CMPedometer.authorizationStatus() != .restricted
+            case .steady:
+                return CMMotionManager().isDeviceMotionAvailable
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func step(_ current: MissionID) -> some View {
+        switch current {
+        case .anchor:
+            if let code = store.anchorCode {
+                AnchorScanView(mode: .verify(expected: code)) { _ in advance() }
+            } else {
+                MathMissionView(difficulty: alarm.difficulty, onSolved: advance)
+            }
+        case .math:
+            MathMissionView(difficulty: alarm.difficulty, onSolved: advance)
+        case .steps:
+            StepMissionView(difficulty: alarm.difficulty, onDone: advance, onUnavailable: dropSensor)
+        case .steady:
+            SteadyMissionView(difficulty: alarm.difficulty, onDone: advance, onUnavailable: dropSensor)
+        case .memory:
+            MemoryMissionView(difficulty: alarm.difficulty, onDone: advance)
+        case .commitment:
+            CommitmentMissionView(expected: alarm.commitment, onDone: advance, onUnavailable: dropSensor)
+        case .photo:
+            if let photo = alarm.spotPhoto {
+                PhotoMissionView(reference: photo, difficulty: alarm.difficulty, onDone: advance, onUnavailable: dropSensor)
+            } else {
+                MathMissionView(difficulty: alarm.difficulty, onSolved: advance)
+            }
+        }
+    }
+
+    private func advance() {
+        chain?.finishCurrent()
+        if chain?.isComplete == true { complete() }
+    }
+
+    private func dropSensor() {
+        chain?.sensorUnavailable()
+    }
+
     private func complete() {
         guard !done else { return }
         done = true
@@ -89,13 +151,30 @@ struct MissionView: View {
 }
 
 struct MathMissionView: View {
+    var difficulty: MissionDifficulty = .steady
     let onSolved: () -> Void
-    @State private var a = Int.random(in: 12...49)
-    @State private var b = Int.random(in: 12...49)
+    @State private var a: Int
+    @State private var b: Int
     @State private var answer = ""
     @State private var solved = 0
     @State private var wrong = false
     private let needed = 3
+
+    init(difficulty: MissionDifficulty = .steady, onSolved: @escaping () -> Void) {
+        self.difficulty = difficulty
+        self.onSolved = onSolved
+        let span = Self.span(difficulty)
+        _a = State(initialValue: Int.random(in: span))
+        _b = State(initialValue: Int.random(in: span))
+    }
+
+    private static func span(_ difficulty: MissionDifficulty) -> ClosedRange<Int> {
+        switch difficulty {
+        case .light: return 6...18
+        case .steady: return 12...49
+        case .hard: return 28...79
+        }
+    }
 
     var body: some View {
         VStack(spacing: 28) {
@@ -123,8 +202,9 @@ struct MathMissionView: View {
             solved += 1
             wrong = false
             if solved >= needed { onSolved(); return }
-            a = Int.random(in: 12...49)
-            b = Int.random(in: 12...49)
+            let span = Self.span(difficulty)
+            a = Int.random(in: span)
+            b = Int.random(in: span)
         } else {
             wrong = true
             AccessibilityNotification.Announcement("Wrong answer.").post()

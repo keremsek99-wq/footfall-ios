@@ -1,4 +1,6 @@
 import SwiftUI
+import UIKit
+import UprightCore
 
 struct AlarmEditView: View {
     @Environment(AppStore.self) private var store
@@ -6,6 +8,8 @@ struct AlarmEditView: View {
     @State var alarm: AlarmItem
     @State private var time = Date.now
     @State private var showScanner = false
+    @State private var chain = false
+    @State private var showSpotCamera = false
 
     private let letters = ["S", "M", "T", "W", "T", "F", "S"]
     private var isNew: Bool { !store.alarms.contains { $0.id == alarm.id } }
@@ -35,23 +39,36 @@ struct AlarmEditView: View {
                     }
 
                     Text("MISSION").font(Theme.label).kerning(2).foregroundStyle(Theme.inkDim)
-                    Picker("Mission", selection: $alarm.mission) {
-                        ForEach(MissionKind.allCases) { Text($0.title).tag($0) }
-                    }
-                    .pickerStyle(.segmented)
+                    MissionPicker(selection: $alarm.mission, difficulty: alarm.difficulty)
+                    setup(for: alarm.mission)
 
-                    if alarm.mission == .anchor {
-                        Button { showScanner = true } label: {
-                            Card {
-                                HStack {
-                                    Image(systemName: "barcode.viewfinder").foregroundStyle(Theme.sun)
-                                    Text(store.anchorCode == nil ? "Scan anchor" : "Change anchor")
-                                        .foregroundStyle(Theme.ink)
-                                    Spacer()
-                                }
-                            }
+                    Card {
+                        Toggle("Chain a second mission", isOn: $chain)
+                            .foregroundStyle(Theme.ink)
+                    }
+                    .onChange(of: chain) { _, on in
+                        if !on { alarm.chainedMission = nil }
+                        else if alarm.chainedMission == nil {
+                            alarm.chainedMission = MissionID.allCases.first { $0 != alarm.mission } ?? .math
                         }
                     }
+                    if chain, alarm.chainedMission != nil {
+                        Text("THEN").font(Theme.label).kerning(2).foregroundStyle(Theme.inkDim)
+                        MissionPicker(
+                            selection: Binding(
+                                get: { alarm.chainedMission ?? .math },
+                                set: { alarm.chainedMission = $0 == alarm.mission ? nil : $0 }
+                            ),
+                            excluding: alarm.mission,
+                            difficulty: alarm.difficulty
+                        )
+                        if let second = alarm.chainedMission {
+                            setup(for: second)
+                        }
+                    }
+
+                    Text("DIFFICULTY").font(Theme.label).kerning(2).foregroundStyle(Theme.inkDim)
+                    DifficultyPicker(difficulty: $alarm.difficulty)
 
                     Card {
                         Toggle(isOn: $alarm.wakeCheck) {
@@ -82,11 +99,15 @@ struct AlarmEditView: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save", action: save)
-                        .disabled(alarm.mission == .anchor && store.anchorCode == nil)
+                        .disabled(alarm.recipe.blocksSave(hasAnchor: store.anchorCode != nil))
                 }
             }
             .onAppear {
                 time = Calendar.current.date(from: DateComponents(hour: alarm.hour, minute: alarm.minute)) ?? .now
+                chain = alarm.chainedMission != nil
+            }
+            .onChange(of: alarm.mission) { _, mission in
+                if alarm.chainedMission == mission { alarm.chainedMission = nil; chain = false }
             }
             .sheet(isPresented: $showScanner) {
                 AnchorScanView(mode: .register) { code in
@@ -94,6 +115,60 @@ struct AlarmEditView: View {
                     showScanner = false
                 }
             }
+            .sheet(isPresented: $showSpotCamera) {
+                CameraShot { image in
+                    showSpotCamera = false
+                    if let image { alarm.spotPhoto = SpotJPEG.data(from: image) }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func setup(for mission: MissionID) -> some View {
+        switch mission {
+        case .anchor:
+            Button { showScanner = true } label: {
+                Card {
+                    HStack {
+                        Image(systemName: "barcode.viewfinder").foregroundStyle(Theme.sun)
+                        Text(store.anchorCode == nil ? "Scan anchor" : "Change anchor")
+                            .foregroundStyle(Theme.ink)
+                        Spacer()
+                    }
+                }
+            }
+        case .photo:
+            Button {
+                guard UIImagePickerController.isSourceTypeAvailable(.camera) else { return }
+                showSpotCamera = true
+            } label: {
+                Card {
+                    HStack {
+                        Image(systemName: "camera.viewfinder").foregroundStyle(Theme.sun)
+                        Text(alarm.spotPhoto == nil ? "Photograph the spot" : "Spot saved. Retake it.")
+                            .foregroundStyle(Theme.ink)
+                        Spacer()
+                    }
+                }
+            }
+            if alarm.spotPhoto == nil {
+                Text("Without a saved spot, this morning uses three sums.")
+                    .font(Theme.body).foregroundStyle(Theme.inkDim)
+            }
+        case .commitment:
+            TextField("The sentence you will type", text: $alarm.commitment, axis: .vertical)
+                .font(Theme.body)
+                .foregroundStyle(Theme.ink)
+                .padding()
+                .background(Theme.surface)
+                .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+            if !CommitmentMatch.isUsable(alarm.commitment) {
+                Text("Use at least a short sentence. Otherwise this morning uses three sums.")
+                    .font(Theme.body).foregroundStyle(Theme.inkDim)
+            }
+        default:
+            EmptyView()
         }
     }
 

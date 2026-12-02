@@ -1,4 +1,5 @@
 import SwiftUI
+import UprightCore
 
 /// Profile quiz -> setup -> personal plan -> permission. The paywall follows immediately (see RootView).
 /// Every number shown to the user is derived from their own answers. No invented statistics,
@@ -92,7 +93,7 @@ struct OnboardingView: View {
         case .mission:
             VStack(alignment: .leading, spacing: 12) {
                 page("Pick your mission", recommendation)
-                ForEach(MissionKind.allCases) { kind in
+                ForEach(MissionID.starter) { kind in
                     optionCard(title: kind.title, detail: kind.detail, symbol: kind.symbol,
                                selected: draft.mission == kind) { draft.mission = kind }
                 }

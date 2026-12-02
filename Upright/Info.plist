@@ -13,7 +13,9 @@
 	<key>NSAlarmKitUsageDescription</key>
 	<string>Footfall schedules the alarms you create and keeps ringing until you prove you are out of bed.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Footfall uses the camera to scan your anchor barcode. Nothing is recorded or uploaded.</string>
+	<string>Footfall uses the camera to scan your anchor barcode and to match a photo of a spot away from your bed. Nothing is uploaded.</string>
+	<key>NSMotionUsageDescription</key>
+	<string>Footfall counts your steps and checks that you are holding the phone upright. Motion stays on this phone.</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>Nunito-Black.ttf</string>
