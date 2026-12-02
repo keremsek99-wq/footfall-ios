@@ -49,6 +49,17 @@ jobs:
           brew install xcodegen
           xcodegen generate
 
+      - name: Require an iPhone-only app target
+        run: |
+          set -euo pipefail
+          xcodebuild -project Upright.xcodeproj -target Upright -configuration Release -showBuildSettings \
+            -destination "generic/platform=iOS Simulator" \
+            CODE_SIGNING_ALLOWED=NO \
+            > build-settings.txt
+          family=$(awk '/ TARGETED_DEVICE_FAMILY = /{print $3; exit}' build-settings.txt)
+          echo "TARGETED_DEVICE_FAMILY=$family"
+          test "$family" = "1"
+
       - name: Pick an iOS 26 iPhone simulator
         run: |
           set -euo pipefail

@@ -146,11 +146,21 @@ jobs:
             -authenticationKeyPath "$HOME/private_keys/AuthKey_${ASC_KEY_ID}.p8" \
             -authenticationKeyID "$ASC_KEY_ID" \
             -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+          set +e
           xcrun altool --upload-app \
             --type ios \
             --file "$RUNNER_TEMP/export/Upright.ipa" \
             --apiKey "$ASC_KEY_ID" \
-            --apiIssuer "$ASC_ISSUER_ID"
+            --apiIssuer "$ASC_ISSUER_ID" \
+            > "$RUNNER_TEMP/altool.log" 2>&1
+          status=$?
+          set -e
+          cat "$RUNNER_TEMP/altool.log"
+          # altool can exit 0 after printing "Failed to upload package."
+          if [ "$status" -ne 0 ] || grep -E -q "Failed to upload|Validation failed" "$RUNNER_TEMP/altool.log"; then
+            echo "altool upload failed (exit ${status})"
+            exit 1
+          fi
 
       - name: Revoke this run's development certificate
         # Runs last, even on failure. Export and upload use the distribution identity,
