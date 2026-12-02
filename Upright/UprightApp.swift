@@ -47,12 +47,13 @@ struct RootView: View {
                 await EntitlementRefresh.apply(to: store)
                 guard store.isPro else {
                     for alarm in store.alarms { AlarmScheduler.cancelAll(for: alarm) }
-                    if let wake = store.wakeCheck {
-                        AlarmScheduler.cancelIfScheduled(wake.alarmID)
-                        store.wakeCheck = nil
-                    }
+                    store.wakeCheck = AlarmScheduler.retainWakeCheck(store.wakeCheck)
                     return
                 }
+                store.wakeCheck = await AlarmScheduler.restoreHeldWakeCheck(
+                    store.wakeCheck,
+                    alarmIDs: store.alarms.map(\.id)
+                )
                 if store.scheduleNotice != .permissionOff {
                     await AlarmScheduler.rearmExpired(in: store)
                 }
@@ -70,7 +71,10 @@ struct RootView: View {
         }
         // Hard paywall: nothing is scheduled with AlarmKit until the user is subscribed.
         .onChange(of: store.isPro) { _, isPro in
-            guard isPro else { return }
+            if !isPro {
+                store.wakeCheck = AlarmScheduler.retainWakeCheck(store.wakeCheck)
+                return
+            }
             Task {
                 var synced: [AlarmItem] = []
                 var notice: ScheduleNotice = .none
@@ -85,6 +89,10 @@ struct RootView: View {
                 }
                 store.alarms = synced
                 store.scheduleNotice = notice
+                store.wakeCheck = await AlarmScheduler.restoreHeldWakeCheck(
+                    store.wakeCheck,
+                    alarmIDs: store.alarms.map(\.id)
+                )
             }
         }
     }
