@@ -239,6 +239,85 @@ final class BackupArmingTests: XCTestCase {
     }
 }
 
+final class WakeCheckRetentionTests: XCTestCase {
+    private let alarmID = UUID(uuidString: "CCCCCCCC-BBBB-CCCC-DDDD-EEEEEEEEEEEE")!
+
+    private func held(fire: TimeInterval) -> HeldWakeCheck {
+        HeldWakeCheck(alarmID: alarmID, fireDate: Date(timeIntervalSince1970: fire))
+    }
+
+    func testRevokeKeepsAFutureWakeCheckAndCancelsTheQuietAlarm() {
+        let pending = held(fire: 1_800_000_300)
+        let now = pending.fireDate.addingTimeInterval(-120)
+        let decision = WakeCheckRetention.revoke(held: pending, now: now, ringing: false)
+        XCTAssertEqual(decision.kept, pending)
+        XCTAssertTrue(decision.cancelQuietAlarm)
+    }
+
+    func testReturnReschedulesTheSameFutureWakeCheck() {
+        let pending = held(fire: 1_800_000_300)
+        let now = pending.fireDate.addingTimeInterval(-30)
+        let decision = WakeCheckRetention.restore(held: pending, now: now, ringing: false)
+        XCTAssertEqual(decision, .reschedule(pending))
+    }
+
+    func testBriefLossOfProKeepsThePendingWakeCheckThenReschedulesIt() {
+        let pending = held(fire: 1_800_000_300)
+        let during = pending.fireDate.addingTimeInterval(-90)
+        let revoked = WakeCheckRetention.revoke(held: pending, now: during, ringing: false)
+        XCTAssertEqual(revoked.kept, pending)
+        XCTAssertTrue(revoked.cancelQuietAlarm)
+        let returned = WakeCheckRetention.restore(held: revoked.kept, now: during.addingTimeInterval(1), ringing: false)
+        XCTAssertEqual(returned, .reschedule(pending))
+    }
+
+    func testRingingWakeCheckIsLeftAlone() {
+        let pending = held(fire: 1_800_000_300)
+        let revoked = WakeCheckRetention.revoke(held: pending, now: pending.fireDate, ringing: true)
+        XCTAssertEqual(revoked.kept, pending)
+        XCTAssertFalse(revoked.cancelQuietAlarm)
+        XCTAssertEqual(
+            WakeCheckRetention.restore(held: revoked.kept, now: pending.fireDate, ringing: true),
+            .leaveRinging(pending)
+        )
+    }
+
+    func testExpiredQuietWakeCheckIsDropped() {
+        let pending = held(fire: 1_800_000_300)
+        let later = pending.fireDate.addingTimeInterval(1)
+        let revoked = WakeCheckRetention.revoke(held: pending, now: later, ringing: false)
+        XCTAssertNil(revoked.kept)
+        XCTAssertTrue(revoked.cancelQuietAlarm)
+        XCTAssertEqual(WakeCheckRetention.restore(held: pending, now: later, ringing: false), .clear)
+        let atFire = WakeCheckRetention.restore(held: pending, now: pending.fireDate, ringing: false)
+        XCTAssertEqual(atFire, .clear)
+    }
+
+    func testMissingWakeCheckIsLeftMissing() {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let revoked = WakeCheckRetention.revoke(held: nil, now: now, ringing: false)
+        XCTAssertNil(revoked.kept)
+        XCTAssertFalse(revoked.cancelQuietAlarm)
+        XCTAssertEqual(WakeCheckRetention.restore(held: nil, now: now, ringing: false), .clear)
+    }
+
+    func testParentAlarmIsTheOneThatDerivedTheWakeID() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+        let parent = UUID(uuidString: "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE")!
+        let other = UUID(uuidString: "BBBBBBBB-BBBB-CCCC-DDDD-EEEEEEEEEEEE")!
+        let scheduledAt = Date(timeIntervalSince1970: 1_800_000_000)
+        let wakeID = AlarmIdentity.wake(alarmID: parent, dayKey: DayKey.make(scheduledAt, calendar: calendar))
+        XCTAssertEqual(
+            WakeCheckLink.parentID(wakeID: wakeID, alarmIDs: [other, parent], scheduledAt: scheduledAt, calendar: calendar),
+            parent
+        )
+        XCTAssertNil(
+            WakeCheckLink.parentID(wakeID: wakeID, alarmIDs: [other], scheduledAt: scheduledAt, calendar: calendar)
+        )
+    }
+}
+
 final class WakeCheckTests: XCTestCase {
     func testConfirmationOpensOnlyInTheLastTwoMinutes() {
         let completed = Date(timeIntervalSince1970: 1_800_000_000)

@@ -167,6 +167,50 @@ enum AlarmScheduler {
         return PendingWakeCheck(alarmID: id, fireDate: when)
     }
 
+    /// Cancels a quiet wake-check alarm while the plan is off, and keeps a still-future record.
+    /// A ringing alarm is left alone. An empty entitlement scan still comes through here.
+    static func retainWakeCheck(_ check: PendingWakeCheck?) -> PendingWakeCheck? {
+        let held = check.map { HeldWakeCheck(alarmID: $0.alarmID, fireDate: $0.fireDate) }
+        let ringing = held.map { isAlerting($0.alarmID) } ?? false
+        let decision = WakeCheckRetention.revoke(held: held, now: .now, ringing: ringing)
+        if decision.cancelQuietAlarm, let id = held?.alarmID {
+            cancelIfScheduled(id)
+        }
+        return decision.kept.map { PendingWakeCheck(alarmID: $0.alarmID, fireDate: $0.fireDate) }
+    }
+
+    /// Puts a held wake check back when Pro is true and the fire time is still ahead.
+    /// The record stays even if scheduling fails, so the Home card is not lost.
+    static func restoreHeldWakeCheck(_ check: PendingWakeCheck?, alarmIDs: [UUID]) async -> PendingWakeCheck? {
+        let held = check.map { HeldWakeCheck(alarmID: $0.alarmID, fireDate: $0.fireDate) }
+        let ringing = held.map { isAlerting($0.alarmID) } ?? false
+        switch WakeCheckRetention.restore(held: held, now: .now, ringing: ringing) {
+        case .clear:
+            return nil
+        case .leaveRinging(let kept):
+            return PendingWakeCheck(alarmID: kept.alarmID, fireDate: kept.fireDate)
+        case .reschedule(let kept):
+            let record = PendingWakeCheck(alarmID: kept.alarmID, fireDate: kept.fireDate)
+            let scheduledAt = kept.fireDate.addingTimeInterval(-wakeCheckDelay)
+            guard let missionID = WakeCheckLink.parentID(
+                wakeID: kept.alarmID,
+                alarmIDs: alarmIDs,
+                scheduledAt: scheduledAt,
+                calendar: .current
+            ) else {
+                return record
+            }
+            guard !isAlerting(kept.alarmID) else { return record }
+            _ = await register(
+                id: kept.alarmID,
+                schedule: .fixed(kept.fireDate),
+                title: "Wake check: are you still up?",
+                missionID: missionID
+            )
+            return record
+        }
+    }
+
     static func noteAuthorization(in store: AppStore) {
         if authorizationDenied {
             store.scheduleNotice = .permissionOff
