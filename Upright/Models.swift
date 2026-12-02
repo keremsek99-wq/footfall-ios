@@ -4,24 +4,44 @@ import UprightCore
 
 enum MissionKind: String, Codable, CaseIterable, Identifiable {
     case anchor   // scan a barcode that lives away from the bed
+    case steps    // walk a fixed number of steps
+    case photo    // photograph a saved spot away from the bed
     case math     // solve three sums
+
+    /// Offered during onboarding. The spot photo needs a setup shot and is added from the alarm editor.
+    static let starter: [MissionKind] = [.anchor, .steps, .math]
 
     var id: String { rawValue }
     var title: String {
         switch self {
         case .anchor: return "Anchor scan"
+        case .steps: return "Walk it off"
+        case .photo: return "Spot photo"
+        case .math: return "Math"
+        }
+    }
+    /// Fits a four-way segmented control.
+    var short: String {
+        switch self {
+        case .anchor: return "Anchor"
+        case .steps: return "Steps"
+        case .photo: return "Photo"
         case .math: return "Math"
         }
     }
     var detail: String {
         switch self {
         case .anchor: return "Walk to your anchor (toothpaste, coffee jar) and scan it."
-        case .math: return "Solve three sums. Works anywhere, weaker than the anchor."
+        case .steps: return "Walk \(StepMission.morningTarget) steps. Nothing to set up."
+        case .photo: return "Photograph the same spot you saved, such as the bathroom sink."
+        case .math: return "Solve three sums. Works anywhere, weaker than the others."
         }
     }
     var symbol: String {
         switch self {
         case .anchor: return "barcode.viewfinder"
+        case .steps: return "figure.walk"
+        case .photo: return "camera.viewfinder"
         case .math: return "plus.forwardslash.minus"
         }
     }
@@ -109,6 +129,8 @@ final class AppStore {
     var streak = 0 { didSet { save() } }
     var lastSuccess: Date? { didSet { save() } }
     var wakeCheck: PendingWakeCheck? { didSet { save() } }
+    /// When the mission was finished each morning. The first one of a day is the feet-on-floor mark.
+    var floorMarks: [Date] = [] { didSet { save() } }
     var profile = UserProfile() { didSet { save() } }
     var reviewRequested = false { didSet { save() } }
     var scheduleNotice: ScheduleNotice = .none
@@ -139,6 +161,7 @@ final class AppStore {
         var wakeCheck: PendingWakeCheck?
         var profile: UserProfile?
         var reviewRequested: Bool?
+        var floorMarks: [Date]?
         var activeMissionAlarmID: UUID?
         var activeMissionSince: Date?
     }
@@ -161,6 +184,7 @@ final class AppStore {
         wakeCheck = s.wakeCheck
         profile = s.profile ?? UserProfile()
         reviewRequested = s.reviewRequested ?? false
+        floorMarks = Array((s.floorMarks ?? []).suffix(FloorClock.kept))
         if MissionHold.isLive(startedAt: s.activeMissionSince, now: .now) {
             activeMissionSince = s.activeMissionSince
             activeMissionAlarmID = s.activeMissionAlarmID
@@ -172,7 +196,7 @@ final class AppStore {
         guard !loading else { return }
         let s = Snapshot(alarms: alarms, anchorCode: anchorCode, onboarded: onboarded,
                          isPro: isPro, streak: streak, lastSuccess: lastSuccess, wakeCheck: wakeCheck,
-                         profile: profile, reviewRequested: reviewRequested,
+                         profile: profile, reviewRequested: reviewRequested, floorMarks: floorMarks,
                          activeMissionAlarmID: activeMissionAlarmID, activeMissionSince: activeMissionSince)
         if let data = try? JSONEncoder().encode(s) {
             UserDefaults.standard.set(data, forKey: key)
@@ -219,5 +243,6 @@ final class AppStore {
             calendar: cal
         )
         lastSuccess = .now
+        floorMarks = FloorClock.appending(.now, to: floorMarks)
     }
 }

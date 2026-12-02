@@ -92,7 +92,7 @@ struct OnboardingView: View {
         case .mission:
             VStack(alignment: .leading, spacing: 12) {
                 page("Pick your mission", recommendation)
-                ForEach(MissionKind.allCases) { kind in
+                ForEach(MissionKind.starter) { kind in
                     optionCard(title: kind.title, detail: kind.detail, symbol: kind.symbol,
                                selected: draft.mission == kind) { draft.mission = kind }
                 }
@@ -245,6 +245,7 @@ struct OnboardingView: View {
             draft.minute = c.minute ?? 0
             step = .mission
         case .mission:
+            if draft.mission == .steps { StepSensor.requestAccess() }
             step = draft.mission == .anchor ? .anchor : .plan
         case .permission:
             Task {

@@ -1,5 +1,6 @@
 import SwiftUI
 import StoreKit
+import UprightCore
 
 /// Full-screen, no close button. The only way out is finishing the mission.
 /// On success the screen turns from night to dawn: the one light moment in the app.
@@ -16,7 +17,7 @@ struct MissionView: View {
             if done {
                 success
             } else {
-                MissionProof(mission: alarm.mission, onDone: complete)
+                MissionProof(mission: alarm.mission, alarmID: alarm.id, onDone: complete)
             }
         }
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.9), value: done)
@@ -81,26 +82,67 @@ struct MissionView: View {
 }
 
 /// The proof a mission or a wake check asks for.
-/// The anchor scan is used when there is a saved anchor and a camera that works.
-/// Otherwise it is sums, so a denied camera or a missing anchor never traps anyone.
-/// Giving up on the scan costs more sums than picking math would have.
+/// A mission whose sensor, camera or saved setup cannot be used becomes sums, so nobody is trapped.
+/// Giving up on a mission that could have been done costs more sums than picking math would have.
 struct MissionProof: View {
+    private enum Fallback { case unavailable, gaveUp }
+
     @Environment(AppStore.self) private var store
     let mission: MissionKind
-    var sums = 3
-    var fallbackSums = 6
+    var sums: Int
+    var fallbackSums: Int
+    var steps: Int
     let onDone: () -> Void
-    @State private var gaveUpScan = false
+    @State private var fallback: Fallback?
+    @State private var spot: Data?
+
+    init(
+        mission: MissionKind,
+        alarmID: UUID?,
+        sums: Int = 3,
+        fallbackSums: Int = 6,
+        steps: Int = StepMission.morningTarget,
+        onDone: @escaping () -> Void
+    ) {
+        self.mission = mission
+        self.sums = sums
+        self.fallbackSums = fallbackSums
+        self.steps = steps
+        self.onDone = onDone
+        _spot = State(initialValue: mission == .photo ? SpotStore.load(alarmID) : nil)
+    }
 
     var body: some View {
-        if mission == .anchor, !gaveUpScan, let code = store.anchorCode, AnchorScanView.scannerUsable {
-            AnchorScanView(
-                mode: .verify(expected: code),
-                onMatch: { _ in onDone() },
-                onFallback: { gaveUpScan = true }
-            )
+        if let fallback {
+            MathMissionView(needed: fallback == .gaveUp ? fallbackSums : sums, onSolved: onDone)
         } else {
-            MathMissionView(needed: gaveUpScan ? fallbackSums : sums, onSolved: onDone)
+            switch mission {
+            case .anchor:
+                if let code = store.anchorCode, AnchorScanView.scannerUsable {
+                    AnchorScanView(
+                        mode: .verify(expected: code),
+                        onMatch: { _ in onDone() },
+                        onFallback: { fallback = .gaveUp }
+                    )
+                } else {
+                    MathMissionView(needed: sums, onSolved: onDone)
+                }
+            case .steps:
+                StepMissionView(target: steps, onDone: onDone, onUnavailable: { fallback = .unavailable })
+            case .photo:
+                if let spot {
+                    PhotoMissionView(
+                        reference: spot,
+                        onDone: onDone,
+                        onUnavailable: { fallback = .unavailable },
+                        onGiveUp: { fallback = .gaveUp }
+                    )
+                } else {
+                    MathMissionView(needed: sums, onSolved: onDone)
+                }
+            case .math:
+                MathMissionView(needed: sums, onSolved: onDone)
+            }
         }
     }
 }

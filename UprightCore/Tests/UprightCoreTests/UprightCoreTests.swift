@@ -667,3 +667,42 @@ final class TopUpTests: XCTestCase {
         XCTAssertTrue(BackupCoverage.needsTopUp(backupUntil: armed, wanted: armed.addingTimeInterval(1)))
     }
 }
+
+final class SensorMissionTests: XCTestCase {
+    func testStepsCountUpToTheTargetAndNeverDown() {
+        var mission = StepMission(target: 40)
+        mission.record(total: 12)
+        mission.record(total: 9)
+        XCTAssertEqual(mission.count, 12)
+        XCTAssertEqual(mission.remaining, 28)
+        XCTAssertFalse(mission.isComplete)
+        mission.record(total: 41)
+        XCTAssertTrue(mission.isComplete)
+        XCTAssertEqual(mission.remaining, 0)
+        XCTAssertLessThan(StepMission.wakeCheckTarget, StepMission.morningTarget)
+    }
+
+    func testAPhotoMatchesAtOrUnderTheLimit() {
+        XCTAssertTrue(PhotoMatch.accepts(distance: 0.2))
+        XCTAssertTrue(PhotoMatch.accepts(distance: PhotoMatch.maximumDistance))
+        XCTAssertFalse(PhotoMatch.accepts(distance: PhotoMatch.maximumDistance + 0.01))
+        XCTAssertFalse(PhotoMatch.accepts(distance: -1))
+    }
+
+    func testFloorClockKeepsTheFirstMarkOfTheDayAndAveragesRecentOnes() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime]
+        let monday = formatter.date(from: "2026-12-07T07:10:00Z")!
+        let tuesdayFirst = formatter.date(from: "2026-12-08T07:20:00Z")!
+        let tuesdayLater = formatter.date(from: "2026-12-08T07:26:00Z")!
+        let marks = [monday, tuesdayFirst, tuesdayLater]
+        XCTAssertEqual(FloorClock.today(marks, now: tuesdayLater, calendar: calendar), tuesdayFirst)
+        XCTAssertNil(FloorClock.usualMinutes(from: [monday], calendar: calendar))
+        XCTAssertEqual(FloorClock.usualMinutes(from: [monday, tuesdayFirst], calendar: calendar), 7 * 60 + 15)
+        var long: [Date] = []
+        for offset in 0..<20 { long = FloorClock.appending(monday.addingTimeInterval(Double(offset) * 86_400), to: long) }
+        XCTAssertEqual(long.count, FloorClock.kept)
+    }
+}
