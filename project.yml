@@ -32,6 +32,7 @@ targets:
     dependencies:
       - package: UprightCore
         product: UprightCore
+      - target: UprightWidgets
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.keremsekerci.footfall
@@ -52,6 +53,24 @@ targets:
       storeKitConfiguration: Upright.storekit
       testTargets:
         - UprightTests
+  # The Live Activity AlarmKit uses to show an alarm when the phone is unlocked.
+  UprightWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Widgets
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.keremsekerci.footfall.widgets
+        TARGETED_DEVICE_FAMILY: "1"
+        DEVELOPMENT_TEAM: Y2QMC43SDB
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: Widgets/Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: Footfall
+        IPHONEOS_DEPLOYMENT_TARGET: "26.0"
+        SKIP_INSTALL: YES
   UprightTests:
     type: bundle.unit-test
     platform: iOS

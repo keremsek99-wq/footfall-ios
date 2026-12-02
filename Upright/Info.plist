@@ -16,6 +16,8 @@
 	<string>Footfall uses the camera to scan your anchor barcode and to match a photo of a spot away from your bed. Nothing is uploaded.</string>
 	<key>NSMotionUsageDescription</key>
 	<string>Footfall counts your steps to end the alarm. Step counts stay on this phone.</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
 	<key>UIAppFonts</key>
 	<array>
 		<string>Nunito-Black.ttf</string>

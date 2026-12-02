@@ -29,7 +29,7 @@ The second prototype (`Upright/` sources, design board v0.1, onboarding board v0
 - After two alarm mornings with the app never opened, later mornings keep the repeating main alarm and lose the backup chain until the app is opened. Finishing a mission arms the next two. Opening the app tops up only when the plan reaches past the last armed backup, and not while a chain is ringing or due inside 30 minutes. It also reads AlarmKit's id and schedule: a missing or changed alarm is scheduled again, and a ringing alarm is not cancelled. A green simulator log does not prove that on a locked phone.
 - The Upright scheme Run action is Debug and references `Upright.storekit`. Xcode uses that file when you press Run, so the paywall can load `com.keremsekerci.footfall.pro.yearly` and `com.keremsekerci.footfall.pro.monthly` without App Store Connect products. A TestFlight build does not use this file. The paywall does not hard-code a price or a trial length.
 - `Info.plist` sets the display name to Footfall and includes `NSAlarmKitUsageDescription` and `NSCameraUsageDescription`. `PrivacyInfo.xcprivacy` declares on-device UserDefaults (`CA92.1`) and no tracking. A signing team is still required before a device run.
-- There is no widget extension in the Xcode project. See below.
+- The widget extension is described below.
 - Accessibility: step progress, back, weekday names, streak and clock labels, the wake-check countdown, and a button that stays disabled until the last 2 minutes. The mission and the paywall say there is no close. The math screen labels the sum and the answer and announces a wrong one. The dawn screen labels the mark and "You're up." Reduce Motion applies to the dawn change. The alarm button uses dark text on the sun tint.
 - `cd UprightCore && swift test` covers the backup horizon, wake-check window, mission rules, streak, reconcile, product ids, and the plan arithmetic (4 snoozes → 219). Swift 6.2 on Ubuntu (`x86_64-unknown-linux-gnu`), 1 Dec 2026 07:32 UTC: 20 tests, 0 failures. That run does not compile AlarmKit or SwiftUI.
 
@@ -50,15 +50,15 @@ Steps and the spot photo need a physical iPhone. The simulator exercises math, t
 
 `Brand/` holds the v0.1 sheet, the night and dawn marks, and Nunito Black (OFL) for the wordmark. The 1024 night icon is the asset-catalog App Icon. iOS applies the mask. The dawn mark is only on the success screen. Dawn `#FFF3E5` is not used as a background anywhere else. Interface type is SF Pro Rounded.
 
-## Why there is no widget target
+## Widget extension
 
-Apple's page [Scheduling an alarm with AlarmKit](https://developer.apple.com/documentation/alarmkit/scheduling-an-alarm-with-alarmkit) says:
+`UprightWidgets` (`com.keremsekerci.footfall.widgets`) holds one Live Activity, `ActivityConfiguration(for: AlarmAttributes<UprightMetadata>.self)`, and `NSSupportsLiveActivities` is true in the app.
 
-> AlarmKit expects a widget extension if an app supports a countdown presentation. Otherwise, the system may unexpectedly dismiss alarms and fail to alert.
+The alarm still has only an alert state: no countdown, and the secondary button is `.custom`. Apple's page [Scheduling an alarm with AlarmKit](https://developer.apple.com/documentation/alarmkit/scheduling-an-alarm-with-alarmkit) only requires the extension for a countdown. It is here because developers report that without one, an alarm that fires while the phone is unlocked plays sound and shows nothing to tap. That is a report, not something this project has reproduced.
 
-The same page says an alarm with only an alert state does not include countdown or paused presentations. WWDC25 session 230 says the Live Activity is required when the alarm supports countdown. This app schedules with `AlarmConfiguration.alarm(schedule:attributes:stopIntent:secondaryIntent:sound:)`. It does not set a countdown duration, and the secondary button is `.custom`, not snooze. The ringing screen is the system alert built from `AlarmPresentation.Alert`. A widget target is not part of the project for that reason.
+What the first iPhone test has to show: with the phone unlocked and another app open, the alarm appears as a banner or in the Dynamic Island, and tapping it reaches the mission. Swiping the banner away is reported to stop the alarm without running the intent. The backups still ring 3 minutes later.
 
-Some device write-ups say that without an `ActivityConfiguration` the alert falls back to a banner. That is not what Apple's page says. The first iPhone test below is what decides it. If the locked phone shows only a banner, or the alarm is dismissed without alerting, add a widget extension with `ActivityConfiguration(for: AlarmAttributes<UprightMetadata>.self)` and set `NSSupportsLiveActivities` to true. `UprightMetadata` is already in `Shared/`.
+Automatic signing registers the extension's App ID and profile on the first `testflight` run.
 
 `OpenMissionIntent` lives in `AlarmScheduler.swift`. There is no separate `AlarmIntents.swift` or `MissionLaunch.swift`.
 
