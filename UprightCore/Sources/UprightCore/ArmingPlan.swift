@@ -28,7 +28,7 @@ public struct PlannedAlarm: Equatable, Sendable {
 public enum ArmingPlan {
     /// What AlarmKit should hold for one saved alarm.
     /// The main alarm is one repeating (or one fixed) registration.
-    /// Backups are fixed alarms for every occurrence still inside the horizon,
+    /// Backups are fixed alarms for the next `maxOccurrences` mornings,
     /// including tomorrow, so a closed app does not leave the next morning
     /// with only the main alarm.
     public static func make(
@@ -39,6 +39,7 @@ public enum ArmingPlan {
         now: Date,
         calendar: Calendar,
         horizonDays: Int = BackupPlanner.defaultHorizonDays,
+        maxOccurrences: Int = BackupPlanner.defaultMaxOccurrences,
         excludeBackupDayKeys: Set<String> = [],
         lead: TimeInterval = 5
     ) -> [PlannedAlarm] {
@@ -48,7 +49,8 @@ public enum ArmingPlan {
             weekdays: weekdays,
             now: now,
             calendar: calendar,
-            horizonDays: horizonDays
+            horizonDays: horizonDays,
+            maxOccurrences: maxOccurrences
         )
         let weekdayList = weekdays.sorted().map(String.init).joined(separator: ",")
         let mainFingerprint = "main|\(hour):\(minute)|\(weekdayList)"

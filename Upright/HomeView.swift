@@ -104,6 +104,12 @@ private struct AlarmRow: View {
 private struct WakeCheckCard: View {
     @Environment(AppStore.self) private var store
     let check: PendingWakeCheck
+    @State private var proving = false
+
+    /// The check follows the alarm's own mission. An older record has no parent and asks for a sum.
+    private var mission: MissionKind {
+        store.alarms.first { $0.id == check.parentID }?.mission ?? .math
+    }
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { context in
@@ -114,17 +120,34 @@ private struct WakeCheckCard: View {
                     Text("WAKE CHECK").font(Theme.label).kerning(2).foregroundStyle(Theme.sun)
                     Text(timeString(remaining)).font(Theme.numeral(44)).foregroundStyle(Theme.ink)
                         .accessibilityLabel(remainingLabel(remaining))
-                    Text(open ? "Confirm now or the alarm rings again."
-                              : "Come back in the last 2 minutes to confirm you're still up.")
+                    Text(open ? "Prove it now or the alarm rings again."
+                              : "Come back in the last 2 minutes to prove you're still up.")
                         .font(Theme.body).foregroundStyle(Theme.inkDim)
                     PrimaryButton(title: "I'm still up", enabled: open) {
                         guard context.date >= check.fireDate.addingTimeInterval(-WakeCheck.confirmationLead) else { return }
-                        AlarmScheduler.cancel(id: check.alarmID)
-                        store.wakeCheck = nil
+                        proving = true
                     }
-                    .accessibilityHint(open ? "Confirms you are still up." : "Unavailable until the last two minutes.")
+                    .accessibilityHint(open ? "Opens a short proof that you are still up." : "Unavailable until the last two minutes.")
                 }
             }
+        }
+        // A tap alone could be done from bed. The check asks for the anchor again, or one sum.
+        .fullScreenCover(isPresented: $proving) {
+            ZStack(alignment: .topLeading) {
+                Theme.night.ignoresSafeArea()
+                MissionProof(mission: mission, sums: 1, fallbackSums: 3) {
+                    AlarmScheduler.cancel(id: check.alarmID)
+                    store.wakeCheck = nil
+                    proving = false
+                }
+                Button { proving = false } label: {
+                    Image(systemName: "xmark").foregroundStyle(Theme.ink)
+                        .frame(width: 44, height: 44)
+                }
+                .accessibilityLabel("Back")
+                .padding(.leading, 12)
+            }
+            .preferredColorScheme(.dark)
         }
     }
 

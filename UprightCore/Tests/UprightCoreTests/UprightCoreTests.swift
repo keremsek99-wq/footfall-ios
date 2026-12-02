@@ -39,7 +39,8 @@ final class BackupPlannerTests: XCTestCase {
             weekdays: [1, 2, 3, 4, 5, 6, 7],
             now: now,
             calendar: calendar,
-            horizonDays: 7
+            horizonDays: 7,
+            maxOccurrences: 7
         )
         let dayKeys = slots.map(\.dayKey)
         XCTAssertFalse(dayKeys.contains("2026-12-01"))
@@ -58,17 +59,53 @@ final class BackupPlannerTests: XCTestCase {
             lead: 0
         )
         let tuesdayBackups = plan.filter { $0.kind == .backup && $0.dayKey == "2026-12-02" }
-        XCTAssertEqual(tuesdayBackups.count, 5)
+        XCTAssertEqual(tuesdayBackups.count, 10)
         XCTAssertEqual(
-            tuesdayBackups.compactMap(\.fireDate),
+            Array(tuesdayBackups.compactMap(\.fireDate).prefix(3)),
             [
-                date("2026-12-02T06:32:00Z"),
-                date("2026-12-02T06:34:00Z"),
+                date("2026-12-02T06:33:00Z"),
                 date("2026-12-02T06:36:00Z"),
-                date("2026-12-02T06:38:00Z"),
-                date("2026-12-02T06:40:00Z")
+                date("2026-12-02T06:39:00Z")
             ]
         )
+        XCTAssertEqual(tuesdayBackups.compactMap(\.fireDate).last, date("2026-12-02T07:00:00Z"))
+    }
+
+    func testBackupsAreArmedForTheNextTwoMorningsOnly() {
+        let now = date("2026-12-01T22:00:00Z")
+        let plan = ArmingPlan.make(
+            alarmID: UUID(),
+            hour: 6,
+            minute: 30,
+            weekdays: [1, 2, 3, 4, 5, 6, 7],
+            now: now,
+            calendar: calendar,
+            lead: 0
+        )
+        let days = Set(plan.filter { $0.kind == .backup }.compactMap(\.dayKey))
+        XCTAssertEqual(days, ["2026-12-02", "2026-12-03"])
+        XCTAssertEqual(plan.filter { $0.kind == .backup }.count, 20)
+    }
+
+    func testAWeekendDoesNotLeaveMondayWithoutBackups() {
+        let now = date("2026-12-04T07:40:00Z") // Friday, after the 07:00 mission
+        let plan = ArmingPlan.make(
+            alarmID: UUID(),
+            hour: 7,
+            minute: 0,
+            weekdays: [2, 3, 4, 5, 6],
+            now: now,
+            calendar: calendar,
+            lead: 0
+        )
+        let days = Set(plan.filter { $0.kind == .backup }.compactMap(\.dayKey))
+        XCTAssertEqual(days, ["2026-12-07", "2026-12-08"])
+    }
+
+    func testAOnceAWeekAlarmFindsNextWeekAfterTodayHasFired() {
+        let now = date("2026-12-04T12:00:00Z") // Friday
+        let slots = BackupPlanner.occurrences(hour: 7, minute: 0, weekdays: [6], now: now, calendar: calendar)
+        XCTAssertEqual(slots.map(\.dayKey), ["2026-12-11"])
     }
 
     func testOneShotDoesNotFanOutAcrossTheHorizon() {
@@ -87,8 +124,8 @@ final class BackupPlannerTests: XCTestCase {
         let occurrence = date("2026-12-02T06:30:00Z")
         let now = date("2026-12-02T06:33:00Z")
         let remaining = BackupPlanner.backupDates(after: occurrence, now: now, lead: 0)
-        XCTAssertEqual(remaining.map(\.index), [2, 3, 4, 5])
-        XCTAssertEqual(remaining.first?.fire, date("2026-12-02T06:34:00Z"))
+        XCTAssertEqual(remaining.map(\.index), Array(2...10))
+        XCTAssertEqual(remaining.first?.fire, date("2026-12-02T06:36:00Z"))
     }
 
     func testWeekdaysSkipDaysThatAreNotSelected() {
@@ -99,7 +136,8 @@ final class BackupPlannerTests: XCTestCase {
             weekdays: [2, 3, 4, 5, 6],
             now: now,
             calendar: calendar,
-            horizonDays: 7
+            horizonDays: 7,
+            maxOccurrences: 7
         )
         XCTAssertEqual(slots.map(\.dayKey), ["2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10"])
     }
@@ -131,7 +169,7 @@ final class BackupPlannerTests: XCTestCase {
         XCTAssertEqual(capped.kept.filter { $0.kind == .main }.count, 2)
         XCTAssertEqual(capped.kept.filter { $0.kind != .main }.count, 3)
         XCTAssertGreaterThan(capped.dropped, 0)
-        XCTAssertEqual(capped.kept.filter { $0.kind == .backup }.first?.fireDate, date("2026-12-01T06:02:00Z"))
+        XCTAssertEqual(capped.kept.filter { $0.kind == .backup }.first?.fireDate, date("2026-12-01T06:03:00Z"))
     }
 }
 
@@ -557,5 +595,75 @@ final class ClockTextTests: XCTestCase {
         XCTAssertEqual(ClockText.spoken(hour: 6, minute: 30), "6:30 AM")
         XCTAssertEqual(ClockText.spoken(hour: 12, minute: 0), "12:00 PM")
         XCTAssertEqual(ClockText.spoken(hour: 15, minute: 7), "3:07 PM")
+    }
+}
+
+final class MissionHoldTests: XCTestCase {
+    func testAnUnfinishedMissionSurvivesARelaunchAndThenExpires() {
+        let opened = Date(timeIntervalSince1970: 1_800_000_000)
+        XCTAssertTrue(MissionHold.isLive(startedAt: opened, now: opened.addingTimeInterval(60)))
+        XCTAssertTrue(MissionHold.isLive(startedAt: opened, now: opened.addingTimeInterval(MissionHold.window - 1)))
+        XCTAssertFalse(MissionHold.isLive(startedAt: opened, now: opened.addingTimeInterval(MissionHold.window)))
+        XCTAssertFalse(MissionHold.isLive(startedAt: nil, now: opened))
+        XCTAssertFalse(MissionHold.isLive(startedAt: opened, now: opened.addingTimeInterval(-60)))
+    }
+}
+
+final class MorningStreakTests: XCTestCase {
+    private var calendar: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+        return calendar
+    }
+
+    private func date(_ text: String) -> Date {
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime]
+        return formatter.date(from: text)!
+    }
+
+    private let weekdays: Set<Int> = [2, 3, 4, 5, 6]
+
+    func testTheFirstMorningIsDayOne() {
+        XCTAssertEqual(MorningStreak.next(current: 0, lastSuccess: nil, now: date("2026-12-07T07:05:00Z"), scheduledWeekdays: weekdays, calendar: calendar), 1)
+    }
+
+    func testAWeekendWithNoAlarmKeepsTheStreak() {
+        let friday = date("2026-12-04T07:05:00Z")
+        let monday = date("2026-12-07T07:05:00Z")
+        XCTAssertEqual(MorningStreak.next(current: 5, lastSuccess: friday, now: monday, scheduledWeekdays: weekdays, calendar: calendar), 6)
+    }
+
+    func testAMissedScheduledMorningStartsOver() {
+        let monday = date("2026-12-07T07:05:00Z")
+        let wednesday = date("2026-12-09T07:05:00Z")
+        XCTAssertEqual(MorningStreak.next(current: 6, lastSuccess: monday, now: wednesday, scheduledWeekdays: weekdays, calendar: calendar), 1)
+    }
+
+    func testTheNextDayAddsOneAndTheSameDayAddsNothing() {
+        let monday = date("2026-12-07T07:05:00Z")
+        XCTAssertEqual(MorningStreak.next(current: 2, lastSuccess: monday, now: date("2026-12-08T07:05:00Z"), scheduledWeekdays: weekdays, calendar: calendar), 3)
+        XCTAssertEqual(MorningStreak.next(current: 2, lastSuccess: monday, now: date("2026-12-07T09:00:00Z"), scheduledWeekdays: weekdays, calendar: calendar), 2)
+    }
+
+    func testOneOffAlarmsNeedConsecutiveDays() {
+        let monday = date("2026-12-07T07:05:00Z")
+        XCTAssertEqual(MorningStreak.next(current: 2, lastSuccess: monday, now: date("2026-12-08T07:05:00Z"), scheduledWeekdays: [], calendar: calendar), 3)
+        XCTAssertEqual(MorningStreak.next(current: 2, lastSuccess: monday, now: date("2026-12-09T07:05:00Z"), scheduledWeekdays: [], calendar: calendar), 1)
+    }
+
+    func testAVeryLongGapStartsOver() {
+        let monday = date("2026-12-07T07:05:00Z")
+        XCTAssertEqual(MorningStreak.next(current: 9, lastSuccess: monday, now: date("2026-12-21T07:05:00Z"), scheduledWeekdays: [2], calendar: calendar), 1)
+    }
+}
+
+final class TopUpTests: XCTestCase {
+    func testTopUpOnlyWhenThePlanReachesPastTheLastArmedBackup() {
+        let armed = Date(timeIntervalSince1970: 1_800_000_000)
+        XCTAssertFalse(BackupCoverage.needsTopUp(backupUntil: armed, wanted: nil))
+        XCTAssertTrue(BackupCoverage.needsTopUp(backupUntil: nil, wanted: armed))
+        XCTAssertFalse(BackupCoverage.needsTopUp(backupUntil: armed, wanted: armed))
+        XCTAssertTrue(BackupCoverage.needsTopUp(backupUntil: armed, wanted: armed.addingTimeInterval(1)))
     }
 }

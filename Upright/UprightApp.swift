@@ -87,6 +87,7 @@ struct RootView: View {
     }
 
     private func maintainWhileActive() async {
+        store.releaseStaleMission()
         AlarmScheduler.noteAuthorization(in: store)
         await EntitlementRefresh.apply(to: store)
         guard store.onboarded else { return }

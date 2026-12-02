@@ -74,6 +74,8 @@ struct UserProfile: Codable, Equatable {
 struct PendingWakeCheck: Codable, Equatable {
     var alarmID: UUID      // AlarmKit id of the wake-check alarm
     var fireDate: Date
+    /// The saved alarm this check follows. Its mission decides the proof asked for.
+    var parentID: UUID?
 }
 
 /// Session-only. Not stored. Home and the editor read it after a schedule attempt.
@@ -111,8 +113,21 @@ final class AppStore {
     var reviewRequested = false { didSet { save() } }
     var scheduleNotice: ScheduleNotice = .none
 
-    /// Set by the App Intent when the alarm alert opens the app. Not persisted.
-    var activeMissionAlarmID: UUID?
+    /// Set by the App Intent when the alarm alert opens the app.
+    /// Stored, so force-quitting the app does not end the mission.
+    var activeMissionAlarmID: UUID? {
+        didSet {
+            guard !loading else { return }
+            if activeMissionAlarmID == nil {
+                activeMissionSince = nil
+            } else if activeMissionSince == nil || oldValue != activeMissionAlarmID {
+                activeMissionSince = .now
+            }
+            save()
+        }
+    }
+    /// When the unfinished mission was opened. See `MissionHold`.
+    private(set) var activeMissionSince: Date?
 
     private struct Snapshot: Codable {
         var alarms: [AlarmItem]
@@ -124,6 +139,8 @@ final class AppStore {
         var wakeCheck: PendingWakeCheck?
         var profile: UserProfile?
         var reviewRequested: Bool?
+        var activeMissionAlarmID: UUID?
+        var activeMissionSince: Date?
     }
 
     @ObservationIgnored private let key = "upright.store.v1"
@@ -144,6 +161,10 @@ final class AppStore {
         wakeCheck = s.wakeCheck
         profile = s.profile ?? UserProfile()
         reviewRequested = s.reviewRequested ?? false
+        if MissionHold.isLive(startedAt: s.activeMissionSince, now: .now) {
+            activeMissionSince = s.activeMissionSince
+            activeMissionAlarmID = s.activeMissionAlarmID
+        }
         loading = false
     }
 
@@ -151,7 +172,8 @@ final class AppStore {
         guard !loading else { return }
         let s = Snapshot(alarms: alarms, anchorCode: anchorCode, onboarded: onboarded,
                          isPro: isPro, streak: streak, lastSuccess: lastSuccess, wakeCheck: wakeCheck,
-                         profile: profile, reviewRequested: reviewRequested)
+                         profile: profile, reviewRequested: reviewRequested,
+                         activeMissionAlarmID: activeMissionAlarmID, activeMissionSince: activeMissionSince)
         if let data = try? JSONEncoder().encode(s) {
             UserDefaults.standard.set(data, forKey: key)
         }
@@ -169,14 +191,33 @@ final class AppStore {
             .map { (item: $0.0, date: $0.1) }
     }
 
+    /// Drops a mission that was opened and never finished once it is stale.
+    func releaseStaleMission(now: Date = .now) {
+        // No start time means the mission is finished and the dawn screen is showing.
+        guard activeMissionAlarmID != nil, let since = activeMissionSince else { return }
+        if !MissionHold.isLive(startedAt: since, now: now) {
+            activeMissionAlarmID = nil
+        }
+    }
+
+    /// The mission is done. The dawn screen may still be showing, but a relaunch must not bring the mission back.
+    func settleMission() {
+        activeMissionSince = nil
+        save()
+    }
+
     func recordSuccess() {
         let cal = Calendar.current
         if let last = lastSuccess, cal.isDateInToday(last) { return }
-        if let last = lastSuccess, cal.isDateInYesterday(last) {
-            streak += 1
-        } else {
-            streak = 1
-        }
+        // Mornings with no alarm set (a weekend on a weekday alarm) do not break the streak.
+        let scheduled = alarms.filter(\.enabled).reduce(into: Set<Int>()) { $0.formUnion($1.weekdays) }
+        streak = MorningStreak.next(
+            current: streak,
+            lastSuccess: lastSuccess,
+            now: .now,
+            scheduledWeekdays: scheduled,
+            calendar: cal
+        )
         lastSuccess = .now
     }
 }
