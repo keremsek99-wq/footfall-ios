@@ -1,4 +1,6 @@
 import SwiftUI
+import UIKit
+import UprightCore
 
 struct AlarmEditView: View {
     @Environment(AppStore.self) private var store
@@ -6,6 +8,18 @@ struct AlarmEditView: View {
     @State var alarm: AlarmItem
     @State private var time = Date.now
     @State private var showScanner = false
+    @State private var showSpotCamera = false
+    /// A spot photographed in this sheet. It is written to disk when the alarm is saved.
+    @State private var newSpot: Data?
+
+    private var hasSpot: Bool { newSpot != nil || SpotStore.exists(alarm.id) }
+    private var missingSetup: Bool {
+        switch alarm.mission {
+        case .anchor: return store.anchorCode == nil
+        case .photo: return !hasSpot
+        case .steps, .math: return false
+        }
+    }
 
     private let letters = ["S", "M", "T", "W", "T", "F", "S"]
     private var isNew: Bool { !store.alarms.contains { $0.id == alarm.id } }
@@ -36,9 +50,33 @@ struct AlarmEditView: View {
 
                     Text("MISSION").font(Theme.label).kerning(2).foregroundStyle(Theme.inkDim)
                     Picker("Mission", selection: $alarm.mission) {
-                        ForEach(MissionKind.allCases) { Text($0.title).tag($0) }
+                        ForEach(MissionKind.allCases) { Text($0.short).tag($0) }
                     }
                     .pickerStyle(.segmented)
+                    .onChange(of: alarm.mission) { _, mission in
+                        if mission == .steps { StepSensor.requestAccess() }
+                    }
+                    Text(alarm.mission.detail).font(.footnote).foregroundStyle(Theme.inkDim)
+
+                    if alarm.mission == .photo {
+                        Button {
+                            guard CameraShot.usable else { return }
+                            showSpotCamera = true
+                        } label: {
+                            Card {
+                                HStack {
+                                    Image(systemName: "camera.viewfinder").foregroundStyle(Theme.sun)
+                                    Text(hasSpot ? "Spot saved. Retake it." : "Photograph the spot")
+                                        .foregroundStyle(Theme.ink)
+                                    Spacer()
+                                }
+                            }
+                        }
+                        if !CameraShot.usable {
+                            Text("Camera access is off. Allow it in Settings to save a spot.")
+                                .font(.footnote).foregroundStyle(Theme.sun)
+                        }
+                    }
 
                     if alarm.mission == .anchor {
                         Button { showScanner = true } label: {
@@ -82,7 +120,7 @@ struct AlarmEditView: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save", action: save)
-                        .disabled(alarm.mission == .anchor && store.anchorCode == nil)
+                        .disabled(missingSetup)
                 }
             }
             .onAppear {
@@ -93,6 +131,13 @@ struct AlarmEditView: View {
                     store.anchorCode = code
                     showScanner = false
                 }
+            }
+            .fullScreenCover(isPresented: $showSpotCamera) {
+                CameraShot { image in
+                    showSpotCamera = false
+                    if let image { newSpot = SpotJPEG.data(from: image) }
+                }
+                .ignoresSafeArea()
             }
         }
     }
@@ -107,6 +152,7 @@ struct AlarmEditView: View {
                 store.scheduleNotice = result.notice
                 return
             }
+            if let newSpot { SpotStore.save(newSpot, for: result.item.id) }
             if let i = store.alarms.firstIndex(where: { $0.id == result.item.id }) {
                 store.alarms[i] = result.item
             } else {
@@ -122,6 +168,7 @@ struct AlarmEditView: View {
             AlarmScheduler.cancelAll(for: old)
         }
         store.alarms.removeAll { $0.id == alarm.id }
+        SpotStore.delete(alarm.id)
         dismiss()
     }
 }

@@ -33,6 +33,19 @@ The second prototype (`Upright/` sources, design board v0.1, onboarding board v0
 - Accessibility: step progress, back, weekday names, streak and clock labels, the wake-check countdown, and a button that stays disabled until the last 2 minutes. The mission and the paywall say there is no close. The math screen labels the sum and the answer and announces a wrong one. The dawn screen labels the mark and "You're up." Reduce Motion applies to the dawn change. The alarm button uses dark text on the sun tint.
 - `cd UprightCore && swift test` covers the backup horizon, wake-check window, mission rules, streak, reconcile, product ids, and the plan arithmetic (4 snoozes → 219). Swift 6.2 on Ubuntu (`x86_64-unknown-linux-gnu`), 1 Dec 2026 07:32 UTC: 20 tests, 0 failures. That run does not compile AlarmKit or SwiftUI.
 
+## Missions
+
+Four missions, one per alarm. No chaining and no difficulty levels in this version.
+
+- **Anchor scan.** Scan the saved barcode. After 45 seconds a button offers six sums.
+- **Walk it off.** 40 steps from `CMPedometer`, counted from when the mission opens. The wake check asks for 10. Motion access is requested when the mission is picked, not at alarm time. Shaking the phone can count as steps; the anchor is the stronger mission.
+- **Spot photo.** A photo of a saved spot, compared with a Vision feature print. The saved photo is a file in Application Support, one per alarm, not in UserDefaults. The match limit (`PhotoMatch.maximumDistance`, 0.45) has not been tuned on a phone. After three photos that do not match, a button offers six sums.
+- **Math.** Three sums. Also what any mission becomes when its sensor, camera or saved setup cannot be used.
+
+Home shows the time the first mission of the day was finished and the average of the last seven.
+
+Steps and the spot photo need a physical iPhone. The simulator exercises math, the picker, and the fallbacks.
+
 ## Brand
 
 `Brand/` holds the v0.1 sheet, the night and dawn marks, and Nunito Black (OFL) for the wordmark. The 1024 night icon is the asset-catalog App Icon. iOS applies the mask. The dawn mark is only on the success screen. Dawn `#FFF3E5` is not used as a background anywhere else. Interface type is SF Pro Rounded.

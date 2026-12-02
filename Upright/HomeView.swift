@@ -58,6 +58,21 @@ struct HomeView: View {
                 Text("--:--").font(Theme.numeral(84)).foregroundStyle(Theme.inkDim)
                 Text("No alarm set").font(Theme.body).foregroundStyle(Theme.inkDim)
             }
+            floorLines
+        }
+    }
+
+    @ViewBuilder
+    private var floorLines: some View {
+        let calendar = Calendar.current
+        if let today = FloorClock.today(store.floorMarks, now: .now, calendar: calendar) {
+            let parts = calendar.dateComponents([.hour, .minute], from: today)
+            Text("Your feet hit the floor at \(ClockText.spoken(hour: parts.hour ?? 0, minute: parts.minute ?? 0)).")
+                .font(Theme.body).foregroundStyle(Theme.inkDim)
+        }
+        if let usual = FloorClock.usualMinutes(from: store.floorMarks, calendar: calendar) {
+            Text("Your usual time is \(ClockText.spoken(hour: usual / 60, minute: usual % 60)).")
+                .font(Theme.body).foregroundStyle(Theme.inkDim)
         }
     }
 
@@ -131,11 +146,11 @@ private struct WakeCheckCard: View {
                 }
             }
         }
-        // A tap alone could be done from bed. The check asks for the anchor again, or one sum.
+        // A tap alone could be done from bed. The check asks for the alarm's own mission again, in a shorter form.
         .fullScreenCover(isPresented: $proving) {
             ZStack(alignment: .topLeading) {
                 Theme.night.ignoresSafeArea()
-                MissionProof(mission: mission, sums: 1, fallbackSums: 3) {
+                MissionProof(mission: mission, alarmID: check.parentID, sums: 1, fallbackSums: 3, steps: StepMission.wakeCheckTarget) {
                     AlarmScheduler.cancel(id: check.alarmID)
                     store.wakeCheck = nil
                     proving = false
