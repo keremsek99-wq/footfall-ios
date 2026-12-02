@@ -6,6 +6,14 @@ name: asc-register
 
 on:
   workflow_dispatch:
+    inputs:
+      task:
+        description: "register = bundle id and app lookup; subscriptions = create Upright Pro products, prices and trial"
+        type: choice
+        default: register
+        options:
+          - register
+          - subscriptions
 
 permissions:
   contents: read
@@ -13,7 +21,7 @@ permissions:
 jobs:
   register:
     runs-on: macos-15
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -38,11 +46,16 @@ jobs:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          TASK: ${{ inputs.task }}
         run: |
           set -euo pipefail
           python3 -m pip install --quiet --break-system-packages pyjwt cryptography requests
           mkdir -p "$RUNNER_TEMP/keys"
           printf '%s' "$ASC_KEY_P8" | sed 's/\\n/\n/g' > "$RUNNER_TEMP/keys/AuthKey.p8"
           chmod 600 "$RUNNER_TEMP/keys/AuthKey.p8"
-          ASC_KEY_PATH="$RUNNER_TEMP/keys/AuthKey.p8" python3 .github/scripts/asc_register.py
+          if [ "${TASK}" = "subscriptions" ]; then
+            ASC_KEY_PATH="$RUNNER_TEMP/keys/AuthKey.p8" python3 .github/scripts/asc_subscriptions.py
+          else
+            ASC_KEY_PATH="$RUNNER_TEMP/keys/AuthKey.p8" python3 .github/scripts/asc_register.py
+          fi
           rm -f "$RUNNER_TEMP/keys/AuthKey.p8"
