@@ -190,6 +190,42 @@ enum AlarmScheduler {
         }
     }
 
+    /// The alarm whose mission is owed right now: it is ringing, or it rang and
+    /// its backups are still waiting. Nil when the system list cannot be read.
+    static func owedMission(in store: AppStore) -> UUID? {
+        guard let live = try? manager.alarms else { return nil }
+        var fixed: [UUID: Date] = [:]
+        var alerting = Set<UUID>()
+        for alarm in live {
+            if alarm.state == .alerting { alerting.insert(alarm.id) }
+            switch alarm.schedule {
+            case .fixed(let date):
+                fixed[alarm.id] = date
+            default:
+                break
+            }
+        }
+        let now = Date.now
+        let chain = Double(backupCount) * backupSpacing
+        for item in store.alarms where item.enabled {
+            if alerting.contains(item.id) || item.backupIDs.contains(where: alerting.contains) {
+                return item.id
+            }
+            let fire = MorningDebt.lastFire(
+                hour: item.hour,
+                minute: item.minute,
+                weekdays: item.weekdays,
+                now: now,
+                calendar: .current
+            )
+            let pending = item.backupIDs.compactMap { fixed[$0] }
+            if MorningDebt.isOwed(lastFire: fire, pendingBackups: pending, now: now, chain: chain) {
+                return item.id
+            }
+        }
+        return nil
+    }
+
     static func scheduleWakeCheck(for item: AlarmItem) async -> PendingWakeCheck? {
         guard AppStore.shared.isPro else { return nil }
         let id = AlarmIdentity.wake(alarmID: item.id, dayKey: DayKey.make(.now, calendar: .current))

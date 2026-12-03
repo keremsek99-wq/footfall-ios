@@ -706,3 +706,55 @@ final class SensorMissionTests: XCTestCase {
         XCTAssertEqual(long.count, FloorClock.kept)
     }
 }
+
+final class MorningDebtTests: XCTestCase {
+    private var calendar: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+        return calendar
+    }
+
+    private func date(_ text: String) -> Date {
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime]
+        return formatter.date(from: text)!
+    }
+
+    private let chain: TimeInterval = 30 * 60
+
+    func testLastFireIsTodayOnceTheTimeHasPassed() {
+        let weekdays: Set<Int> = [2, 3, 4, 5, 6]
+        XCTAssertEqual(
+            MorningDebt.lastFire(hour: 7, minute: 0, weekdays: weekdays, now: date("2026-12-07T07:05:00Z"), calendar: calendar),
+            date("2026-12-07T07:00:00Z")
+        )
+        // Sunday morning on a weekday alarm: nothing was due today or yesterday.
+        XCTAssertNil(MorningDebt.lastFire(hour: 7, minute: 0, weekdays: weekdays, now: date("2026-12-06T07:05:00Z"), calendar: calendar))
+    }
+
+    func testAnAlarmJustBeforeMidnightIsFoundAfterMidnight() {
+        XCTAssertEqual(
+            MorningDebt.lastFire(hour: 23, minute: 55, weekdays: [], now: date("2026-12-08T00:04:00Z"), calendar: calendar),
+            date("2026-12-07T23:55:00Z")
+        )
+    }
+
+    func testTheMissionIsOwedWhileBackupsFromThatMorningAreWaiting() {
+        let fire = date("2026-12-07T07:00:00Z")
+        let now = date("2026-12-07T07:05:00Z")
+        let waiting = [date("2026-12-07T07:06:00Z"), date("2026-12-07T07:09:00Z")]
+        XCTAssertTrue(MorningDebt.isOwed(lastFire: fire, pendingBackups: waiting, now: now, chain: chain))
+    }
+
+    func testNothingIsOwedAfterTheMissionOrBeforeTheAlarm() {
+        let fire = date("2026-12-07T07:00:00Z")
+        let now = date("2026-12-07T07:05:00Z")
+        // Finished: only tomorrow's backups are left.
+        let tomorrow = [date("2026-12-08T07:03:00Z")]
+        XCTAssertFalse(MorningDebt.isOwed(lastFire: fire, pendingBackups: tomorrow, now: now, chain: chain))
+        XCTAssertFalse(MorningDebt.isOwed(lastFire: fire, pendingBackups: [], now: now, chain: chain))
+        XCTAssertFalse(MorningDebt.isOwed(lastFire: nil, pendingBackups: tomorrow, now: now, chain: chain))
+        // Chain over: the last backup has already rung.
+        XCTAssertFalse(MorningDebt.isOwed(lastFire: fire, pendingBackups: [date("2026-12-07T07:30:00Z")], now: date("2026-12-07T07:31:00Z"), chain: chain))
+    }
+}
