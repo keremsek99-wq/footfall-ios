@@ -99,6 +99,10 @@ struct RootView: View {
             store.wakeCheck,
             alarmIDs: store.alarms.map(\.id)
         )
+        // Opening the app by hand while the alarm is owed lands on the mission, not on Home.
+        if store.activeMissionAlarmID == nil, let owed = AlarmScheduler.owedMission(in: store) {
+            store.activeMissionAlarmID = owed
+        }
         if store.scheduleNotice != .permissionOff {
             await AlarmScheduler.rearmExpired(in: store)
         }

@@ -43,3 +43,43 @@ public enum MorningStreak {
         return max(current, 0) + 1
     }
 }
+
+/// The alarm rang this morning and the mission was not finished.
+/// Stopping an alarm from the banner does not run the Stop intent, so the app
+/// would open on Home with the chain still pending. This is how it knows to
+/// open the mission instead.
+public enum MorningDebt {
+    /// The most recent time this alarm was due, looking at today and yesterday.
+    /// Yesterday matters for an alarm just before midnight.
+    public static func lastFire(
+        hour: Int,
+        minute: Int,
+        weekdays: Set<Int>,
+        now: Date,
+        calendar: Calendar
+    ) -> Date? {
+        let today = calendar.startOfDay(for: now)
+        for offset in [0, -1] {
+            guard let day = calendar.date(byAdding: .day, value: offset, to: today),
+                  let fire = calendar.date(bySettingHour: hour, minute: minute, second: 0, of: day),
+                  fire <= now else { continue }
+            if weekdays.isEmpty || weekdays.contains(calendar.component(.weekday, from: fire)) {
+                return fire
+            }
+        }
+        return nil
+    }
+
+    /// Owed while a backup from that fire's chain is still waiting. Finishing the
+    /// mission cancels them, and an alarm created after its own time never had any.
+    public static func isOwed(
+        lastFire: Date?,
+        pendingBackups: [Date],
+        now: Date,
+        chain: TimeInterval
+    ) -> Bool {
+        guard let lastFire, lastFire <= now else { return false }
+        let end = lastFire.addingTimeInterval(chain)
+        return pendingBackups.contains { $0 > now && $0 <= end }
+    }
+}

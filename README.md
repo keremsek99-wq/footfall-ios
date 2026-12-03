@@ -88,6 +88,7 @@ Overnight pass for the 30-minute chain:
 - Both buttons open Footfall on the mission. There is no close button. The mission ends only by scanning the anchor or solving the three additions.
 - If you tap Stop and do not finish the mission, another alarm rings about 3 minutes later, and that repeats for the ten backups.
 - Force-quit Footfall with the mission open, then open it again: the mission is still there. It is dropped after 3 hours.
+- Swipe the alarm banner away with the phone unlocked, then open Footfall from the Home Screen inside the 30 minutes: it opens on the mission, not on Home.
 - Deny the camera in Settings, or wait 45 seconds on the scan: the mission offers sums instead of trapping you.
 - After the mission, the screen goes to the dawn mark and "You're up." About 5 minutes later the wake check rings. "I'm still up" does nothing until the last 2 minutes, then it asks for the anchor scan again (one sum on a math alarm) and cancels that check.
 - Quit the app the evening before. The next morning still has the backup chain, not only the main alarm. That covers the next two alarm mornings. It does not prove a third.
