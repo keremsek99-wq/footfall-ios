@@ -20,6 +20,22 @@ public enum Routine {
     ]
     public static let kept = 60
 
+    /// The suggestions as earlier builds stored them, in English. A stored step equal to one of
+    /// these is treated as empty, so it shows in the phone's language.
+    public static let englishDefaults = [
+        "Drink a glass of water",
+        "Open the curtains or step outside",
+        "Move for one minute"
+    ]
+
+    /// What to store: the person's own wording, or empty for a suggestion.
+    public static func stored(_ steps: [String]) -> [String] {
+        steps.map { step in
+            let text = step.trimmingCharacters(in: .whitespacesAndNewlines)
+            return englishDefaults.contains(text) || defaults.contains(text) ? "" : step
+        }
+    }
+
     /// Empty or blank entries fall back to the default in that position.
     public static func steps(_ custom: [String]?) -> [String] {
         (0..<defaults.count).map { index in

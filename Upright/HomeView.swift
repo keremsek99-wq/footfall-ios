@@ -191,8 +191,10 @@ private struct AlarmRow: View {
     let alarm: AlarmItem
     let onEdit: () -> Void
     let onToggle: (Bool) -> Void
-    /// The phone's own weekday letters and names, so they follow its language. Index 0 is Sunday.
-    private let letters = Calendar.current.veryShortStandaloneWeekdaySymbols
+    /// The phone's own short weekday names, so they follow its language. Index 0 is Sunday.
+    private let letters = Calendar.current.shortStandaloneWeekdaySymbols
+    /// Calendar weekdays (1 = Sunday) in the order the phone's week starts.
+    private let order = (0..<7).map { (Calendar.current.firstWeekday - 1 + $0) % 7 + 1 }
     private static func dayName(_ day: Int) -> String {
         Calendar.current.standaloneWeekdaySymbols[day - 1]
     }
@@ -205,8 +207,8 @@ private struct AlarmRow: View {
                         Text(alarm.timeText).font(Theme.numeral(36))
                             .foregroundStyle(alarm.enabled ? Theme.ink : Theme.inkDim)
                         HStack(spacing: 6) {
-                            ForEach(1...7, id: \.self) { day in
-                                Text(letters[day - 1]).font(Theme.label)
+                            ForEach(order, id: \.self) { day in
+                                Text(letters[day - 1]).font(.caption2.weight(.semibold))
                                     .foregroundStyle(alarm.weekdays.contains(day) ? Theme.sun : Theme.inkDim.opacity(0.5))
                                     .accessibilityLabel(Self.dayName(day))
                                     .accessibilityAddTraits(alarm.weekdays.contains(day) ? .isSelected : [])

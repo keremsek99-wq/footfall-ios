@@ -179,7 +179,8 @@ final class AppStore {
     var reviewRequested = false { didSet { save() } }
     /// "First minutes" after the mission. Steps are stored as typed; `routine` fills blanks with defaults.
     var routineOn = true { didSet { save() } }
-    var routineSteps: [String] = Routine.defaults { didSet { save() } }
+    /// Empty entries mean the suggestion, shown in the phone's language.
+    var routineSteps: [String] = ["", "", ""] { didSet { save() } }
     var routineDays: [RoutineDay] = [] { didSet { save() } }
     /// Night test (spec phase 0): the tester's records, and when the alarm opened the mission.
     var nightRecords: [NightRecord] = [] { didSet { save() } }
@@ -242,7 +243,7 @@ final class AppStore {
         reviewRequested = s.reviewRequested ?? false
         floorTimes = Array((s.floorTimes ?? []).suffix(FloorTimes.kept))
         routineOn = s.routineOn ?? true
-        routineSteps = s.routineSteps ?? Routine.defaults
+        routineSteps = Routine.stored(s.routineSteps ?? ["", "", ""])
         routineDays = Array((s.routineDays ?? []).suffix(Routine.kept))
         nightRecords = s.nightRecords ?? []
         missionOpenings = s.missionOpenings ?? []

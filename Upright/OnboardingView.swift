@@ -369,6 +369,8 @@ struct OnboardingView: View {
                         Text(detail).font(.subheadline).foregroundStyle(Theme.inkDim)
                     }
                 }
+                // A button label centres wrapped lines unless told otherwise.
+                .multilineTextAlignment(.leading)
                 Spacer()
                 Image(systemName: selected ? "checkmark.circle.fill" : "circle")
                     .foregroundStyle(selected ? Theme.sun : Theme.inkDim)

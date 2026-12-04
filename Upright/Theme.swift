@@ -58,6 +58,7 @@ struct Card<Content: View>: View {
     init(@ViewBuilder content: () -> Content) { self.content = content() }
     var body: some View {
         content
+            .multilineTextAlignment(.leading)
             .padding(18)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(Theme.surface)

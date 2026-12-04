@@ -63,6 +63,7 @@ struct TonePicker: View {
                             Text(option.title).font(.headline).foregroundStyle(Theme.ink)
                             Text(option.detail).font(.footnote).foregroundStyle(Theme.inkDim)
                         }
+                        .multilineTextAlignment(.leading)
                         Spacer()
                         Image(systemName: selected ? "checkmark.circle.fill" : "circle")
                             .foregroundStyle(selected ? Theme.sun : Theme.inkDim)

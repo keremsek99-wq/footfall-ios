@@ -1088,3 +1088,10 @@ final class AnchorCodeTests: XCTestCase {
         XCTAssertEqual(BarcodeMatch.compare(scanned: "NFC:04A10C", registered: "NFC:04A10B"), .mismatch)
     }
 }
+
+final class RoutineStorageTests: XCTestCase {
+    func testStoredSuggestionsBecomeEmptySoTheyFollowTheLanguage() {
+        XCTAssertEqual(Routine.stored(["Drink a glass of water", "Stretch", " Move for one minute "]), ["", "Stretch", ""])
+        XCTAssertEqual(Routine.steps(["", "Stretch", ""]), [Routine.defaults[0], "Stretch", Routine.defaults[2]])
+    }
+}

@@ -23,8 +23,10 @@ struct AlarmEditView: View {
         }
     }
 
-    /// The phone's own weekday letters and names, so they follow its language. Index 0 is Sunday.
-    private let letters = Calendar.current.veryShortStandaloneWeekdaySymbols
+    /// The phone's own short weekday names ("Mon", "Pzt"), so they follow its language. Index 0 is Sunday.
+    private let letters = Calendar.current.shortStandaloneWeekdaySymbols
+    /// Calendar weekdays (1 = Sunday) in the order the phone's week starts.
+    private let order = (0..<7).map { (Calendar.current.firstWeekday - 1 + $0) % 7 + 1 }
     private var isNew: Bool { !store.alarms.contains { $0.id == alarm.id } }
 
     var body: some View {
@@ -35,12 +37,13 @@ struct AlarmEditView: View {
                         .datePickerStyle(.wheel).labelsHidden().frame(maxWidth: .infinity)
 
                     HStack(spacing: 8) {
-                        ForEach(1...7, id: \.self) { day in
+                        ForEach(order, id: \.self) { day in
                             let on = alarm.weekdays.contains(day)
                             Button {
                                 if on { alarm.weekdays.remove(day) } else { alarm.weekdays.insert(day) }
                             } label: {
                                 Text(letters[day - 1]).font(Theme.label)
+                                    .lineLimit(1).minimumScaleFactor(0.7)
                                     .frame(maxWidth: .infinity).frame(minHeight: 44)
                                     .foregroundStyle(on ? Theme.night : Theme.inkDim)
                                     .background(on ? Theme.sun : Theme.surface)
