@@ -108,14 +108,24 @@ private struct FloorTimeCard: View {
         let usual = FloorTimes.usual(list, now: .now, calendar: calendar)
         let best = FloorTimes.best(list)
         let recent = FloorTimes.recent(list)
-        let tallest = max(recent.map(\.seconds).max() ?? 1, 1)
+        let target = store.profile.targetSeconds
+        let tallest = max(recent.map(\.seconds).max() ?? 1, target ?? 0, 1)
         Card {
             VStack(alignment: .leading, spacing: 14) {
-                Text("TIME TO FLOOR").font(Theme.label).kerning(2).foregroundStyle(Theme.sun)
+                HStack {
+                    Text("TIME TO FLOOR").font(Theme.label).kerning(2).foregroundStyle(Theme.sun)
+                    Spacer()
+                    if store.streak > 0 {
+                        Label("\(store.streak)", systemImage: "flame.fill")
+                            .font(Theme.label).foregroundStyle(Theme.sun)
+                            .accessibilityLabel(store.streak == 1 ? "1 day streak" : "\(store.streak) day streak")
+                    }
+                }
                 if list.isEmpty {
                     Text("--:--").font(Theme.numeral(44)).foregroundStyle(Theme.inkDim)
                         .accessibilityLabel("No time yet")
-                    Text("Your next alarm starts the clock. It stops when your mission is done.")
+                    Text(target.map { "Your next alarm starts the clock. Your target is \(FloorTimes.clock($0))." }
+                         ?? "Your next alarm starts the clock. It stops when your mission is done.")
                         .font(Theme.body).foregroundStyle(Theme.inkDim)
                 } else {
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
@@ -134,11 +144,18 @@ private struct FloorTimeCard: View {
                         }
                     }
                     .frame(height: 52, alignment: .bottom)
+                    .overlay(alignment: .bottom) {
+                        // The target as a line across the bars.
+                        if let target {
+                            Rectangle().fill(Theme.ink.opacity(0.45)).frame(height: 1)
+                                .offset(y: -(8 + 44 * CGFloat(target) / CGFloat(tallest)))
+                        }
+                    }
                     .accessibilityHidden(true)
                     HStack(spacing: 0) {
                         stat("Usual", usual.map(FloorTimes.clock) ?? "--:--")
                         stat("Best", best.map(FloorTimes.clock) ?? "--:--")
-                        stat("Streak", store.streak == 1 ? "1 day" : "\(store.streak) days")
+                        stat("Target", target.map(FloorTimes.clock) ?? "--:--")
                     }
                 }
             }

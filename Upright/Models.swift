@@ -86,6 +86,10 @@ struct UserProfile: Codable, Equatable {
     var goal = ""
     var snoozesPerMorning = 0
     var failureMode = ""
+    /// Minutes from the alarm to out of bed, from the onboarding answer. Optional so older saves still load.
+    var minutesToUp: Int?
+    /// Target time to floor, in seconds.
+    var targetSeconds: Int?
 
     /// Estimate built only from the user's own answer and a 9-minute snooze.
     var snoozeHoursPerYear: Int { SnoozeMath.hoursPerYear(snoozesPerMorning: snoozesPerMorning) }

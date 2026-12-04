@@ -1,5 +1,6 @@
 import StoreKit
 import SwiftUI
+import UprightCore
 
 enum FootfallLinks {
     static let terms = URL(string: "https://keremsek99-wq.github.io/footfall-ios/terms.html")!
@@ -24,6 +25,24 @@ struct SettingsView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
+                    heading("MORNING")
+                    Card {
+                        HStack(spacing: 12) {
+                            Image(systemName: "stopwatch").foregroundStyle(Theme.sun).frame(width: 24)
+                                .accessibilityHidden(true)
+                            Text("Target").font(Theme.body).foregroundStyle(Theme.ink)
+                            Spacer()
+                            Picker("Target", selection: targetBinding) {
+                                ForEach(MorningMath.targetChoices, id: \.self) { seconds in
+                                    Text(FloorTimes.clock(seconds)).tag(seconds)
+                                }
+                            }
+                            .pickerStyle(.menu)
+                            .tint(Theme.sun)
+                        }
+                    }
+                    Text("Time from the first ring to your feet on the floor.")
+                        .font(.footnote).foregroundStyle(Theme.inkDim)
                     heading("PLAN")
                     Button { managing = true } label: { row("Manage subscription", "creditcard") }
                     Button { Task { await restore() } } label: { row("Restore purchases", "arrow.clockwise") }
@@ -47,6 +66,13 @@ struct SettingsView: View {
             }
             .manageSubscriptionsSheet(isPresented: $managing)
         }
+    }
+
+    private var targetBinding: Binding<Int> {
+        Binding(
+            get: { store.profile.targetSeconds ?? 120 },
+            set: { store.profile.targetSeconds = $0 }
+        )
     }
 
     private func heading(_ text: String) -> some View {

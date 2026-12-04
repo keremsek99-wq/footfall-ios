@@ -67,7 +67,8 @@ struct MissionView: View {
                     .minimumScaleFactor(0.6).lineLimit(1)
                     .accessibilityLabel(FloorTimes.spoken(today.seconds))
                     .accessibilityAddTraits(.isHeader)
-                Text(comparison(today: today.seconds, usual: usual))
+                Text(FloorVerdict.lines(today: today.seconds, usual: usual, target: store.profile.targetSeconds)
+                        .joined(separator: "\n"))
                     .font(Theme.body).foregroundStyle(Theme.dawnInk.opacity(0.75))
                     .multilineTextAlignment(.center)
             } else {
@@ -100,15 +101,6 @@ struct MissionView: View {
             }
         }
         .padding(24)
-    }
-
-    /// Today against the mean of the mornings before it. Within five seconds counts as the same.
-    private func comparison(today: Int, usual: Int?) -> String {
-        guard let usual else { return "That is your baseline. Tomorrow you race it." }
-        let gain = usual - today
-        if abs(gain) < 5 { return "Right on your usual \(FloorTimes.clock(usual))." }
-        if gain > 0 { return "\(FloorTimes.spoken(gain)) faster than your usual \(FloorTimes.clock(usual))." }
-        return "\(FloorTimes.spoken(-gain)) slower than your usual \(FloorTimes.clock(usual))."
     }
 
     private func complete() {
