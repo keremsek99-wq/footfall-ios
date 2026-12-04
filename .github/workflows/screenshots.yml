@@ -6,6 +6,11 @@ name: screenshots
 
 on:
   workflow_dispatch:
+  # Also runs when the screenshot scenes change, so the images can be checked on the pull request.
+  pull_request:
+    paths:
+      - "Upright/ScreenshotMode.swift"
+      - ".github/workflows/screenshots.yml"
 
 permissions:
   contents: read
