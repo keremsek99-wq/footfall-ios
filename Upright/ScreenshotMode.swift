@@ -14,7 +14,7 @@ enum ScreenshotMode {
 
     static var active: Bool { scene != nil }
 
-    /// Step count the step mission shows instead of reading the pedometer.
+    /// Step count the step mission shows instead of reading the motion sensors.
     static let demoSteps = 27
 
     @MainActor

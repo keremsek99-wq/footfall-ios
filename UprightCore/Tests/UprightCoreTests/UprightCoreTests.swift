@@ -955,3 +955,61 @@ final class NightTestTests: XCTestCase {
         XCTAssertEqual(NightTest.response(record), 42)
     }
 }
+
+final class StepDetectorTests: XCTestCase {
+    /// Runs a signal through the detector at 50 Hz.
+    private func steps(seconds: Double, _ signal: (Double) -> Double) -> Int {
+        var detector = StepDetector()
+        let rate = 50.0
+        for index in 0..<Int(seconds * rate) {
+            let time = Double(index) / rate
+            detector.add(upward: signal(time), at: time)
+        }
+        return detector.steps
+    }
+
+    /// Repeatable noise in -1...1.
+    private func noise(_ time: Double) -> Double {
+        let index = Int(time * 50)
+        return Double((index &* 1_103_515_245 &+ 12_345) % 2_147_483_648) / 1_073_741_824 - 1
+    }
+
+    func testAWalkCountsOneStepPerFootfall() {
+        XCTAssertTrue((19...21).contains(steps(seconds: 10) { 0.25 * sin(2 * .pi * 2 * $0) }))
+    }
+
+    func testASlowSleepyWalkStillCounts() {
+        XCTAssertTrue((11...13).contains(steps(seconds: 10) { 0.12 * sin(2 * .pi * 1.2 * $0) }))
+    }
+
+    func testAWalkWithNoiseCountsTheSame() {
+        XCTAssertTrue((19...21).contains(steps(seconds: 10) { 0.25 * sin(2 * .pi * 2 * $0) + 0.05 * self.noise($0) }))
+    }
+
+    func testAPhoneLyingStillCountsNothing() {
+        XCTAssertEqual(steps(seconds: 10) { 0.03 * self.noise($0) }, 0)
+    }
+
+    func testAHardShakeIsNotWalking() {
+        XCTAssertLessThanOrEqual(steps(seconds: 5) { 2.5 * sin(2 * .pi * 5 * $0) }, 1)
+    }
+
+    func testStepsCannotComeFasterThanTheMinimumGap() {
+        let counted = steps(seconds: 5) { 0.5 * sin(2 * .pi * 8 * $0) }
+        XCTAssertLessThanOrEqual(counted, Int(5 / StepDetector.minimumGap) + 1)
+    }
+
+    func testUpwardIsTheOppositeOfGravity() {
+        let gravity = (x: 0.0, y: -1.0, z: 0.0)
+        XCTAssertEqual(StepDetector.upward(acceleration: (x: 0, y: 0.3, z: 0), gravity: gravity), 0.3, accuracy: 0.0001)
+        XCTAssertEqual(StepDetector.upward(acceleration: (x: 0.3, y: 0, z: 0), gravity: gravity), 0, accuracy: 0.0001)
+        XCTAssertEqual(StepDetector.upward(acceleration: (x: 0, y: 0.3, z: 0), gravity: (x: 0, y: 0, z: 0)), 0)
+    }
+
+    func testTwoSourcesKeepTheHigherCount() {
+        var mission = StepMission(target: 40)
+        mission.record(total: 12)
+        mission.record(total: 5)
+        XCTAssertEqual(mission.count, 12)
+    }
+}

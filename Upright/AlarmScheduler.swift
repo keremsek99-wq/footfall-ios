@@ -20,6 +20,10 @@ struct OpenMissionIntent: LiveActivityIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult {
+        // "Start mission" does not stop a ringing alarm on its own: AlarmKit leaves it alerting
+        // until it is stopped. Silence it here; the backups still ring every few minutes
+        // until the mission is finished.
+        AlarmScheduler.silenceRinging()
         AppStore.shared.noteMissionOpened()
         AppStore.shared.activeMissionAlarmID = UUID(uuidString: alarmID)
         return .result()
@@ -364,6 +368,27 @@ enum AlarmScheduler {
             return
         }
         try? manager.cancel(id: id)
+    }
+
+    /// Stops every alarm of the app that is ringing now. Scheduled backups are kept.
+    static func silenceRinging() {
+        guard let live = try? manager.alarms else { return }
+        for alarm in live where alarm.state == .alerting {
+            try? manager.stop(id: alarm.id)
+        }
+    }
+
+    /// When this alarm's next backup rings if the mission is not finished. Nil when none is waiting.
+    static func nextRing(for item: AlarmItem) -> Date? {
+        guard let live = try? manager.alarms else { return nil }
+        let backups = Set(item.backupIDs)
+        let now = Date.now
+        return live.compactMap { alarm -> Date? in
+            guard backups.contains(alarm.id), alarm.state == .scheduled else { return nil }
+            if case .fixed(let date) = alarm.schedule, date > now { return date }
+            return nil
+        }
+        .min()
     }
 
     /// Drops a scheduled alarm. A ringing alarm is left alone.
