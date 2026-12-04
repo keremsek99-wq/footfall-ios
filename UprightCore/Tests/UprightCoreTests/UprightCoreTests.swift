@@ -1013,3 +1013,78 @@ final class StepDetectorTests: XCTestCase {
         XCTAssertEqual(mission.count, 12)
     }
 }
+
+final class LightCheckTests: XCTestCase {
+    /// Feeds each (brightness, seconds) segment at 10 readings a second.
+    /// Returns the check and the time it completed, if it did.
+    private func run(_ segments: [(Double, Double)]) -> (LightCheck, TimeInterval?) {
+        var check = LightCheck()
+        var time: TimeInterval = 0
+        var completedAt: TimeInterval?
+        for (brightness, seconds) in segments {
+            for _ in 0..<Int(seconds * 10) {
+                if check.add(brightness: brightness, at: time) && completedAt == nil { completedAt = time }
+                time += 0.1
+            }
+        }
+        return (check, completedAt)
+    }
+
+    func testTurningOnTheLightPassesAfterTheHold() {
+        let (check, at) = run([(-3, 2), (2, 3)])
+        XCTAssertTrue(check.isComplete)
+        XCTAssertNotNil(at)
+        XCTAssertGreaterThanOrEqual(at ?? 0, 2 + LightCheck.hold)
+        XCTAssertLessThan(at ?? 0, 5)
+    }
+
+    func testADarkRoomNeverPasses() {
+        let (check, _) = run([(-3, 6)])
+        XCTAssertFalse(check.isComplete)
+        XCTAssertEqual(check.progress, 0, accuracy: 0.0001)
+    }
+
+    func testAShortFlashDoesNotPass() {
+        let (check, _) = run([(-3, 2), (2, 1), (-3, 2)])
+        XCTAssertFalse(check.isComplete)
+    }
+
+    func testARoomAlreadyLitNeedsTheLampOrTheWindow() {
+        let (steady, _) = run([(3, 4)])
+        XCTAssertFalse(steady.isComplete)
+        XCTAssertEqual(steady.target, LightCheck.daylight, accuracy: 0.0001)
+        let (window, _) = run([(3, 2), (6, 3)])
+        XCTAssertTrue(window.isComplete)
+    }
+
+    func testADimLampIsNotEnoughButShowsProgress() {
+        let (check, _) = run([(-3, 2), (-1.5, 3)])
+        XCTAssertFalse(check.isComplete)
+        XCTAssertGreaterThan(check.progress, 0.3)
+        XCTAssertLessThan(check.progress, 0.6)
+    }
+
+    func testNonFiniteReadingsAreIgnored() {
+        var check = LightCheck()
+        check.add(brightness: .nan, at: 0)
+        XCTAssertNil(check.level)
+    }
+}
+
+final class AnchorCodeTests: XCTestCase {
+    func testATagIsStoredAsPrefixedHex() {
+        XCTAssertEqual(AnchorCode.tag(identifier: [0x04, 0xA1, 0x0B]), "NFC:04A10B")
+        XCTAssertNil(AnchorCode.tag(identifier: []))
+    }
+
+    func testTagsAndBarcodesAreToldApart() {
+        XCTAssertTrue(AnchorCode.isTag("NFC:04A10B"))
+        XCTAssertTrue(AnchorCode.isTag("nfc:04a10b"))
+        XCTAssertFalse(AnchorCode.isTag("5012345678900"))
+    }
+
+    func testTheSameTagMatches() {
+        XCTAssertEqual(BarcodeMatch.compare(scanned: "NFC:04A10B", registered: "nfc:04a10b"), .match)
+        XCTAssertEqual(BarcodeMatch.compare(scanned: "NFC:04A10C", registered: "NFC:04A10B"), .mismatch)
+    }
+}

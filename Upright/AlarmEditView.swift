@@ -8,6 +8,8 @@ struct AlarmEditView: View {
     @State var alarm: AlarmItem
     @State private var time = Date.now
     @State private var showScanner = false
+    @StateObject private var tagReader = TagReader()
+    @State private var tagMessage: String?
     @State private var showSpotCamera = false
     /// A spot photographed in this sheet. It is written to disk when the alarm is saved.
     @State private var newSpot: Data?
@@ -17,7 +19,7 @@ struct AlarmEditView: View {
         switch alarm.mission {
         case .anchor: return store.anchorCode == nil
         case .photo: return !hasSpot
-        case .steps, .math: return false
+        case .steps, .light, .math: return false
         }
     }
 
@@ -55,6 +57,7 @@ struct AlarmEditView: View {
                     .pickerStyle(.segmented)
                     .onChange(of: alarm.mission) { _, mission in
                         if mission == .steps { StepSensor.requestAccess() }
+                        if mission == .light { LightMeter.requestAccess() }
                     }
                     Text(alarm.mission.detail).font(.footnote).foregroundStyle(Theme.inkDim)
 
@@ -79,15 +82,35 @@ struct AlarmEditView: View {
                     }
 
                     if alarm.mission == .anchor {
+                        if let code = store.anchorCode {
+                            Text(AnchorCode.isTag(code) ? "Your anchor is an NFC tag." : "Your anchor is a barcode.")
+                                .font(.footnote).foregroundStyle(Theme.inkDim)
+                        }
                         Button { showScanner = true } label: {
                             Card {
                                 HStack {
                                     Image(systemName: "barcode.viewfinder").foregroundStyle(Theme.sun)
-                                    Text(store.anchorCode == nil ? "Scan anchor" : "Change anchor")
+                                    Text(store.anchorCode == nil ? "Scan a barcode" : "Use a barcode instead")
                                         .foregroundStyle(Theme.ink)
                                     Spacer()
                                 }
                             }
+                        }
+                        if TagReader.usable {
+                            Button(action: registerTag) {
+                                Card {
+                                    HStack {
+                                        Image(systemName: "wave.3.right").foregroundStyle(Theme.sun)
+                                        Text(store.anchorCode.map(AnchorCode.isTag) == true ? "Use a different NFC tag" : "Use an NFC tag")
+                                            .foregroundStyle(Theme.ink)
+                                        Spacer()
+                                    }
+                                }
+                            }
+                            .disabled(tagReader.reading)
+                        }
+                        if let tagMessage {
+                            Text(tagMessage).font(.footnote).foregroundStyle(Theme.sun)
                         }
                     }
 
@@ -141,6 +164,19 @@ struct AlarmEditView: View {
                     if let image { newSpot = SpotJPEG.data(from: image) }
                 }
                 .ignoresSafeArea()
+            }
+        }
+    }
+
+    /// Any NFC sticker works: only its identifier is read. Put it where you have to walk to.
+    private func registerTag() {
+        tagMessage = nil
+        tagReader.read(prompt: "Hold the top of your iPhone near the tag you want as your anchor.") { code in
+            if let code {
+                store.anchorCode = code
+                tagMessage = "Tag saved. Leave it far from your bed."
+            } else {
+                tagMessage = "No tag was read. Try again."
             }
         }
     }

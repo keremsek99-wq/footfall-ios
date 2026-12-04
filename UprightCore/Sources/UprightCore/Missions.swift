@@ -105,3 +105,75 @@ public struct StepDetector: Equatable, Sendable {
         return -dot / length
     }
 }
+
+/// The light mission: the room has to get bright, and stay bright for a moment.
+/// Readings are the camera's scene brightness (EXIF BrightnessValue, APEX Bv, a log2 scale:
+/// +1 is twice as bright). A dark bedroom reads near -3, a room with its main light on
+/// above 0.5, a ceiling lamp or a window in daylight above 5.
+public struct LightCheck: Equatable, Sendable {
+    /// A room with its main light on.
+    public static let lit = 0.5
+    /// Four times brighter than the darkest reading.
+    public static let rise = 2.0
+    /// The target never asks for more than this, so a room that was already lit
+    /// passes when the camera points at the lamp or the window.
+    public static let daylight = 5.0
+    /// Bright for this long: a phone screen flashed at the lens does not pass.
+    public static let hold: TimeInterval = 2
+    public static let smoothing = 0.3
+
+    public private(set) var level: Double?
+    public private(set) var darkest: Double?
+    public private(set) var isComplete = false
+    private var brightSince: TimeInterval?
+
+    public init() {}
+
+    /// The level to reach: at least `lit`, and `rise` above the darkest reading, capped at `daylight`.
+    public var target: Double {
+        guard let darkest else { return Self.lit }
+        return min(max(Self.lit, darkest + Self.rise), Self.daylight)
+    }
+
+    /// 0 at the darkest reading, 1 at the target.
+    public var progress: Double {
+        guard let level, let darkest else { return 0 }
+        let span = target - darkest
+        guard span > 0 else { return 1 }
+        return min(max((level - darkest) / span, 0), 1)
+    }
+
+    /// True while the room is bright enough and the hold is running.
+    public var isBright: Bool { brightSince != nil }
+
+    @discardableResult
+    public mutating func add(brightness: Double, at time: TimeInterval) -> Bool {
+        guard !isComplete, brightness.isFinite else { return isComplete }
+        let next = level.map { $0 + Self.smoothing * (brightness - $0) } ?? brightness
+        level = next
+        darkest = min(darkest ?? next, next)
+        if next >= target {
+            let since = brightSince ?? time
+            brightSince = since
+            if time - since >= Self.hold { isComplete = true }
+        } else {
+            brightSince = nil
+        }
+        return isComplete
+    }
+}
+
+/// What the anchor is: a barcode's payload, or an NFC tag's identifier with a prefix.
+/// Both are stored as one string and compared with `BarcodeMatch`.
+public enum AnchorCode {
+    public static let tagPrefix = "NFC:"
+
+    public static func tag(identifier: [UInt8]) -> String? {
+        guard !identifier.isEmpty else { return nil }
+        return tagPrefix + identifier.map { String(format: "%02X", $0) }.joined()
+    }
+
+    public static func isTag(_ stored: String) -> Bool {
+        BarcodeMatch.normalize(stored).hasPrefix(tagPrefix)
+    }
+}

@@ -12,8 +12,14 @@
 	<false/>
 	<key>NSAlarmKitUsageDescription</key>
 	<string>Footfall schedules the alarms you create and keeps ringing until you prove you are out of bed.</string>
+	<key>NFCReaderUsageDescription</key>
+	<string>Footfall reads the identifier of your anchor tag to end the alarm. Nothing is written to the tag.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Footfall uses the camera to scan your anchor barcode and to match a photo of a spot away from your bed. Nothing is uploaded.</string>
+	<string>Footfall uses the camera to scan your anchor barcode, to check that the room is lit, and to match a photo of a spot away from your bed. Nothing is recorded or uploaded.</string>
+	<key>com.apple.developer.nfc.readersession.iso7816.select-identifiers</key>
+	<array>
+		<string>D2760000850101</string>
+	</array>
 	<key>NSMotionUsageDescription</key>
 	<string>Footfall counts your steps to end the alarm. Step counts stay on this phone.</string>
 	<key>NSSupportsLiveActivities</key>
