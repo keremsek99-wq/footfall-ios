@@ -1,0 +1,56 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "CFBundleDisplayName": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall"
+          }
+        }
+      }
+    },
+    "NFCReaderUsageDescription": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall alarmı kapatmak için çapa etiketinin kimliğini okur. Etikete hiçbir şey yazılmaz."
+          }
+        }
+      }
+    },
+    "NSAlarmKitUsageDescription": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall kurduğun alarmları planlar ve yataktan kalktığını kanıtlayana kadar çalmaya devam eder."
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall kamerayı çapa barkodunu taramak, odanın aydınlık olduğunu kontrol etmek ve yatağından uzaktaki bir noktanın fotoğrafını eşleştirmek için kullanır. Hiçbir şey kaydedilmez veya yüklenmez."
+          }
+        }
+      }
+    },
+    "NSMotionUsageDescription": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall alarmı kapatmak için adımlarını sayar. Adım sayıları bu telefonda kalır."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

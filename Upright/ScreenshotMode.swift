@@ -25,10 +25,11 @@ enum ScreenshotMode {
         let minuteAgo = calendar.dateComponents([.hour, .minute], from: now.addingTimeInterval(-60))
 
         var weekday = AlarmItem()
-        weekday.hour = scene == "mission" ? (minuteAgo.hour ?? 7) : 7
-        weekday.minute = scene == "mission" ? (minuteAgo.minute ?? 0) : 0
+        let live = ["mission", "light", "math"].contains(scene ?? "")
+        weekday.hour = live ? (minuteAgo.hour ?? 7) : 7
+        weekday.minute = live ? (minuteAgo.minute ?? 0) : 0
         weekday.weekdays = [2, 3, 4, 5, 6]
-        weekday.mission = .steps
+        weekday.mission = scene == "light" ? .light : (scene == "math" ? .math : .steps)
         weekday.tone = .pulse
         var weekend = AlarmItem()
         weekend.hour = 9
@@ -41,8 +42,8 @@ enum ScreenshotMode {
         var profile = UserProfile()
         profile.minutesToUp = 10
         profile.targetSeconds = 120
-        profile.goal = "A calm start, not a rush"
-        profile.failureMode = "I snooze until it's too late"
+        profile.goal = String(localized: "A calm start, not a rush")
+        profile.failureMode = String(localized: "I snooze until it's too late")
 
         let seconds = [312, 245, 198, 176, 150, 131, 102]
         store.floorTimes = seconds.enumerated().compactMap { offset, value in
@@ -63,6 +64,10 @@ enum ScreenshotMode {
 
 /// One screen per scene name.
 struct ScreenshotRoot: View {
+    /// Onboarding pages in order; the index is the step.
+    static let onboardingSteps = ["hook", "minutes", "failure", "goal", "cost", "target", "time",
+                                  "pick", "anchor", "practice", "plan", "commit"]
+
     @Environment(AppStore.self) private var store
     let scene: String
 
@@ -70,14 +75,18 @@ struct ScreenshotRoot: View {
         switch scene {
         case "dawn":
             MissionView(alarm: store.alarms[0], showResult: true)
-        case "mission":
+        case "mission", "light", "math":
             MissionView(alarm: store.alarms[0])
-        case "cost":
-            OnboardingView(demoStep: 4, profile: store.profile)
-        case "target":
-            OnboardingView(demoStep: 5, profile: store.profile)
-        case "plan":
-            OnboardingView(demoStep: 10, profile: store.profile, draft: store.alarms[0])
+        case "paywall":
+            PaywallView()
+        case "settings":
+            SettingsView()
+        case "edit":
+            AlarmEditView(alarm: store.alarms[0])
+        case let name where Self.onboardingSteps.contains(name):
+            let step = Self.onboardingSteps.firstIndex(of: name) ?? 0
+            // Pages before the answers are given show them empty, as a new user sees them.
+            OnboardingView(demoStep: step, profile: step < 4 ? UserProfile() : store.profile, draft: store.alarms[0])
         default:
             HomeView()
         }

@@ -1,0 +1,77 @@
+# Exports every localizable string the compiler finds, as XLIFF, and publishes it to the
+# assets/localization branch. Used to check the String Catalogs against the code: a key
+# that is in the export but has no Turkish value shows in English.
+
+name: localization
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/localization.yml"
+      - "**/*.xcstrings"
+
+# Write is used only to force-push the export to the assets/localization branch.
+permissions:
+  contents: write
+
+jobs:
+  export:
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode 27
+        run: |
+          set -euo pipefail
+          echo "Installed Xcode apps:"
+          ls -d /Applications/Xcode*.app
+          # Newest release Xcode 27, never a beta. The image default is the fallback.
+          selected=$(ls -d /Applications/Xcode_27*.app 2>/dev/null | grep -vi beta | sort -V | tail -1 || true)
+          if [ -z "$selected" ]; then
+            selected=$(xcode-select -p | sed 's#/Contents/Developer##')
+          fi
+          echo "DEVELOPER_DIR=$selected/Contents/Developer" >> "$GITHUB_ENV"
+          echo "Selected $selected"
+          DEVELOPER_DIR="$selected/Contents/Developer" xcodebuild -version
+          DEVELOPER_DIR="$selected/Contents/Developer" xcodebuild -showsdks | grep -i iphone
+          DEVELOPER_DIR="$selected/Contents/Developer" xcodebuild -version | grep -q "Xcode 27" || { echo "Xcode 27 is required"; exit 1; }
+      - name: Generate Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Export localizations
+        run: |
+          set -o pipefail
+          xcodebuild -exportLocalizations \
+            -project Upright.xcodeproj \
+            -localizationPath loc \
+            -exportLanguage tr \
+            -sdk iphonesimulator \
+            CODE_SIGNING_ALLOWED=NO \
+            | tail -30
+          find loc -name "*.xliff" -print
+
+      - name: Report keys without Turkish
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/xliff_missing.py loc | tee missing.txt
+
+      - name: Publish to assets/localization
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out=$(mktemp -d)
+          find loc -name "*.xliff" -exec cp {} "$out/" \;
+          cp missing.txt "$out/"
+          cd "$out"
+          git init -q
+          git checkout -q -b assets/localization
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -qm "Localization export from ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" assets/localization

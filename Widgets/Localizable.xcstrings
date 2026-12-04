@@ -1,0 +1,56 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Open Footfall to finish your mission.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görevini bitirmek için Footfall'u aç."
+          }
+        }
+      }
+    },
+    "Still in bed. Finish your mission.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hâlâ yataktasın. Görevini bitir."
+          }
+        }
+      }
+    },
+    "Time to get up": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalkma vakti"
+          }
+        }
+      }
+    },
+    "Up": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalk"
+          }
+        }
+      }
+    },
+    "Wake check: are you still up?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyanıklık kontrolü: hâlâ ayakta mısın?"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

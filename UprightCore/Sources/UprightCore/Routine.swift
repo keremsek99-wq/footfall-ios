@@ -14,9 +14,9 @@ public struct RoutineDay: Codable, Equatable, Sendable {
 /// "First minutes": up to three small steps after the mission. The person can rename them.
 public enum Routine {
     public static let defaults = [
-        "Drink a glass of water",
-        "Open the curtains or step outside",
-        "Move for one minute"
+        String(localized: "Drink a glass of water"),
+        String(localized: "Open the curtains or step outside"),
+        String(localized: "Move for one minute")
     ]
     public static let kept = 60
 
@@ -71,10 +71,11 @@ public struct WeekSummary: Equatable, Sendable {
     }
 
     public var text: String {
-        let count = mornings == 1 ? "1 morning" : "\(mornings) mornings"
-        var parts = ["Last 7 days: \(count)"]
-        if let underTarget { parts.append("\(underTarget) under target") }
-        parts.append("average \(FloorTimes.clock(mean))")
-        return parts.joined(separator: ", ") + "."
+        let count = mornings == 1 ? String(localized: "1 morning") : String(localized: "\(mornings) mornings")
+        let average = FloorTimes.clock(mean)
+        if let underTarget {
+            return String(localized: "Last 7 days: \(count), \(underTarget) under target, average \(average).")
+        }
+        return String(localized: "Last 7 days: \(count), average \(average).")
     }
 }

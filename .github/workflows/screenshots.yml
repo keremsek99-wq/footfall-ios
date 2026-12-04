@@ -11,6 +11,7 @@ on:
     paths:
       - "Upright/ScreenshotMode.swift"
       - ".github/workflows/screenshots.yml"
+      - "**/*.xcstrings"
 
 # Write is used only to force-push the images to the assets/screenshots branch.
 permissions:
@@ -100,6 +101,18 @@ jobs:
             echo "captured $scene"
           done
           sips -g pixelWidth -g pixelHeight shots/home.png
+          # Every screen, in English and Turkish, for design review. Not App Store images.
+          for lang in en tr; do
+            mkdir -p "review/$lang"
+            for scene in hook minutes failure goal cost target time pick anchor practice plan commit \
+                         paywall home edit settings mission light math dawn; do
+              xcrun simctl launch --terminate-running-process "$UDID" com.keremsekerci.footfall \
+                -screenshot "$scene" -AppleLanguages "($lang)" -AppleLocale "$lang"
+              sleep 6
+              xcrun simctl io "$UDID" screenshot "review/$lang/$scene.png"
+            done
+            echo "captured review/$lang"
+          done
 
       - name: Frame for the App Store
         run: |
@@ -123,6 +136,7 @@ jobs:
           out=$(mktemp -d)
           cp -R shots "$out/raw"
           cp -R framed "$out/framed"
+          cp -R review "$out/review"
           cd "$out"
           git init -q
           git checkout -q -b assets/screenshots

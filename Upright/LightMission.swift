@@ -148,10 +148,10 @@ struct LightMissionView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var status: String {
-        if meter.check.isComplete { return "Lights on." }
-        if meter.check.isBright { return "That's it. Hold it there." }
-        if meter.check.level == nil { return "Starting the camera" }
-        return meter.check.progress > 0.3 ? "Brighter. Keep going." : "Still dark."
+        if meter.check.isComplete { return String(localized: "Lights on.") }
+        if meter.check.isBright { return String(localized: "That's it. Hold it there.") }
+        if meter.check.level == nil { return String(localized: "Starting the camera") }
+        return meter.check.progress > 0.3 ? String(localized: "Brighter. Keep going.") : String(localized: "Still dark.")
     }
 
     var body: some View {

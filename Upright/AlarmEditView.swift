@@ -23,7 +23,8 @@ struct AlarmEditView: View {
         }
     }
 
-    private let letters = ["S", "M", "T", "W", "T", "F", "S"]
+    /// The phone's own weekday letters and names, so they follow its language. Index 0 is Sunday.
+    private let letters = Calendar.current.veryShortStandaloneWeekdaySymbols
     private var isNew: Bool { !store.alarms.contains { $0.id == alarm.id } }
 
     var body: some View {
@@ -44,7 +45,7 @@ struct AlarmEditView: View {
                                     .foregroundStyle(on ? Theme.night : Theme.inkDim)
                                     .background(on ? Theme.sun : Theme.surface)
                                     .clipShape(Circle())
-                                    .accessibilityLabel(["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][day - 1])
+                                    .accessibilityLabel(Calendar.current.standaloneWeekdaySymbols[day - 1])
                                     .accessibilityAddTraits(on ? .isSelected : [])
                             }
                         }
@@ -171,12 +172,12 @@ struct AlarmEditView: View {
     /// Any NFC sticker works: only its identifier is read. Put it where you have to walk to.
     private func registerTag() {
         tagMessage = nil
-        tagReader.read(prompt: "Hold the top of your iPhone near the tag you want as your anchor.") { code in
+        tagReader.read(prompt: String(localized: "Hold the top of your iPhone near the tag you want as your anchor.")) { code in
             if let code {
                 store.anchorCode = code
-                tagMessage = "Tag saved. Leave it far from your bed."
+                tagMessage = String(localized: "Tag saved. Leave it far from your bed.")
             } else {
-                tagMessage = "No tag was read. Try again."
+                tagMessage = String(localized: "No tag was read. Try again.")
             }
         }
     }

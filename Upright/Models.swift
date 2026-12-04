@@ -15,30 +15,30 @@ enum MissionKind: String, Codable, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .anchor: return "Anchor scan"
-        case .steps: return "Walk it off"
-        case .light: return "Lights on"
-        case .photo: return "Spot photo"
-        case .math: return "Math"
+        case .anchor: return String(localized: "Anchor scan")
+        case .steps: return String(localized: "Walk it off")
+        case .light: return String(localized: "Lights on")
+        case .photo: return String(localized: "Spot photo")
+        case .math: return String(localized: "Math")
         }
     }
     /// Fits a five-way segmented control.
     var short: String {
         switch self {
-        case .anchor: return "Anchor"
-        case .steps: return "Steps"
-        case .light: return "Light"
-        case .photo: return "Photo"
-        case .math: return "Math"
+        case .anchor: return String(localized: "Anchor")
+        case .steps: return String(localized: "Steps")
+        case .light: return String(localized: "Light")
+        case .photo: return String(localized: "Photo")
+        case .math: return String(localized: "Math")
         }
     }
     var detail: String {
         switch self {
-        case .anchor: return "Walk to your anchor, a barcode (toothpaste, coffee jar) or an NFC sticker, and scan it."
-        case .steps: return "Walk \(StepMission.morningTarget) steps. Nothing to set up."
-        case .light: return "Turn on the main light or open the curtains and show the camera. Nothing to set up."
-        case .photo: return "Photograph the same spot you saved, such as the bathroom sink."
-        case .math: return "Solve three sums. Works anywhere, weaker than the others."
+        case .anchor: return String(localized: "Walk to your anchor, a barcode (toothpaste, coffee jar) or an NFC sticker, and scan it.")
+        case .steps: return String(localized: "Walk \(StepMission.morningTarget) steps. Nothing to set up.")
+        case .light: return String(localized: "Turn on the main light or open the curtains and show the camera. Nothing to set up.")
+        case .photo: return String(localized: "Photograph the same spot you saved, such as the bathroom sink.")
+        case .math: return String(localized: "Solve three sums. Works anywhere, weaker than the others.")
         }
     }
     var symbol: String {
@@ -62,22 +62,22 @@ enum AlarmTone: String, Codable, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .pulse: return "Pulse"
-        case .sunrise: return "Sunrise"
-        case .chime: return "Chime"
-        case .siren: return "Siren"
-        case .drum: return "Drum"
-        case .system: return "iPhone default"
+        case .pulse: return String(localized: "Pulse")
+        case .sunrise: return String(localized: "Sunrise")
+        case .chime: return String(localized: "Chime")
+        case .siren: return String(localized: "Siren")
+        case .drum: return String(localized: "Drum")
+        case .system: return String(localized: "iPhone default")
         }
     }
     var detail: String {
         switch self {
-        case .pulse: return "Short beeps in fours"
-        case .sunrise: return "Soft notes that speed up"
-        case .chime: return "Bells with a gentle start"
-        case .siren: return "Two tones, loud early. For sleeping through alarms"
-        case .drum: return "A low beat that carries through sleep"
-        case .system: return "The standard alarm sound"
+        case .pulse: return String(localized: "Short beeps in fours")
+        case .sunrise: return String(localized: "Soft notes that speed up")
+        case .chime: return String(localized: "Bells with a gentle start")
+        case .siren: return String(localized: "Two tones, loud early. For sleeping through alarms")
+        case .drum: return String(localized: "A low beat that carries through sleep")
+        case .system: return String(localized: "The standard alarm sound")
         }
     }
     /// Bundled file name, or nil for the system sound. Names match `ToneFiles.names`.
@@ -153,11 +153,11 @@ enum ScheduleNotice: Equatable {
         case .none:
             return nil
         case .permissionOff:
-            return "Alarm permission is off. Enable it in Settings."
+            return String(localized: "Alarm permission is off. Enable it in Settings.")
         case .didNotSchedule(true):
-            return "That did not schedule. Your previous alarm is still set."
+            return String(localized: "That did not schedule. Your previous alarm is still set.")
         case .didNotSchedule(false):
-            return "That did not schedule."
+            return String(localized: "That did not schedule.")
         }
     }
 }

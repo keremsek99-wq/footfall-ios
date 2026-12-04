@@ -72,11 +72,11 @@ public enum FloorTimes {
         let s = max(seconds, 0)
         let minutes = s / 60
         let rest = s % 60
-        let minuteText = minutes == 1 ? "1 minute" : "\(minutes) minutes"
-        let secondText = rest == 1 ? "1 second" : "\(rest) seconds"
+        let minuteText = minutes == 1 ? String(localized: "1 minute") : String(localized: "\(minutes) minutes")
+        let secondText = rest == 1 ? String(localized: "1 second") : String(localized: "\(rest) seconds")
         if minutes == 0 { return secondText }
         if rest == 0 { return minuteText }
-        return minuteText + " " + secondText
+        return String(localized: "\(minuteText) \(secondText)")
     }
 
     private static func twoDigits(_ value: Int) -> String {
