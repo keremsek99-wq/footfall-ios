@@ -14,8 +14,6 @@ enum ScreenshotMode {
 
     static var active: Bool { scene != nil }
 
-    /// Step count the step mission shows instead of reading the motion sensors.
-    static let demoSteps = 27
 
     @MainActor
     static func seed(_ store: AppStore) {
@@ -65,8 +63,7 @@ enum ScreenshotMode {
 /// One screen per scene name.
 struct ScreenshotRoot: View {
     /// Onboarding pages in order; the index is the step.
-    static let onboardingSteps = ["hook", "minutes", "failure", "goal", "cost", "target", "time",
-                                  "pick", "anchor", "practice", "plan", "commit"]
+    static let onboardingSteps = ["trial", "time", "ritual", "permissions", "commit"]
 
     @Environment(AppStore.self) private var store
     let scene: String
@@ -85,8 +82,7 @@ struct ScreenshotRoot: View {
             AlarmEditView(alarm: store.alarms[0])
         case let name where Self.onboardingSteps.contains(name):
             let step = Self.onboardingSteps.firstIndex(of: name) ?? 0
-            // Pages before the answers are given show them empty, as a new user sees them.
-            OnboardingView(demoStep: step, profile: step < 4 ? UserProfile() : store.profile, draft: store.alarms[0])
+            OnboardingView(demoStep: step, profile: store.profile, draft: store.alarms[0])
         default:
             HomeView()
         }

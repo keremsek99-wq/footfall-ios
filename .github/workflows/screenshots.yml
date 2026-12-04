@@ -94,7 +94,7 @@ jobs:
             --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
           xcrun simctl install "$UDID" "$APP"
           mkdir -p shots
-          for scene in dawn mission home cost target plan; do
+          for scene in dawn mission home trial ritual commit; do
             xcrun simctl launch --terminate-running-process "$UDID" com.keremsekerci.footfall -screenshot "$scene"
             sleep 8
             xcrun simctl io "$UDID" screenshot "shots/$scene.png"
@@ -104,7 +104,7 @@ jobs:
           # Every screen, in English and Turkish, for design review. Not App Store images.
           for lang in en tr; do
             mkdir -p "review/$lang"
-            for scene in hook minutes failure goal cost target time pick anchor practice plan commit \
+            for scene in trial time ritual permissions commit \
                          paywall home edit settings mission light math dawn; do
               xcrun simctl launch --terminate-running-process "$UDID" com.keremsekerci.footfall \
                 -screenshot "$scene" -AppleLanguages "($lang)" -AppleLocale "$lang"

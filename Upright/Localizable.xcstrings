@@ -441,6 +441,16 @@
         }
       }
     },
+    "A second step counter, more accurate on long walks. Steps stay on this phone.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İkinci bir adım sayacı, uzun yürüyüşte daha doğru. Adımlar bu telefonda kalır."
+          }
+        }
+      }
+    },
     "ANCHOR TAG": {
       "localizations": {
         "tr": {
@@ -511,12 +521,52 @@
         }
       }
     },
+    "Alarm permission is off. Turn it on for Footfall in Settings, then come back.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alarm izni kapalı. Ayarlar'dan Footfall için aç, sonra geri dön."
+          }
+        }
+      }
+    },
     "Alarm permission is off. Turn it on for Footfall in Settings, then hold again.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Alarm izni kapalı. Ayarlar'dan Footfall için aç, sonra yeniden basılı tut."
+          }
+        }
+      }
+    },
+    "Alarms": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alarmlar"
+          }
+        }
+      }
+    },
+    "Allow": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzin ver"
+          }
+        }
+      }
+    },
+    "Allowed": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzin verildi"
           }
         }
       }
@@ -631,6 +681,16 @@
         }
       }
     },
+    "Camera": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamera"
+          }
+        }
+      }
+    },
     "Camera access is off. Allow it in Settings to save a spot.": {
       "localizations": {
         "tr": {
@@ -677,6 +737,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kontrol et"
+          }
+        }
+      }
+    },
+    "Checks that the room is lit. Nothing is recorded.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odanın aydınlık olduğunu kontrol eder. Hiçbir şey kaydedilmez."
           }
         }
       }
@@ -1081,6 +1151,16 @@
         }
       }
     },
+    "Hold to raise the sun": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güneşi doğurmak için basılı tut"
+          }
+        }
+      }
+    },
     "How long does it take you to get out of bed?": {
       "localizations": {
         "tr": {
@@ -1181,6 +1261,16 @@
         }
       }
     },
+    "Let it ring": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalmasına izin ver"
+          }
+        }
+      }
+    },
     "Light": {
       "localizations": {
         "tr": {
@@ -1261,6 +1351,16 @@
         }
       }
     },
+    "Matches the photo of your spot. Nothing is uploaded.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noktanın fotoğrafını eşleştirir. Hiçbir şey yüklenmez."
+          }
+        }
+      }
+    },
     "Matching": {
       "localizations": {
         "tr": {
@@ -1297,6 +1397,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Görev bitti: süreni hedefinle karşılaştırırsın."
+          }
+        }
+      }
+    },
+    "Motion": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hareket"
           }
         }
       }
@@ -1371,6 +1481,16 @@
         }
       }
     },
+    "Next, you choose a plan. The alarm is armed when it starts.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sırada plan seçimi var. Alarm, plan başladığında kurulur."
+          }
+        }
+      }
+    },
     "Night test": {
       "localizations": {
         "tr": {
@@ -1427,6 +1547,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Henüz süre yok"
+          }
+        }
+      }
+    },
+    "Not allowed": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzin yok"
+          }
+        }
+      }
+    },
+    "Not asked yet": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz sorulmadı"
           }
         }
       }
@@ -1791,6 +1931,16 @@
         }
       }
     },
+    "Rings through Silent and Focus, like the Clock app.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saat uygulaması gibi Sessiz ve Odak modunda da çalar."
+          }
+        }
+      }
+    },
     "Run it again": {
       "localizations": {
         "tr": {
@@ -1981,6 +2131,16 @@
         }
       }
     },
+    "Skip the try-out": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denemeyi atla"
+          }
+        }
+      }
+    },
     "Soft notes that speed up": {
       "localizations": {
         "tr": {
@@ -2047,6 +2207,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nokta kaydedildi. Yeniden çek."
+          }
+        }
+      }
+    },
+    "Stand up and walk. Phone in your hand.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalk ve yürü. Telefon elinde olsun."
           }
         }
       }
@@ -2401,6 +2571,16 @@
         }
       }
     },
+    "That is your time to floor. Footfall measures it every morning, from the first ring.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu, ayağa kalkma süren. Footfall bunu her sabah, ilk çalıştan itibaren ölçer."
+          }
+        }
+      }
+    },
     "That tag could not be read. Try again.": {
       "localizations": {
         "tr": {
@@ -2441,12 +2621,32 @@
         }
       }
     },
+    "The alarm ends when this is done. Walking needs no setup. The anchor is the strictest.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alarm bu bitince susar. Yürümek kurulum gerektirmez. En katısı çapadır."
+          }
+        }
+      }
+    },
     "The alarm only stops when your mission is done, away from the bed.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Alarm sadece görevini yataktan uzakta bitirince susar."
+          }
+        }
+      }
+    },
+    "The alarm stops when you are on your feet.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alarm, sen ayağa kalkınca susar."
           }
         }
       }
@@ -2647,6 +2847,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tekrar dene"
+          }
+        }
+      }
+    },
+    "Try it now: walk ten steps and the sun comes up. Tomorrow it is the only way to end the alarm.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şimdi dene: on adım at, güneş doğsun. Yarın sabah alarmı kapatmanın tek yolu bu."
           }
         }
       }
@@ -2931,6 +3141,16 @@
         }
       }
     },
+    "What gets you up?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seni ne kaldıracak?"
+          }
+        }
+      }
+    },
     "What usually happens?": {
       "localizations": {
         "tr": {
@@ -2987,6 +3207,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "SÖYLEDİĞİN"
+          }
+        }
+      }
+    },
+    "YOUR ANCHOR": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ÇAPAN"
           }
         }
       }
@@ -3121,12 +3351,32 @@
         }
       }
     },
+    "Your try-out took %@, awake. Tomorrow the clock starts at the first ring.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denemen uyanıkken %@ sürdü. Yarın saat ilk çalışta başlayacak."
+          }
+        }
+      }
+    },
     "a year between the alarm and your feet on the floor.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "yılda, alarm ile ayaklarının yere basması arasında geçiyor."
+          }
+        }
+      }
+    },
+    "iOS asks once. Without the alarm permission Footfall cannot wake you.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS bir kez soracak. Alarm izni olmadan Footfall seni uyandıramaz."
           }
         }
       }
