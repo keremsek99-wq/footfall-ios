@@ -1,0 +1,31 @@
+Upright/InfoPlist.xcstrings	Upright
+Upright/Localizable.xcstrings	
+Upright/Localizable.xcstrings	%1$@ %2$@
+Upright/Localizable.xcstrings	%1$@ · %2$@
+Upright/Localizable.xcstrings	%1$@, %2$@
+Upright/Localizable.xcstrings	%lld
+Upright/Localizable.xcstrings	%1$lld + %2$lld
+Upright/Localizable.xcstrings	%1$lld / %2$lld
+Upright/Localizable.xcstrings	--:--
+Upright/Localizable.xcstrings	Backups heard: %lld
+Upright/Localizable.xcstrings	Did it ring?
+Upright/Localizable.xcstrings	Export report
+Upright/Localizable.xcstrings	Footfall
+Upright/Localizable.xcstrings	GATE G0
+Upright/Localizable.xcstrings	It was the sound I picked
+Upright/Localizable.xcstrings	NIGHT TEST
+Upright/Localizable.xcstrings	NIGHTS
+Upright/Localizable.xcstrings	Next alarm: %@
+Upright/Localizable.xcstrings	No alarm is set. Add one for tomorrow morning first.
+Upright/Localizable.xcstrings	Notes, e.g. banner swiped away, no lock screen alert
+Upright/Localizable.xcstrings	Opened %@ after the scheduled time.
+Upright/Localizable.xcstrings	Save this night
+Upright/Localizable.xcstrings	Saved
+Upright/Localizable.xcstrings	Seven nights, one condition each, on two iPhones. A late or missing alarm is a miss.
+Upright/Localizable.xcstrings	THIS MORNING · %@
+Upright/Localizable.xcstrings	TONIGHT
+Upright/Localizable.xcstrings	Tonight: %@
+Upright/Localizable.xcstrings	footfall
+Upright/Localizable.xcstrings	…
+Widgets/en.lproj/InfoPlist.strings	Footfall
+Widgets/en.lproj/InfoPlist.strings	UprightWidgets
