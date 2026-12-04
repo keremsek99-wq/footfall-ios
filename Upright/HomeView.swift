@@ -5,11 +5,17 @@ struct HomeView: View {
     @Environment(AppStore.self) private var store
     @State private var editing: AlarmItem?
     @State private var showSettings = false
+    @State private var testBuild = false
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 header
+                if testBuild {
+                    Button { showSettings = true } label: { NightTestBanner() }
+                        .buttonStyle(.plain)
+                        .accessibilityHint("Opens Settings, where the night test is.")
+                }
                 if let check = store.wakeCheck, check.fireDate > .now {
                     WakeCheckCard(check: check)
                 }
@@ -48,6 +54,7 @@ struct HomeView: View {
         .sheet(isPresented: $showSettings) {
             SettingsView()
         }
+        .task { testBuild = await NightTestView.isTestBuild() }
     }
 
     private var header: some View {

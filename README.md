@@ -33,6 +33,16 @@ The second prototype (`Upright/` sources, design board v0.1, onboarding board v0
 - Accessibility: step progress, back, weekday names, streak and clock labels, the wake-check countdown, and a button that stays disabled until the last 2 minutes. The mission and the paywall say there is no close. The math screen labels the sum and the answer and announces a wrong one. The dawn screen labels the mark and "You're up." Reduce Motion applies to the dawn change. The alarm button uses dark text on the sun tint.
 - `cd UprightCore && swift test` covers the backup horizon, wake-check window, mission rules, streak, reconcile, product ids, and the plan arithmetic (4 snoozes → 219). Swift 6.2 on Ubuntu (`x86_64-unknown-linux-gnu`), 1 Dec 2026 07:32 UTC: 20 tests, 0 failures. That run does not compile AlarmKit or SwiftUI.
 
+## Night test (spec phase 0)
+
+Gate G0 in the product spec: 7 nights on 2 physical iPhones, zero misses, before product work continues.
+
+- Settings > Night test, and a card on Home, in TestFlight and Debug builds only (`AppTransaction` environment is not production).
+- One condition per night, in order: locked and charging, Silent, Sleep Focus, app force-quit, Low Power Mode, backup chain (tap Stop, do not do the mission), after a restart.
+- The app fills in the scheduled time, when the alarm's button opened the mission (`OpenMissionIntent` records it), and when the mission was done. The tester answers: rang on time, late or not at all; right sound; backups heard on the backup-chain night; notes.
+- Late, not ringing, or no backups on the backup-chain night count as a miss.
+- Export report shares a plain-text summary with device model, iOS version and build.
+
 ## Onboarding and paywall
 
 Onboarding sells one promise, a shorter time to floor, and uses only the person's own answers.

@@ -176,6 +176,9 @@ final class AppStore {
     var routineOn = true { didSet { save() } }
     var routineSteps: [String] = Routine.defaults { didSet { save() } }
     var routineDays: [RoutineDay] = [] { didSet { save() } }
+    /// Night test (spec phase 0): the tester's records, and when the alarm opened the mission.
+    var nightRecords: [NightRecord] = [] { didSet { save() } }
+    var missionOpenings: [Date] = [] { didSet { save() } }
     var scheduleNotice: ScheduleNotice = .none
 
     /// Set by the App Intent when the alarm alert opens the app.
@@ -208,6 +211,8 @@ final class AppStore {
         var routineOn: Bool?
         var routineSteps: [String]?
         var routineDays: [RoutineDay]?
+        var nightRecords: [NightRecord]?
+        var missionOpenings: [Date]?
         var activeMissionAlarmID: UUID?
         var activeMissionSince: Date?
     }
@@ -234,6 +239,8 @@ final class AppStore {
         routineOn = s.routineOn ?? true
         routineSteps = s.routineSteps ?? Routine.defaults
         routineDays = Array((s.routineDays ?? []).suffix(Routine.kept))
+        nightRecords = s.nightRecords ?? []
+        missionOpenings = s.missionOpenings ?? []
         if MissionHold.isLive(startedAt: s.activeMissionSince, now: .now) {
             activeMissionSince = s.activeMissionSince
             activeMissionAlarmID = s.activeMissionAlarmID
@@ -247,6 +254,7 @@ final class AppStore {
                          isPro: isPro, streak: streak, lastSuccess: lastSuccess, wakeCheck: wakeCheck,
                          profile: profile, reviewRequested: reviewRequested, floorTimes: floorTimes,
                          routineOn: routineOn, routineSteps: routineSteps, routineDays: routineDays,
+                         nightRecords: nightRecords, missionOpenings: missionOpenings,
                          activeMissionAlarmID: activeMissionAlarmID, activeMissionSince: activeMissionSince)
         if let data = try? JSONEncoder().encode(s) {
             UserDefaults.standard.set(data, forKey: key)
@@ -296,6 +304,11 @@ final class AppStore {
     }
 
     var routine: [String] { Routine.steps(routineSteps) }
+
+    /// Called when the alarm's button opens the app. Used by the night test.
+    func noteMissionOpened(at date: Date = .now) {
+        missionOpenings = Array((missionOpenings + [date]).suffix(60))
+    }
 
     func routineDone(on date: Date = .now) -> Set<Int> {
         Routine.done(routineDays, dayKey: DayKey.make(date, calendar: .current))
