@@ -12,8 +12,9 @@ on:
       - "Upright/ScreenshotMode.swift"
       - ".github/workflows/screenshots.yml"
 
+# Write is used only to force-push the images to the assets/screenshots branch.
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   capture:
@@ -95,7 +96,33 @@ jobs:
           done
           sips -g pixelWidth -g pixelHeight shots/home.png
 
+      - name: Frame for the App Store
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet --break-system-packages pillow
+          python3 Brand/app-store/frame.py shots framed
+
       - uses: actions/upload-artifact@v4
         with:
           name: screenshots
-          path: shots/
+          path: |
+            shots/
+            framed/
+
+      # The images also go to an orphan branch, so they can be fetched with git.
+      - name: Publish to assets/screenshots
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out=$(mktemp -d)
+          cp -R shots "$out/raw"
+          cp -R framed "$out/framed"
+          cd "$out"
+          git init -q
+          git checkout -q -b assets/screenshots
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -qm "Screenshots from ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" assets/screenshots
