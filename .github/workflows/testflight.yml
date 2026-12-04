@@ -6,12 +6,17 @@
 # The key needs App Manager access to upload a build. This workflow does not
 # create the App Store Connect app record and does not register com.keremsekerci.footfall.
 # Footfall is still an unverified name. Create the record and check the name
-# before a real upload. This workflow is not run on push or pull request.
+# before a real upload. It is not run on branch pushes or pull requests.
 
 name: testflight
 
 on:
   workflow_dispatch:
+  # Pushing a tag named testflight-<anything> also uploads that commit. For when the
+  # Actions page cannot be reached; the build number rule below is the same.
+  push:
+    tags:
+      - "testflight-*"
 
 permissions:
   contents: read
