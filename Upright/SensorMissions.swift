@@ -272,9 +272,10 @@ enum FeatureDistance {
         guard let data = SpotJPEG.data(from: image),
               let cg = UIImage(data: data)?.cgImage else { return nil }
         return await withCheckedContinuation { continuation in
-            let request = VNGenerateImageFeaturePrintRequest()
-            let handler = VNImageRequestHandler(cgImage: cg, orientation: .up)
             DispatchQueue.global(qos: .userInitiated).async {
+                // Request and handler are not Sendable, so both live on the worker queue.
+                let request = VNGenerateImageFeaturePrintRequest()
+                let handler = VNImageRequestHandler(cgImage: cg, orientation: .up)
                 try? handler.perform([request])
                 continuation.resume(returning: request.results?.first as? VNFeaturePrintObservation)
             }
