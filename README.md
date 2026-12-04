@@ -60,6 +60,18 @@ The paywall restates the plan when the profile has an answer for the time to get
 
 The target can be changed in Settings. Home draws it as a line across the bars, and the dawn screen says whether the morning was under it.
 
+## Research basis
+
+Decisions taken from published studies, not from guesswork. In-app copy says "linked to", never "proven".
+
+- **Default tone is melodic (Sunrise).** Melodic alarm sounds were linked to less self-reported sleep inertia and fewer attention lapses after waking (McFarlane et al., PLOS ONE 2020; Clocks & Sleep 2020).
+- **Light is the recommended mission.** Dawn simulation and light after waking improve subjective alertness; the effect on performance is not established (Giménez et al. 2010; Hilditch et al., Industrial Health 2016). Natural morning light moves the body clock earlier, more so in late chronotypes (Wright et al., Current Biology 2013).
+- **Walking helps you feel awake, not think faster.** Thirty seconds of exercise after waking lowered sleepiness ratings but not cognitive scores (Kovac et al., Physiology & Behavior 2021).
+- **Every day is the default schedule.** Sleep regularity predicted mortality better than sleep duration in 60,977 UK Biobank participants (Windred et al., SLEEP 2024). Most alarm users build sleep debt across the work week (Roenneberg).
+- **Snooze is limited, not banned (after G0).** Snoozing ends more than half of logged nights (Robbins et al., Scientific Reports 2025, Sleep Cycle data). Thirty minutes of snoozing did not harm habitual snoozers (Sundelin et al., J Sleep Res 2023); a small study found it prolongs sleep inertia (Ogawa et al. 2022).
+- **No smart-alarm or 90-minute-cycle claims.** Phone and accelerometer-only trackers detect sleep and wake, not stages; sleep cycles vary widely around a 96-minute median (Cajochen et al., Sleep Health 2024).
+- **Sleep inertia is worst in the first 30 minutes and in the biological night** (Scheer et al. 2008), which is why the wake check comes 5 minutes after the mission.
+
 ## After the mission
 
 - **First minutes.** Three small steps on the dawn screen, ticked per day (`Routine`). Defaults: water, curtains or outside, one minute of movement. Renamed or turned off in Settings. Also shown on Home after the morning's mission. Kept on the phone, last 60 days.
@@ -72,7 +84,7 @@ Five tones in `Upright/Sounds`, plus the iPhone default. All five are synthesise
 
 - Each alarm has its own tone (`AlarmItem.tone`, optional so older saves load). Backups and the wake check use the same tone.
 - The editor plays five seconds of a tone when it is picked, starting 8 seconds in.
-- New alarms start on Pulse. Siren is one tap away in the alarm editor.
+- New alarms start on Sunrise, a melodic tone. Alarms saved before build 15 without a tone keep Pulse, so the G0 night test does not change sound. Siren is one tap away in the alarm editor.
 - Whether AlarmKit loops a named sound for longer than the file has not been checked on a phone.
 
 ## Time to floor

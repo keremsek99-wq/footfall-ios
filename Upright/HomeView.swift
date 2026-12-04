@@ -30,6 +30,7 @@ struct HomeView: View {
                     // A new alarm starts with the mission already in use, so it can be saved without setup.
                     var fresh = AlarmItem()
                     fresh.mission = store.alarms.first?.mission ?? .steps
+                    fresh.tone = .standard
                     editing = fresh
                 } label: {
                     Label("Add alarm", systemImage: "plus")

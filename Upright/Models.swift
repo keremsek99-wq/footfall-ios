@@ -36,7 +36,7 @@ enum MissionKind: String, Codable, CaseIterable, Identifiable {
         switch self {
         case .anchor: return String(localized: "Walk to your anchor, a barcode (toothpaste, coffee jar) or an NFC sticker, and scan it.")
         case .steps: return String(localized: "Walk \(StepMission.morningTarget) steps. Nothing to set up.")
-        case .light: return String(localized: "Turn on the main light or open the curtains and show the camera. Nothing to set up.")
+        case .light: return String(localized: "Turn on the main light or open the curtains. Light is one of the best-studied ways to shake off grogginess. Nothing to set up.")
         case .photo: return String(localized: "Photograph the same spot you saved, such as the bathroom sink.")
         case .math: return String(localized: "Solve three sums. Works anywhere, weaker than the others.")
         }
@@ -57,7 +57,11 @@ enum AlarmTone: String, Codable, CaseIterable, Identifiable {
     case pulse, sunrise, chime, siren, drum, system
 
     /// New alarms use this one.
-    static let standard: AlarmTone = .pulse
+    /// New alarms use this one. Melodic alarm sounds are linked to less morning grogginess
+    /// (McFarlane et al., PLOS ONE 2020; Clocks & Sleep 2020).
+    static let standard: AlarmTone = .sunrise
+    /// What an alarm saved without a tone played before Sunrise became the default.
+    static let earlierStandard: AlarmTone = .pulse
 
     var id: String { rawValue }
     var title: String {
@@ -73,7 +77,7 @@ enum AlarmTone: String, Codable, CaseIterable, Identifiable {
     var detail: String {
         switch self {
         case .pulse: return String(localized: "Short beeps in fours")
-        case .sunrise: return String(localized: "Soft notes that speed up")
+        case .sunrise: return String(localized: "A soft melody that speeds up. Recommended: melodic alarms are linked to less grogginess")
         case .chime: return String(localized: "Bells with a gentle start")
         case .siren: return String(localized: "Two tones, loud early. For sleeping through alarms")
         case .drum: return String(localized: "A low beat that carries through sleep")
@@ -232,7 +236,12 @@ final class AppStore {
         guard let data = UserDefaults.standard.data(forKey: key),
               let s = try? JSONDecoder().decode(Snapshot.self, from: data) else { return }
         loading = true
-        alarms = s.alarms
+        // Alarms saved without a tone keep the sound they had; only new alarms start on the new default.
+        alarms = s.alarms.map { alarm in
+            var alarm = alarm
+            if alarm.tone == nil { alarm.tone = AlarmTone.earlierStandard }
+            return alarm
+        }
         anchorCode = s.anchorCode
         onboarded = s.onboarded
         isPro = s.isPro

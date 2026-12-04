@@ -23,7 +23,8 @@ struct OnboardingView: View {
     @State private var profile = UserProfile()
     @State private var draft = AlarmItem()
     @State private var wake = Calendar.current.date(from: DateComponents(hour: 7, minute: 0)) ?? .now
-    @State private var everyDay = false
+    /// Every day is the default: a steady wake time is the habit research supports most.
+    @State private var everyDay = true
     /// Seconds the try-out took. Nil until it is done.
     @State private var trialSeconds: Int?
     @State private var showScanner = false
@@ -148,10 +149,13 @@ struct OnboardingView: View {
                     .datePickerStyle(.wheel).labelsHidden().frame(maxWidth: .infinity)
             }
             Picker("Days", selection: $everyDay) {
-                Text("Weekdays").tag(false)
                 Text("Every day").tag(true)
+                Text("Weekdays").tag(false)
             }
             .pickerStyle(.segmented)
+            Label("Research favours the same wake time every day, weekends included. It makes mornings easier to keep.",
+                  systemImage: "info.circle")
+                .font(.footnote).foregroundStyle(Theme.inkDim)
         }
     }
 
@@ -361,6 +365,7 @@ struct OnboardingView: View {
             draft.hour = c.hour ?? 7
             draft.minute = c.minute ?? 0
             draft.weekdays = everyDay ? Set(1...7) : [2, 3, 4, 5, 6]
+            if draft.tone == nil { draft.tone = .standard }
             step = .ritual
         case .commit:
             commit()
