@@ -33,6 +33,23 @@ The second prototype (`Upright/` sources, design board v0.1, onboarding board v0
 - Accessibility: step progress, back, weekday names, streak and clock labels, the wake-check countdown, and a button that stays disabled until the last 2 minutes. The mission and the paywall say there is no close. The math screen labels the sum and the answer and announces a wrong one. The dawn screen labels the mark and "You're up." Reduce Motion applies to the dawn change. The alarm button uses dark text on the sun tint.
 - `cd UprightCore && swift test` covers the backup horizon, wake-check window, mission rules, streak, reconcile, product ids, and the plan arithmetic (4 snoozes → 219). Swift 6.2 on Ubuntu (`x86_64-unknown-linux-gnu`), 1 Dec 2026 07:32 UTC: 20 tests, 0 failures. That run does not compile AlarmKit or SwiftUI.
 
+## Onboarding and paywall
+
+Onboarding sells one promise, a shorter time to floor, and uses only the person's own answers.
+
+1. Promise, with a labelled example of a morning.
+2. Three single-tap questions: time to get out of bed, what usually happens, what a faster start would give.
+3. What the answer adds up to in a year (`MorningMath`), and how Footfall answers the failure they picked.
+4. A target, picked from up to three times shorter than their answer, with one recommended.
+5. Alarm time and days, mission, anchor if needed.
+6. A timed practice run.
+7. The plan and how a morning goes.
+8. Hold to commit. The hold asks for alarm permission.
+
+The paywall restates that plan ("From 5–15 minutes to 2:00"), then three features, the plans, and the trial timeline. A trial is shown only when StoreKit says the account is eligible for it. "Remind me a day before it ends" is on by default; after a purchase with a trial it asks for notification permission and schedules one local notification (`TrialReminder`).
+
+The target can be changed in Settings. Home draws it as a line across the bars, and the dawn screen says whether the morning was under it.
+
 ## Time to floor
 
 The number the app is about: seconds from the time the alarm was due to the finished mission.

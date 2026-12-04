@@ -1,38 +1,44 @@
 import SwiftUI
+import UIKit
 import UprightCore
 
-/// Profile quiz -> setup -> a timed practice run -> personal plan -> permission.
-/// The paywall follows immediately (see RootView). The practice run is the one place
-/// the product can be felt before paying, so it comes before the plan.
-/// Every number shown to the user is derived from their own answers. No invented statistics,
-/// no testimonials: add a social-proof step only when there are real App Store reviews to quote.
+/// Onboarding sells one promise: a shorter time from the first ring to your feet on the floor.
+/// Order: the promise, three questions, what the answer adds up to in a year, a target,
+/// setup, a timed practice run, the plan, and a held commitment that asks for alarm permission.
+/// The paywall follows (see RootView). Every figure comes from the person's own answers or
+/// the practice run. No invented statistics and no testimonials.
 struct OnboardingView: View {
     @Environment(AppStore.self) private var store
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.openURL) private var openURL
 
     private enum Step: Int, CaseIterable {
-        case hook, goal, snoozes, failure, time, mission, anchor, practice, plan, permission
+        case hook, minutes, failure, goal, cost, target, time, mission, anchor, practice, plan, commit
     }
 
     @State private var step: Step = .hook
     @State private var profile = UserProfile()
     @State private var draft = AlarmItem()
     @State private var wake = Calendar.current.date(from: DateComponents(hour: 7, minute: 0)) ?? .now
+    @State private var everyDay = false
     @State private var showScanner = false
-    @State private var permissionDenied = false
     @State private var showPractice = false
     /// Seconds the practice run took. Nil until one is finished.
     @State private var practiceSeconds: Int?
+    @State private var permissionDenied = false
+    @State private var committing = false
 
-    private let goals = ["Stop snoozing", "Wake up earlier", "Never be late again", "Build a morning routine"]
-    private let snoozeOptions: [(label: String, value: Int)] = [
-        ("I don't snooze", 0), ("1 to 2 times", 2), ("3 to 5 times", 4), ("6 or more", 7)
-    ]
     private let failures = [
         "I turn it off and fall back asleep",
         "I snooze until it's too late",
         "I stay in bed on my phone",
         "I sleep straight through it"
+    ]
+    private let goals = [
+        "A calm start, not a rush",
+        "Time to move before work",
+        "Never being late again",
+        "Feeling in control of my day"
     ]
 
     var body: some View {
@@ -51,7 +57,17 @@ struct OnboardingView: View {
             }
             ScrollView { content.frame(maxWidth: .infinity, alignment: .leading) }
                 .scrollBounceBehavior(.basedOnSize)
-            PrimaryButton(title: buttonTitle, enabled: canContinue, action: next)
+            if step == .commit {
+                VStack(spacing: 10) {
+                    HoldButton(title: "Hold to commit", enabled: !committing, onComplete: commit)
+                    Text("Next, iOS asks to let Footfall ring as an alarm.")
+                        .font(.footnote).foregroundStyle(Theme.inkDim)
+                        .multilineTextAlignment(.center)
+                        .frame(maxWidth: .infinity)
+                }
+            } else {
+                PrimaryButton(title: buttonTitle, enabled: canContinue, action: next)
+            }
         }
         .padding(24)
         .nightScreen()
@@ -79,34 +95,38 @@ struct OnboardingView: View {
     @ViewBuilder private var content: some View {
         switch step {
         case .hook:
-            VStack(alignment: .leading, spacing: 16) {
-                Wordmark(size: 32)
-                page("How long does it take you to get out of bed?",
-                     "Footfall times it, from the first ring to your feet on the floor, and helps you shorten it. Three questions first.")
-            }
-        case .goal:
-            choices("What do you want from your mornings?", options: goals, selected: profile.goal) {
-                profile.goal = $0
-                advanceAfterPick()
-            }
-        case .snoozes:
-            choices("How often do you snooze on a normal morning?",
-                    options: snoozeOptions.map(\.label),
-                    selected: snoozeOptions.first { $0.value == profile.snoozesPerMorning && answeredSnoozes }?.label ?? "") { label in
-                profile.snoozesPerMorning = snoozeOptions.first { $0.label == label }?.value ?? 0
-                answeredSnoozes = true
+            hookPage
+        case .minutes:
+            choices("When your alarm rings, how long until you're out of bed?",
+                    options: MorningMath.answers.map(\.label),
+                    selected: MorningMath.answers.first { $0.minutes == profile.minutesToUp }?.label ?? "") { label in
+                profile.minutesToUp = MorningMath.answers.first { $0.label == label }?.minutes
                 advanceAfterPick()
             }
         case .failure:
-            choices("What usually goes wrong?", options: failures, selected: profile.failureMode) {
+            choices("What usually happens?", options: failures, selected: profile.failureMode) {
                 profile.failureMode = $0
                 advanceAfterPick()
             }
+        case .goal:
+            choices("What would a faster start give you?", options: goals, selected: profile.goal) {
+                profile.goal = $0
+                advanceAfterPick()
+            }
+        case .cost:
+            costPage
+        case .target:
+            targetPage
         case .time:
             VStack(alignment: .leading, spacing: 16) {
                 page("When do you need to be up?", "You can add more alarms later.")
                 DatePicker("", selection: $wake, displayedComponents: .hourAndMinute)
                     .datePickerStyle(.wheel).labelsHidden().frame(maxWidth: .infinity)
+                Picker("Days", selection: $everyDay) {
+                    Text("Weekdays").tag(false)
+                    Text("Every day").tag(true)
+                }
+                .pickerStyle(.segmented)
             }
         case .mission:
             VStack(alignment: .leading, spacing: 12) {
@@ -126,72 +146,174 @@ struct OnboardingView: View {
                            selected: store.anchorCode != nil) { showScanner = true }
             }
         case .practice:
-            VStack(alignment: .leading, spacing: 16) {
-                page("Try it once",
-                     "This is tomorrow morning, awake. The clock runs until your mission is done.")
-                if let practiceSeconds {
-                    Card {
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text("FEET ON THE FLOOR IN").font(Theme.label).kerning(2).foregroundStyle(Theme.sun)
-                            Text(FloorTimes.clock(practiceSeconds)).font(Theme.numeral(56)).foregroundStyle(Theme.ink)
-                                .accessibilityLabel(FloorTimes.spoken(practiceSeconds))
-                            Text("That was awake. From tomorrow Footfall keeps this time every morning, starting at the first ring.")
-                                .font(.footnote).foregroundStyle(Theme.inkDim)
-                        }
-                    }
-                    Button("Run it again") { showPractice = true }
-                        .font(Theme.label).foregroundStyle(Theme.sun).frame(minHeight: 44)
-                } else {
-                    optionCard(title: "Start the practice run", detail: practiceDetail,
-                               symbol: draft.mission.symbol, selected: false) { showPractice = true }
-                }
-            }
+            practicePage
         case .plan:
             planPage
-        case .permission:
-            VStack(alignment: .leading, spacing: 12) {
-                page("Let it ring on silent",
-                     "The system alarm rings through Silent and Focus, like the Clock app.")
-                if permissionDenied {
-                    Text("Alarm permission is off. Enable it in Settings, then continue.")
-                        .font(Theme.body).foregroundStyle(Theme.sun)
+        case .commit:
+            commitPage
+        }
+    }
+
+    private var hookPage: some View {
+        VStack(alignment: .leading, spacing: 20) {
+            Wordmark(size: 32)
+            page("How long does it take you to get out of bed?",
+                 "Footfall times every morning, from the first ring to your feet on the floor, and helps you bring that number down.")
+            Card {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("FEET ON THE FLOOR IN").font(Theme.label).kerning(2).foregroundStyle(Theme.sun)
+                    Text("2:10").font(Theme.numeral(56)).foregroundStyle(Theme.ink)
+                    Text("38 seconds faster than your usual 2:48.")
+                        .font(Theme.body).foregroundStyle(Theme.inkDim)
+                    Text("An example of a morning in Footfall.")
+                        .font(.footnote).foregroundStyle(Theme.inkDim.opacity(0.7))
+                }
+            }
+            .accessibilityElement(children: .combine)
+        }
+    }
+
+    private var costPage: some View {
+        let minutes = profile.minutesToUp ?? 0
+        let hours = MorningMath.hoursPerYear(minutesPerMorning: minutes)
+        let days = MorningMath.daysPerYear(minutesPerMorning: minutes)
+        return VStack(alignment: .leading, spacing: 16) {
+            Text("WHAT IT ADDS UP TO").font(Theme.label).kerning(2).foregroundStyle(Theme.sun)
+            Text("\(hours) hours").font(Theme.numeral(64)).foregroundStyle(Theme.ink)
+                .minimumScaleFactor(0.6).lineLimit(1)
+                .accessibilityAddTraits(.isHeader)
+            Text("a year between the alarm and your feet on the floor.")
+                .font(Theme.title).foregroundStyle(Theme.ink)
+            if days >= 1 {
+                Text("That is more than \(days) full days.").font(Theme.body).foregroundStyle(Theme.inkDim)
+            }
+            Text("Estimated from your answer: \(MorningMath.label(forMinutes: minutes) ?? "\(minutes) minutes") a morning.")
+                .font(.footnote).foregroundStyle(Theme.inkDim)
+            if !profile.failureMode.isEmpty {
+                Card {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("YOU SAID").font(Theme.label).kerning(2).foregroundStyle(Theme.inkDim)
+                        Text("“\(profile.failureMode)”").font(Theme.body).foregroundStyle(Theme.ink)
+                        Text(answerToFailure).font(Theme.body).foregroundStyle(Theme.inkDim)
+                    }
                 }
             }
         }
     }
 
-    @State private var answeredSnoozes = false
-
-    private var planPage: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Text("YOUR PLAN").font(Theme.label).kerning(2).foregroundStyle(Theme.sun)
-            Text(draft.timeText).font(Theme.numeral(72)).foregroundStyle(Theme.ink)
-            Card {
-                VStack(alignment: .leading, spacing: 12) {
-                    planRow("target", "Goal", profile.goal)
-                    planRow(draft.mission.symbol, "Mission", draft.mission.title)
-                    planRow("stopwatch", "Time to floor", practiceSeconds.map(FloorTimes.clock) ?? "Timed from tomorrow")
-                    planRow("arrow.counterclockwise", "Wake check", "5 minutes after the mission")
-                }
+    private var targetPage: some View {
+        let minutes = profile.minutesToUp ?? 10
+        let recommended = MorningMath.recommendedTarget(forMinutes: minutes)
+        return VStack(alignment: .leading, spacing: 12) {
+            page("Set your target",
+                 "From the first ring to your feet on the floor. You can change it later in Settings.")
+            ForEach(MorningMath.targets(forMinutes: minutes), id: \.self) { seconds in
+                let back = MorningMath.hoursBack(currentMinutes: minutes, targetSeconds: seconds)
+                let detail = "Gives back about \(back) hours a year" + (seconds == recommended ? " · Recommended" : "")
+                optionCard(title: FloorTimes.clock(seconds), detail: detail, symbol: "stopwatch",
+                           selected: profile.targetSeconds == seconds) { profile.targetSeconds = seconds }
             }
-            if profile.snoozeHoursPerYear > 0 {
+        }
+    }
+
+    private var practicePage: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            page("Try it once",
+                 "This is tomorrow morning, awake. The clock runs until your mission is done.")
+            if let practiceSeconds {
                 Card {
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("\(profile.snoozeHoursPerYear) hours a year")
-                            .font(Theme.numeral(30)).foregroundStyle(Theme.ink)
-                        Text("That is what \(profile.snoozesPerMorning) snoozes of 9 minutes every morning add up to. Estimated from your answer.")
+                        Text("FEET ON THE FLOOR IN").font(Theme.label).kerning(2).foregroundStyle(Theme.sun)
+                        Text(FloorTimes.clock(practiceSeconds)).font(Theme.numeral(56)).foregroundStyle(Theme.ink)
+                            .accessibilityLabel(FloorTimes.spoken(practiceSeconds))
+                        Text("That was awake. Tomorrow the clock starts at the first ring, half asleep. That is what your \(FloorTimes.clock(target)) target is for.")
                             .font(.footnote).foregroundStyle(Theme.inkDim)
                     }
                 }
+                Button("Run it again") { showPractice = true }
+                    .font(Theme.label).foregroundStyle(Theme.sun).frame(minHeight: 44)
+            } else {
+                optionCard(title: "Start the practice run", detail: practiceDetail,
+                           symbol: draft.mission.symbol, selected: false) { showPractice = true }
+            }
+        }
+    }
+
+    private var planPage: some View {
+        let back = MorningMath.hoursBack(currentMinutes: profile.minutesToUp ?? 0, targetSeconds: target)
+        return VStack(alignment: .leading, spacing: 14) {
+            Text("YOUR PLAN").font(Theme.label).kerning(2).foregroundStyle(Theme.sun)
+            Text(draft.timeText).font(Theme.numeral(72)).foregroundStyle(Theme.ink)
+            Text(scheduleText).font(Theme.body).foregroundStyle(Theme.inkDim)
+            Card {
+                VStack(alignment: .leading, spacing: 12) {
+                    planRow("target", "Goal", profile.goal)
+                    planRow("stopwatch", "Target", FloorTimes.clock(target))
+                    planRow(draft.mission.symbol, "Mission", draft.mission.title)
+                    planRow("arrow.counterclockwise", "Wake check", "5 minutes after")
+                }
+            }
+            Card {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("HOW A MORNING GOES").font(Theme.label).kerning(2).foregroundStyle(Theme.inkDim)
+                    morningStep(1, "It rings through Silent and Focus, like the Clock app.")
+                    morningStep(2, "Stop opens your mission. The clock has been running since the first ring.")
+                    morningStep(3, "Mission done: you see your time against your target.")
+                }
+            }
+            if back > 0 {
+                Text("Reaching \(FloorTimes.clock(target)) gives back about \(back) hours a year, estimated from your answer.")
+                    .font(.footnote).foregroundStyle(Theme.inkDim)
+            }
+        }
+    }
+
+    private var commitPage: some View {
+        let first = draft.nextFire()
+        return VStack(alignment: .leading, spacing: 16) {
+            Text("ONE PROMISE").font(Theme.label).kerning(2).foregroundStyle(Theme.sun)
+            Text(first.map { "\($0.formatted(.dateTime.weekday(.wide))), \(draft.timeText)" } ?? draft.timeText)
+                .font(Theme.numeral(40)).foregroundStyle(Theme.ink)
+                .minimumScaleFactor(0.6).lineLimit(1)
+            Text("On my feet within \(FloorTimes.clock(target)) of the first ring.")
+                .font(Theme.title).foregroundStyle(Theme.ink)
+                .accessibilityAddTraits(.isHeader)
+            Text("Hold the button to commit. Footfall keeps the time every morning and shows it to you.")
+                .font(Theme.body).foregroundStyle(Theme.inkDim)
+            if permissionDenied {
+                Text("Alarm permission is off. Turn it on for Footfall in Settings, then hold again.")
+                    .font(Theme.body).foregroundStyle(Theme.sun)
+                Button("Open Settings") {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                }
+                .font(Theme.label).foregroundStyle(Theme.sun).frame(minHeight: 44)
             }
         }
     }
 
     // MARK: Building blocks
 
+    private var target: Int { profile.targetSeconds ?? MorningMath.recommendedTarget(forMinutes: profile.minutesToUp ?? 10) }
+
+    private var scheduleText: String {
+        if draft.weekdays.count == 7 { return "Every day" }
+        if draft.weekdays == [2, 3, 4, 5, 6] { return "Weekdays" }
+        return "Selected days"
+    }
+
+    private var answerToFailure: String {
+        switch profile.failureMode {
+        case failures[0]: return "The alarm only stops when your mission is done, away from the bed."
+        case failures[1]: return "There is no snooze button. Stop opens the mission."
+        case failures[2]: return "The clock keeps running until your feet are on the floor, and you see the time."
+        default: return "Until the mission is done, it rings again every 3 minutes for half an hour."
+        }
+    }
+
     private func page(_ title: String, _ subtitle: String) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             Text(title).font(Theme.title).foregroundStyle(Theme.ink)
+                .accessibilityAddTraits(.isHeader)
             Text(subtitle).font(Theme.body).foregroundStyle(Theme.inkDim)
         }
     }
@@ -200,6 +322,7 @@ struct OnboardingView: View {
                          pick: @escaping (String) -> Void) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             Text(title).font(Theme.title).foregroundStyle(Theme.ink)
+                .accessibilityAddTraits(.isHeader)
             ForEach(options, id: \.self) { option in
                 optionCard(title: option, detail: nil, symbol: nil, selected: selected == option) { pick(option) }
             }
@@ -212,6 +335,7 @@ struct OnboardingView: View {
             HStack(spacing: 14) {
                 if let symbol {
                     Image(systemName: symbol).font(.title2).foregroundStyle(Theme.sun)
+                        .accessibilityHidden(true)
                 }
                 VStack(alignment: .leading, spacing: 4) {
                     Text(title).font(.headline).foregroundStyle(Theme.ink)
@@ -222,6 +346,7 @@ struct OnboardingView: View {
                 Spacer()
                 Image(systemName: selected ? "checkmark.circle.fill" : "circle")
                     .foregroundStyle(selected ? Theme.sun : Theme.inkDim)
+                    .accessibilityHidden(true)
             }
             .padding(18)
             .background(Theme.surface)
@@ -229,23 +354,35 @@ struct OnboardingView: View {
             .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous)
                 .stroke(selected ? Theme.sun : Theme.line, lineWidth: selected ? 1.5 : 1))
         }
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
     private func planRow(_ symbol: String, _ label: String, _ value: String) -> some View {
         HStack(spacing: 12) {
             Image(systemName: symbol).foregroundStyle(Theme.sun).frame(width: 24)
+                .accessibilityHidden(true)
             Text(label).foregroundStyle(Theme.inkDim)
             Spacer()
             Text(value).foregroundStyle(Theme.ink).multilineTextAlignment(.trailing)
         }
         .font(Theme.body)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func morningStep(_ number: Int, _ text: String) -> some View {
+        HStack(alignment: .top, spacing: 12) {
+            Text("\(number)").font(Theme.label).foregroundStyle(Theme.night)
+                .frame(width: 22, height: 22).background(Theme.sun).clipShape(Circle())
+                .accessibilityHidden(true)
+            Text(text).font(Theme.body).foregroundStyle(Theme.ink)
+        }
     }
 
     /// Mission advice follows from the stated failure mode.
     private var recommendation: String {
         switch profile.failureMode {
         case failures[0], failures[2]:
-            return "You said you stay in bed after the alarm. Walking needs no setup. The anchor is the strictest."
+            return "You said you stay in bed after the alarm. Walking gets you out of it with no setup. The anchor is the strictest."
         default:
             return "This is what stands between you and silence. Walking needs no setup."
         }
@@ -259,6 +396,29 @@ struct OnboardingView: View {
         }
     }
 
+    // MARK: Flow
+
+    private var buttonTitle: String {
+        switch step {
+        case .hook: return "Start"
+        case .cost: return "Set a target"
+        case .practice: return practiceSeconds == nil ? "Skip for now" : "Continue"
+        case .plan: return "Looks right"
+        default: return "Continue"
+        }
+    }
+
+    private var canContinue: Bool {
+        switch step {
+        case .minutes: return profile.minutesToUp != nil
+        case .failure: return !profile.failureMode.isEmpty
+        case .goal: return !profile.goal.isEmpty
+        case .target: return profile.targetSeconds != nil
+        case .anchor: return store.anchorCode != nil
+        default: return true
+        }
+    }
+
     /// A single-choice page moves on by itself, so one tap answers it.
     /// If the page changed in the meantime the tap is ignored.
     private func advanceAfterPick() {
@@ -266,28 +426,6 @@ struct OnboardingView: View {
         Task { @MainActor in
             try? await Task.sleep(for: .milliseconds(280))
             if step == answered && canContinue { next() }
-        }
-    }
-
-    // MARK: Flow
-
-    private var buttonTitle: String {
-        switch step {
-        case .hook: return "Start"
-        case .practice: return practiceSeconds == nil ? "Skip for now" : "Continue"
-        case .plan: return "Looks right"
-        case .permission: return "Allow alarms"
-        default: return "Continue"
-        }
-    }
-
-    private var canContinue: Bool {
-        switch step {
-        case .goal: return !profile.goal.isEmpty
-        case .snoozes: return answeredSnoozes
-        case .failure: return !profile.failureMode.isEmpty
-        case .anchor: return store.anchorCode != nil
-        default: return true
         }
     }
 
@@ -299,25 +437,101 @@ struct OnboardingView: View {
 
     private func next() {
         switch step {
+        case .cost:
+            if profile.targetSeconds == nil {
+                profile.targetSeconds = MorningMath.recommendedTarget(forMinutes: profile.minutesToUp ?? 10)
+            }
+            step = .target
         case .time:
             let c = Calendar.current.dateComponents([.hour, .minute], from: wake)
             draft.hour = c.hour ?? 7
             draft.minute = c.minute ?? 0
+            draft.weekdays = everyDay ? Set(1...7) : [2, 3, 4, 5, 6]
             step = .mission
         case .mission:
             if draft.mission == .steps { StepSensor.requestAccess() }
             step = draft.mission == .anchor ? .anchor : .practice
-        case .permission:
-            Task {
-                let ok = await AlarmScheduler.requestAuthorization()
-                guard ok else { permissionDenied = true; return }
-                // Not scheduled yet: alarms are armed only after the subscription starts (see RootView).
-                store.profile = profile
-                store.alarms = [draft]
-                store.onboarded = true
-            }
+        case .commit:
+            commit()
         default:
-            step = Step(rawValue: step.rawValue + 1) ?? .permission
+            step = Step(rawValue: step.rawValue + 1) ?? .commit
+        }
+    }
+
+    private func commit() {
+        guard !committing else { return }
+        committing = true
+        Task {
+            defer { committing = false }
+            let ok = await AlarmScheduler.requestAuthorization()
+            guard ok else {
+                permissionDenied = true
+                return
+            }
+            // Not scheduled yet: alarms are armed only after the subscription starts (see RootView).
+            store.profile = profile
+            store.alarms = [draft]
+            store.onboarded = true
+        }
+    }
+}
+
+/// Press and hold to commit. VoiceOver users get a single action instead of a hold.
+struct HoldButton: View {
+    let title: String
+    var enabled = true
+    let onComplete: () -> Void
+    private let duration = 1.2
+    @State private var progress: CGFloat = 0
+    @State private var completed = false
+    @State private var fired = 0
+
+    var body: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Theme.sun.opacity(0.3))
+            GeometryReader { geo in
+                RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Theme.sun)
+                    .frame(width: geo.size.width * progress)
+            }
+            Text(title)
+                .font(.system(size: 18, weight: .bold, design: .rounded))
+                .foregroundStyle(Theme.night)
+        }
+        .frame(height: 58)
+        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .opacity(enabled ? 1 : 0.5)
+        .contentShape(Rectangle())
+        .onLongPressGesture(minimumDuration: duration, maximumDistance: 60) {
+            guard enabled else { return }
+            finish()
+        } onPressingChanged: { pressing in
+            guard enabled, !completed else { return }
+            if pressing {
+                withAnimation(.linear(duration: duration)) { progress = 1 }
+            } else {
+                withAnimation(.easeOut(duration: 0.2)) { progress = 0 }
+            }
+        }
+        .sensoryFeedback(.success, trigger: fired)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(title)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityHint("Press and hold.")
+        .accessibilityAction {
+            guard enabled else { return }
+            finish()
+        }
+    }
+
+    private func finish() {
+        completed = true
+        progress = 1
+        fired += 1
+        onComplete()
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(1.2))
+            completed = false
+            withAnimation(.easeOut(duration: 0.3)) { progress = 0 }
         }
     }
 }

@@ -815,3 +815,47 @@ final class FloorTimeTests: XCTestCase {
         XCTAssertEqual(FloorTimes.spoken(61), "1 minute 1 second")
     }
 }
+
+final class MorningMathTests: XCTestCase {
+    func testYearlyEstimatesUseOnlyTheAnswer() {
+        XCTAssertEqual(MorningMath.hoursPerYear(minutesPerMorning: 10), 60)
+        XCTAssertEqual(MorningMath.daysPerYear(minutesPerMorning: 10), 2)
+        XCTAssertEqual(MorningMath.daysPerYear(minutesPerMorning: 3), 0)
+        XCTAssertEqual(MorningMath.hoursBack(currentMinutes: 10, targetSeconds: 120), 48)
+        XCTAssertEqual(MorningMath.hoursBack(currentMinutes: 1, targetSeconds: 120), 0)
+    }
+
+    func testTargetsAreShorterThanTheAnswerAndTheRecommendationHalvesIt() {
+        XCTAssertEqual(MorningMath.targets(forMinutes: 3), [60, 120])
+        XCTAssertEqual(MorningMath.recommendedTarget(forMinutes: 3), 60)
+        XCTAssertEqual(MorningMath.targets(forMinutes: 10), [60, 120, 300])
+        XCTAssertEqual(MorningMath.recommendedTarget(forMinutes: 10), 300)
+        XCTAssertEqual(MorningMath.targets(forMinutes: 40), [120, 300, 600])
+        XCTAssertEqual(MorningMath.recommendedTarget(forMinutes: 40), 600)
+        XCTAssertEqual(MorningMath.targets(forMinutes: 0), [60])
+    }
+
+    func testTheLabelIsTheAnswerThatWasPicked() {
+        XCTAssertEqual(MorningMath.label(forMinutes: 10), "5–15 minutes")
+        XCTAssertNil(MorningMath.label(forMinutes: 7))
+    }
+
+    func testVerdictAgainstTargetAndUsual() {
+        XCTAssertEqual(
+            FloorVerdict.lines(today: 100, usual: 150, target: 120),
+            ["Under your 2:00 target.", "50 seconds faster than your usual 2:30."]
+        )
+        XCTAssertEqual(
+            FloorVerdict.lines(today: 190, usual: nil, target: 120),
+            ["1 minute 10 seconds over your 2:00 target.", "Your first timed morning. Tomorrow you race it."]
+        )
+        XCTAssertEqual(FloorVerdict.lines(today: 120, usual: 122, target: nil), ["Right on your usual 2:02."])
+    }
+
+    func testTrialReminderIsADayBeforeTheEndAndNeverInThePast() {
+        let start = Date(timeIntervalSince1970: 1_800_000_000)
+        let ends = start.addingTimeInterval(3 * 86_400)
+        XCTAssertEqual(TrialMath.reminderDate(trialEnds: ends, now: start), start.addingTimeInterval(2 * 86_400))
+        XCTAssertNil(TrialMath.reminderDate(trialEnds: start.addingTimeInterval(3600), now: start))
+    }
+}
