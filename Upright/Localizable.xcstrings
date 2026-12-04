@@ -1931,6 +1931,16 @@
         }
       }
     },
+    "Rings through Silent and Focus, like the Clock app.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saat uygulaması gibi Sessiz ve Odak modunda da çalar."
+          }
+        }
+      }
+    },
     "Run it again": {
       "localizations": {
         "tr": {

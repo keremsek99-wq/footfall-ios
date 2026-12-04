@@ -28,7 +28,8 @@ struct SunRise: View {
                 colors: [sun.opacity(0.35 * clamped), sun.opacity(0)],
                 center: UnitPoint(x: 0.5, y: risenY / height),
                 startRadius: 0,
-                endRadius: width * 0.75
+                // Inside the frame on every side, so the glow fades out instead of ending in a box.
+                endRadius: min(width / 2, risenY) * 0.95
             )
             Circle()
                 .fill(sun)
