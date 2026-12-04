@@ -163,21 +163,15 @@ struct StepMissionView: View {
     var body: some View {
         VStack(spacing: 20) {
             Text("WALK IT OFF").font(Theme.label).kerning(2).foregroundStyle(Theme.sun)
-            ZStack {
-                Circle().stroke(Theme.surface, lineWidth: 14)
-                Circle()
-                    .trim(from: 0, to: progress)
-                    .stroke(Theme.sun, style: StrokeStyle(lineWidth: 14, lineCap: .round))
-                    .rotationEffect(.degrees(-90))
-                    .animation(reduceMotion ? nil : .easeOut(duration: 0.25), value: counter.mission.count)
-                VStack(spacing: 2) {
-                    Text("\(counter.mission.remaining)").font(Theme.numeral(72)).foregroundStyle(Theme.ink)
-                        .contentTransition(.numericText(countsDown: true))
-                    Text(counter.mission.remaining == 1 ? "step to go" : "steps to go")
-                        .font(Theme.body).foregroundStyle(Theme.inkDim)
-                }
+            // Each step raises the sun; at the target it rests on the floor, as in the app icon.
+            VStack(spacing: 6) {
+                SunRise(progress: progress, width: 200)
+                Text("\(counter.mission.remaining)").font(Theme.numeral(64)).foregroundStyle(Theme.ink)
+                    .contentTransition(.numericText(countsDown: true))
+                    .animation(reduceMotion ? nil : .snappy, value: counter.mission.remaining)
+                Text(counter.mission.remaining == 1 ? "step to go" : "steps to go")
+                    .font(Theme.body).foregroundStyle(Theme.inkDim)
             }
-            .frame(width: 220, height: 220)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("\(counter.mission.count) of \(counter.mission.target) steps")
             .accessibilityAddTraits(.updatesFrequently)

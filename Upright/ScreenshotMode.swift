@@ -28,7 +28,9 @@ enum ScreenshotMode {
         weekday.minute = live ? (minuteAgo.minute ?? 0) : 0
         weekday.weekdays = [2, 3, 4, 5, 6]
         weekday.mission = scene == "light" ? .light : (scene == "math" ? .math : .steps)
-        weekday.tone = .pulse
+        weekday.tone = .sunrise
+        // Backups armed well ahead, so Home shows the ready state.
+        weekday.backupUntil = now.addingTimeInterval(4 * 86_400)
         var weekend = AlarmItem()
         weekend.hour = 9
         weekend.minute = 30
@@ -36,6 +38,7 @@ enum ScreenshotMode {
         weekend.mission = .anchor
         weekend.tone = .sunrise
         weekend.wakeCheck = false
+        weekend.backupUntil = now.addingTimeInterval(4 * 86_400)
 
         var profile = UserProfile()
         profile.minutesToUp = 10

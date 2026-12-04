@@ -79,10 +79,20 @@ struct HomeView: View {
                     .accessibilityLabel("Next alarm \(next.item.timeText)")
                 Text("Next alarm \(next.date.formatted(.relative(presentation: .named)))")
                     .font(Theme.body).foregroundStyle(Theme.inkDim)
-                if store.scheduleNotice == .none,
-                   !BackupCoverage.coversNextMorning(backupUntil: next.item.backupUntil, nextFire: next.date) {
-                    Label(backupGap, systemImage: "exclamationmark.triangle.fill")
-                        .font(Theme.body).foregroundStyle(Theme.warning)
+                // Answers "will it ring tomorrow?" in one line: ready, or what is wrong.
+                if store.scheduleNotice == .none {
+                    if BackupCoverage.coversNextMorning(backupUntil: next.item.backupUntil, nextFire: next.date) {
+                        Label {
+                            Text("Ready. It rings through Silent and Focus, then every 3 minutes until you are up.")
+                                .foregroundStyle(Theme.inkDim)
+                        } icon: {
+                            Image(systemName: "checkmark.seal.fill").foregroundStyle(Theme.sun)
+                        }
+                        .font(Theme.body)
+                    } else {
+                        Label(backupGap, systemImage: "exclamationmark.triangle.fill")
+                            .font(Theme.body).foregroundStyle(Theme.warning)
+                    }
                 }
             } else {
                 Text("--:--").font(Theme.numeral(84)).foregroundStyle(Theme.inkDim)

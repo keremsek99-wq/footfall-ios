@@ -15,6 +15,8 @@ struct MissionView: View {
     @State private var start: Date
     @State private var shareImage: Image?
     @State private var nextRing: Date?
+    /// Drives the last part of the sunrise on the dawn screen.
+    @State private var risen = false
 
     /// `showResult` opens on the dawn screen. Only the screenshot mode uses it.
     init(alarm: AlarmItem, showResult: Bool = false) {
@@ -71,11 +73,8 @@ struct MissionView: View {
         return VStack(spacing: 12) {
             ScrollView {
                 VStack(spacing: 12) {
-                    Image("DawnMark")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 88)
-                        .accessibilityHidden(true)
+                    SunRise(progress: risen ? 1 : 0.55, width: 120, floor: Theme.dawnInk)
+                        .onAppear { risen = true }
                     Text("FEET ON THE FLOOR IN").font(Theme.label).kerning(2)
                         .foregroundStyle(Theme.dawnInk.opacity(0.6))
                     if let today {
