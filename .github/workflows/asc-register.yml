@@ -8,12 +8,13 @@ on:
   workflow_dispatch:
     inputs:
       task:
-        description: "register = bundle id and app lookup; subscriptions = create Footfall Pro products, prices and trial"
+        description: "register = bundle id and app lookup; subscriptions = Footfall Pro products, prices and trial; metadata = App Store listing and screenshots"
         type: choice
         default: register
         options:
           - register
           - subscriptions
+          - metadata
 
 permissions:
   contents: read
@@ -24,6 +25,13 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+
+      # Framed screenshots from the screenshots workflow.
+      - uses: actions/checkout@v4
+        if: inputs.task == 'metadata'
+        with:
+          ref: assets/screenshots
+          path: store-shots
 
       - name: Require App Store Connect secrets
         id: gate
@@ -47,6 +55,7 @@ jobs:
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
           TASK: ${{ inputs.task }}
+          REVIEW_PHONE: ${{ secrets.REVIEW_PHONE }}
         run: |
           set -euo pipefail
           python3 -m pip install --quiet --break-system-packages pyjwt cryptography requests
@@ -55,6 +64,8 @@ jobs:
           chmod 600 "$RUNNER_TEMP/keys/AuthKey.p8"
           if [ "${TASK}" = "subscriptions" ]; then
             ASC_KEY_PATH="$RUNNER_TEMP/keys/AuthKey.p8" python3 .github/scripts/asc_subscriptions.py
+          elif [ "${TASK}" = "metadata" ]; then
+            ASC_KEY_PATH="$RUNNER_TEMP/keys/AuthKey.p8" SHOTS_DIR=store-shots/framed python3 .github/scripts/asc_metadata.py
           else
             ASC_KEY_PATH="$RUNNER_TEMP/keys/AuthKey.p8" python3 .github/scripts/asc_register.py
           fi

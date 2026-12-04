@@ -28,6 +28,17 @@ struct OnboardingView: View {
     @State private var permissionDenied = false
     @State private var committing = false
 
+    init() {}
+
+    #if DEBUG
+    /// Opens on one step with sample answers. Only the screenshot mode uses it.
+    init(demoStep: Int, profile: UserProfile, draft: AlarmItem? = nil) {
+        _step = State(initialValue: Step(rawValue: demoStep) ?? .hook)
+        _profile = State(initialValue: profile)
+        if let draft { _draft = State(initialValue: draft) }
+    }
+    #endif
+
     private let failures = [
         "I turn it off and fall back asleep",
         "I snooze until it's too late",

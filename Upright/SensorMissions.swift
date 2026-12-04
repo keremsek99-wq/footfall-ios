@@ -36,6 +36,12 @@ final class StepCounter: ObservableObject {
     }
 
     func start(onDone: @escaping () -> Void, onUnavailable: @escaping () -> Void) {
+        #if DEBUG
+        if ScreenshotMode.active {
+            mission.record(total: ScreenshotMode.demoSteps)
+            return
+        }
+        #endif
         guard StepSensor.usable else {
             onUnavailable()
             return

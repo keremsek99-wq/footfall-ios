@@ -1,0 +1,29 @@
+Footfall is an alarm that times how long it takes you to get out of bed, and helps you bring that number down.
+
+HOW A MORNING WORKS
+• The alarm rings through Silent and Focus, like the Clock app.
+• Stop opens your mission. There is no snooze button.
+• A clock runs from the first ring until the mission is done: your time to floor.
+• You see that time against your target and against your usual.
+
+MISSIONS THAT GET YOU UP
+• Walk it off: 40 steps.
+• Anchor scan: scan a barcode that lives away from your bed.
+• Spot photo: photograph a spot you saved, such as the bathroom sink.
+• Math: three sums, wherever you are.
+If the mission is not finished, a backup alarm rings every 3 minutes for half an hour. A wake check 5 minutes later makes sure you stayed up.
+
+WATCH THE NUMBER DROP
+• Your last seven mornings, your usual time and your best.
+• A target you choose, drawn across your week.
+• Share a morning as an image.
+
+ALSO
+• Five original alarm tones that start quieter and get louder.
+• First minutes: three small steps after the mission, which you can rename.
+• No account. Your mornings stay on your iPhone.
+
+Footfall Pro is required to set alarms, with a yearly or monthly plan. Payment is charged to your Apple Account. Plans renew automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel in your Apple Account settings.
+
+Terms of Use: https://keremsek99-wq.github.io/footfall-ios/terms.html
+Privacy Policy: https://keremsek99-wq.github.io/footfall-ios/privacy.html

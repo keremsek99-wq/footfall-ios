@@ -1,0 +1,11 @@
+Footfall schedules alarms with AlarmKit. Alarms are armed only while a subscription is active, so please subscribe with a sandbox account after onboarding.
+
+To test a morning:
+1. On Home, tap Add alarm. Set a time two minutes ahead and choose the Math mission, which works on any device.
+2. Save and lock the iPhone.
+3. When the alarm rings, tap Stop. Footfall opens the mission.
+4. Solve three sums. The alarm ends and the result screen shows the time from the ring to the finished mission.
+
+The step mission uses Motion & Fitness. The anchor and spot photo missions use the camera. If a permission is off, that mission becomes sums.
+
+There is no account or login. No data leaves the device.

@@ -14,8 +14,10 @@ struct MissionView: View {
     @State private var start: Date
     @State private var shareImage: Image?
 
-    init(alarm: AlarmItem) {
+    /// `showResult` opens on the dawn screen. Only the screenshot mode uses it.
+    init(alarm: AlarmItem, showResult: Bool = false) {
         self.alarm = alarm
+        _done = State(initialValue: showResult)
         let now = Date.now
         let fire = MorningDebt.lastFire(
             hour: alarm.hour,
