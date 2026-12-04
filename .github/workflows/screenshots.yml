@@ -1,0 +1,96 @@
+# App Store screenshots from the simulator. Builds Debug, launches the app once per
+# scene with -screenshot <scene> (see Upright/ScreenshotMode.swift) and saves PNGs
+# as an artifact. Uses the largest iPhone simulator with iOS 26 (6.9-inch if present).
+
+name: screenshots
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode 26
+        run: |
+          set -euo pipefail
+          if [ -d /Applications/Xcode_26.3.app ]; then
+            selected=/Applications/Xcode_26.3.app
+          else
+            selected=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          fi
+          echo "DEVELOPER_DIR=$selected/Contents/Developer" >> "$GITHUB_ENV"
+
+      - name: Generate Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Pick a Pro Max simulator
+        run: |
+          set -euo pipefail
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json, re, sys
+          devices = json.load(sys.stdin)['devices']
+          best = None
+          for runtime, rows in devices.items():
+              match = re.search(r'iOS[- ](\d+)[-.](\d+)', runtime)
+              if not match or int(match.group(1)) < 26:
+                  continue
+              version = (int(match.group(1)), int(match.group(2)))
+              for device in rows:
+                  name = device['name']
+                  if not name.startswith('iPhone') or not device.get('isAvailable', True):
+                      continue
+                  rank = ('Pro Max' in name, version, name)
+                  if best is None or rank > best[0]:
+                      best = (rank, device['udid'], name)
+          if best is None:
+              sys.exit('no iOS 26 iPhone simulator')
+          print(best[1])
+          print(best[2], file=sys.stderr)
+          ")
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+
+      - name: Build for the simulator
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project Upright.xcodeproj \
+            -scheme Upright \
+            -destination "id=$UDID" \
+            -configuration Debug \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            | tail -20
+
+      - name: Capture
+        run: |
+          set -euo pipefail
+          APP=$(find build/Build/Products/Debug-iphonesimulator -maxdepth 1 -name "*.app" | head -1)
+          echo "App: $APP"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl ui "$UDID" appearance dark
+          xcrun simctl status_bar "$UDID" override --time "9:41" --dataNetwork wifi --wifiMode active \
+            --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
+          xcrun simctl install "$UDID" "$APP"
+          mkdir -p shots
+          for scene in dawn mission home cost target plan; do
+            xcrun simctl launch --terminate-running-process "$UDID" com.keremsekerci.footfall -screenshot "$scene"
+            sleep 8
+            xcrun simctl io "$UDID" screenshot "shots/$scene.png"
+            echo "captured $scene"
+          done
+          sips -g pixelWidth -g pixelHeight shots/home.png
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: shots/

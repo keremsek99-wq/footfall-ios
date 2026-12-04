@@ -7,6 +7,12 @@ struct UprightApp: App {
     @State private var store = AppStore.shared
 
     init() {
+        #if DEBUG
+        if ScreenshotMode.active {
+            ScreenshotMode.seed(AppStore.shared)
+            return
+        }
+        #endif
         BackupHorizonTask.register()
         BackupHorizonTask.onRefresh = {
             await AlarmScheduler.rearmExpired(in: AppStore.shared)
@@ -16,9 +22,21 @@ struct UprightApp: App {
 
     var body: some Scene {
         WindowGroup {
+            #if DEBUG
+            if let scene = ScreenshotMode.scene {
+                ScreenshotRoot(scene: scene)
+                    .environment(store)
+                    .tint(Theme.sun)
+            } else {
+                RootView()
+                    .environment(store)
+                    .tint(Theme.sun)
+            }
+            #else
             RootView()
                 .environment(store)
                 .tint(Theme.sun)
+            #endif
         }
     }
 }
