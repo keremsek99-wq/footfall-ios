@@ -451,6 +451,16 @@
         }
       }
     },
+    "A soft melody that speeds up. Recommended: melodic alarms are linked to less grogginess": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hızlanan yumuşak bir melodi. Önerilen: melodik alarmlar daha az sersemlikle ilişkili"
+          }
+        }
+      }
+    },
     "ANCHOR TAG": {
       "localizations": {
         "tr": {
@@ -1881,6 +1891,16 @@
         }
       }
     },
+    "Research favours the same wake time every day, weekends included. It makes mornings easier to keep.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Araştırmalar her gün, hafta sonu dahil, aynı saatte kalkmayı destekliyor. Sabahları sürdürmeyi kolaylaştırır."
+          }
+        }
+      }
+    },
     "Restore": {
       "localizations": {
         "tr": {
@@ -2887,6 +2907,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ana ışığı aç ya da perdeleri aç, sonra kamerayı ona doğru tut."
+          }
+        }
+      }
+    },
+    "Turn on the main light or open the curtains. Light is one of the best-studied ways to shake off grogginess. Nothing to set up.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ana ışığı ya da perdeleri aç. Işık, sabah sersemliğini atmanın en çok araştırılmış yollarından. Kurulum gerekmez."
           }
         }
       }
