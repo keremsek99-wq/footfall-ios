@@ -90,14 +90,15 @@ Home says "Day N" less loudly than before. The streak is now a stat on the time-
 
 ## Missions
 
-Four missions, one per alarm. No chaining and no difficulty levels in this version.
+Five missions, one per alarm. No chaining and no difficulty levels in this version.
 
-- **Anchor scan.** Scan the saved barcode. After 45 seconds a button offers six sums.
+- **Anchor scan.** The anchor is a barcode (DataScanner) or an NFC sticker (`NFCTagReaderSession`, ISO 14443 and 15693; only the tag identifier is read, stored as `NFC:<hex>` by `AnchorCode`). In the morning the NFC sheet opens by itself. After 45 seconds a button offers six sums. With no NFC reader, a tag anchor becomes sums.
 - **Walk it off.** 40 steps, counted from when the mission opens. The wake check asks for 10. Two counters run side by side and the higher wins: `StepDetector` (UprightCore) on Core Motion device motion, which counts each footfall at once and needs no permission, and `CMPedometer` when Motion & Fitness is allowed, which is accurate but reports late. A hard shake does not count; a steady jiggle can. After 25 seconds with no new step the mission offers sums. Motion access is requested when the mission is picked, not at alarm time.
+- **Lights on.** The back camera's scene brightness (EXIF BrightnessValue) through `LightCheck` (UprightCore): at least 0.5 Bv and 2 stops above the darkest reading, capped at 5 Bv, held for 2 seconds. A room already lit passes when the camera points at the lamp or a window. Nothing is recorded. After 45 seconds a button offers six sums. The thresholds come from typical Bv values and have not been tuned on a phone.
 - **Spot photo.** A photo of a saved spot, compared with a Vision feature print. The saved photo is a file in Application Support, one per alarm, not in UserDefaults. The match limit (`PhotoMatch.maximumDistance`, 0.45) has not been tuned on a phone. After three photos that do not match, a button offers six sums.
 - **Math.** Three sums. Also what any mission becomes when its sensor, camera or saved setup cannot be used.
 
-Steps and the spot photo need a physical iPhone. The simulator exercises math, the picker, and the fallbacks.
+Steps, light, NFC and the spot photo need a physical iPhone. The simulator exercises math, the picker, and the fallbacks.
 
 ## Brand
 

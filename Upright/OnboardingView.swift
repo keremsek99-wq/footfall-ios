@@ -22,6 +22,7 @@ struct OnboardingView: View {
     @State private var wake = Calendar.current.date(from: DateComponents(hour: 7, minute: 0)) ?? .now
     @State private var everyDay = false
     @State private var showScanner = false
+    @StateObject private var tagReader = TagReader()
     @State private var showPractice = false
     /// Seconds the practice run took. Nil until one is finished.
     @State private var practiceSeconds: Int?
@@ -150,11 +151,22 @@ struct OnboardingView: View {
         case .anchor:
             VStack(alignment: .leading, spacing: 16) {
                 page("Set your anchor",
-                     "Scan the barcode of something that lives far from your bed. Toothpaste works. Tomorrow you scan it again to end the alarm.")
-                optionCard(title: store.anchorCode == nil ? "Scan anchor" : "Anchor saved",
-                           detail: nil,
-                           symbol: store.anchorCode == nil ? "barcode.viewfinder" : "checkmark.seal.fill",
-                           selected: store.anchorCode != nil) { showScanner = true }
+                     "Something that lives far from your bed. Tomorrow you scan it again to end the alarm.")
+                let saved = store.anchorCode
+                optionCard(title: saved.map { !AnchorCode.isTag($0) } == true ? "Barcode saved" : "Scan a barcode",
+                           detail: "Toothpaste, a coffee jar. Anything with a barcode.",
+                           symbol: "barcode.viewfinder",
+                           selected: saved.map { !AnchorCode.isTag($0) } == true) { showScanner = true }
+                if TagReader.usable {
+                    optionCard(title: saved.map(AnchorCode.isTag) == true ? "Tag saved" : "Tap an NFC tag",
+                               detail: "Any NFC sticker. Faster than a barcode and works in the dark.",
+                               symbol: "wave.3.right",
+                               selected: saved.map(AnchorCode.isTag) == true) {
+                        tagReader.read(prompt: "Hold the top of your iPhone near the tag you want as your anchor.") { code in
+                            if let code { store.anchorCode = code }
+                        }
+                    }
+                }
             }
         case .practice:
             practicePage
@@ -404,6 +416,7 @@ struct OnboardingView: View {
         switch draft.mission {
         case .steps: return "Walk \(StepMission.wakeCheckTarget) steps. Takes about ten seconds."
         case .anchor: return "Scan your anchor once more."
+        case .light: return "Point the camera at a light that is on."
         case .photo, .math: return "Solve one sum."
         }
     }
@@ -464,6 +477,7 @@ struct OnboardingView: View {
             step = .mission
         case .mission:
             if draft.mission == .steps { StepSensor.requestAccess() }
+            if draft.mission == .light { LightMeter.requestAccess() }
             step = draft.mission == .anchor ? .anchor : .practice
         case .commit:
             commit()

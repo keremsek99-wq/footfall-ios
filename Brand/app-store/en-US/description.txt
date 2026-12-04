@@ -8,7 +8,8 @@ HOW A MORNING WORKS
 
 MISSIONS THAT GET YOU UP
 • Walk it off: 40 steps.
-• Anchor scan: scan a barcode that lives away from your bed.
+• Lights on: turn on the light or open the curtains.
+• Anchor scan: scan a barcode or tap an NFC sticker that lives away from your bed.
 • Spot photo: photograph a spot you saved, such as the bathroom sink.
 • Math: three sums, wherever you are.
 If the mission is not finished, a backup alarm rings every 3 minutes for half an hour. A wake check 5 minutes later makes sure you stayed up.

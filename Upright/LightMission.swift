@@ -1,0 +1,201 @@
+import AVFoundation
+import CoreMedia
+import ImageIO
+import SwiftUI
+import UIKit
+import UprightCore
+
+/// The session is started and stopped on the camera queue only.
+private final class SessionBox: @unchecked Sendable {
+    let session = AVCaptureSession()
+}
+
+/// Reads the scene brightness the camera reports with every frame. Nothing is recorded or kept.
+@MainActor
+final class LightMeter: NSObject, ObservableObject {
+    @Published private(set) var check = LightCheck()
+    fileprivate let box = SessionBox()
+    private let queue = DispatchQueue(label: "com.keremsekerci.footfall.light")
+    private var configured = false
+    private var running = false
+    private var lastReading: TimeInterval = 0
+    private var onDone: (() -> Void)?
+
+    static var usable: Bool {
+        let status = AVCaptureDevice.authorizationStatus(for: .video)
+        return status != .denied && status != .restricted
+            && AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back) != nil
+    }
+
+    /// Asks for the camera while the alarm is being set up, so the prompt never appears at alarm time.
+    static func requestAccess() {
+        guard AVCaptureDevice.authorizationStatus(for: .video) == .notDetermined else { return }
+        AVCaptureDevice.requestAccess(for: .video) { _ in }
+    }
+
+    var session: AVCaptureSession { box.session }
+
+    func start(onDone: @escaping () -> Void, onUnavailable: @escaping () -> Void) {
+        #if DEBUG
+        if ScreenshotMode.active {
+            check.add(brightness: -3, at: 0)
+            check.add(brightness: -1, at: 0.1)
+            return
+        }
+        #endif
+        guard !running, !check.isComplete else { return }
+        self.onDone = onDone
+        Task {
+            if AVCaptureDevice.authorizationStatus(for: .video) == .notDetermined {
+                _ = await AVCaptureDevice.requestAccess(for: .video)
+            }
+            guard AVCaptureDevice.authorizationStatus(for: .video) == .authorized, configure() else {
+                onUnavailable()
+                return
+            }
+            running = true
+            let box = self.box
+            queue.async { box.session.startRunning() }
+        }
+    }
+
+    func stop() {
+        running = false
+        let box = self.box
+        queue.async { box.session.stopRunning() }
+    }
+
+    private func configure() -> Bool {
+        if configured { return true }
+        guard let camera = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back),
+              let input = try? AVCaptureDeviceInput(device: camera) else { return false }
+        let session = box.session
+        session.beginConfiguration()
+        defer { session.commitConfiguration() }
+        session.sessionPreset = .low
+        guard session.canAddInput(input) else { return false }
+        session.addInput(input)
+        let output = AVCaptureVideoDataOutput()
+        output.alwaysDiscardsLateVideoFrames = true
+        output.setSampleBufferDelegate(self, queue: queue)
+        guard session.canAddOutput(output) else { return false }
+        session.addOutput(output)
+        configured = true
+        return true
+    }
+
+    fileprivate func record(_ brightness: Double, at time: TimeInterval) {
+        // Ten readings a second are plenty.
+        guard running, time - lastReading >= 0.1 else { return }
+        lastReading = time
+        var next = check
+        next.add(brightness: brightness, at: time)
+        check = next
+        if check.isComplete {
+            stop()
+            onDone?()
+        }
+    }
+}
+
+extension LightMeter: AVCaptureVideoDataOutputSampleBufferDelegate {
+    nonisolated func captureOutput(
+        _ output: AVCaptureOutput,
+        didOutput sampleBuffer: CMSampleBuffer,
+        from connection: AVCaptureConnection
+    ) {
+        guard let exif = CMGetAttachment(
+                sampleBuffer,
+                key: kCGImagePropertyExifDictionary,
+                attachmentModeOut: nil
+              ) as? [String: Any],
+              let value = exif[kCGImagePropertyExifBrightnessValue as String] as? NSNumber else { return }
+        let brightness = value.doubleValue
+        let time = CMSampleBufferGetPresentationTimeStamp(sampleBuffer).seconds
+        Task { @MainActor in self.record(brightness, at: time) }
+    }
+}
+
+/// The camera picture, so the person can see where the phone points.
+private struct CameraPreview: UIViewRepresentable {
+    let session: AVCaptureSession
+
+    final class PreviewView: UIView {
+        override class var layerClass: AnyClass { AVCaptureVideoPreviewLayer.self }
+        var previewLayer: AVCaptureVideoPreviewLayer { layer as! AVCaptureVideoPreviewLayer }
+    }
+
+    func makeUIView(context: Context) -> PreviewView {
+        let view = PreviewView()
+        view.previewLayer.session = session
+        view.previewLayer.videoGravity = .resizeAspectFill
+        view.backgroundColor = .black
+        return view
+    }
+
+    func updateUIView(_ view: PreviewView, context: Context) {}
+}
+
+struct LightMissionView: View {
+    /// Shown after this long, for a room with no light that can be turned on.
+    static let fallbackDelay: Duration = .seconds(45)
+
+    let onDone: () -> Void
+    let onUnavailable: () -> Void
+    let onGiveUp: () -> Void
+    @StateObject private var meter = LightMeter()
+    @State private var offerSums = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private var status: String {
+        if meter.check.isComplete { return "Lights on." }
+        if meter.check.isBright { return "That's it. Hold it there." }
+        if meter.check.level == nil { return "Starting the camera" }
+        return meter.check.progress > 0.3 ? "Brighter. Keep going." : "Still dark."
+    }
+
+    var body: some View {
+        VStack(spacing: 20) {
+            Text("LIGHTS ON").font(Theme.label).kerning(2).foregroundStyle(Theme.sun)
+            ZStack {
+                CameraPreview(session: meter.session)
+                    .clipShape(Circle())
+                    .opacity(0.55)
+                    .accessibilityHidden(true)
+                Circle().stroke(Theme.surface, lineWidth: 14)
+                Circle()
+                    .trim(from: 0, to: meter.check.progress)
+                    .stroke(Theme.sun, style: StrokeStyle(lineWidth: 14, lineCap: .round))
+                    .rotationEffect(.degrees(-90))
+                    .animation(reduceMotion ? nil : .easeOut(duration: 0.3), value: meter.check.progress)
+                Image(systemName: meter.check.isBright ? "sun.max.fill" : "sun.max")
+                    .font(.system(size: 64, weight: .semibold))
+                    .foregroundStyle(meter.check.isBright ? Theme.sun : Theme.ink)
+                    .symbolEffect(.pulse, isActive: meter.check.isBright && !reduceMotion)
+                    .accessibilityHidden(true)
+            }
+            .frame(width: 220, height: 220)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(status)
+            .accessibilityValue("\(Int(meter.check.progress * 100)) percent of the light needed")
+            .accessibilityAddTraits(.updatesFrequently)
+            Text(status).font(Theme.title).foregroundStyle(Theme.ink)
+            Text("Turn on the main light or open the curtains, then point the camera at it.")
+                .font(Theme.body).foregroundStyle(Theme.inkDim).multilineTextAlignment(.center)
+            if offerSums {
+                Button("No light to turn on? Solve sums instead", action: onGiveUp)
+                    .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.sun)
+                    .frame(minHeight: 44)
+            }
+            Spacer()
+        }
+        .padding(24)
+        .sensoryFeedback(.success, trigger: meter.check.isBright) { _, bright in bright }
+        .onAppear { meter.start(onDone: onDone, onUnavailable: onUnavailable) }
+        .onDisappear { meter.stop() }
+        .task {
+            try? await Task.sleep(for: Self.fallbackDelay)
+            if !Task.isCancelled { offerSums = true }
+        }
+    }
+}

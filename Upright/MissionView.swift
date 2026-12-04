@@ -245,7 +245,13 @@ struct MissionProof: View {
         } else {
             switch mission {
             case .anchor:
-                if let code = store.anchorCode, AnchorScanView.scannerUsable {
+                if let code = store.anchorCode, AnchorCode.isTag(code) {
+                    if TagReader.usable {
+                        TagAnchorView(expected: code, onMatch: onDone, onFallback: { fallback = .gaveUp })
+                    } else {
+                        MathMissionView(needed: sums, onSolved: onDone)
+                    }
+                } else if let code = store.anchorCode, AnchorScanView.scannerUsable {
                     AnchorScanView(
                         mode: .verify(expected: code),
                         onMatch: { _ in onDone() },
@@ -272,6 +278,12 @@ struct MissionProof: View {
                 } else {
                     MathMissionView(needed: sums, onSolved: onDone)
                 }
+            case .light:
+                LightMissionView(
+                    onDone: onDone,
+                    onUnavailable: { fallback = .unavailable },
+                    onGiveUp: { fallback = .gaveUp }
+                )
             case .math:
                 MathMissionView(needed: sums, onSolved: onDone)
             }
