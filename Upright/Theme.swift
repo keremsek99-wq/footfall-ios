@@ -15,9 +15,10 @@ enum Theme {
     static func numeral(_ size: CGFloat) -> Font {
         .system(size: size, weight: .heavy, design: .rounded).monospacedDigit()
     }
-    static let title = Font.system(size: 30, weight: .bold, design: .rounded)
-    static let body = Font.system(size: 17, weight: .regular, design: .rounded)
-    static let label = Font.system(size: 13, weight: .semibold, design: .rounded)
+    // Text styles, so these follow the Dynamic Type size set in Settings.
+    static let title = Font.system(.title, design: .rounded, weight: .bold)
+    static let body = Font.system(.body, design: .rounded)
+    static let label = Font.system(.footnote, design: .rounded, weight: .semibold)
 }
 
 struct Wordmark: View {

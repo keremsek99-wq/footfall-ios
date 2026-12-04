@@ -1,0 +1,78 @@
+import StoreKit
+import SwiftUI
+
+enum FootfallLinks {
+    static let terms = URL(string: "https://keremsek99-wq.github.io/footfall-ios/terms.html")!
+    static let privacy = URL(string: "https://keremsek99-wq.github.io/footfall-ios/privacy.html")!
+    static let support = URL(string: "https://github.com/keremsek99-wq/footfall-ios/issues")!
+}
+
+/// Plan management and the legal links, reachable after the paywall.
+struct SettingsView: View {
+    @Environment(AppStore.self) private var store
+    @Environment(\.dismiss) private var dismiss
+    @State private var managing = false
+    @State private var message: String?
+
+    private var version: String {
+        let short = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
+        let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""
+        return "Footfall \(short) (\(build))"
+    }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 12) {
+                    heading("PLAN")
+                    Button { managing = true } label: { row("Manage subscription", "creditcard") }
+                    Button { Task { await restore() } } label: { row("Restore purchases", "arrow.clockwise") }
+                    if let message {
+                        Text(message).font(.footnote).foregroundStyle(Theme.sun)
+                    }
+                    heading("HELP")
+                    Link(destination: FootfallLinks.support) { row("Support", "questionmark.circle") }
+                    Link(destination: FootfallLinks.privacy) { row("Privacy Policy", "hand.raised") }
+                    Link(destination: FootfallLinks.terms) { row("Terms of Use", "doc.text") }
+                    Text(version).font(.footnote).foregroundStyle(Theme.inkDim)
+                        .frame(maxWidth: .infinity).padding(.top, 12)
+                }
+                .padding(20)
+            }
+            .nightScreen()
+            .navigationTitle("Settings")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
+            }
+            .manageSubscriptionsSheet(isPresented: $managing)
+        }
+    }
+
+    private func heading(_ text: String) -> some View {
+        Text(text).font(Theme.label).kerning(2).foregroundStyle(Theme.inkDim).padding(.top, 8)
+    }
+
+    private func row(_ title: String, _ symbol: String) -> some View {
+        Card {
+            HStack(spacing: 12) {
+                Image(systemName: symbol).foregroundStyle(Theme.sun).frame(width: 24)
+                Text(title).font(Theme.body).foregroundStyle(Theme.ink)
+                Spacer()
+                Image(systemName: "chevron.right").font(.footnote).foregroundStyle(Theme.inkDim)
+                    .accessibilityHidden(true)
+            }
+        }
+    }
+
+    private func restore() async {
+        do {
+            try await StoreKit.AppStore.sync()
+        } catch {
+            message = "Could not restore purchases."
+            return
+        }
+        await EntitlementRefresh.apply(to: store)
+        message = store.isPro ? "Your plan is active." : "No active Footfall plan was found for this Apple Account."
+    }
+}

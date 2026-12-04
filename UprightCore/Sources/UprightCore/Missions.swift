@@ -35,27 +35,3 @@ public enum PhotoMatch {
         distance >= 0 && distance <= limit
     }
 }
-
-/// The time the mission was finished each morning: when your feet hit the floor.
-public enum FloorClock {
-    public static let kept = 14
-
-    public static func today(_ marks: [Date], now: Date, calendar: Calendar) -> Date? {
-        marks.first { calendar.isDate($0, inSameDayAs: now) }
-    }
-
-    /// Average clock time of the recent marks, as minutes after local midnight.
-    public static func usualMinutes(from marks: [Date], calendar: Calendar, limit: Int = 7) -> Int? {
-        let recent = Array(marks.suffix(max(limit, 1)))
-        guard recent.count >= 2 else { return nil }
-        let total = recent.reduce(0) { sum, date in
-            let parts = calendar.dateComponents([.hour, .minute], from: date)
-            return sum + (parts.hour ?? 0) * 60 + (parts.minute ?? 0)
-        }
-        return total / recent.count
-    }
-
-    public static func appending(_ date: Date, to marks: [Date]) -> [Date] {
-        Array((marks + [date]).suffix(kept))
-    }
-}

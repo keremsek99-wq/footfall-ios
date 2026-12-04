@@ -33,6 +33,18 @@ The second prototype (`Upright/` sources, design board v0.1, onboarding board v0
 - Accessibility: step progress, back, weekday names, streak and clock labels, the wake-check countdown, and a button that stays disabled until the last 2 minutes. The mission and the paywall say there is no close. The math screen labels the sum and the answer and announces a wrong one. The dawn screen labels the mark and "You're up." Reduce Motion applies to the dawn change. The alarm button uses dark text on the sun tint.
 - `cd UprightCore && swift test` covers the backup horizon, wake-check window, mission rules, streak, reconcile, product ids, and the plan arithmetic (4 snoozes → 219). Swift 6.2 on Ubuntu (`x86_64-unknown-linux-gnu`), 1 Dec 2026 07:32 UTC: 20 tests, 0 failures. That run does not compile AlarmKit or SwiftUI.
 
+## Time to floor
+
+The number the app is about: seconds from the time the alarm was due to the finished mission.
+
+- The mission screen shows a running clock. It starts at the alarm's scheduled time, not when Stop was tapped.
+- The dawn screen shows the time, and how it compares with the mean of the mornings before it.
+- Home shows today's time, the last seven mornings as bars, the usual time, the best time and the streak.
+- One entry per calendar day. A wake check that rings later the same morning does not replace it. The last 60 are kept, on the phone only.
+- Onboarding has a timed practice run before the plan. It is shorter than the real mission and is not saved.
+
+Home says "Day N" less loudly than before. The streak is now a stat on the time-to-floor card.
+
 ## Missions
 
 Four missions, one per alarm. No chaining and no difficulty levels in this version.
@@ -41,8 +53,6 @@ Four missions, one per alarm. No chaining and no difficulty levels in this versi
 - **Walk it off.** 40 steps from `CMPedometer`, counted from when the mission opens. The wake check asks for 10. Motion access is requested when the mission is picked, not at alarm time. Shaking the phone can count as steps; the anchor is the stronger mission.
 - **Spot photo.** A photo of a saved spot, compared with a Vision feature print. The saved photo is a file in Application Support, one per alarm, not in UserDefaults. The match limit (`PhotoMatch.maximumDistance`, 0.45) has not been tuned on a phone. After three photos that do not match, a button offers six sums.
 - **Math.** Three sums. Also what any mission becomes when its sensor, camera or saved setup cannot be used.
-
-Home shows the time the first mission of the day was finished and the average of the last seven.
 
 Steps and the spot photo need a physical iPhone. The simulator exercises math, the picker, and the fallbacks.
 

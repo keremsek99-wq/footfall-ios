@@ -4,6 +4,7 @@ import UprightCore
 struct HomeView: View {
     @Environment(AppStore.self) private var store
     @State private var editing: AlarmItem?
+    @State private var showSettings = false
 
     var body: some View {
         ScrollView {
@@ -12,11 +13,19 @@ struct HomeView: View {
                 if let check = store.wakeCheck, check.fireDate > .now {
                     WakeCheckCard(check: check)
                 }
+                FloorTimeCard()
                 ForEach(store.alarms) { alarm in
-                    Button { editing = alarm } label: { AlarmRow(alarm: alarm) }
+                    AlarmRow(
+                        alarm: alarm,
+                        onEdit: { editing = alarm },
+                        onToggle: { setEnabled(alarm, $0) }
+                    )
                 }
                 Button {
-                    editing = AlarmItem()
+                    // A new alarm starts with the mission already in use, so it can be saved without setup.
+                    var fresh = AlarmItem()
+                    fresh.mission = store.alarms.first?.mission ?? .steps
+                    editing = fresh
                 } label: {
                     Label("Add alarm", systemImage: "plus")
                         .font(Theme.label).foregroundStyle(Theme.sun)
@@ -31,6 +40,9 @@ struct HomeView: View {
         .sheet(item: $editing) { alarm in
             AlarmEditView(alarm: alarm)
         }
+        .sheet(isPresented: $showSettings) {
+            SettingsView()
+        }
     }
 
     private var header: some View {
@@ -38,15 +50,18 @@ struct HomeView: View {
             HStack {
                 Wordmark()
                 Spacer()
-                Label("\(store.streak)", systemImage: "flame.fill")
-                    .font(Theme.label).foregroundStyle(Theme.sun)
-                    .accessibilityLabel("\(store.streak) day streak")
+                Button { showSettings = true } label: {
+                    Image(systemName: "gearshape").foregroundStyle(Theme.inkDim)
+                        .frame(width: 44, height: 44)
+                }
+                .accessibilityLabel("Settings")
             }
             if let notice = store.scheduleNotice.text {
                 Text(notice).font(Theme.body).foregroundStyle(Theme.sun)
             }
             if let next = store.nextAlarm {
                 Text(next.item.timeText).font(Theme.numeral(84)).foregroundStyle(Theme.ink)
+                    .minimumScaleFactor(0.6).lineLimit(1)
                     .accessibilityLabel("Next alarm \(next.item.timeText)")
                 Text("Next alarm \(next.date.formatted(.relative(presentation: .named)))")
                     .font(Theme.body).foregroundStyle(Theme.inkDim)
@@ -58,29 +73,92 @@ struct HomeView: View {
                 Text("--:--").font(Theme.numeral(84)).foregroundStyle(Theme.inkDim)
                 Text("No alarm set").font(Theme.body).foregroundStyle(Theme.inkDim)
             }
-            floorLines
-        }
-    }
-
-    @ViewBuilder
-    private var floorLines: some View {
-        let calendar = Calendar.current
-        if let today = FloorClock.today(store.floorMarks, now: .now, calendar: calendar) {
-            let parts = calendar.dateComponents([.hour, .minute], from: today)
-            Text("Your feet hit the floor at \(ClockText.spoken(hour: parts.hour ?? 0, minute: parts.minute ?? 0)).")
-                .font(Theme.body).foregroundStyle(Theme.inkDim)
-        }
-        if let usual = FloorClock.usualMinutes(from: store.floorMarks, calendar: calendar) {
-            Text("Your usual time is \(ClockText.spoken(hour: usual / 60, minute: usual % 60)).")
-                .font(Theme.body).foregroundStyle(Theme.inkDim)
         }
     }
 
     private var backupGap: String { "Your backups are not covering the next morning." }
+
+    /// Same path as saving from the editor: the system alarms are changed first, the store follows.
+    private func setEnabled(_ alarm: AlarmItem, _ on: Bool) {
+        var updated = alarm
+        updated.enabled = on
+        Task {
+            let result = await AlarmScheduler.sync(updated)
+            guard result.persist else {
+                store.scheduleNotice = result.notice
+                return
+            }
+            if let i = store.alarms.firstIndex(where: { $0.id == result.item.id }) {
+                store.alarms[i] = result.item
+            }
+            store.scheduleNotice = .none
+        }
+    }
+}
+
+/// The number the app is about: seconds from the alarm to the finished mission.
+/// Today's time, the last seven mornings as bars, and the usual and best times.
+private struct FloorTimeCard: View {
+    @Environment(AppStore.self) private var store
+
+    var body: some View {
+        let calendar = Calendar.current
+        let list = store.floorTimes
+        let today = FloorTimes.today(list, now: .now, calendar: calendar)
+        let usual = FloorTimes.usual(list, now: .now, calendar: calendar)
+        let best = FloorTimes.best(list)
+        let recent = FloorTimes.recent(list)
+        let tallest = max(recent.map(\.seconds).max() ?? 1, 1)
+        Card {
+            VStack(alignment: .leading, spacing: 14) {
+                Text("TIME TO FLOOR").font(Theme.label).kerning(2).foregroundStyle(Theme.sun)
+                if list.isEmpty {
+                    Text("--:--").font(Theme.numeral(44)).foregroundStyle(Theme.inkDim)
+                        .accessibilityLabel("No time yet")
+                    Text("Your next alarm starts the clock. It stops when your mission is done.")
+                        .font(Theme.body).foregroundStyle(Theme.inkDim)
+                } else {
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        Text(FloorTimes.clock(today?.seconds ?? usual ?? 0))
+                            .font(Theme.numeral(44)).foregroundStyle(Theme.ink)
+                            .accessibilityLabel(FloorTimes.spoken(today?.seconds ?? usual ?? 0))
+                        Text(today == nil ? "your usual" : "this morning")
+                            .font(Theme.body).foregroundStyle(Theme.inkDim)
+                    }
+                    HStack(alignment: .bottom, spacing: 8) {
+                        ForEach(Array(recent.enumerated()), id: \.offset) { _, entry in
+                            RoundedRectangle(cornerRadius: 4, style: .continuous)
+                                .fill(calendar.isDate(entry.firedAt, inSameDayAs: .now) ? Theme.sun : Theme.sun.opacity(0.35))
+                                .frame(height: 8 + 44 * CGFloat(entry.seconds) / CGFloat(tallest))
+                                .frame(maxWidth: .infinity)
+                        }
+                    }
+                    .frame(height: 52, alignment: .bottom)
+                    .accessibilityHidden(true)
+                    HStack(spacing: 0) {
+                        stat("Usual", usual.map(FloorTimes.clock) ?? "--:--")
+                        stat("Best", best.map(FloorTimes.clock) ?? "--:--")
+                        stat("Streak", store.streak == 1 ? "1 day" : "\(store.streak) days")
+                    }
+                }
+            }
+        }
+    }
+
+    private func stat(_ label: String, _ value: String) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(value).font(.system(.headline, design: .rounded).monospacedDigit()).foregroundStyle(Theme.ink)
+            Text(label).font(.footnote).foregroundStyle(Theme.inkDim)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+    }
 }
 
 private struct AlarmRow: View {
     let alarm: AlarmItem
+    let onEdit: () -> Void
+    let onToggle: (Bool) -> Void
     private let letters = ["S", "M", "T", "W", "T", "F", "S"]
     private static func dayName(_ day: Int) -> String {
         ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][day - 1]
@@ -88,27 +166,31 @@ private struct AlarmRow: View {
 
     var body: some View {
         Card {
-            HStack {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text(alarm.timeText).font(Theme.numeral(36))
-                        .foregroundStyle(alarm.enabled ? Theme.ink : Theme.inkDim)
-                    HStack(spacing: 6) {
-                        ForEach(1...7, id: \.self) { day in
-                            Text(letters[day - 1]).font(Theme.label)
-                                .foregroundStyle(alarm.weekdays.contains(day) ? Theme.sun : Theme.inkDim.opacity(0.5))
-                                .accessibilityLabel(Self.dayName(day))
-                                .accessibilityAddTraits(alarm.weekdays.contains(day) ? .isSelected : [])
+            HStack(spacing: 12) {
+                Button(action: onEdit) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(alarm.timeText).font(Theme.numeral(36))
+                            .foregroundStyle(alarm.enabled ? Theme.ink : Theme.inkDim)
+                        HStack(spacing: 6) {
+                            ForEach(1...7, id: \.self) { day in
+                                Text(letters[day - 1]).font(Theme.label)
+                                    .foregroundStyle(alarm.weekdays.contains(day) ? Theme.sun : Theme.inkDim.opacity(0.5))
+                                    .accessibilityLabel(Self.dayName(day))
+                                    .accessibilityAddTraits(alarm.weekdays.contains(day) ? .isSelected : [])
+                            }
                         }
+                        Label(alarm.wakeCheck ? "\(alarm.mission.title) and wake check" : alarm.mission.title,
+                              systemImage: alarm.mission.symbol)
+                            .font(.footnote).foregroundStyle(Theme.inkDim)
                     }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .contentShape(Rectangle())
                 }
-                Spacer()
-                VStack(alignment: .trailing, spacing: 8) {
-                    Image(systemName: alarm.mission.symbol).foregroundStyle(Theme.sun)
-                    if alarm.wakeCheck {
-                        Text("WAKE CHECK").font(.system(size: 10, weight: .bold, design: .rounded))
-                            .foregroundStyle(Theme.inkDim)
-                    }
-                }
+                .buttonStyle(.plain)
+                .accessibilityHint("Edits this alarm.")
+                Toggle("Alarm on", isOn: Binding(get: { alarm.enabled }, set: onToggle))
+                    .labelsHidden()
+                    .tint(Theme.sun)
             }
         }
     }
