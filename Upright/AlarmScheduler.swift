@@ -47,6 +47,9 @@ enum AlarmScheduler {
         var persist: Bool
     }
 
+    /// Where the alarm permission stands, for the onboarding permissions page.
+    static var permission: AlarmManager.AuthorizationState { manager.authorizationState }
+
     static func requestAuthorization() async -> Bool {
         switch manager.authorizationState {
         case .authorized:

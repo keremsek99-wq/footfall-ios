@@ -12,7 +12,7 @@ The name on screen is Footfall. The wordmark is lowercase `footfall`. The Xcode 
 
 The second prototype (`Upright/` sources, design board v0.1, onboarding board v0.3) is the product. Taken from it:
 
-- Nine onboarding steps: hook, goal, snooze count, what goes wrong, time, mission, anchor, personal plan, permission. The quiz changes the mission advice. The plan's only number is `snoozes × 9 × 365 / 60` hours a year (4 snoozes is 219).
+- Onboarding: see "Onboarding and paywall" below. The earlier nine- and twelve-step questionnaires were replaced by the five-step flow in the product spec.
 - `UserProfile` and `reviewRequested` on `AppStore`.
 - Hard paywall: no close, no free tier. Price, trial, and renewal text come from StoreKit. The trial timeline appears only when the selected product has a free trial. No countdown and no made-up discount. The headline follows the stated goal. Restore, Terms, and Privacy are on the screen. Terms and Privacy open the GitHub Pages copies of `docs/terms.html` and `docs/privacy.html`.
 - Alarms are registered with AlarmKit only after `isPro`. Coming back to the foreground also rearms only when `isPro`. A pending wake check stays in the store when `isPro` drops, and the same alarm is scheduled again if the plan is back before that fire time. A ringing alarm is left alone. An empty entitlement read still clears Pro.
@@ -46,18 +46,17 @@ Gate G0 in the product spec: 7 nights on 2 physical iPhones, zero misses, before
 
 ## Onboarding and paywall
 
-Onboarding sells one promise, a shorter time to floor, and uses only the person's own answers.
+Five steps, from the product spec (Faz 1). No questionnaire.
 
-1. Promise, with a labelled example of a morning.
-2. Three single-tap questions: time to get out of bed, what usually happens, what a faster start would give.
-3. What the answer adds up to in a year (`MorningMath`), and how Footfall answers the failure they picked.
-4. A target, picked from up to three times shorter than their answer, with one recommended.
-5. Alarm time and days, mission, anchor if needed.
-6. A timed practice run.
-7. The plan and how a morning goes.
-8. Hold to commit. The hold asks for alarm permission.
+1. **Try it.** Ten steps raise the sun (`SunRise`, the app icon in motion) and the time is shown as the person's time to floor. Without motion sensors a held button raises it. It can be skipped.
+2. Alarm time and days.
+3. What gets you up: walk, light, anchor or sums. The anchor (barcode or NFC tag) is set up on the same page.
+4. Permissions: alarms (required) and what the mission uses (Motion for steps, camera for light). A refusal of the mission permission is not fatal; the mission becomes sums.
+5. One promise: the first alarm, "On my feet within 2 minutes of the first ring", the plan, and hold to commit.
 
-The paywall restates that plan ("From 5–15 minutes to 2:00"), then three features, the plans, and the trial timeline. A trial is shown only when StoreKit says the account is eligible for it. "Remind me a day before it ends" is on by default; after a purchase with a trial it asks for notification permission and schedules one local notification (`TrialReminder`).
+The target starts at 2 minutes and is changed in Settings. Tone starts at Pulse for everyone.
+
+The paywall restates the plan when the profile has an answer for the time to get up ("From 5–15 minutes to 2 minutes"); new users see "Get out of bed faster. Starting tomorrow." Then three features, the plans, and the trial timeline. A trial is shown only when StoreKit says the account is eligible for it. "Remind me a day before it ends" is on by default; after a purchase with a trial it asks for notification permission and schedules one local notification (`TrialReminder`).
 
 The target can be changed in Settings. Home draws it as a line across the bars, and the dawn screen says whether the morning was under it.
 
@@ -73,7 +72,7 @@ Five tones in `Upright/Sounds`, plus the iPhone default. All five are synthesise
 
 - Each alarm has its own tone (`AlarmItem.tone`, optional so older saves load). Backups and the wake check use the same tone.
 - The editor plays five seconds of a tone when it is picked, starting 8 seconds in.
-- Onboarding gives Siren to people who said they sleep through alarms, Pulse to everyone else.
+- New alarms start on Pulse. Siren is one tap away in the alarm editor.
 - Whether AlarmKit loops a named sound for longer than the file has not been checked on a phone.
 
 ## Time to floor
@@ -84,7 +83,7 @@ The number the app is about: seconds from the time the alarm was due to the fini
 - The dawn screen shows the time, and how it compares with the mean of the mornings before it.
 - Home shows today's time, the last seven mornings as bars, the usual time, the best time and the streak.
 - One entry per calendar day. A wake check that rings later the same morning does not replace it. The last 60 are kept, on the phone only.
-- Onboarding has a timed practice run before the plan. It is shorter than the real mission and is not saved.
+- Onboarding opens with a timed ten-step try-out. It is shorter than the real mission and is not saved.
 
 Home says "Day N" less loudly than before. The streak is now a stat on the time-to-floor card.
 

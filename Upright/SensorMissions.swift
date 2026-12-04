@@ -20,6 +20,18 @@ enum StepSensor {
         CMPedometer.isStepCountingAvailable() && CMPedometer.authorizationStatus() == .authorized
     }
 
+    /// Same as `requestAccess`, and returns once the person has answered.
+    static func requestAccessAndWait() async {
+        guard CMPedometer.isStepCountingAvailable(),
+              CMPedometer.authorizationStatus() == .notDetermined else { return }
+        await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+            let now = Date()
+            pedometer.queryPedometerData(from: now.addingTimeInterval(-60), to: now) { _, _ in
+                continuation.resume()
+            }
+        }
+    }
+
     /// Asks for Motion access while the alarm is being set up, so the prompt never appears at alarm time.
     static func requestAccess() {
         guard CMPedometer.isStepCountingAvailable(),
@@ -58,7 +70,7 @@ final class StepCounter: ObservableObject {
     func start(onDone: @escaping () -> Void, onUnavailable: @escaping () -> Void) {
         #if DEBUG
         if ScreenshotMode.active {
-            mission.record(total: ScreenshotMode.demoSteps)
+            mission.record(total: mission.target * 2 / 3)
             return
         }
         #endif

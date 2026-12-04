@@ -21,9 +21,9 @@ SHOTS = [
     ("dawn", "Time how fast\nyou get up", "From the first ring to your feet on the floor", DAWN),
     ("mission", "The alarm stops\nwhen you're up", "Walk, scan or photograph. No snooze button", NIGHT),
     ("home", "Watch the\nnumber drop", "Your week, your usual, your best", NIGHT),
-    ("cost", "See what lying\nin bed costs", "Estimated from your own answer", NIGHT),
-    ("target", "Set a target.\nBeat it.", "One to ten minutes, your call", NIGHT),
-    ("plan", "Your mornings,\nplanned", "Mission, sound and wake check per alarm", NIGHT),
+    ("trial", "Ten steps.\nThe sun is up.", "Try it before tomorrow morning", NIGHT),
+    ("ritual", "Pick what\ngets you up", "Walk, light, an anchor or sums", NIGHT),
+    ("commit", "One promise\na morning", "On your feet within your target", NIGHT),
 ]
 
 
