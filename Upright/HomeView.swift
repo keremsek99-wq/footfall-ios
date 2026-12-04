@@ -196,7 +196,8 @@ private struct AlarmRow: View {
                                     .accessibilityAddTraits(alarm.weekdays.contains(day) ? .isSelected : [])
                             }
                         }
-                        Label(alarm.wakeCheck ? "\(alarm.mission.title) and wake check" : alarm.mission.title,
+                        Label(alarm.wakeCheck ? "\(alarm.mission.title) · \(alarm.sound.title) · wake check"
+                                              : "\(alarm.mission.title) · \(alarm.sound.title)",
                               systemImage: alarm.mission.symbol)
                             .font(.footnote).foregroundStyle(Theme.inkDim)
                     }

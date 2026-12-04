@@ -50,6 +50,15 @@ The paywall restates that plan ("From 5–15 minutes to 2:00"), then three featu
 
 The target can be changed in Settings. Home draws it as a line across the bars, and the dawn screen says whether the morning was under it.
 
+## Sounds
+
+Five tones in `Upright/Sounds`, plus the iPhone default. All five are synthesised by `Brand/sounds-src/make_tones.py`; there is no third-party audio. Each is 28 seconds (iOS alert sounds over 30 seconds fall back to the default) and gets louder over the first 10 to 20 seconds.
+
+- Each alarm has its own tone (`AlarmItem.tone`, optional so older saves load). Backups and the wake check use the same tone.
+- The editor plays five seconds of a tone when it is picked, starting 8 seconds in.
+- Onboarding gives Siren to people who said they sleep through alarms, Pulse to everyone else.
+- Whether AlarmKit loops a named sound for longer than the file has not been checked on a phone.
+
 ## Time to floor
 
 The number the app is about: seconds from the time the alarm was due to the finished mission.

@@ -25,6 +25,8 @@ PRODUCTS = [
         "level": 1,
         "trial": "THREE_DAYS",
         "description": "Unlimited mission alarms. Billed yearly.",
+        # Territory prices set by hand instead of Apple's equalised price. Nearest price point is used.
+        "local": {"TUR": "999.99"},
     },
     {
         "productId": "com.keremsekerci.footfall.pro.monthly",
@@ -34,6 +36,7 @@ PRODUCTS = [
         "level": 1,
         "trial": None,
         "description": "Unlimited mission alarms. Billed monthly.",
+        "local": {"TUR": "199.99"},
     },
 ]
 
@@ -295,6 +298,47 @@ def ensure_prices(sub_id, product):
     print(f"prices product={product['productId']} created={created} failed={failed} planned={len(plan)}")
 
 
+def current_price_point(sub_id, territory):
+    path = f"/v1/subscriptions/{sub_id}/prices?filter[territory]={territory}&include=subscriptionPricePoint&limit=50"
+    latest = None
+    for item, _ in pages(path):
+        start = (item.get("attributes") or {}).get("startDate") or ""
+        point = (((item.get("relationships") or {}).get("subscriptionPricePoint") or {}).get("data") or {}).get("id")
+        if point and (latest is None or start >= latest[0]):
+            latest = (start, point)
+    return latest[1] if latest else None
+
+
+def nearest_price_point(sub_id, territory, target):
+    want = float(target)
+    best = None
+    for item, _ in pages(f"/v1/subscriptions/{sub_id}/pricePoints?filter[territory]={territory}&limit=200"):
+        try:
+            price = float(item["attributes"].get("customerPrice"))
+        except (TypeError, ValueError):
+            continue
+        gap = abs(price - want)
+        if best is None or gap < best[0]:
+            best = (gap, item["id"], price)
+    return best
+
+
+def ensure_local_prices(sub_id, product):
+    for territory, target in (product.get("local") or {}).items():
+        found = nearest_price_point(sub_id, territory, target)
+        if found is None:
+            print(f"local price {territory}: no price points")
+            continue
+        _, point_id, price = found
+        if current_price_point(sub_id, territory) == point_id:
+            print(f"local price {territory} already {price}")
+            continue
+        status, payload = create_price(sub_id, territory, point_id)
+        print(f"local price {territory} -> {price} HTTP {status}")
+        for line in errors(payload)[:2]:
+            print(f"  error: {line}")
+
+
 def all_territories():
     return [item["id"] for item, _ in pages("/v1/territories?limit=200")]
 
@@ -428,6 +472,7 @@ def main():
         ensure_localization(sub_id, product)
         ensure_availability(sub_id, product)
         ensure_prices(sub_id, product)
+        ensure_local_prices(sub_id, product)
         ensure_trial(sub_id, product)
     print("=== final state")
     for sub_id, product in ids:
