@@ -43,3 +43,65 @@ public enum ToneFiles {
 
     public static func file(_ name: String) -> String { "footfall-\(name).caf" }
 }
+
+/// Counts footfalls from the phone's own motion, step by step, with no permission and no delay.
+/// The system pedometer is accurate but reports late and can stay at zero for a short walk
+/// around a bedroom. The mission takes whichever of the two is higher.
+/// Feed it upward acceleration in g (gravity removed), sampled at about 50 Hz.
+public struct StepDetector: Equatable, Sendable {
+    /// Smoothed upward acceleration that counts as a footfall. A slow, sleepy walk with the
+    /// phone in the hand peaks near 0.15 g; a phone lying still stays under 0.03 g.
+    public static let threshold = 0.10
+    /// The signal must fall back under this before the next footfall can count.
+    public static let rearm = 0.03
+    /// Faster than about three steps a second is not walking.
+    public static let minimumGap: TimeInterval = 0.30
+    /// A raw sample above this is a shake, not a step. Nothing counts for `shakeHold` after it.
+    public static let shake = 2.0
+    public static let shakeHold: TimeInterval = 0.6
+    /// Weight of the newest sample in the low-pass filter, at 50 Hz.
+    public static let smoothing = 0.35
+
+    public private(set) var steps = 0
+    private var smoothed = 0.0
+    private var armed = true
+    private var lastStep: TimeInterval = -.greatestFiniteMagnitude
+    private var quietUntil: TimeInterval = -.greatestFiniteMagnitude
+
+    public init() {}
+
+    /// Returns true when this sample completed a step.
+    @discardableResult
+    public mutating func add(upward acceleration: Double, at time: TimeInterval) -> Bool {
+        if abs(acceleration) > Self.shake {
+            quietUntil = time + Self.shakeHold
+            armed = false
+            smoothed = 0
+            return false
+        }
+        smoothed += Self.smoothing * (acceleration - smoothed)
+        if !armed {
+            if smoothed < Self.rearm { armed = true }
+            return false
+        }
+        guard time >= quietUntil,
+              smoothed > Self.threshold,
+              time - lastStep >= Self.minimumGap else { return false }
+        steps += 1
+        lastStep = time
+        armed = false
+        return true
+    }
+
+    /// Upward component of the user's acceleration: the opposite of its projection on gravity.
+    /// Both vectors are in g, in the device frame, as Core Motion reports them.
+    public static func upward(
+        acceleration: (x: Double, y: Double, z: Double),
+        gravity: (x: Double, y: Double, z: Double)
+    ) -> Double {
+        let length = (gravity.x * gravity.x + gravity.y * gravity.y + gravity.z * gravity.z).squareRoot()
+        guard length > 0.1 else { return 0 }
+        let dot = acceleration.x * gravity.x + acceleration.y * gravity.y + acceleration.z * gravity.z
+        return -dot / length
+    }
+}

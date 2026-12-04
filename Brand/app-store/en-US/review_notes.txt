@@ -6,6 +6,6 @@ To test a morning:
 3. When the alarm rings, tap Stop. Footfall opens the mission.
 4. Solve three sums. The alarm ends and the result screen shows the time from the ring to the finished mission.
 
-The step mission uses Motion & Fitness. The anchor and spot photo missions use the camera. If a permission is off, that mission becomes sums.
+The step mission counts steps with the motion sensors, and with Motion & Fitness when it is allowed. The anchor and spot photo missions use the camera. If a permission is off, that mission becomes sums.
 
 There is no account or login. No data leaves the device.

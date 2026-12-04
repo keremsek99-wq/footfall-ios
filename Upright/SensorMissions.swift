@@ -9,14 +9,18 @@ import Vision
 
 enum StepSensor {
     private static let pedometer = CMPedometer()
+    private static let motion = CMMotionManager()
 
+    /// The motion sensors count steps on their own; the pedometer is a second opinion.
     static var usable: Bool {
-        let status = CMPedometer.authorizationStatus()
-        return CMPedometer.isStepCountingAvailable() && status != .denied && status != .restricted
+        motion.isDeviceMotionAvailable || pedometerAllowed
     }
 
-    /// Asks for Motion access while the alarm is being set up.
-    /// Without this the system prompt would first appear at alarm time.
+    static var pedometerAllowed: Bool {
+        CMPedometer.isStepCountingAvailable() && CMPedometer.authorizationStatus() == .authorized
+    }
+
+    /// Asks for Motion access while the alarm is being set up, so the prompt never appears at alarm time.
     static func requestAccess() {
         guard CMPedometer.isStepCountingAvailable(),
               CMPedometer.authorizationStatus() == .notDetermined else { return }
@@ -25,11 +29,27 @@ enum StepSensor {
     }
 }
 
+/// Lives on the motion queue only.
+private final class DetectorBox: @unchecked Sendable {
+    var detector = StepDetector()
+}
+
+/// Two counters run side by side and the higher one wins:
+/// the phone's motion sensors (instant, no permission) and the system pedometer (late but sure).
 @MainActor
 final class StepCounter: ObservableObject {
-    @Published var mission: StepMission
+    @Published private(set) var mission: StepMission
     private let pedometer = CMPedometer()
+    private let motion = CMMotionManager()
+    private let queue: OperationQueue = {
+        let queue = OperationQueue()
+        queue.maxConcurrentOperationCount = 1
+        queue.qualityOfService = .userInteractive
+        return queue
+    }()
+    private var running = false
     private var finished = false
+    private var onDone: (() -> Void)?
 
     init(target: Int) {
         mission = StepMission(target: target)
@@ -42,60 +62,132 @@ final class StepCounter: ObservableObject {
             return
         }
         #endif
-        guard StepSensor.usable else {
+        // A second onAppear must not restart the count from zero.
+        guard !running, !finished else { return }
+        self.onDone = onDone
+        // After a pause both counters restart at zero, so they add to what is already walked.
+        let base = mission.count
+        var sources = 0
+
+        if motion.isDeviceMotionAvailable {
+            sources += 1
+            let box = DetectorBox()
+            motion.deviceMotionUpdateInterval = 1.0 / 50
+            motion.startDeviceMotionUpdates(to: queue) { [weak self] data, _ in
+                guard let data else { return }
+                let a = data.userAcceleration
+                let g = data.gravity
+                let upward = StepDetector.upward(acceleration: (a.x, a.y, a.z), gravity: (g.x, g.y, g.z))
+                guard box.detector.add(upward: upward, at: data.timestamp) else { return }
+                let total = box.detector.steps
+                Task { @MainActor in self?.record(base + total) }
+            }
+        }
+
+        if StepSensor.pedometerAllowed {
+            sources += 1
+            pedometer.startUpdates(from: Date()) { [weak self] data, _ in
+                // An error here is not fatal: the motion count keeps going.
+                guard let steps = data?.numberOfSteps.intValue else { return }
+                Task { @MainActor in self?.record(base + steps) }
+            }
+        }
+
+        guard sources > 0 else {
             onUnavailable()
             return
         }
-        pedometer.startUpdates(from: Date()) { [weak self] data, error in
-            let steps = data?.numberOfSteps.intValue
-            let failed = error != nil || steps == nil
-            Task { @MainActor in
-                guard let self, !self.finished else { return }
-                if failed {
-                    self.finished = true
-                    self.pedometer.stopUpdates()
-                    onUnavailable()
-                    return
-                }
-                var next = self.mission
-                next.record(total: steps ?? 0)
-                self.mission = next
-                if self.mission.isComplete {
-                    self.finished = true
-                    self.pedometer.stopUpdates()
-                    onDone()
-                }
-            }
+        running = true
+    }
+
+    private func record(_ total: Int) {
+        guard running, !finished else { return }
+        var next = mission
+        next.record(total: total)
+        guard next != mission else { return }
+        mission = next
+        if mission.isComplete {
+            finished = true
+            stop()
+            onDone?()
         }
     }
 
-    func stop() { pedometer.stopUpdates() }
+    func stop() {
+        running = false
+        motion.stopDeviceMotionUpdates()
+        pedometer.stopUpdates()
+    }
 }
 
 struct StepMissionView: View {
+    /// With no new step for this long, sums are offered instead.
+    static let stallDelay: Duration = .seconds(25)
+
     let onDone: () -> Void
     let onUnavailable: () -> Void
+    /// The person chose sums after the count stalled.
+    let onGiveUp: () -> Void
     @StateObject private var counter: StepCounter
+    @State private var offerSums = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    init(target: Int, onDone: @escaping () -> Void, onUnavailable: @escaping () -> Void) {
+    init(
+        target: Int,
+        onDone: @escaping () -> Void,
+        onUnavailable: @escaping () -> Void,
+        onGiveUp: @escaping () -> Void
+    ) {
         self.onDone = onDone
         self.onUnavailable = onUnavailable
+        self.onGiveUp = onGiveUp
         _counter = StateObject(wrappedValue: StepCounter(target: target))
     }
 
+    private var progress: Double {
+        Double(counter.mission.count) / Double(counter.mission.target)
+    }
+
     var body: some View {
-        VStack(spacing: 24) {
+        VStack(spacing: 20) {
             Text("WALK IT OFF").font(Theme.label).kerning(2).foregroundStyle(Theme.sun)
-            Text("\(counter.mission.count)").font(Theme.numeral(84)).foregroundStyle(Theme.ink)
-                .accessibilityLabel("\(counter.mission.count) of \(counter.mission.target) steps")
-            Text("of \(counter.mission.target) steps").font(Theme.body).foregroundStyle(Theme.inkDim)
-            Text("Leave the bed and keep walking. The count catches up every few steps.")
+            ZStack {
+                Circle().stroke(Theme.surface, lineWidth: 14)
+                Circle()
+                    .trim(from: 0, to: progress)
+                    .stroke(Theme.sun, style: StrokeStyle(lineWidth: 14, lineCap: .round))
+                    .rotationEffect(.degrees(-90))
+                    .animation(reduceMotion ? nil : .easeOut(duration: 0.25), value: counter.mission.count)
+                VStack(spacing: 2) {
+                    Text("\(counter.mission.remaining)").font(Theme.numeral(72)).foregroundStyle(Theme.ink)
+                        .contentTransition(.numericText(countsDown: true))
+                    Text(counter.mission.remaining == 1 ? "step to go" : "steps to go")
+                        .font(Theme.body).foregroundStyle(Theme.inkDim)
+                }
+            }
+            .frame(width: 220, height: 220)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("\(counter.mission.count) of \(counter.mission.target) steps")
+            .accessibilityAddTraits(.updatesFrequently)
+            Text("Get out of bed and walk. Phone in your hand or your pocket. Every step counts the moment you take it.")
                 .font(Theme.body).foregroundStyle(Theme.inkDim).multilineTextAlignment(.center)
+            if offerSums {
+                Button("Steps not counting? Solve sums instead", action: onGiveUp)
+                    .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.sun)
+                    .frame(minHeight: 44)
+            }
             Spacer()
         }
         .padding(24)
+        .sensoryFeedback(.impact(weight: .light, intensity: 0.7), trigger: counter.mission.count)
         .onAppear { counter.start(onDone: onDone, onUnavailable: onUnavailable) }
         .onDisappear { counter.stop() }
+        .task(id: counter.mission.count) {
+            // The offer appears after a stall and stays once shown.
+            guard !offerSums else { return }
+            try? await Task.sleep(for: Self.stallDelay)
+            if !Task.isCancelled { offerSums = true }
+        }
     }
 }
 

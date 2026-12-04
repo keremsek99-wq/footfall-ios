@@ -1,5 +1,6 @@
 import SwiftUI
 import StoreKit
+import UIKit
 import UprightCore
 
 /// Full-screen, no close button. The only way out is finishing the mission.
@@ -13,6 +14,7 @@ struct MissionView: View {
     @State private var done = false
     @State private var start: Date
     @State private var shareImage: Image?
+    @State private var nextRing: Date?
 
     /// `showResult` opens on the dawn screen. Only the screenshot mode uses it.
     init(alarm: AlarmItem, showResult: Bool = false) {
@@ -41,7 +43,17 @@ struct MissionView: View {
             } else {
                 VStack(spacing: 0) {
                     FloorClockHeader(start: start)
+                    if let nextRing {
+                        NextRingLine(at: nextRing)
+                    }
                     MissionProof(mission: alarm.mission, alarmID: alarm.id, onDone: complete)
+                }
+                .task {
+                    // The backups are the pressure now that "Start mission" silences the alarm.
+                    while !Task.isCancelled && !done {
+                        nextRing = AlarmScheduler.nextRing(for: alarm)
+                        try? await Task.sleep(for: .seconds(10))
+                    }
                 }
             }
         }
@@ -172,6 +184,22 @@ struct FloorClockHeader: View {
     }
 }
 
+/// How long until the next backup rings. Shown above the mission so the silence is not mistaken for the end.
+struct NextRingLine: View {
+    let at: Date
+
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 1)) { context in
+            let left = max(Int(at.timeIntervalSince(context.date).rounded(.up)), 0)
+            Text(left > 0 ? "Next alarm in \(FloorTimes.clock(left)) unless you finish" : "Next alarm is ringing")
+                .font(Theme.label).foregroundStyle(Theme.inkDim)
+                .frame(maxWidth: .infinity)
+                .padding(.bottom, 4)
+                .accessibilityLabel(left > 0 ? "Next alarm in \(FloorTimes.spoken(left)) unless you finish" : "Next alarm is ringing")
+        }
+    }
+}
+
 /// The proof a mission or a wake check asks for.
 /// A mission whose sensor, camera or saved setup cannot be used becomes sums, so nobody is trapped.
 /// Giving up on a mission that could have been done costs more sums than picking math would have.
@@ -204,6 +232,14 @@ struct MissionProof: View {
     }
 
     var body: some View {
+        proof
+            // A locked screen suspends the app and stops the sensors mid-walk.
+            .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
+            .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
+    }
+
+    @ViewBuilder
+    private var proof: some View {
         if let fallback {
             MathMissionView(needed: fallback == .gaveUp ? fallbackSums : sums, onSolved: onDone)
         } else {
@@ -219,7 +255,12 @@ struct MissionProof: View {
                     MathMissionView(needed: sums, onSolved: onDone)
                 }
             case .steps:
-                StepMissionView(target: steps, onDone: onDone, onUnavailable: { fallback = .unavailable })
+                StepMissionView(
+                    target: steps,
+                    onDone: onDone,
+                    onUnavailable: { fallback = .unavailable },
+                    onGiveUp: { fallback = .gaveUp }
+                )
             case .photo:
                 if let spot {
                     PhotoMissionView(
@@ -246,6 +287,7 @@ struct MathMissionView: View {
     @State private var answer = ""
     @State private var solved = 0
     @State private var wrong = false
+    @FocusState private var focused: Bool
 
     var body: some View {
         VStack(spacing: 28) {
@@ -262,10 +304,16 @@ struct MathMissionView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
                 .accessibilityLabel("Answer")
                 .accessibilityHint(wrong ? "That answer is wrong." : "Type the sum.")
+                .focused($focused)
             PrimaryButton(title: "Check", enabled: !answer.isEmpty, action: check)
             Spacer()
         }
         .padding(24)
+        .onAppear { focused = true }
+        .onChange(of: answer) { _, value in
+            // Checks as soon as the typed answer has as many digits as the right one.
+            if value.count >= String(a + b).count { check() }
+        }
     }
 
     private func check() {
