@@ -118,13 +118,13 @@ Automatic signing registers the extension's App ID and profile on the first `tes
 
 The Upright and UprightTests targets set `DEVELOPMENT_TEAM` to `Y2QMC43SDB` and `CODE_SIGN_STYLE` to Automatic. The bundle id stays `com.keremsekerci.footfall`. StoreKit ids stay `com.keremsekerci.footfall.pro.yearly` and `com.keremsekerci.footfall.pro.monthly`.
 
-`.github/workflows/build.yml` runs on `macos-15`, then selects Xcode 26.3 (or the newest `Xcode_26*` on that image, because the image default is Xcode 16.4 and cannot build an iOS 26 target). It generates the project and runs `xcodebuild build` and `xcodebuild test` for the Upright scheme against an iOS 26 iPhone simulator, with signing identity `-` and an empty `DEVELOPMENT_TEAM`. That override keeps the simulator job unsigned. It does not upload to TestFlight. The green run above is that job. A green simulator log is not the overnight pass.
+`.github/workflows/build.yml` runs on GitHub's `xcode-27` image and selects the newest release Xcode 27 on it (the job fails if there is none). It generates the project and runs `xcodebuild build` and `xcodebuild test` for the Upright scheme against an iOS 26 iPhone simulator, with signing identity `-` and an empty `DEVELOPMENT_TEAM`. That override keeps the simulator job unsigned. It does not upload to TestFlight. The green run above is that job. A green simulator log is not the overnight pass.
 
-`.github/workflows/testflight.yml` is manual (`workflow_dispatch`) and is not run by push or pull request. It uses `macos-26`. The current GitHub-hosted macOS 26 image includes Xcode 26.0.1 through 26.6 and the iOS 26 device SDK (`iphoneos26.0` through `iphoneos26.5`), so it can archive this app. The job selects Xcode 26.3 when that app is installed, otherwise the newest `Xcode_26*` on the image. If `ASC_KEY_ID`, `ASC_ISSUER_ID`, or `ASC_KEY_P8` is missing, it stops before archive or upload. It does not create an App Store Connect app record and does not register the bundle id. Footfall is still an unverified name, so that record and a name check are required before a real upload.
+`.github/workflows/testflight.yml` is manual (`workflow_dispatch`) and is not run by push or pull request. It uses the `xcode-27` image and the newest release Xcode 27, so uploads are built with the iOS 27 SDK that App Store Connect requires from April 2027. The deployment target stays iOS 26. If `ASC_KEY_ID`, `ASC_ISSUER_ID`, or `ASC_KEY_P8` is missing, it stops before archive or upload. It does not create an App Store Connect app record and does not register the bundle id. Footfall is still an unverified name, so that record and a name check are required before a real upload.
 
 ## First build on a Mac
 
-Needs Xcode 26 or later, a signing team, and a physical iPhone on iOS 26 or later. The simulator job above already succeeded. It does not ring AlarmKit on a locked phone, and it does not scan a barcode.
+Needs Xcode 27 (Xcode 26 still builds it, but uploads need the iOS 27 SDK from April 2027), a signing team, and a physical iPhone on iOS 26 or later. The simulator job above already succeeded. It does not ring AlarmKit on a locked phone, and it does not scan a barcode.
 
 1. `brew install xcodegen`
 2. In this folder: `xcodegen generate`

@@ -18,21 +18,26 @@ permissions:
 
 jobs:
   capture:
-    runs-on: macos-15
+    runs-on: xcode-27
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
-      - name: Select Xcode 26
+      - name: Select Xcode 27
         run: |
           set -euo pipefail
-          if [ -d /Applications/Xcode_26.3.app ]; then
-            selected=/Applications/Xcode_26.3.app
-          else
-            selected=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          echo "Installed Xcode apps:"
+          ls -d /Applications/Xcode*.app
+          # Newest release Xcode 27, never a beta. The image default is the fallback.
+          selected=$(ls -d /Applications/Xcode_27*.app 2>/dev/null | grep -vi beta | sort -V | tail -1 || true)
+          if [ -z "$selected" ]; then
+            selected=$(xcode-select -p | sed 's#/Contents/Developer##')
           fi
           echo "DEVELOPER_DIR=$selected/Contents/Developer" >> "$GITHUB_ENV"
-
+          echo "Selected $selected"
+          DEVELOPER_DIR="$selected/Contents/Developer" xcodebuild -version
+          DEVELOPER_DIR="$selected/Contents/Developer" xcodebuild -showsdks | grep -i iphone
+          DEVELOPER_DIR="$selected/Contents/Developer" xcodebuild -version | grep -q "Xcode 27" || { echo "Xcode 27 is required"; exit 1; }
       - name: Generate Xcode project
         run: |
           brew install xcodegen
