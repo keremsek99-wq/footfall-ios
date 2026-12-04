@@ -19,12 +19,6 @@ struct HomeView: View {
                 if let check = store.wakeCheck, check.fireDate > .now {
                     WakeCheckCard(check: check)
                 }
-                FloorTimeCard()
-                if store.routineOn, FloorTimes.today(store.floorTimes, now: .now, calendar: .current) != nil {
-                    Card {
-                        RoutineList(ink: Theme.ink, dim: Theme.inkDim, surface: Theme.night, line: Theme.line)
-                    }
-                }
                 ForEach(store.alarms) { alarm in
                     AlarmRow(
                         alarm: alarm,
@@ -43,6 +37,12 @@ struct HomeView: View {
                         .frame(maxWidth: .infinity).frame(height: 52)
                         .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous)
                             .stroke(Theme.sun.opacity(0.4), style: StrokeStyle(lineWidth: 1, dash: [5])))
+                }
+                FloorTimeCard()
+                if store.routineOn, FloorTimes.today(store.floorTimes, now: .now, calendar: .current) != nil {
+                    Card {
+                        RoutineList(ink: Theme.ink, dim: Theme.inkDim, surface: Theme.night, line: Theme.line)
+                    }
                 }
             }
             .padding(20)
@@ -69,7 +69,8 @@ struct HomeView: View {
                 .accessibilityLabel("Settings")
             }
             if let notice = store.scheduleNotice.text {
-                Text(notice).font(Theme.body).foregroundStyle(Theme.sun)
+                Label(notice, systemImage: "exclamationmark.triangle.fill")
+                    .font(Theme.body).foregroundStyle(Theme.warning)
             }
             if let next = store.nextAlarm {
                 Text(next.item.timeText).font(Theme.numeral(84)).foregroundStyle(Theme.ink)
@@ -79,7 +80,8 @@ struct HomeView: View {
                     .font(Theme.body).foregroundStyle(Theme.inkDim)
                 if store.scheduleNotice == .none,
                    !BackupCoverage.coversNextMorning(backupUntil: next.item.backupUntil, nextFire: next.date) {
-                    Text(backupGap).font(Theme.body).foregroundStyle(Theme.inkDim)
+                    Label(backupGap, systemImage: "exclamationmark.triangle.fill")
+                        .font(Theme.body).foregroundStyle(Theme.warning)
                 }
             } else {
                 Text("--:--").font(Theme.numeral(84)).foregroundStyle(Theme.inkDim)

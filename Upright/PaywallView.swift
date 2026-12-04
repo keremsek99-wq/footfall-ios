@@ -71,7 +71,7 @@ struct PaywallView: View {
             if let minutes = store.profile.minutesToUp,
                let target = store.profile.targetSeconds,
                let from = MorningMath.label(forMinutes: minutes) {
-                Text("From \(from)\nto \(FloorTimes.clock(target)).")
+                Text("From \(from)\nto \(FloorTimes.spoken(target)).")
                     .font(Theme.title).foregroundStyle(Theme.ink)
                     .accessibilityAddTraits(.isHeader)
                 let back = MorningMath.hoursBack(currentMinutes: minutes, targetSeconds: target)

@@ -8,7 +8,9 @@ enum Theme {
     static let line = Color.white.opacity(0.08)
     static let ink = Color.white
     static let inkDim = Color.white.opacity(0.55)
-    static let sun = Color(red: 1.0, green: 0.416, blue: 0.169)          // #FF6A2B
+    static let sun = Color(red: 1.0, green: 0.416, blue: 0.169)          // #FF6A2B, actions and progress
+    /// Problems the person should act on (permission off, alarm not scheduled). Not used for buttons.
+    static let warning = Color(red: 1.0, green: 0.78, blue: 0.29)       // #FFC74A
     static let dawn = Color(red: 1.0, green: 0.953, blue: 0.898)         // #FFF3E5
     static let dawnInk = Color(red: 0.11, green: 0.09, blue: 0.07)
 
@@ -43,10 +45,10 @@ struct PrimaryButton: View {
         Button(action: action) {
             Text(title)
                 .font(.system(size: 18, weight: .bold, design: .rounded))
-                .foregroundStyle(Theme.night)
+                .foregroundStyle(enabled ? Theme.night : Theme.inkDim)
                 .frame(maxWidth: .infinity)
                 .frame(height: 58)
-                .background(enabled ? Theme.sun : Theme.sun.opacity(0.3))
+                .background(enabled ? Theme.sun : Theme.surface)
                 .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         }
         .disabled(!enabled)
