@@ -157,24 +157,16 @@ struct LightMissionView: View {
     var body: some View {
         VStack(spacing: 20) {
             Text("LIGHTS ON").font(Theme.label).kerning(2).foregroundStyle(Theme.sun)
-            ZStack {
+            // The sun rises with the room's brightness. The camera window shows where the phone points.
+            VStack(spacing: 12) {
+                SunRise(progress: meter.check.progress, width: 200)
                 CameraPreview(session: meter.session)
-                    .clipShape(Circle())
-                    .opacity(0.55)
-                    .accessibilityHidden(true)
-                Circle().stroke(Theme.surface, lineWidth: 14)
-                Circle()
-                    .trim(from: 0, to: meter.check.progress)
-                    .stroke(Theme.sun, style: StrokeStyle(lineWidth: 14, lineCap: .round))
-                    .rotationEffect(.degrees(-90))
-                    .animation(reduceMotion ? nil : .easeOut(duration: 0.3), value: meter.check.progress)
-                Image(systemName: meter.check.isBright ? "sun.max.fill" : "sun.max")
-                    .font(.system(size: 64, weight: .semibold))
-                    .foregroundStyle(meter.check.isBright ? Theme.sun : Theme.ink)
-                    .symbolEffect(.pulse, isActive: meter.check.isBright && !reduceMotion)
+                    .frame(width: 120, height: 72)
+                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .stroke(meter.check.isBright ? Theme.sun : Theme.line, lineWidth: 1.5))
                     .accessibilityHidden(true)
             }
-            .frame(width: 220, height: 220)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(status)
             .accessibilityValue("\(Int(meter.check.progress * 100)) percent of the light needed")

@@ -1881,6 +1881,16 @@
         }
       }
     },
+    "Ready. It rings through Silent and Focus, then every 3 minutes until you are up.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hazır. Sessiz ve Odak modunda da çalar, sen kalkana kadar 3 dakikada bir tekrar eder."
+          }
+        }
+      }
+    },
     "Remind me a day before it ends": {
       "localizations": {
         "tr": {
