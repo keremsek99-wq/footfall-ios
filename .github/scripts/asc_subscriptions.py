@@ -335,8 +335,9 @@ def ensure_local_prices(sub_id, product):
             continue
         status, payload = create_price(sub_id, territory, point_id)
         print(f"local price {territory} -> {price} HTTP {status}")
-        for line in errors(payload)[:2]:
-            print(f"  error: {line}")
+        if status != 201:
+            for line in errors(payload)[:2]:
+                print(f"  error: {line}")
 
 
 def all_territories():

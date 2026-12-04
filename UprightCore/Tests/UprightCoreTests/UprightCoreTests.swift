@@ -873,3 +873,38 @@ final class ToneFilesTests: XCTestCase {
         }
     }
 }
+
+final class RoutineTests: XCTestCase {
+    func testBlankStepsFallBackToTheDefaults() {
+        XCTAssertEqual(Routine.steps(nil), Routine.defaults)
+        XCTAssertEqual(Routine.steps(["Coffee", "  ", ""]), ["Coffee", Routine.defaults[1], Routine.defaults[2]])
+    }
+
+    func testTicksArePerDayAndToggle() {
+        var days = Routine.toggled([], dayKey: "2026-12-07", index: 0)
+        days = Routine.toggled(days, dayKey: "2026-12-07", index: 2)
+        XCTAssertEqual(Routine.done(days, dayKey: "2026-12-07"), [0, 2])
+        days = Routine.toggled(days, dayKey: "2026-12-07", index: 0)
+        XCTAssertEqual(Routine.done(days, dayKey: "2026-12-07"), [2])
+        XCTAssertEqual(Routine.done(days, dayKey: "2026-12-08"), [])
+        days = Routine.toggled(days, dayKey: "2026-12-07", index: 0)
+        days = Routine.toggled(days, dayKey: "2026-12-07", index: 1)
+        XCTAssertEqual(Routine.completeDays(days, steps: 3), 1)
+    }
+
+    func testWeekSummaryCountsTheLastSevenDays() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+        let formatter = ISO8601DateFormatter()
+        let list = [
+            FloorTime(firedAt: formatter.date(from: "2026-11-30T07:00:00Z")!, seconds: 500),
+            FloorTime(firedAt: formatter.date(from: "2026-12-05T07:00:00Z")!, seconds: 100),
+            FloorTime(firedAt: formatter.date(from: "2026-12-07T07:00:00Z")!, seconds: 200)
+        ]
+        let now = formatter.date(from: "2026-12-07T09:00:00Z")!
+        let week = WeekSummary.make(list, target: 120, now: now, calendar: calendar)
+        XCTAssertEqual(week, WeekSummary(mornings: 2, mean: 150, underTarget: 1))
+        XCTAssertEqual(week?.text, "Last 7 days: 2 mornings, 1 under target, average 2:30.")
+        XCTAssertNil(WeekSummary.make([], target: nil, now: now, calendar: calendar))
+    }
+}

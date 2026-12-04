@@ -43,6 +43,24 @@ struct SettingsView: View {
                     }
                     Text("Time from the first ring to your feet on the floor.")
                         .font(.footnote).foregroundStyle(Theme.inkDim)
+                    heading("FIRST MINUTES")
+                    Card {
+                        Toggle(isOn: Binding(get: { store.routineOn }, set: { store.routineOn = $0 })) {
+                            Text("Show after the mission").font(Theme.body).foregroundStyle(Theme.ink)
+                        }
+                        .tint(Theme.sun)
+                    }
+                    if store.routineOn {
+                        ForEach(0..<Routine.defaults.count, id: \.self) { index in
+                            Card {
+                                TextField(Routine.defaults[index], text: stepBinding(index))
+                                    .font(Theme.body).foregroundStyle(Theme.ink)
+                                    .submitLabel(.done)
+                            }
+                        }
+                        Text("Three small steps after the alarm. Leave one empty to use the suggestion.")
+                            .font(.footnote).foregroundStyle(Theme.inkDim)
+                    }
                     heading("PLAN")
                     Button { managing = true } label: { row("Manage subscription", "creditcard") }
                     Button { Task { await restore() } } label: { row("Restore purchases", "arrow.clockwise") }
@@ -66,6 +84,18 @@ struct SettingsView: View {
             }
             .manageSubscriptionsSheet(isPresented: $managing)
         }
+    }
+
+    private func stepBinding(_ index: Int) -> Binding<String> {
+        Binding(
+            get: { store.routineSteps.indices.contains(index) ? store.routineSteps[index] : "" },
+            set: { text in
+                var steps = store.routineSteps
+                while steps.count <= index { steps.append("") }
+                steps[index] = text
+                store.routineSteps = steps
+            }
+        )
     }
 
     private var targetBinding: Binding<Int> {

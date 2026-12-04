@@ -50,6 +50,12 @@ The paywall restates that plan ("From 5–15 minutes to 2:00"), then three featu
 
 The target can be changed in Settings. Home draws it as a line across the bars, and the dawn screen says whether the morning was under it.
 
+## After the mission
+
+- **First minutes.** Three small steps on the dawn screen, ticked per day (`Routine`). Defaults: water, curtains or outside, one minute of movement. Renamed or turned off in Settings. Also shown on Home after the morning's mission. Kept on the phone, last 60 days.
+- **Share.** The dawn screen shares a rendered image (`ShareCard`): the time, "Under my 2:00 target" when it was, and the day count.
+- **Week line.** Home shows the last seven days: mornings, how many were under target, and the average.
+
 ## Sounds
 
 Five tones in `Upright/Sounds`, plus the iPhone default. All five are synthesised by `Brand/sounds-src/make_tones.py`; there is no third-party audio. Each is 28 seconds (iOS alert sounds over 30 seconds fall back to the default) and gets louder over the first 10 to 20 seconds.

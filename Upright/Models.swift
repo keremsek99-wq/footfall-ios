@@ -172,6 +172,10 @@ final class AppStore {
     var floorTimes: [FloorTime] = [] { didSet { save() } }
     var profile = UserProfile() { didSet { save() } }
     var reviewRequested = false { didSet { save() } }
+    /// "First minutes" after the mission. Steps are stored as typed; `routine` fills blanks with defaults.
+    var routineOn = true { didSet { save() } }
+    var routineSteps: [String] = Routine.defaults { didSet { save() } }
+    var routineDays: [RoutineDay] = [] { didSet { save() } }
     var scheduleNotice: ScheduleNotice = .none
 
     /// Set by the App Intent when the alarm alert opens the app.
@@ -201,6 +205,9 @@ final class AppStore {
         var profile: UserProfile?
         var reviewRequested: Bool?
         var floorTimes: [FloorTime]?
+        var routineOn: Bool?
+        var routineSteps: [String]?
+        var routineDays: [RoutineDay]?
         var activeMissionAlarmID: UUID?
         var activeMissionSince: Date?
     }
@@ -224,6 +231,9 @@ final class AppStore {
         profile = s.profile ?? UserProfile()
         reviewRequested = s.reviewRequested ?? false
         floorTimes = Array((s.floorTimes ?? []).suffix(FloorTimes.kept))
+        routineOn = s.routineOn ?? true
+        routineSteps = s.routineSteps ?? Routine.defaults
+        routineDays = Array((s.routineDays ?? []).suffix(Routine.kept))
         if MissionHold.isLive(startedAt: s.activeMissionSince, now: .now) {
             activeMissionSince = s.activeMissionSince
             activeMissionAlarmID = s.activeMissionAlarmID
@@ -236,6 +246,7 @@ final class AppStore {
         let s = Snapshot(alarms: alarms, anchorCode: anchorCode, onboarded: onboarded,
                          isPro: isPro, streak: streak, lastSuccess: lastSuccess, wakeCheck: wakeCheck,
                          profile: profile, reviewRequested: reviewRequested, floorTimes: floorTimes,
+                         routineOn: routineOn, routineSteps: routineSteps, routineDays: routineDays,
                          activeMissionAlarmID: activeMissionAlarmID, activeMissionSince: activeMissionSince)
         if let data = try? JSONEncoder().encode(s) {
             UserDefaults.standard.set(data, forKey: key)
@@ -282,6 +293,16 @@ final class AppStore {
             calendar: cal
         )
         lastSuccess = .now
+    }
+
+    var routine: [String] { Routine.steps(routineSteps) }
+
+    func routineDone(on date: Date = .now) -> Set<Int> {
+        Routine.done(routineDays, dayKey: DayKey.make(date, calendar: .current))
+    }
+
+    func toggleRoutine(_ index: Int, on date: Date = .now) {
+        routineDays = Routine.toggled(routineDays, dayKey: DayKey.make(date, calendar: .current), index: index)
     }
 
     /// Keeps the first finished mission of a day. See `FloorTimes.appending`.
