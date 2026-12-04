@@ -23,12 +23,13 @@ enum Theme {
 
 struct Wordmark: View {
     var size: CGFloat = 22
+    var color: Color = Theme.ink
 
     var body: some View {
         Text("footfall")
             .font(.custom("Nunito-Black", size: size))
             .tracking(size * -0.035)
-            .foregroundStyle(Theme.ink)
+            .foregroundStyle(color)
             .accessibilityLabel("Footfall")
     }
 }

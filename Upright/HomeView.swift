@@ -14,6 +14,11 @@ struct HomeView: View {
                     WakeCheckCard(check: check)
                 }
                 FloorTimeCard()
+                if store.routineOn, FloorTimes.today(store.floorTimes, now: .now, calendar: .current) != nil {
+                    Card {
+                        RoutineList(ink: Theme.ink, dim: Theme.inkDim, surface: Theme.night, line: Theme.line)
+                    }
+                }
                 ForEach(store.alarms) { alarm in
                     AlarmRow(
                         alarm: alarm,
@@ -156,6 +161,9 @@ private struct FloorTimeCard: View {
                         stat("Usual", usual.map(FloorTimes.clock) ?? "--:--")
                         stat("Best", best.map(FloorTimes.clock) ?? "--:--")
                         stat("Target", target.map(FloorTimes.clock) ?? "--:--")
+                    }
+                    if let week = WeekSummary.make(list, target: target, now: .now, calendar: calendar), week.mornings >= 2 {
+                        Text(week.text).font(.footnote).foregroundStyle(Theme.inkDim)
                     }
                 }
             }

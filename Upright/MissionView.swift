@@ -12,6 +12,7 @@ struct MissionView: View {
     let alarm: AlarmItem
     @State private var done = false
     @State private var start: Date
+    @State private var shareImage: Image?
 
     init(alarm: AlarmItem) {
         self.alarm = alarm
@@ -54,37 +55,53 @@ struct MissionView: View {
         let today = FloorTimes.today(store.floorTimes, now: .now, calendar: calendar)
         let usual = FloorTimes.usual(store.floorTimes, now: .now, calendar: calendar)
         return VStack(spacing: 12) {
-            Spacer()
-            Image("DawnMark")
-                .resizable()
-                .scaledToFit()
-                .frame(width: 96)
-                .accessibilityHidden(true)
-            Text("FEET ON THE FLOOR IN").font(Theme.label).kerning(2)
-                .foregroundStyle(Theme.dawnInk.opacity(0.6))
-            if let today {
-                Text(FloorTimes.clock(today.seconds)).font(Theme.numeral(84)).foregroundStyle(Theme.dawnInk)
-                    .minimumScaleFactor(0.6).lineLimit(1)
-                    .accessibilityLabel(FloorTimes.spoken(today.seconds))
-                    .accessibilityAddTraits(.isHeader)
-                Text(FloorVerdict.lines(today: today.seconds, usual: usual, target: store.profile.targetSeconds)
-                        .joined(separator: "\n"))
-                    .font(Theme.body).foregroundStyle(Theme.dawnInk.opacity(0.75))
-                    .multilineTextAlignment(.center)
-            } else {
-                Text("You're up.").font(Theme.title).foregroundStyle(Theme.dawnInk)
-                    .accessibilityAddTraits(.isHeader)
+            ScrollView {
+                VStack(spacing: 12) {
+                    Image("DawnMark")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 88)
+                        .accessibilityHidden(true)
+                    Text("FEET ON THE FLOOR IN").font(Theme.label).kerning(2)
+                        .foregroundStyle(Theme.dawnInk.opacity(0.6))
+                    if let today {
+                        Text(FloorTimes.clock(today.seconds)).font(Theme.numeral(84)).foregroundStyle(Theme.dawnInk)
+                            .minimumScaleFactor(0.6).lineLimit(1)
+                            .accessibilityLabel(FloorTimes.spoken(today.seconds))
+                            .accessibilityAddTraits(.isHeader)
+                        Text(FloorVerdict.lines(today: today.seconds, usual: usual, target: store.profile.targetSeconds)
+                                .joined(separator: "\n"))
+                            .font(Theme.body).foregroundStyle(Theme.dawnInk.opacity(0.75))
+                            .multilineTextAlignment(.center)
+                    } else {
+                        Text("You're up.").font(Theme.title).foregroundStyle(Theme.dawnInk)
+                            .accessibilityAddTraits(.isHeader)
+                    }
+                    Text("Day \(store.streak)").font(Theme.label).kerning(1)
+                        .foregroundStyle(Theme.dawnInk.opacity(0.6)).padding(.top, 4)
+                    if alarm.wakeCheck && store.wakeCheck != nil {
+                        Text("Wake check in 5 minutes. Stay on your feet.")
+                            .font(Theme.body).foregroundStyle(Theme.dawnInk.opacity(0.6))
+                            .multilineTextAlignment(.center)
+                    }
+                    if store.routineOn {
+                        RoutineList(
+                            ink: Theme.dawnInk,
+                            dim: Theme.dawnInk.opacity(0.6),
+                            surface: Color.white.opacity(0.6),
+                            line: Theme.dawnInk.opacity(0.12)
+                        )
+                        .padding(.top, 20)
+                    }
+                }
+                .padding(.top, 24)
             }
-            Text("Day \(store.streak)").font(Theme.label).kerning(1)
-                .foregroundStyle(Theme.dawnInk.opacity(0.6)).padding(.top, 4)
-            if alarm.wakeCheck && store.wakeCheck != nil {
-                Text("Wake check in 5 minutes. Stay on your feet.")
-                    .font(Theme.body).foregroundStyle(Theme.dawnInk.opacity(0.6))
-                    .multilineTextAlignment(.center)
-            }
-            Spacer()
-            if let today {
-                ShareLink(item: "Feet on the floor in \(FloorTimes.clock(today.seconds)). Day \(store.streak) with Footfall.") {
+            .scrollBounceBehavior(.basedOnSize)
+            if let today, let shareImage {
+                ShareLink(
+                    item: shareImage,
+                    preview: SharePreview("Feet on the floor in \(FloorTimes.clock(today.seconds))", image: shareImage)
+                ) {
                     Label("Share this morning", systemImage: "square.and.arrow.up")
                         .font(Theme.label).foregroundStyle(Theme.dawnInk)
                         .frame(minHeight: 44)
@@ -101,6 +118,10 @@ struct MissionView: View {
             }
         }
         .padding(24)
+        .task(id: today?.seconds) {
+            guard let today else { return }
+            shareImage = ShareCard.render(seconds: today.seconds, day: store.streak, target: store.profile.targetSeconds)
+        }
     }
 
     private func complete() {
