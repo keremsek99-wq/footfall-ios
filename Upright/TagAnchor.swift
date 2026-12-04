@@ -3,7 +3,7 @@ import SwiftUI
 import UprightCore
 
 /// What a reader session found. Written on the NFC queue, read once when the session ends.
-private final class TagResult: @unchecked Sendable {
+fileprivate final class TagResult: @unchecked Sendable {
     private let lock = NSLock()
     private var stored: String?
     var code: String? {
@@ -18,7 +18,7 @@ final class TagReader: NSObject, ObservableObject {
     @Published private(set) var reading = false
     private var session: NFCTagReaderSession?
     /// Shared with the NFC queue; cleared at the start of every read.
-    nonisolated let result = TagResult()
+    fileprivate nonisolated let result = TagResult()
     private var completion: ((String?) -> Void)?
 
     static var usable: Bool { NFCTagReaderSession.readingAvailable }
