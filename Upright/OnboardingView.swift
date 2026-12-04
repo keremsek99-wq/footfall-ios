@@ -77,8 +77,13 @@ struct OnboardingView: View {
                         .multilineTextAlignment(.center)
                         .frame(maxWidth: .infinity)
                 }
-            } else {
+            } else if showsContinue {
                 PrimaryButton(title: buttonTitle, enabled: canContinue, action: next)
+                if step == .practice && practiceSeconds == nil {
+                    Button("Skip for now") { step = .plan }
+                        .font(Theme.label).foregroundStyle(Theme.inkDim)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                }
             }
         }
         .padding(24)
@@ -235,7 +240,7 @@ struct OnboardingView: View {
                 let detail = seconds == recommended
                     ? String(localized: "Gives back about \(back) hours a year · Recommended")
                     : String(localized: "Gives back about \(back) hours a year")
-                optionCard(title: FloorTimes.clock(seconds), detail: detail, symbol: "stopwatch",
+                optionCard(title: FloorTimes.spoken(seconds), detail: detail, symbol: "stopwatch",
                            selected: profile.targetSeconds == seconds) { profile.targetSeconds = seconds }
             }
         }
@@ -258,8 +263,13 @@ struct OnboardingView: View {
                 Button("Run it again") { showPractice = true }
                     .font(Theme.label).foregroundStyle(Theme.sun).frame(minHeight: 44)
             } else {
-                optionCard(title: String(localized: "Start the practice run"), detail: practiceDetail,
-                           symbol: draft.mission.symbol, selected: false) { showPractice = true }
+                Card {
+                    HStack(spacing: 14) {
+                        Image(systemName: draft.mission.symbol).font(.title2).foregroundStyle(Theme.sun)
+                            .accessibilityHidden(true)
+                        Text(practiceDetail).font(.subheadline).foregroundStyle(Theme.inkDim)
+                    }
+                }
             }
         }
     }
@@ -301,14 +311,14 @@ struct OnboardingView: View {
             Text(first.map { "\($0.formatted(.dateTime.weekday(.wide))), \(draft.timeText)" } ?? draft.timeText)
                 .font(Theme.numeral(40)).foregroundStyle(Theme.ink)
                 .minimumScaleFactor(0.6).lineLimit(1)
-            Text("On my feet within \(FloorTimes.clock(target)) of the first ring.")
+            Text("On my feet within \(FloorTimes.spoken(target)) of the first ring.")
                 .font(Theme.title).foregroundStyle(Theme.ink)
                 .accessibilityAddTraits(.isHeader)
             Text("Hold the button to commit. Footfall keeps the time every morning and shows it to you.")
                 .font(Theme.body).foregroundStyle(Theme.inkDim)
             if permissionDenied {
                 Text("Alarm permission is off. Turn it on for Footfall in Settings, then hold again.")
-                    .font(Theme.body).foregroundStyle(Theme.sun)
+                    .font(Theme.body).foregroundStyle(Theme.warning)
                 Button("Open Settings") {
                     if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                 }
@@ -431,9 +441,18 @@ struct OnboardingView: View {
         switch step {
         case .hook: return "Start"
         case .cost: return "Set a target"
-        case .practice: return practiceSeconds == nil ? "Skip for now" : "Continue"
+        case .practice: return practiceSeconds == nil ? "Start the practice run" : "Continue"
         case .plan: return "Looks right"
         default: return "Continue"
+        }
+    }
+
+    /// Single-choice pages move on when an option is tapped. Their button only shows
+    /// once there is an answer, for someone who came back to the page.
+    private var showsContinue: Bool {
+        switch step {
+        case .minutes, .failure, .goal: return canContinue
+        default: return true
         }
     }
 
@@ -479,6 +498,8 @@ struct OnboardingView: View {
             // People who sleep through alarms start on the loudest tone. It can be changed per alarm.
             draft.tone = profile.failureMode == failures[3] ? .siren : .standard
             step = .mission
+        case .practice where practiceSeconds == nil:
+            showPractice = true
         case .mission:
             if draft.mission == .steps { StepSensor.requestAccess() }
             if draft.mission == .light { LightMeter.requestAccess() }
@@ -520,18 +541,18 @@ struct HoldButton: View {
 
     var body: some View {
         ZStack {
-            RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Theme.sun.opacity(0.3))
+            // Full colour from the start, so it never reads as disabled. Holding fills it with dawn.
+            RoundedRectangle(cornerRadius: 18, style: .continuous).fill(enabled ? Theme.sun : Theme.surface)
             GeometryReader { geo in
-                RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Theme.sun)
+                RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Theme.dawn)
                     .frame(width: geo.size.width * progress)
             }
-            Text(title)
+            Label(title, systemImage: "hand.tap.fill")
                 .font(.system(size: 18, weight: .bold, design: .rounded))
-                .foregroundStyle(Theme.night)
+                .foregroundStyle(enabled ? Theme.night : Theme.inkDim)
         }
         .frame(height: 58)
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .opacity(enabled ? 1 : 0.5)
         .contentShape(Rectangle())
         .onLongPressGesture(minimumDuration: duration, maximumDistance: 60) {
             guard enabled else { return }

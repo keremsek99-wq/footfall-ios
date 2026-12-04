@@ -81,7 +81,7 @@ struct AlarmEditView: View {
                         }
                         if !CameraShot.usable {
                             Text("Camera access is off. Allow it in Settings to save a spot.")
-                                .font(.footnote).foregroundStyle(Theme.sun)
+                                .font(.footnote).foregroundStyle(Theme.warning)
                         }
                     }
 
@@ -133,7 +133,8 @@ struct AlarmEditView: View {
                     Card { Toggle("Enabled", isOn: $alarm.enabled).foregroundStyle(Theme.ink) }
 
                     if let notice = store.scheduleNotice.text {
-                        Text(notice).font(Theme.body).foregroundStyle(Theme.sun)
+                        Label(notice, systemImage: "exclamationmark.triangle.fill")
+                            .font(Theme.body).foregroundStyle(Theme.warning)
                     }
 
                     if !isNew {
