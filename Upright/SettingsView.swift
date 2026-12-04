@@ -14,6 +14,7 @@ struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var managing = false
     @State private var message: String?
+    @State private var testBuild = false
 
     private var version: String {
         let short = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
@@ -61,6 +62,10 @@ struct SettingsView: View {
                         Text("Three small steps after the alarm. Leave one empty to use the suggestion.")
                             .font(.footnote).foregroundStyle(Theme.inkDim)
                     }
+                    if testBuild {
+                        heading("TESTING")
+                        NavigationLink { NightTestView() } label: { row("Night test", "moon.stars") }
+                    }
                     heading("PLAN")
                     Button { managing = true } label: { row("Manage subscription", "creditcard") }
                     Button { Task { await restore() } } label: { row("Restore purchases", "arrow.clockwise") }
@@ -83,6 +88,7 @@ struct SettingsView: View {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
             }
             .manageSubscriptionsSheet(isPresented: $managing)
+            .task { testBuild = await NightTestView.isTestBuild() }
         }
     }
 

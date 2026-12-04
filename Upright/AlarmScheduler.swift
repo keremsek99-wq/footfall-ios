@@ -20,6 +20,7 @@ struct OpenMissionIntent: LiveActivityIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult {
+        AppStore.shared.noteMissionOpened()
         AppStore.shared.activeMissionAlarmID = UUID(uuidString: alarmID)
         return .result()
     }

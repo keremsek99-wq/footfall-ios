@@ -908,3 +908,50 @@ final class RoutineTests: XCTestCase {
         XCTAssertNil(WeekSummary.make([], target: nil, now: now, calendar: calendar))
     }
 }
+
+final class NightTestTests: XCTestCase {
+    func testTheNextConditionFollowsThePlanAndSkipsAnsweredNights() {
+        XCTAssertEqual(NightTest.nextCondition([]), .locked)
+        let records = [
+            NightRecord(dayKey: "2026-12-08", condition: .locked, rang: .onTime),
+            NightRecord(dayKey: "2026-12-09", condition: .silent)
+        ]
+        XCTAssertEqual(NightTest.nextCondition(records), .silent)
+    }
+
+    func testLateAndMissingAlarmsAndASilentBackupChainAreMisses() {
+        XCTAssertFalse(NightRecord(dayKey: "a", condition: .locked, rang: .onTime).isMiss)
+        XCTAssertTrue(NightRecord(dayKey: "a", condition: .locked, rang: .late).isMiss)
+        XCTAssertTrue(NightRecord(dayKey: "a", condition: .locked, rang: .didNotRing).isMiss)
+        XCTAssertTrue(NightRecord(dayKey: "a", condition: .ignoreMission, rang: .onTime, backupsRang: 0).isMiss)
+        XCTAssertFalse(NightRecord(dayKey: "a", condition: .ignoreMission, rang: .onTime, backupsRang: 3).isMiss)
+        XCTAssertFalse(NightRecord(dayKey: "a", condition: .ignoreMission, rang: .onTime).isAnswered)
+    }
+
+    func testTheGatePassesAfterSevenCleanNights() {
+        let clean = NightCondition.allCases.enumerated().map { index, condition in
+            NightRecord(dayKey: "2026-12-\(10 + index)", condition: condition, rang: .onTime,
+                        backupsRang: condition == .ignoreMission ? 10 : nil)
+        }
+        XCTAssertTrue(NightTest.status(clean).passed)
+        var oneMiss = clean
+        oneMiss[2].rang = .late
+        XCTAssertFalse(NightTest.status(oneMiss).passed)
+        XCTAssertEqual(NightTest.status(oneMiss).misses, 1)
+    }
+
+    func testUpsertReplacesTheSameDayAndTheReportListsMisses() {
+        var records = NightTest.upsert(NightRecord(dayKey: "2026-12-08", condition: .locked), into: [])
+        records = NightTest.upsert(NightRecord(dayKey: "2026-12-08", condition: .locked, rang: .didNotRing), into: records)
+        XCTAssertEqual(records.count, 1)
+        let report = NightTest.report(records, device: "iPhone", system: "26.2", build: "0.3.0 (9)")
+        XCTAssertTrue(report.contains("MISS"))
+        XCTAssertTrue(report.contains("1 miss in 1 night."))
+    }
+
+    func testResponseIsTheTimeFromScheduledToOpened() {
+        let scheduled = Date(timeIntervalSince1970: 1_800_000_000)
+        let record = NightRecord(dayKey: "a", condition: .locked, scheduled: scheduled, opened: scheduled.addingTimeInterval(42))
+        XCTAssertEqual(NightTest.response(record), 42)
+    }
+}
