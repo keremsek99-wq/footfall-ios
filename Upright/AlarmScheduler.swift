@@ -504,9 +504,13 @@ enum AlarmScheduler {
                 weekdays = []
             case .weekly(let days):
                 weekdays = Set(days.compactMap(calendarWeekday))
+            @unknown default:
+                return nil
             }
             return .relative(hour: relative.time.hour, minute: relative.time.minute, weekdays: weekdays)
         case nil:
+            return nil
+        @unknown default:
             return nil
         }
     }
