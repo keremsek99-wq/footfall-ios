@@ -12,11 +12,12 @@ struct PaywallView: View {
     @State private var selected: Product?
     @State private var busy = false
     @State private var message: String?
+    @State private var loadFailed = false
 
     static let productIDs = StoreCatalog.all
-    // Served by GitHub Pages from /docs on main. Apple requires both links on the paywall.
-    private let termsURL = URL(string: "https://keremsek99-wq.github.io/footfall-ios/terms.html")!
-    private let privacyURL = URL(string: "https://keremsek99-wq.github.io/footfall-ios/privacy.html")!
+    // Apple requires both links on the paywall.
+    private let termsURL = FootfallLinks.terms
+    private let privacyURL = FootfallLinks.privacy
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -29,11 +30,19 @@ struct PaywallView: View {
                             .font(Theme.body).foregroundStyle(Theme.inkDim)
                     }
                     VStack(alignment: .leading, spacing: 10) {
-                        bullet("Rings through Silent and Focus")
-                        bullet("Keeps ringing until the mission is done")
+                        bullet("Times every morning, from the ring to your feet on the floor")
+                        bullet("Rings through Silent and Focus until the mission is done")
                         bullet("Wake check catches you going back to bed")
                     }
+                    if store.profile.snoozeHoursPerYear > 0 {
+                        Text("By your own answer, snoozing takes about \(store.profile.snoozeHoursPerYear) hours a year.")
+                            .font(.footnote).foregroundStyle(Theme.inkDim)
+                    }
                     ForEach(products, id: \.id) { product in planCard(product) }
+                    if loadFailed {
+                        Button("Try again") { Task { await loadPlans() } }
+                            .font(Theme.label).foregroundStyle(Theme.sun).frame(minHeight: 44)
+                    }
                     if let trial = trialSteps {
                         Card {
                             VStack(alignment: .leading, spacing: 10) {
@@ -72,14 +81,24 @@ struct PaywallView: View {
         .accessibilityHint("There is no close button. The alarm is armed after you subscribe.")
         .task {
             await EntitlementRefresh.apply(to: store)
-            do {
-                products = try await Product.products(for: Self.productIDs)
-                    .sorted { StoreCatalog.rank($0.id) < StoreCatalog.rank($1.id) }
-                selected = products.first
-                if products.isEmpty { message = "Plans are not configured yet." }
-            } catch {
-                message = "Could not load plans. Check your connection."
+            await loadPlans()
+        }
+    }
+
+    private func loadPlans() async {
+        loadFailed = false
+        message = nil
+        do {
+            products = try await Product.products(for: Self.productIDs)
+                .sorted { StoreCatalog.rank($0.id) < StoreCatalog.rank($1.id) }
+            selected = products.first
+            if products.isEmpty {
+                loadFailed = true
+                message = "The plans did not load. Try again in a moment."
             }
+        } catch {
+            loadFailed = true
+            message = "The plans did not load. Check your connection and try again."
         }
     }
 
@@ -142,8 +161,19 @@ struct PaywallView: View {
         return Button { selected = product } label: {
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(product.displayName).font(.headline).foregroundStyle(Theme.ink)
-                    Text(product.displayPrice).font(.subheadline).foregroundStyle(Theme.inkDim)
+                    HStack(spacing: 8) {
+                        Text(product.displayName).font(.headline).foregroundStyle(Theme.ink)
+                        if let percent = saving(product) {
+                            Text("Save \(percent)%")
+                                .font(.caption.weight(.bold)).foregroundStyle(Theme.night)
+                                .padding(.horizontal, 8).padding(.vertical, 3)
+                                .background(Theme.sun).clipShape(Capsule())
+                        }
+                    }
+                    Text(priceLine(product)).font(.subheadline).foregroundStyle(Theme.inkDim)
+                    if let trial = trialLine(product) {
+                        Text(trial).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.sun)
+                    }
                 }
                 Spacer()
                 Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
@@ -156,8 +186,42 @@ struct PaywallView: View {
             .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous)
                 .stroke(isSelected ? Theme.sun : Theme.line, lineWidth: isSelected ? 1.5 : 1))
         }
-        .accessibilityLabel("\(product.displayName), \(product.displayPrice)")
+        .accessibilityLabel("\(product.displayName), \(priceLine(product))")
         .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+
+    // Every figure below is computed from the two StoreKit prices. Nothing is typed in.
+
+    private func isYearly(_ product: Product) -> Bool {
+        guard let period = product.subscription?.subscriptionPeriod else { return false }
+        return period.unit == .year && period.value == 1
+    }
+
+    private func priceLine(_ product: Product) -> String {
+        guard let period = product.subscription?.subscriptionPeriod else { return product.displayPrice }
+        let each = period.value == 1 ? "a \(unitText(period.unit))" : "every \(period.value) \(unitText(period.unit))s"
+        if isYearly(product) {
+            let monthly = (product.price / 12).formatted(product.priceFormatStyle)
+            return "\(product.displayPrice) \(each), \(monthly) a month"
+        }
+        return "\(product.displayPrice) \(each)"
+    }
+
+    private func trialLine(_ product: Product) -> String? {
+        guard let offer = product.subscription?.introductoryOffer, offer.paymentMode == .freeTrial else { return nil }
+        return "\(periodText(offer.period)) free"
+    }
+
+    /// What the yearly plan saves against twelve months of the monthly plan.
+    private func saving(_ product: Product) -> Int? {
+        guard isYearly(product),
+              let monthly = products.first(where: {
+                  $0.subscription?.subscriptionPeriod.unit == .month && $0.subscription?.subscriptionPeriod.value == 1
+              }) else { return nil }
+        let year = NSDecimalNumber(decimal: product.price).doubleValue
+        let twelve = NSDecimalNumber(decimal: monthly.price).doubleValue * 12
+        guard twelve > 0, year < twelve else { return nil }
+        return Int(((1 - year / twelve) * 100).rounded(.down))
     }
 
     private func bullet(_ text: String) -> some View {

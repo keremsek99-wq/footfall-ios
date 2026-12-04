@@ -1,6 +1,9 @@
 import SwiftUI
+import UprightCore
 
-/// Profile quiz -> setup -> personal plan -> permission. The paywall follows immediately (see RootView).
+/// Profile quiz -> setup -> a timed practice run -> personal plan -> permission.
+/// The paywall follows immediately (see RootView). The practice run is the one place
+/// the product can be felt before paying, so it comes before the plan.
 /// Every number shown to the user is derived from their own answers. No invented statistics,
 /// no testimonials: add a social-proof step only when there are real App Store reviews to quote.
 struct OnboardingView: View {
@@ -8,7 +11,7 @@ struct OnboardingView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private enum Step: Int, CaseIterable {
-        case hook, goal, snoozes, failure, time, mission, anchor, plan, permission
+        case hook, goal, snoozes, failure, time, mission, anchor, practice, plan, permission
     }
 
     @State private var step: Step = .hook
@@ -17,6 +20,9 @@ struct OnboardingView: View {
     @State private var wake = Calendar.current.date(from: DateComponents(hour: 7, minute: 0)) ?? .now
     @State private var showScanner = false
     @State private var permissionDenied = false
+    @State private var showPractice = false
+    /// Seconds the practice run took. Nil until one is finished.
+    @State private var practiceSeconds: Int?
 
     private let goals = ["Stop snoozing", "Wake up earlier", "Never be late again", "Build a morning routine"]
     private let snoozeOptions: [(label: String, value: Int)] = [
@@ -56,6 +62,16 @@ struct OnboardingView: View {
                 showScanner = false
             }
         }
+        .fullScreenCover(isPresented: $showPractice) {
+            PracticeRunView(
+                mission: draft.mission,
+                onFinish: { seconds in
+                    practiceSeconds = seconds
+                    showPractice = false
+                },
+                onCancel: { showPractice = false }
+            )
+        }
     }
 
     // MARK: Pages
@@ -65,12 +81,13 @@ struct OnboardingView: View {
         case .hook:
             VStack(alignment: .leading, spacing: 16) {
                 Wordmark(size: 32)
-                page("You don't oversleep.\nYou dismiss it.",
-                     "Three questions, then an alarm you can't end from bed.")
+                page("How long does it take you to get out of bed?",
+                     "Footfall times it, from the first ring to your feet on the floor, and helps you shorten it. Three questions first.")
             }
         case .goal:
             choices("What do you want from your mornings?", options: goals, selected: profile.goal) {
                 profile.goal = $0
+                advanceAfterPick()
             }
         case .snoozes:
             choices("How often do you snooze on a normal morning?",
@@ -78,10 +95,12 @@ struct OnboardingView: View {
                     selected: snoozeOptions.first { $0.value == profile.snoozesPerMorning && answeredSnoozes }?.label ?? "") { label in
                 profile.snoozesPerMorning = snoozeOptions.first { $0.label == label }?.value ?? 0
                 answeredSnoozes = true
+                advanceAfterPick()
             }
         case .failure:
             choices("What usually goes wrong?", options: failures, selected: profile.failureMode) {
                 profile.failureMode = $0
+                advanceAfterPick()
             }
         case .time:
             VStack(alignment: .leading, spacing: 16) {
@@ -105,6 +124,27 @@ struct OnboardingView: View {
                            detail: nil,
                            symbol: store.anchorCode == nil ? "barcode.viewfinder" : "checkmark.seal.fill",
                            selected: store.anchorCode != nil) { showScanner = true }
+            }
+        case .practice:
+            VStack(alignment: .leading, spacing: 16) {
+                page("Try it once",
+                     "This is tomorrow morning, awake. The clock runs until your mission is done.")
+                if let practiceSeconds {
+                    Card {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text("FEET ON THE FLOOR IN").font(Theme.label).kerning(2).foregroundStyle(Theme.sun)
+                            Text(FloorTimes.clock(practiceSeconds)).font(Theme.numeral(56)).foregroundStyle(Theme.ink)
+                                .accessibilityLabel(FloorTimes.spoken(practiceSeconds))
+                            Text("That was awake. From tomorrow Footfall keeps this time every morning, starting at the first ring.")
+                                .font(.footnote).foregroundStyle(Theme.inkDim)
+                        }
+                    }
+                    Button("Run it again") { showPractice = true }
+                        .font(Theme.label).foregroundStyle(Theme.sun).frame(minHeight: 44)
+                } else {
+                    optionCard(title: "Start the practice run", detail: practiceDetail,
+                               symbol: draft.mission.symbol, selected: false) { showPractice = true }
+                }
             }
         case .plan:
             planPage
@@ -130,6 +170,7 @@ struct OnboardingView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     planRow("target", "Goal", profile.goal)
                     planRow(draft.mission.symbol, "Mission", draft.mission.title)
+                    planRow("stopwatch", "Time to floor", practiceSeconds.map(FloorTimes.clock) ?? "Timed from tomorrow")
                     planRow("arrow.counterclockwise", "Wake check", "5 minutes after the mission")
                 }
             }
@@ -204,9 +245,27 @@ struct OnboardingView: View {
     private var recommendation: String {
         switch profile.failureMode {
         case failures[0], failures[2]:
-            return "You said you stay in bed after the alarm. The anchor forces you to walk away from it."
+            return "You said you stay in bed after the alarm. Walking needs no setup. The anchor is the strictest."
         default:
-            return "This is what stands between you and silence."
+            return "This is what stands between you and silence. Walking needs no setup."
+        }
+    }
+
+    private var practiceDetail: String {
+        switch draft.mission {
+        case .steps: return "Walk \(StepMission.wakeCheckTarget) steps. Takes about ten seconds."
+        case .anchor: return "Scan your anchor once more."
+        case .photo, .math: return "Solve one sum."
+        }
+    }
+
+    /// A single-choice page moves on by itself, so one tap answers it.
+    /// If the page changed in the meantime the tap is ignored.
+    private func advanceAfterPick() {
+        let answered = step
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(280))
+            if step == answered && canContinue { next() }
         }
     }
 
@@ -215,6 +274,7 @@ struct OnboardingView: View {
     private var buttonTitle: String {
         switch step {
         case .hook: return "Start"
+        case .practice: return practiceSeconds == nil ? "Skip for now" : "Continue"
         case .plan: return "Looks right"
         case .permission: return "Allow alarms"
         default: return "Continue"
@@ -246,7 +306,7 @@ struct OnboardingView: View {
             step = .mission
         case .mission:
             if draft.mission == .steps { StepSensor.requestAccess() }
-            step = draft.mission == .anchor ? .anchor : .plan
+            step = draft.mission == .anchor ? .anchor : .practice
         case .permission:
             Task {
                 let ok = await AlarmScheduler.requestAuthorization()
@@ -259,5 +319,38 @@ struct OnboardingView: View {
         default:
             step = Step(rawValue: step.rawValue + 1) ?? .permission
         }
+    }
+}
+
+/// The mission, timed, with nothing at stake. Shorter than the real one.
+private struct PracticeRunView: View {
+    let mission: MissionKind
+    let onFinish: (Int) -> Void
+    let onCancel: () -> Void
+    @State private var start = Date.now
+
+    var body: some View {
+        ZStack(alignment: .topLeading) {
+            Theme.night.ignoresSafeArea()
+            VStack(spacing: 0) {
+                FloorClockHeader(start: start, label: "PRACTICE RUN")
+                MissionProof(
+                    mission: mission,
+                    alarmID: nil,
+                    sums: 1,
+                    fallbackSums: 2,
+                    steps: StepMission.wakeCheckTarget
+                ) {
+                    onFinish(FloorTimes.seconds(from: start, to: .now))
+                }
+            }
+            Button(action: onCancel) {
+                Image(systemName: "xmark").foregroundStyle(Theme.ink)
+                    .frame(width: 44, height: 44)
+            }
+            .accessibilityLabel("Close")
+            .padding(.leading, 12)
+        }
+        .preferredColorScheme(.dark)
     }
 }

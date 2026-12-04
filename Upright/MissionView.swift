@@ -3,13 +3,32 @@ import StoreKit
 import UprightCore
 
 /// Full-screen, no close button. The only way out is finishing the mission.
-/// On success the screen turns from night to dawn: the one light moment in the app.
+/// A clock runs from the time the alarm was due. On success the screen turns from
+/// night to dawn and shows that time: the number the app is about.
 struct MissionView: View {
     @Environment(AppStore.self) private var store
     @Environment(\.requestReview) private var requestReview
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let alarm: AlarmItem
     @State private var done = false
+    @State private var start: Date
+
+    init(alarm: AlarmItem) {
+        self.alarm = alarm
+        let now = Date.now
+        let fire = MorningDebt.lastFire(
+            hour: alarm.hour,
+            minute: alarm.minute,
+            weekdays: alarm.weekdays,
+            now: now,
+            calendar: .current
+        )
+        _start = State(initialValue: FloorTimes.start(
+            firedAt: fire,
+            openedAt: AppStore.shared.activeMissionSince,
+            now: now
+        ))
+    }
 
     var body: some View {
         ZStack {
@@ -17,7 +36,10 @@ struct MissionView: View {
             if done {
                 success
             } else {
-                MissionProof(mission: alarm.mission, alarmID: alarm.id, onDone: complete)
+                VStack(spacing: 0) {
+                    FloorClockHeader(start: start)
+                    MissionProof(mission: alarm.mission, alarmID: alarm.id, onDone: complete)
+                }
             }
         }
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.9), value: done)
@@ -28,22 +50,45 @@ struct MissionView: View {
     }
 
     private var success: some View {
-        VStack(spacing: 16) {
+        let calendar = Calendar.current
+        let today = FloorTimes.today(store.floorTimes, now: .now, calendar: calendar)
+        let usual = FloorTimes.usual(store.floorTimes, now: .now, calendar: calendar)
+        return VStack(spacing: 12) {
             Spacer()
             Image("DawnMark")
                 .resizable()
                 .scaledToFit()
-                .frame(width: 148)
-                .accessibilityLabel("Dawn mark")
-            Text("You're up.").font(Theme.title).foregroundStyle(Theme.dawnInk)
-                .accessibilityAddTraits(.isHeader)
-            Text("Day \(store.streak)").font(Theme.numeral(56)).foregroundStyle(Theme.dawnInk)
-                .accessibilityLabel("Day \(store.streak)")
+                .frame(width: 96)
+                .accessibilityHidden(true)
+            Text("FEET ON THE FLOOR IN").font(Theme.label).kerning(2)
+                .foregroundStyle(Theme.dawnInk.opacity(0.6))
+            if let today {
+                Text(FloorTimes.clock(today.seconds)).font(Theme.numeral(84)).foregroundStyle(Theme.dawnInk)
+                    .minimumScaleFactor(0.6).lineLimit(1)
+                    .accessibilityLabel(FloorTimes.spoken(today.seconds))
+                    .accessibilityAddTraits(.isHeader)
+                Text(comparison(today: today.seconds, usual: usual))
+                    .font(Theme.body).foregroundStyle(Theme.dawnInk.opacity(0.75))
+                    .multilineTextAlignment(.center)
+            } else {
+                Text("You're up.").font(Theme.title).foregroundStyle(Theme.dawnInk)
+                    .accessibilityAddTraits(.isHeader)
+            }
+            Text("Day \(store.streak)").font(Theme.label).kerning(1)
+                .foregroundStyle(Theme.dawnInk.opacity(0.6)).padding(.top, 4)
             if alarm.wakeCheck && store.wakeCheck != nil {
                 Text("Wake check in 5 minutes. Stay on your feet.")
                     .font(Theme.body).foregroundStyle(Theme.dawnInk.opacity(0.6))
+                    .multilineTextAlignment(.center)
             }
             Spacer()
+            if let today {
+                ShareLink(item: "Feet on the floor in \(FloorTimes.clock(today.seconds)). Day \(store.streak) with Footfall.") {
+                    Label("Share this morning", systemImage: "square.and.arrow.up")
+                        .font(Theme.label).foregroundStyle(Theme.dawnInk)
+                        .frame(minHeight: 44)
+                }
+            }
             PrimaryButton(title: "Start the day") {
                 // Ask for a rating only after the product has worked three mornings in a row.
                 // The system decides whether the sheet is actually shown.
@@ -57,10 +102,20 @@ struct MissionView: View {
         .padding(24)
     }
 
+    /// Today against the mean of the mornings before it. Within five seconds counts as the same.
+    private func comparison(today: Int, usual: Int?) -> String {
+        guard let usual else { return "That is your baseline. Tomorrow you race it." }
+        let gain = usual - today
+        if abs(gain) < 5 { return "Right on your usual \(FloorTimes.clock(usual))." }
+        if gain > 0 { return "\(FloorTimes.spoken(gain)) faster than your usual \(FloorTimes.clock(usual))." }
+        return "\(FloorTimes.spoken(-gain)) slower than your usual \(FloorTimes.clock(usual))."
+    }
+
     private func complete() {
         guard !done else { return }
         done = true
         store.settleMission()
+        store.recordFloorTime(firedAt: start, seconds: FloorTimes.seconds(from: start, to: .now))
         store.recordSuccess()
         Task {
             // If a wake check was pending, this mission was triggered by (or pre-empts) it:
@@ -77,6 +132,27 @@ struct MissionView: View {
             if alarm.wakeCheck && !settlesWakeCheck {
                 store.wakeCheck = await AlarmScheduler.scheduleWakeCheck(for: updated)
             }
+        }
+    }
+}
+
+/// The running clock above a mission. It counts from when the alarm was due.
+struct FloorClockHeader: View {
+    let start: Date
+    var label = "SINCE THE ALARM"
+
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 1)) { context in
+            let seconds = FloorTimes.seconds(from: start, to: context.date)
+            VStack(spacing: 2) {
+                Text(label).font(Theme.label).kerning(2).foregroundStyle(Theme.inkDim)
+                Text(FloorTimes.clock(seconds)).font(Theme.numeral(34)).foregroundStyle(Theme.sun)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.top, 14)
+            .padding(.bottom, 6)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("\(FloorTimes.spoken(seconds)) \(label.lowercased())")
         }
     }
 }

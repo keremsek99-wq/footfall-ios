@@ -688,23 +688,6 @@ final class SensorMissionTests: XCTestCase {
         XCTAssertFalse(PhotoMatch.accepts(distance: PhotoMatch.maximumDistance + 0.01))
         XCTAssertFalse(PhotoMatch.accepts(distance: -1))
     }
-
-    func testFloorClockKeepsTheFirstMarkOfTheDayAndAveragesRecentOnes() {
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
-        let formatter = ISO8601DateFormatter()
-        formatter.formatOptions = [.withInternetDateTime]
-        let monday = formatter.date(from: "2026-12-07T07:10:00Z")!
-        let tuesdayFirst = formatter.date(from: "2026-12-08T07:20:00Z")!
-        let tuesdayLater = formatter.date(from: "2026-12-08T07:26:00Z")!
-        let marks = [monday, tuesdayFirst, tuesdayLater]
-        XCTAssertEqual(FloorClock.today(marks, now: tuesdayLater, calendar: calendar), tuesdayFirst)
-        XCTAssertNil(FloorClock.usualMinutes(from: [monday], calendar: calendar))
-        XCTAssertEqual(FloorClock.usualMinutes(from: [monday, tuesdayFirst], calendar: calendar), 7 * 60 + 15)
-        var long: [Date] = []
-        for offset in 0..<20 { long = FloorClock.appending(monday.addingTimeInterval(Double(offset) * 86_400), to: long) }
-        XCTAssertEqual(long.count, FloorClock.kept)
-    }
 }
 
 final class MorningDebtTests: XCTestCase {
@@ -756,5 +739,79 @@ final class MorningDebtTests: XCTestCase {
         XCTAssertFalse(MorningDebt.isOwed(lastFire: nil, pendingBackups: tomorrow, now: now, chain: chain))
         // Chain over: the last backup has already rung.
         XCTAssertFalse(MorningDebt.isOwed(lastFire: fire, pendingBackups: [date("2026-12-07T07:30:00Z")], now: date("2026-12-07T07:31:00Z"), chain: chain))
+    }
+}
+
+final class FloorTimeTests: XCTestCase {
+    private var calendar: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+        return calendar
+    }
+
+    private func date(_ text: String) -> Date {
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime]
+        return formatter.date(from: text)!
+    }
+
+    func testTheClockStartsWhenTheAlarmWasDue() {
+        let fire = date("2026-12-07T07:00:00Z")
+        let opened = date("2026-12-07T07:01:30Z")
+        let now = date("2026-12-07T07:02:10Z")
+        XCTAssertEqual(FloorTimes.start(firedAt: fire, openedAt: opened, now: now), fire)
+        XCTAssertEqual(FloorTimes.seconds(from: fire, to: now), 130)
+    }
+
+    func testAnOldOrMissingFireTimeFallsBackToWhenTheMissionOpened() {
+        let opened = date("2026-12-07T07:01:30Z")
+        let now = date("2026-12-07T07:02:10Z")
+        XCTAssertEqual(FloorTimes.start(firedAt: nil, openedAt: opened, now: now), opened)
+        XCTAssertEqual(FloorTimes.start(firedAt: date("2026-12-06T23:00:00Z"), openedAt: opened, now: now), opened)
+        XCTAssertEqual(FloorTimes.start(firedAt: nil, openedAt: nil, now: now), now)
+    }
+
+    func testOnlyTheFirstMissionOfADayCounts() {
+        let first = FloorTime(firedAt: date("2026-12-07T07:00:00Z"), seconds: 130)
+        let again = FloorTime(firedAt: date("2026-12-07T07:00:00Z"), seconds: 540)
+        let next = FloorTime(firedAt: date("2026-12-08T07:00:00Z"), seconds: 95)
+        var list = FloorTimes.appending(first, to: [], calendar: calendar)
+        list = FloorTimes.appending(again, to: list, calendar: calendar)
+        list = FloorTimes.appending(next, to: list, calendar: calendar)
+        XCTAssertEqual(list, [first, next])
+    }
+
+    func testUsualIsTheMeanOfEarlierMorningsAndBestIsTheShortest() {
+        let list = [
+            FloorTime(firedAt: date("2026-12-05T07:00:00Z"), seconds: 200),
+            FloorTime(firedAt: date("2026-12-06T07:00:00Z"), seconds: 100),
+            FloorTime(firedAt: date("2026-12-07T07:00:00Z"), seconds: 60)
+        ]
+        let now = date("2026-12-07T07:05:00Z")
+        XCTAssertEqual(FloorTimes.today(list, now: now, calendar: calendar)?.seconds, 60)
+        XCTAssertEqual(FloorTimes.usual(list, now: now, calendar: calendar), 150)
+        XCTAssertEqual(FloorTimes.best(list), 60)
+        XCTAssertNil(FloorTimes.usual([list[2]], now: now, calendar: calendar))
+    }
+
+    func testTheListIsCapped() {
+        var list: [FloorTime] = []
+        let start = date("2026-01-01T07:00:00Z")
+        for day in 0..<80 {
+            let entry = FloorTime(firedAt: start.addingTimeInterval(Double(day) * 86_400), seconds: day)
+            list = FloorTimes.appending(entry, to: list, calendar: calendar)
+        }
+        XCTAssertEqual(list.count, FloorTimes.kept)
+        XCTAssertEqual(list.last?.seconds, 79)
+    }
+
+    func testClockAndSpokenText() {
+        XCTAssertEqual(FloorTimes.clock(45), "0:45")
+        XCTAssertEqual(FloorTimes.clock(130), "2:10")
+        XCTAssertEqual(FloorTimes.clock(3723), "1:02:03")
+        XCTAssertEqual(FloorTimes.spoken(45), "45 seconds")
+        XCTAssertEqual(FloorTimes.spoken(60), "1 minute")
+        XCTAssertEqual(FloorTimes.spoken(130), "2 minutes 10 seconds")
+        XCTAssertEqual(FloorTimes.spoken(61), "1 minute 1 second")
     }
 }

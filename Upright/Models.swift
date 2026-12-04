@@ -9,7 +9,7 @@ enum MissionKind: String, Codable, CaseIterable, Identifiable {
     case math     // solve three sums
 
     /// Offered during onboarding. The spot photo needs a setup shot and is added from the alarm editor.
-    static let starter: [MissionKind] = [.anchor, .steps, .math]
+    static let starter: [MissionKind] = [.steps, .anchor, .math]
 
     var id: String { rawValue }
     var title: String {
@@ -53,7 +53,7 @@ struct AlarmItem: Codable, Identifiable, Equatable {
     var minute = 0
     /// Calendar weekday numbers, 1 = Sunday ... 7 = Saturday. Empty = one-off.
     var weekdays: Set<Int> = [2, 3, 4, 5, 6]
-    var mission: MissionKind = .anchor
+    var mission: MissionKind = .steps
     var wakeCheck = true
     var enabled = true
     /// Fixed alarms that re-ring after the main one until the mission is done.
@@ -129,8 +129,8 @@ final class AppStore {
     var streak = 0 { didSet { save() } }
     var lastSuccess: Date? { didSet { save() } }
     var wakeCheck: PendingWakeCheck? { didSet { save() } }
-    /// When the mission was finished each morning. The first one of a day is the feet-on-floor mark.
-    var floorMarks: [Date] = [] { didSet { save() } }
+    /// Time from the alarm to the finished mission, one entry per morning.
+    var floorTimes: [FloorTime] = [] { didSet { save() } }
     var profile = UserProfile() { didSet { save() } }
     var reviewRequested = false { didSet { save() } }
     var scheduleNotice: ScheduleNotice = .none
@@ -161,7 +161,7 @@ final class AppStore {
         var wakeCheck: PendingWakeCheck?
         var profile: UserProfile?
         var reviewRequested: Bool?
-        var floorMarks: [Date]?
+        var floorTimes: [FloorTime]?
         var activeMissionAlarmID: UUID?
         var activeMissionSince: Date?
     }
@@ -184,7 +184,7 @@ final class AppStore {
         wakeCheck = s.wakeCheck
         profile = s.profile ?? UserProfile()
         reviewRequested = s.reviewRequested ?? false
-        floorMarks = Array((s.floorMarks ?? []).suffix(FloorClock.kept))
+        floorTimes = Array((s.floorTimes ?? []).suffix(FloorTimes.kept))
         if MissionHold.isLive(startedAt: s.activeMissionSince, now: .now) {
             activeMissionSince = s.activeMissionSince
             activeMissionAlarmID = s.activeMissionAlarmID
@@ -196,7 +196,7 @@ final class AppStore {
         guard !loading else { return }
         let s = Snapshot(alarms: alarms, anchorCode: anchorCode, onboarded: onboarded,
                          isPro: isPro, streak: streak, lastSuccess: lastSuccess, wakeCheck: wakeCheck,
-                         profile: profile, reviewRequested: reviewRequested, floorMarks: floorMarks,
+                         profile: profile, reviewRequested: reviewRequested, floorTimes: floorTimes,
                          activeMissionAlarmID: activeMissionAlarmID, activeMissionSince: activeMissionSince)
         if let data = try? JSONEncoder().encode(s) {
             UserDefaults.standard.set(data, forKey: key)
@@ -243,6 +243,14 @@ final class AppStore {
             calendar: cal
         )
         lastSuccess = .now
-        floorMarks = FloorClock.appending(.now, to: floorMarks)
+    }
+
+    /// Keeps the first finished mission of a day. See `FloorTimes.appending`.
+    func recordFloorTime(firedAt: Date, seconds: Int) {
+        floorTimes = FloorTimes.appending(
+            FloorTime(firedAt: firedAt, seconds: seconds),
+            to: floorTimes,
+            calendar: .current
+        )
     }
 }
