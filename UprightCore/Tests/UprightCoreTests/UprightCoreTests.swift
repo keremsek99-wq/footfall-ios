@@ -859,3 +859,17 @@ final class MorningMathTests: XCTestCase {
         XCTAssertNil(TrialMath.reminderDate(trialEnds: start.addingTimeInterval(3600), now: start))
     }
 }
+
+final class ToneFilesTests: XCTestCase {
+    func testEveryToneFileIsInTheApp() {
+        let root = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+        for name in ToneFiles.names {
+            let file = root.appendingPathComponent("Upright/Sounds").appendingPathComponent(ToneFiles.file(name))
+            XCTAssertTrue(FileManager.default.fileExists(atPath: file.path), file.lastPathComponent)
+        }
+    }
+}

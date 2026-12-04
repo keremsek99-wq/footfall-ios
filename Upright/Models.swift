@@ -47,6 +47,38 @@ enum MissionKind: String, Codable, CaseIterable, Identifiable {
     }
 }
 
+/// Every Footfall tone starts quieter and gets louder. `system` is the standard alarm sound.
+enum AlarmTone: String, Codable, CaseIterable, Identifiable {
+    case pulse, sunrise, chime, siren, drum, system
+
+    /// New alarms use this one.
+    static let standard: AlarmTone = .pulse
+
+    var id: String { rawValue }
+    var title: String {
+        switch self {
+        case .pulse: return "Pulse"
+        case .sunrise: return "Sunrise"
+        case .chime: return "Chime"
+        case .siren: return "Siren"
+        case .drum: return "Drum"
+        case .system: return "iPhone default"
+        }
+    }
+    var detail: String {
+        switch self {
+        case .pulse: return "Short beeps in fours"
+        case .sunrise: return "Soft notes that speed up"
+        case .chime: return "Bells with a gentle start"
+        case .siren: return "Two tones, loud early. For sleeping through alarms"
+        case .drum: return "A low beat that carries through sleep"
+        case .system: return "The standard alarm sound"
+        }
+    }
+    /// Bundled file name, or nil for the system sound. Names match `ToneFiles.names`.
+    var fileName: String? { self == .system ? nil : ToneFiles.file(rawValue) }
+}
+
 struct AlarmItem: Codable, Identifiable, Equatable {
     var id = UUID()
     var hour = 7
@@ -56,12 +88,15 @@ struct AlarmItem: Codable, Identifiable, Equatable {
     var mission: MissionKind = .steps
     var wakeCheck = true
     var enabled = true
+    /// Optional so alarms saved before sounds existed still load.
+    var tone: AlarmTone?
     /// Fixed alarms that re-ring after the main one until the mission is done.
     var backupIDs: [UUID] = []
     /// Fire date of the last armed backup. When this is in the past the chain must be re-armed.
     var backupUntil: Date?
 
     var timeText: String { String(format: "%02d:%02d", hour, minute) }
+    var sound: AlarmTone { tone ?? .standard }
 
     /// Next date this alarm fires, strictly after `date`.
     func nextFire(after date: Date = .now) -> Date? {

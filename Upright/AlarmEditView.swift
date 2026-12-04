@@ -91,6 +91,9 @@ struct AlarmEditView: View {
                         }
                     }
 
+                    Text("SOUND").font(Theme.label).kerning(2).foregroundStyle(Theme.inkDim)
+                    TonePicker(tone: Binding(get: { alarm.sound }, set: { alarm.tone = $0 }))
+
                     Card {
                         Toggle(isOn: $alarm.wakeCheck) {
                             VStack(alignment: .leading, spacing: 4) {

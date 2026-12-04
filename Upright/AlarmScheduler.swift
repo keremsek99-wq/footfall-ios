@@ -1,3 +1,4 @@
+import ActivityKit
 import AlarmKit
 import AppIntents
 import SwiftUI
@@ -77,7 +78,9 @@ enum AlarmScheduler {
             let repeats: Alarm.Schedule.Relative.Recurrence = days.isEmpty ? .never : .weekly(days)
             let time = Alarm.Schedule.Relative.Time(hour: item.hour, minute: item.minute)
             let schedule: Alarm.Schedule = .relative(Alarm.Schedule.Relative(time: time, repeats: repeats))
-            let scheduled = await register(id: item.id, schedule: schedule, title: "Time to get up", missionID: item.id)
+            let scheduled = await register(
+                id: item.id, schedule: schedule, title: "Time to get up", missionID: item.id, tone: item.sound
+            )
             if !scheduled {
                 if authorizationDenied {
                     return SyncResult(item: item, notice: .permissionOff, persist: false)
@@ -120,7 +123,8 @@ enum AlarmScheduler {
                 id: plan.id,
                 schedule: .fixed(fire),
                 title: "Still in bed. Finish your mission.",
-                missionID: item.id
+                missionID: item.id,
+                tone: item.sound
             )
             attempts.append(BackupAttempt(id: plan.id, fire: fire, alerting: false, scheduled: scheduled))
         }
@@ -230,7 +234,9 @@ enum AlarmScheduler {
         guard AppStore.shared.isPro else { return nil }
         let id = AlarmIdentity.wake(alarmID: item.id, dayKey: DayKey.make(.now, calendar: .current))
         let when = Date.now.addingTimeInterval(wakeCheckDelay)
-        let scheduled = await register(id: id, schedule: .fixed(when), title: "Wake check: are you still up?", missionID: item.id)
+        let scheduled = await register(
+            id: id, schedule: .fixed(when), title: "Wake check: are you still up?", missionID: item.id, tone: item.sound
+        )
         guard scheduled else { return nil }
         return PendingWakeCheck(alarmID: id, fireDate: when, parentID: item.id)
     }
@@ -292,8 +298,22 @@ enum AlarmScheduler {
         return false
     }
 
-    private static func register(id: UUID, schedule: Alarm.Schedule, title: String, missionID: UUID) async -> Bool {
+    /// `tone` nil means the saved alarm's tone, looked up by `missionID`.
+    private static func register(
+        id: UUID,
+        schedule: Alarm.Schedule,
+        title: String,
+        missionID: UUID,
+        tone: AlarmTone? = nil
+    ) async -> Bool {
         guard AppStore.shared.isPro else { return false }
+        let chosen = tone ?? AppStore.shared.alarms.first { $0.id == missionID }?.sound ?? .standard
+        let sound: AlertConfiguration.AlertSound
+        if let file = chosen.fileName {
+            sound = .named(file)
+        } else {
+            sound = .default
+        }
         let alert = AlarmPresentation.Alert(
             title: LocalizedStringResource(stringLiteral: title),
             stopButton: AlarmButton(
@@ -319,7 +339,7 @@ enum AlarmScheduler {
             attributes: attributes,
             stopIntent: intent,
             secondaryIntent: intent,
-            sound: .default
+            sound: sound
         )
         do {
             _ = try await manager.schedule(id: id, configuration: configuration)
@@ -465,7 +485,7 @@ enum AlarmScheduler {
             let repeats: Alarm.Schedule.Relative.Recurrence = days.isEmpty ? .never : .weekly(days)
             let time = Alarm.Schedule.Relative.Time(hour: item.hour, minute: item.minute)
             let schedule: Alarm.Schedule = .relative(Alarm.Schedule.Relative(time: time, repeats: repeats))
-            return await register(id: plan.id, schedule: schedule, title: "Time to get up", missionID: item.id)
+            return await register(id: plan.id, schedule: schedule, title: "Time to get up", missionID: item.id, tone: item.sound)
         case .backup:
             guard let fire = plan.fireDate else { return false }
             return await register(id: plan.id, schedule: .fixed(fire), title: "Still in bed. Finish your mission.", missionID: plan.ownerID)

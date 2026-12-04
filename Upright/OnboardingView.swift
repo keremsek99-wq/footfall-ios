@@ -250,6 +250,7 @@ struct OnboardingView: View {
                     planRow("target", "Goal", profile.goal)
                     planRow("stopwatch", "Target", FloorTimes.clock(target))
                     planRow(draft.mission.symbol, "Mission", draft.mission.title)
+                    planRow("speaker.wave.2", "Sound", draft.sound.title)
                     planRow("arrow.counterclockwise", "Wake check", "5 minutes after")
                 }
             }
@@ -447,6 +448,8 @@ struct OnboardingView: View {
             draft.hour = c.hour ?? 7
             draft.minute = c.minute ?? 0
             draft.weekdays = everyDay ? Set(1...7) : [2, 3, 4, 5, 6]
+            // People who sleep through alarms start on the loudest tone. It can be changed per alarm.
+            draft.tone = profile.failureMode == failures[3] ? .siren : .standard
             step = .mission
         case .mission:
             if draft.mission == .steps { StepSensor.requestAccess() }
