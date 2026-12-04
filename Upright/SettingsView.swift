@@ -111,11 +111,11 @@ struct SettingsView: View {
         )
     }
 
-    private func heading(_ text: String) -> some View {
+    private func heading(_ text: LocalizedStringKey) -> some View {
         Text(text).font(Theme.label).kerning(2).foregroundStyle(Theme.inkDim).padding(.top, 8)
     }
 
-    private func row(_ title: String, _ symbol: String) -> some View {
+    private func row(_ title: LocalizedStringKey, _ symbol: String) -> some View {
         Card {
             HStack(spacing: 12) {
                 Image(systemName: symbol).foregroundStyle(Theme.sun).frame(width: 24)
@@ -131,10 +131,10 @@ struct SettingsView: View {
         do {
             try await StoreKit.AppStore.sync()
         } catch {
-            message = "Could not restore purchases."
+            message = String(localized: "Could not restore purchases.")
             return
         }
         await EntitlementRefresh.apply(to: store)
-        message = store.isPro ? "Your plan is active." : "No active Footfall plan was found for this Apple Account."
+        message = store.isPro ? String(localized: "Your plan is active.") : String(localized: "No active Footfall plan was found for this Apple Account.")
     }
 }

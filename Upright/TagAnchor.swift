@@ -62,11 +62,11 @@ extension TagReader: NFCTagReaderSessionDelegate {
         let result = self.result
         session.connect(to: tag) { error in
             guard error == nil, let code = AnchorCode.tag(identifier: Self.identifier(of: tag)) else {
-                session.invalidate(errorMessage: "That tag could not be read. Try again.")
+                session.invalidate(errorMessage: String(localized: "That tag could not be read. Try again."))
                 return
             }
             result.code = code
-            session.alertMessage = "Got it."
+            session.alertMessage = String(localized: "Got it.")
             session.invalidate()
         }
     }
@@ -91,7 +91,7 @@ struct TagAnchorView: View {
     let onMatch: () -> Void
     let onFallback: () -> Void
     @StateObject private var reader = TagReader()
-    @State private var message = "Walk to your tag and hold the top of your iPhone near it."
+    @State private var message = String(localized: "Walk to your tag and hold the top of your iPhone near it.")
     @State private var offerFallback = false
 
     var body: some View {
@@ -124,16 +124,16 @@ struct TagAnchorView: View {
     }
 
     private func read() {
-        reader.read(prompt: "Hold the top of your iPhone near your anchor tag.") { code in
+        reader.read(prompt: String(localized: "Hold the top of your iPhone near your anchor tag.")) { code in
             guard let code else {
-                message = "Not read yet. Walk to your tag and tap the button."
+                message = String(localized: "Not read yet. Walk to your tag and tap the button.")
                 return
             }
             if BarcodeMatch.compare(scanned: code, registered: expected) == .match {
                 onMatch()
             } else {
-                message = "That is a different tag. Find your anchor tag."
-                AccessibilityNotification.Announcement("That is a different tag.").post()
+                message = String(localized: "That is a different tag. Find your anchor tag.")
+                AccessibilityNotification.Announcement(String(localized: "That is a different tag.")).post()
             }
         }
     }

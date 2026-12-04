@@ -41,7 +41,7 @@ struct PaywallView: View {
                     }
                 }
             }
-            PrimaryButton(title: busy ? "..." : ctaTitle, enabled: selected != nil && !busy, action: buy)
+            PrimaryButton(title: busy ? "…" : ctaTitle, enabled: selected != nil && !busy, action: buy)
             Text(renewalNote).font(.caption2).foregroundStyle(Theme.inkDim)
                 .frame(maxWidth: .infinity).multilineTextAlignment(.center)
             HStack(spacing: 18) {
@@ -93,12 +93,12 @@ struct PaywallView: View {
 
     private var howItWorks: some View {
         VStack(alignment: .leading, spacing: 14) {
-            feature("bell.and.waves.left.and.right", "Rings through Silent and Focus",
-                    "Like the Clock app, with a backup every 3 minutes for half an hour.")
-            feature("figure.walk", "Stops only when you are up",
-                    "Walk, scan or photograph a spot away from the bed. There is no snooze button.")
-            feature("stopwatch", "Times every morning",
-                    "From the first ring to your feet on the floor, against your target.")
+            feature("bell.and.waves.left.and.right", String(localized: "Rings through Silent and Focus"),
+                    String(localized: "Like the Clock app, with a backup every 3 minutes for half an hour."))
+            feature("figure.walk", String(localized: "Stops only when you are up"),
+                    String(localized: "Walk, turn on the light, scan your anchor or photograph a spot away from the bed. There is no snooze button."))
+            feature("stopwatch", String(localized: "Times every morning"),
+                    String(localized: "From the first ring to your feet on the floor, against your target."))
         }
     }
 
@@ -145,7 +145,7 @@ struct PaywallView: View {
         return offer
     }
 
-    private var ctaTitle: String {
+    private var ctaTitle: LocalizedStringKey {
         guard let offer = introOffer else { return "Start Footfall" }
         return "Start my free \(periodText(offer.period))"
     }
@@ -153,40 +153,45 @@ struct PaywallView: View {
     private var trialSteps: [(String, String)]? {
         guard let offer = introOffer, let product = selected else { return nil }
         return [
-            ("Today", "Full access. Your alarm is armed."),
-            ("A day before it ends",
-             remind ? "A reminder that the trial is ending." : "Cancel any time in Settings and you pay nothing."),
-            ("After \(periodText(offer.period))", "\(billing(product)), unless you cancelled.")
+            (String(localized: "Today"), String(localized: "Full access. Your alarm is armed.")),
+            (String(localized: "A day before it ends"),
+             remind ? String(localized: "A reminder that the trial is ending.") : String(localized: "Cancel any time in Settings and you pay nothing.")),
+            (String(localized: "After \(periodText(offer.period))"), String(localized: "\(billing(product)), unless you cancelled."))
         ]
     }
 
     private var renewalNote: String {
         guard let product = selected else { return "" }
         if let offer = introOffer {
-            return "Nothing to pay today. Free for \(periodText(offer.period)), then \(billing(product)). Renews automatically until cancelled."
+            return String(localized: "Nothing to pay today. Free for \(periodText(offer.period)), then \(billing(product)). Renews automatically until cancelled.")
         }
-        return "\(billing(product)). Renews automatically until cancelled."
+        return String(localized: "\(billing(product)). Renews automatically until cancelled.")
     }
 
+    /// "7 days", "1 month". Whole phrases, so each language can word them its own way.
     private func periodText(_ period: Product.SubscriptionPeriod) -> String {
-        "\(period.value) \(unitText(period.unit))\(period.value == 1 ? "" : "s")"
-    }
-
-    private func unitText(_ unit: Product.SubscriptionPeriod.Unit) -> String {
-        switch unit {
-        case .day: return "day"
-        case .week: return "week"
-        case .month: return "month"
-        case .year: return "year"
-        @unknown default: return "period"
+        let n = period.value
+        switch period.unit {
+        case .day: return n == 1 ? String(localized: "1 day") : String(localized: "\(n) days")
+        case .week: return n == 1 ? String(localized: "1 week") : String(localized: "\(n) weeks")
+        case .month: return n == 1 ? String(localized: "1 month") : String(localized: "\(n) months")
+        case .year: return n == 1 ? String(localized: "1 year") : String(localized: "\(n) years")
+        @unknown default: return "\(n)"
         }
     }
 
     /// "$39.99 a year".
     private func billing(_ product: Product) -> String {
         guard let period = product.subscription?.subscriptionPeriod else { return product.displayPrice }
-        let each = period.value == 1 ? "a \(unitText(period.unit))" : "every \(period.value) \(unitText(period.unit))s"
-        return "\(product.displayPrice) \(each)"
+        let price = product.displayPrice
+        let n = period.value
+        switch (period.unit, n) {
+        case (.day, 1): return String(localized: "\(price) a day")
+        case (.week, 1): return String(localized: "\(price) a week")
+        case (.month, 1): return String(localized: "\(price) a month")
+        case (.year, 1): return String(localized: "\(price) a year")
+        default: return String(localized: "\(price) every \(periodText(period))")
+        }
     }
 
     // MARK: Plans
@@ -235,7 +240,7 @@ struct PaywallView: View {
     private func priceLine(_ product: Product) -> String {
         if isYearly(product) {
             let monthly = (product.price / 12).formatted(product.priceFormatStyle)
-            return "\(billing(product)), \(monthly) a month"
+            return String(localized: "\(billing(product)), \(monthly) a month")
         }
         return billing(product)
     }
@@ -244,7 +249,7 @@ struct PaywallView: View {
         guard trialEligible.contains(product.id),
               let offer = product.subscription?.introductoryOffer,
               offer.paymentMode == .freeTrial else { return nil }
-        return "\(periodText(offer.period)) free"
+        return String(localized: "\(periodText(offer.period)) free")
     }
 
     /// What the yearly plan saves against twelve months of the monthly plan.
@@ -278,11 +283,11 @@ struct PaywallView: View {
             selected = loaded.first
             if loaded.isEmpty {
                 loadFailed = true
-                message = "The plans did not load. Try again in a moment."
+                message = String(localized: "The plans did not load. Try again in a moment.")
             }
         } catch {
             loadFailed = true
-            message = "The plans did not load. Check your connection and try again."
+            message = String(localized: "The plans did not load. Check your connection and try again.")
         }
     }
 
@@ -304,7 +309,7 @@ struct PaywallView: View {
                     EntitlementRefresh.grantVerifiedPurchase(store)
                 }
             } catch {
-                message = "Purchase failed. Try again."
+                message = String(localized: "Purchase failed. Try again.")
             }
         }
     }
@@ -313,12 +318,12 @@ struct PaywallView: View {
         do {
             try await StoreKit.AppStore.sync()
         } catch {
-            message = "Could not restore purchases."
+            message = String(localized: "Could not restore purchases.")
             return
         }
         await EntitlementRefresh.apply(to: store)
         if !store.isPro {
-            message = "No active Footfall plan was found for this Apple Account."
+            message = String(localized: "No active Footfall plan was found for this Apple Account.")
         }
     }
 }
@@ -344,8 +349,8 @@ enum TrialReminder {
         let granted = (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false
         guard granted else { return }
         let content = UNMutableNotificationContent()
-        content.title = "Your Footfall trial ends tomorrow"
-        content.body = "Then it is \(after). Cancel in Settings before then and you pay nothing."
+        content.title = String(localized: "Your Footfall trial ends tomorrow")
+        content.body = String(localized: "Then it is \(after). Cancel in Settings before then and you pay nothing.")
         content.sound = .default
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: max(fire.timeIntervalSinceNow, 60), repeats: false)
         try? await center.add(UNNotificationRequest(identifier: identifier, content: content, trigger: trigger))

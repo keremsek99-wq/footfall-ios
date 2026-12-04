@@ -1,0 +1,3186 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@ a day": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günlük %@"
+          }
+        }
+      }
+    },
+    "%@ a month": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aylık %@"
+          }
+        }
+      }
+    },
+    "%@ a week": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haftalık %@"
+          }
+        }
+      }
+    },
+    "%@ a year": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yıllık %@"
+          }
+        }
+      }
+    },
+    "%@ every %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@ için %1$@"
+          }
+        }
+      }
+    },
+    "%@ faster than your usual %@.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her zamanki %2$@ sürenden %1$@ daha hızlı."
+          }
+        }
+      }
+    },
+    "%@ free": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ücretsiz"
+          }
+        }
+      }
+    },
+    "%@ over your %@ target.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@ hedefini %1$@ aştın."
+          }
+        }
+      }
+    },
+    "%@ slower than your usual %@.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her zamanki %2$@ sürenden %1$@ daha yavaş."
+          }
+        }
+      }
+    },
+    "%@ · %@ · wake check": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@ · uyanıklık kontrolü"
+          }
+        }
+      }
+    },
+    "%@, %@ a month": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, aylık %2$@"
+          }
+        }
+      }
+    },
+    "%@, unless you cancelled.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İptal etmediysen %@."
+          }
+        }
+      }
+    },
+    "%@. Renews automatically until cancelled.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@. İptal edilene kadar otomatik yenilenir."
+          }
+        }
+      }
+    },
+    "%lld day streak": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld günlük seri"
+          }
+        }
+      }
+    },
+    "%lld days": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld gün"
+          }
+        }
+      }
+    },
+    "%lld hours": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld saat"
+          }
+        }
+      }
+    },
+    "%lld minutes": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld dakika"
+          }
+        }
+      }
+    },
+    "%lld minutes %lld seconds remaining": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld dakika %lld saniye kaldı"
+          }
+        }
+      }
+    },
+    "%lld months": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ay"
+          }
+        }
+      }
+    },
+    "%lld mornings": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld sabah"
+          }
+        }
+      }
+    },
+    "%lld of %lld": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / %lld"
+          }
+        }
+      }
+    },
+    "%lld of %lld solved": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / %lld çözüldü"
+          }
+        }
+      }
+    },
+    "%lld of %lld steps": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / %lld adım"
+          }
+        }
+      }
+    },
+    "%lld percent of the light needed": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gereken ışığın yüzde %lld'i"
+          }
+        }
+      }
+    },
+    "%lld plus %lld": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld artı %lld"
+          }
+        }
+      }
+    },
+    "%lld seconds": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld saniye"
+          }
+        }
+      }
+    },
+    "%lld weeks": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld hafta"
+          }
+        }
+      }
+    },
+    "%lld years": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld yıl"
+          }
+        }
+      }
+    },
+    "1 day": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 gün"
+          }
+        }
+      }
+    },
+    "1 day streak": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 günlük seri"
+          }
+        }
+      }
+    },
+    "1 minute": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 dakika"
+          }
+        }
+      }
+    },
+    "1 month": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 ay"
+          }
+        }
+      }
+    },
+    "1 morning": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 sabah"
+          }
+        }
+      }
+    },
+    "1 second": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 saniye"
+          }
+        }
+      }
+    },
+    "1 week": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 hafta"
+          }
+        }
+      }
+    },
+    "1 year": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 yıl"
+          }
+        }
+      }
+    },
+    "15–30 minutes": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "15–30 dakika"
+          }
+        }
+      }
+    },
+    "38 seconds faster than your usual 2:48.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her zamanki 2:48 sürenden 38 saniye daha hızlı."
+          }
+        }
+      }
+    },
+    "5 minutes after": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 dakika sonra"
+          }
+        }
+      }
+    },
+    "5–15 minutes": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5–15 dakika"
+          }
+        }
+      }
+    },
+    "A calm start, not a rush": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koşturmasız, sakin bir başlangıç"
+          }
+        }
+      }
+    },
+    "A day before it ends": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitmeden bir gün önce"
+          }
+        }
+      }
+    },
+    "A low beat that carries through sleep": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uykuyu delen pes bir ritim"
+          }
+        }
+      }
+    },
+    "A reminder that the trial is ending.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denemenin bittiğini hatırlatan bir bildirim."
+          }
+        }
+      }
+    },
+    "ANCHOR TAG": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ÇAPA ETİKETİ"
+          }
+        }
+      }
+    },
+    "About %lld hours a year back, estimated from your answer.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cevabına göre yılda yaklaşık %lld saat geri kazanırsın."
+          }
+        }
+      }
+    },
+    "Add alarm": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alarm ekle"
+          }
+        }
+      }
+    },
+    "After %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ sonra"
+          }
+        }
+      }
+    },
+    "Alarm ID": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alarm kimliği"
+          }
+        }
+      }
+    },
+    "Alarm on": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alarm açık"
+          }
+        }
+      }
+    },
+    "Alarm permission is off. Enable it in Settings.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alarm izni kapalı. Ayarlar'dan aç."
+          }
+        }
+      }
+    },
+    "Alarm permission is off. Turn it on for Footfall in Settings, then hold again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alarm izni kapalı. Ayarlar'dan Footfall için aç, sonra yeniden basılı tut."
+          }
+        }
+      }
+    },
+    "An example of a morning in Footfall.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall'da örnek bir sabah."
+          }
+        }
+      }
+    },
+    "Anchor": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çapa"
+          }
+        }
+      }
+    },
+    "Anchor gone? Solve sums instead": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çapa kayıp mı? Bunun yerine toplama çöz"
+          }
+        }
+      }
+    },
+    "Anchor scan": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çapa tarama"
+          }
+        }
+      }
+    },
+    "Answer": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cevap"
+          }
+        }
+      }
+    },
+    "Any NFC sticker. Faster than a barcode and works in the dark.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herhangi bir NFC etiketi. Barkoddan hızlıdır, karanlıkta da çalışır."
+          }
+        }
+      }
+    },
+    "Back": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geri"
+          }
+        }
+      }
+    },
+    "Barcode saved": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barkod kaydedildi"
+          }
+        }
+      }
+    },
+    "Bells with a gentle start": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yumuşak başlayan çanlar"
+          }
+        }
+      }
+    },
+    "Best": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En iyi"
+          }
+        }
+      }
+    },
+    "Brighter. Keep going.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daha aydınlık. Devam et."
+          }
+        }
+      }
+    },
+    "Camera access is off. Allow it in Settings to save a spot.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamera erişimi kapalı. Nokta kaydetmek için Ayarlar'dan izin ver."
+          }
+        }
+      }
+    },
+    "Camera unavailable. Allow camera access in Settings.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamera kullanılamıyor. Ayarlar'dan kamera erişimine izin ver."
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vazgeç"
+          }
+        }
+      }
+    },
+    "Cancel any time in Settings and you pay nothing.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlar'dan istediğin zaman iptal edersen hiçbir şey ödemezsin."
+          }
+        }
+      }
+    },
+    "Check": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrol et"
+          }
+        }
+      }
+    },
+    "Chime": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çan"
+          }
+        }
+      }
+    },
+    "Close": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapat"
+          }
+        }
+      }
+    },
+    "Come back in the last 2 minutes to prove you're still up.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hâlâ ayakta olduğunu kanıtlamak için son 2 dakikada geri gel."
+          }
+        }
+      }
+    },
+    "Continue": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devam"
+          }
+        }
+      }
+    },
+    "Could not restore purchases.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satın alımlar geri yüklenemedi."
+          }
+        }
+      }
+    },
+    "Day %lld": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld. gün"
+          }
+        }
+      }
+    },
+    "Day 1": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1. gün"
+          }
+        }
+      }
+    },
+    "Days": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günler"
+          }
+        }
+      }
+    },
+    "Delete alarm": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alarmı sil"
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitti"
+          }
+        }
+      }
+    },
+    "Drink a glass of water": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir bardak su iç"
+          }
+        }
+      }
+    },
+    "Drum": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Davul"
+          }
+        }
+      }
+    },
+    "Edit alarm": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alarmı düzenle"
+          }
+        }
+      }
+    },
+    "Edits this alarm.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu alarmı düzenler."
+          }
+        }
+      }
+    },
+    "Enabled": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açık"
+          }
+        }
+      }
+    },
+    "Estimated from your answer: %@ a morning.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cevabına göre tahmin: sabah başına %@."
+          }
+        }
+      }
+    },
+    "Every day": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her gün"
+          }
+        }
+      }
+    },
+    "FEET ON THE FLOOR IN": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AYAĞA KALKMA SÜRESİ"
+          }
+        }
+      }
+    },
+    "FIRST MINUTES": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İLK DAKİKALAR"
+          }
+        }
+      }
+    },
+    "Feeling in control of my day": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günümün kontrolünün bende olması"
+          }
+        }
+      }
+    },
+    "Feet on the floor in %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ içinde ayaktaydım"
+          }
+        }
+      }
+    },
+    "Footfall times every morning, from the first ring to your feet on the floor, and helps you bring that number down.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall her sabahı, ilk çalıştan ayakların yere basana kadar ölçer ve bu süreyi kısaltmana yardım eder."
+          }
+        }
+      }
+    },
+    "Footfall tones start quieter and get louder over the first 20 seconds.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall sesleri kısık başlar ve ilk 20 saniyede yükselir."
+          }
+        }
+      }
+    },
+    "From %@\nto %@.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ yerine\n%2$@."
+          }
+        }
+      }
+    },
+    "From the first ring to your feet on the floor, against your target.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlk çalıştan ayakların yere basana kadar, hedefine göre."
+          }
+        }
+      }
+    },
+    "From the first ring to your feet on the floor. You can change it later in Settings.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlk çalıştan ayakların yere basana kadar. Daha sonra Ayarlar'dan değiştirebilirsin."
+          }
+        }
+      }
+    },
+    "Full access. Your alarm is armed.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tam erişim. Alarmın kurulu."
+          }
+        }
+      }
+    },
+    "Get out of bed and walk. Phone in your hand or your pocket. Every step counts the moment you take it.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yataktan çık ve yürü. Telefon elinde ya da cebinde olsun. Her adım attığın anda sayılır."
+          }
+        }
+      }
+    },
+    "Get out of bed faster.\nStarting tomorrow.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yataktan daha hızlı çık.\nYarından itibaren."
+          }
+        }
+      }
+    },
+    "Get up and scan your anchor": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalk ve çapanı tara"
+          }
+        }
+      }
+    },
+    "Gives back about %lld hours a year": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yılda yaklaşık %lld saat kazandırır"
+          }
+        }
+      }
+    },
+    "Gives back about %lld hours a year · Recommended": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yılda yaklaşık %lld saat kazandırır · Önerilen"
+          }
+        }
+      }
+    },
+    "Goal": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amaç"
+          }
+        }
+      }
+    },
+    "Got it.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamam."
+          }
+        }
+      }
+    },
+    "HELP": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YARDIM"
+          }
+        }
+      }
+    },
+    "HOW A MORNING GOES": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BİR SABAH NASIL GEÇER"
+          }
+        }
+      }
+    },
+    "Hold the button to commit. Footfall keeps the time every morning and shows it to you.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Söz vermek için düğmeyi basılı tut. Footfall her sabah süreni tutar ve sana gösterir."
+          }
+        }
+      }
+    },
+    "Hold the top of your iPhone near the tag you want as your anchor.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone'unun üst kısmını çapa yapmak istediğin etikete yaklaştır."
+          }
+        }
+      }
+    },
+    "Hold the top of your iPhone near your anchor tag.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone'unun üst kısmını çapa etiketine yaklaştır."
+          }
+        }
+      }
+    },
+    "Hold to commit": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Söz vermek için basılı tut"
+          }
+        }
+      }
+    },
+    "How long does it take you to get out of bed?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yataktan çıkman ne kadar sürüyor?"
+          }
+        }
+      }
+    },
+    "I sleep straight through it": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiç duymadan uyumaya devam ediyorum"
+          }
+        }
+      }
+    },
+    "I snooze until it's too late": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geç olana kadar erteliyorum"
+          }
+        }
+      }
+    },
+    "I stay in bed on my phone": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yatakta telefonla oyalanıyorum"
+          }
+        }
+      }
+    },
+    "I turn it off and fall back asleep": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapatıp yeniden uyuyorum"
+          }
+        }
+      }
+    },
+    "I'm still up": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hâlâ ayaktayım"
+          }
+        }
+      }
+    },
+    "It rings through Silent and Focus, like the Clock app.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saat uygulaması gibi Sessiz ve Odak modunda da çalar."
+          }
+        }
+      }
+    },
+    "LIGHTS ON": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IŞIKLARI AÇ"
+          }
+        }
+      }
+    },
+    "Last 7 days: %@, %lld under target, average %@.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son 7 gün: %1$@, %2$lld kez hedefin altında, ortalama %3$@."
+          }
+        }
+      }
+    },
+    "Last 7 days: %@, average %@.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son 7 gün: %1$@, ortalama %2$@."
+          }
+        }
+      }
+    },
+    "Light": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Işık"
+          }
+        }
+      }
+    },
+    "Lights on": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Işıkları aç"
+          }
+        }
+      }
+    },
+    "Lights on.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Işıklar açık."
+          }
+        }
+      }
+    },
+    "Like the Clock app, with a backup every 3 minutes for half an hour.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saat uygulaması gibi; yarım saat boyunca her 3 dakikada bir yedek alarmla."
+          }
+        }
+      }
+    },
+    "Looks right": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doğru görünüyor"
+          }
+        }
+      }
+    },
+    "MISSION": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GÖREV"
+          }
+        }
+      }
+    },
+    "MORNING": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SABAH"
+          }
+        }
+      }
+    },
+    "Manage subscription": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aboneliği yönet"
+          }
+        }
+      }
+    },
+    "Matching": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Karşılaştırılıyor"
+          }
+        }
+      }
+    },
+    "Math": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matematik"
+          }
+        }
+      }
+    },
+    "Mission": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görev"
+          }
+        }
+      }
+    },
+    "Mission done: you see your time against your target.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görev bitti: süreni hedefinle karşılaştırırsın."
+          }
+        }
+      }
+    },
+    "Move for one minute": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir dakika hareket et"
+          }
+        }
+      }
+    },
+    "Never being late again": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir daha asla geç kalmamak"
+          }
+        }
+      }
+    },
+    "New alarm": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni alarm"
+          }
+        }
+      }
+    },
+    "Next alarm %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonraki alarm %@"
+          }
+        }
+      }
+    },
+    "Next alarm in %@ unless you finish": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitirmezsen sonraki alarm %@ sonra"
+          }
+        }
+      }
+    },
+    "Next alarm is ringing": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonraki alarm çalıyor"
+          }
+        }
+      }
+    },
+    "Next, iOS asks to let Footfall ring as an alarm.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ardından iOS, Footfall'un alarm olarak çalmasına izin isteyecek."
+          }
+        }
+      }
+    },
+    "Night test": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gece testi"
+          }
+        }
+      }
+    },
+    "No active Footfall plan was found for this Apple Account.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu Apple Hesabı'nda etkin bir Footfall planı bulunamadı."
+          }
+        }
+      }
+    },
+    "No alarm set": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurulu alarm yok"
+          }
+        }
+      }
+    },
+    "No light to turn on? Solve sums instead": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açacak ışık yok mu? Bunun yerine toplama çöz"
+          }
+        }
+      }
+    },
+    "No tag was read. Try again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etiket okunmadı. Tekrar dene."
+          }
+        }
+      }
+    },
+    "No time yet": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz süre yok"
+          }
+        }
+      }
+    },
+    "Not matching? Solve sums instead": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eşleşmiyor mu? Bunun yerine toplama çöz"
+          }
+        }
+      }
+    },
+    "Not read yet. Walk to your tag and tap the button.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz okunmadı. Etiketine yürü ve düğmeye dokun."
+          }
+        }
+      }
+    },
+    "Nothing to pay today. Free for %@, then %@. Renews automatically until cancelled.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bugün ödeme yok. %1$@ ücretsiz, sonra %2$@. İptal edilene kadar otomatik yenilenir."
+          }
+        }
+      }
+    },
+    "ONE PROMISE": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TEK BİR SÖZ"
+          }
+        }
+      }
+    },
+    "On my feet within %@ of the first ring.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlk çalıştan sonra %@ içinde ayaktayım."
+          }
+        }
+      }
+    },
+    "Open Footfall": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall'u aç"
+          }
+        }
+      }
+    },
+    "Open Footfall to finish your mission.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görevini bitirmek için Footfall'u aç."
+          }
+        }
+      }
+    },
+    "Open Settings": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlar'ı aç"
+          }
+        }
+      }
+    },
+    "Open the curtains or step outside": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perdeleri aç ya da dışarı çık"
+          }
+        }
+      }
+    },
+    "Opens Footfall on the morning mission.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall'u sabah görevinde açar."
+          }
+        }
+      }
+    },
+    "Opens Settings, where the night test is.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gece testinin bulunduğu Ayarlar'ı açar."
+          }
+        }
+      }
+    },
+    "Opens a short proof that you are still up.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hâlâ ayakta olduğunu gösteren kısa bir kanıt açar."
+          }
+        }
+      }
+    },
+    "Over 30 minutes": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 dakikadan fazla"
+          }
+        }
+      }
+    },
+    "PLAN": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PLAN"
+          }
+        }
+      }
+    },
+    "PRACTICE RUN": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PROVA"
+          }
+        }
+      }
+    },
+    "Photo": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğraf"
+          }
+        }
+      }
+    },
+    "Photograph the same spot you saved, such as the bathroom sink.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydettiğin noktanın aynısını fotoğrafla, örneğin banyo lavabosu."
+          }
+        }
+      }
+    },
+    "Photograph the same spot.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aynı noktayı fotoğrafla."
+          }
+        }
+      }
+    },
+    "Photograph the spot": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noktayı fotoğrafla"
+          }
+        }
+      }
+    },
+    "Pick your mission": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görevini seç"
+          }
+        }
+      }
+    },
+    "Plays a preview.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önizleme çalar."
+          }
+        }
+      }
+    },
+    "Point the camera at a light that is on.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamerayı açık bir ışığa tut."
+          }
+        }
+      }
+    },
+    "Press and hold.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basılı tut."
+          }
+        }
+      }
+    },
+    "Privacy": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gizlilik"
+          }
+        }
+      }
+    },
+    "Privacy Policy": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gizlilik Politikası"
+          }
+        }
+      }
+    },
+    "Prove it now or the alarm rings again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şimdi kanıtla, yoksa alarm yeniden çalar."
+          }
+        }
+      }
+    },
+    "Pulse": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nabız"
+          }
+        }
+      }
+    },
+    "Purchase failed. Try again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satın alma başarısız. Tekrar dene."
+          }
+        }
+      }
+    },
+    "Reaching %@ gives back about %lld hours a year, estimated from your answer.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cevabına göre, %1$@ hedefine ulaşmak yılda yaklaşık %2$lld saat kazandırır."
+          }
+        }
+      }
+    },
+    "Reading": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okunuyor"
+          }
+        }
+      }
+    },
+    "Remind me a day before it ends": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitmeden bir gün önce hatırlat"
+          }
+        }
+      }
+    },
+    "Restore": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geri yükle"
+          }
+        }
+      }
+    },
+    "Restore purchases": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satın alımları geri yükle"
+          }
+        }
+      }
+    },
+    "Right on your usual %@.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tam her zamanki %@ süren."
+          }
+        }
+      }
+    },
+    "Rings again 5 minutes later unless you confirm you're still up.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hâlâ ayakta olduğunu onaylamazsan 5 dakika sonra yeniden çalar."
+          }
+        }
+      }
+    },
+    "Rings through Silent and Focus": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sessiz ve Odak modunda da çalar"
+          }
+        }
+      }
+    },
+    "Run it again": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekrar dene"
+          }
+        }
+      }
+    },
+    "SINCE THE ALARM": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ALARMDAN BERİ"
+          }
+        }
+      }
+    },
+    "SOUND": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SES"
+          }
+        }
+      }
+    },
+    "SPOT PHOTO": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NOKTA FOTOĞRAFI"
+          }
+        }
+      }
+    },
+    "Save": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydet"
+          }
+        }
+      }
+    },
+    "Save %lld%%": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%%%lld tasarruf"
+          }
+        }
+      }
+    },
+    "Scan a barcode": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barkod tara"
+          }
+        }
+      }
+    },
+    "Scan the barcode of your anchor": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çapanın barkodunu tara"
+          }
+        }
+      }
+    },
+    "Scan your anchor once more.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çapanı bir kez daha tara."
+          }
+        }
+      }
+    },
+    "Selected days": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçili günler"
+          }
+        }
+      }
+    },
+    "Set a target": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedef belirle"
+          }
+        }
+      }
+    },
+    "Set your anchor": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çapanı belirle"
+          }
+        }
+      }
+    },
+    "Set your target": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedefini belirle"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlar"
+          }
+        }
+      }
+    },
+    "Share this morning": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sabahı paylaş"
+          }
+        }
+      }
+    },
+    "Short beeps in fours": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dörtlü kısa bipler"
+          }
+        }
+      }
+    },
+    "Show after the mission": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görevden sonra göster"
+          }
+        }
+      }
+    },
+    "Siren": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siren"
+          }
+        }
+      }
+    },
+    "Skip for now": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şimdilik atla"
+          }
+        }
+      }
+    },
+    "Soft notes that speed up": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hızlanan yumuşak notalar"
+          }
+        }
+      }
+    },
+    "Solve one sum.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir toplama çöz."
+          }
+        }
+      }
+    },
+    "Solve three sums. Works anywhere, weaker than the others.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Üç toplama çöz. Her yerde çalışır, diğerlerinden zayıftır."
+          }
+        }
+      }
+    },
+    "Something that lives far from your bed. Tomorrow you scan it again to end the alarm.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yatağından uzakta duran bir şey. Yarın alarmı kapatmak için onu yeniden tarayacaksın."
+          }
+        }
+      }
+    },
+    "Sound": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ses"
+          }
+        }
+      }
+    },
+    "Spot photo": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nokta fotoğrafı"
+          }
+        }
+      }
+    },
+    "Spot saved. Retake it.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nokta kaydedildi. Yeniden çek."
+          }
+        }
+      }
+    },
+    "Start": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başla"
+          }
+        }
+      }
+    },
+    "Start Footfall": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall'u başlat"
+          }
+        }
+      }
+    },
+    "Start mission": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görevi başlat"
+          }
+        }
+      }
+    },
+    "Start my free %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ücretsiz dene"
+          }
+        }
+      }
+    },
+    "Start the day": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güne başla"
+          }
+        }
+      }
+    },
+    "Start the practice run": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Provayı başlat"
+          }
+        }
+      }
+    },
+    "Starting the camera": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamera açılıyor"
+          }
+        }
+      }
+    },
+    "Step %lld of %lld": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adım %lld / %lld"
+          }
+        }
+      }
+    },
+    "Steps": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adım"
+          }
+        }
+      }
+    },
+    "Steps not counting? Solve sums instead": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adımlar sayılmıyor mu? Bunun yerine toplama çöz"
+          }
+        }
+      }
+    },
+    "Still dark.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hâlâ karanlık."
+          }
+        }
+      }
+    },
+    "Still in bed. Finish your mission.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hâlâ yataktasın. Görevini bitir."
+          }
+        }
+      }
+    },
+    "Stop": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durdur"
+          }
+        }
+      }
+    },
+    "Stop opens your mission. The clock has been running since the first ring.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durdur görevini açar. Saat ilk çalıştan beri işliyor."
+          }
+        }
+      }
+    },
+    "Stops only when you are up": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sadece kalktığında susar"
+          }
+        }
+      }
+    },
+    "Sunrise": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gün doğumu"
+          }
+        }
+      }
+    },
+    "Support": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Destek"
+          }
+        }
+      }
+    },
+    "TESTING": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TEST"
+          }
+        }
+      }
+    },
+    "TIME TO FLOOR": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AYAĞA KALKMA SÜRESİ"
+          }
+        }
+      }
+    },
+    "Tag gone? Solve sums instead": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etiket kayıp mı? Bunun yerine toplama çöz"
+          }
+        }
+      }
+    },
+    "Tag saved": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etiket kaydedildi"
+          }
+        }
+      }
+    },
+    "Tag saved. Leave it far from your bed.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etiket kaydedildi. Yatağından uzağa koy."
+          }
+        }
+      }
+    },
+    "Take the photo": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğrafı çek"
+          }
+        }
+      }
+    },
+    "Tap an NFC tag": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NFC etiketine dokundur"
+          }
+        }
+      }
+    },
+    "Tap your tag": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etiketine dokundur"
+          }
+        }
+      }
+    },
+    "Target": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedef"
+          }
+        }
+      }
+    },
+    "Terms": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koşullar"
+          }
+        }
+      }
+    },
+    "Terms of Use": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kullanım Koşulları"
+          }
+        }
+      }
+    },
+    "That answer is wrong.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu cevap yanlış."
+          }
+        }
+      }
+    },
+    "That did not schedule.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurulamadı."
+          }
+        }
+      }
+    },
+    "That did not schedule. Your previous alarm is still set.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurulamadı. Önceki alarmın hâlâ kurulu."
+          }
+        }
+      }
+    },
+    "That is a different tag.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu başka bir etiket."
+          }
+        }
+      }
+    },
+    "That is a different tag. Find your anchor tag.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu başka bir etiket. Çapa etiketini bul."
+          }
+        }
+      }
+    },
+    "That is more than %lld full days.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu, %lld tam günden fazla."
+          }
+        }
+      }
+    },
+    "That is not the spot. Try again from the same place.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu o nokta değil. Aynı yerden tekrar dene."
+          }
+        }
+      }
+    },
+    "That tag could not be read. Try again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etiket okunamadı. Tekrar dene."
+          }
+        }
+      }
+    },
+    "That was awake. Tomorrow the clock starts at the first ring, half asleep. That is what your %@ target is for.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu uyanıkkendi. Yarın saat ilk çalışta, yarı uykuluyken başlayacak. %@ hedefin bunun için."
+          }
+        }
+      }
+    },
+    "That's it. Hold it there.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamam. Öyle tut."
+          }
+        }
+      }
+    },
+    "That's not your anchor.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu senin çapan değil."
+          }
+        }
+      }
+    },
+    "The alarm only stops when your mission is done, away from the bed.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alarm sadece görevini yataktan uzakta bitirince susar."
+          }
+        }
+      }
+    },
+    "The clock keeps running until your feet are on the floor, and you see the time.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayakların yere basana kadar saat işler ve süreni görürsün."
+          }
+        }
+      }
+    },
+    "The morning is counted.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sabah kaydedildi."
+          }
+        }
+      }
+    },
+    "The plans did not load. Check your connection and try again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planlar yüklenemedi. Bağlantını kontrol edip tekrar dene."
+          }
+        }
+      }
+    },
+    "The plans did not load. Try again in a moment.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planlar yüklenemedi. Birazdan tekrar dene."
+          }
+        }
+      }
+    },
+    "The spot you saved": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydettiğin nokta"
+          }
+        }
+      }
+    },
+    "The standard alarm sound": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standart alarm sesi"
+          }
+        }
+      }
+    },
+    "Then it is %@. Cancel in Settings before then and you pay nothing.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonrasında ücret %@. O zamana kadar Ayarlar'dan iptal edersen hiçbir şey ödemezsin."
+          }
+        }
+      }
+    },
+    "There is no close button. The alarm ends when the mission is finished.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapatma düğmesi yok. Alarm görev bitince susar."
+          }
+        }
+      }
+    },
+    "There is no close button. The alarm is armed after you subscribe.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapatma düğmesi yok. Alarm abone olduktan sonra kurulur."
+          }
+        }
+      }
+    },
+    "There is no snooze button. Stop opens the mission.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erteleme düğmesi yok. Durdur, görevi açar."
+          }
+        }
+      }
+    },
+    "This is tomorrow morning, awake. The clock runs until your mission is done.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu yarın sabahın provası, şimdi uyanıkken. Saat görevin bitene kadar işler."
+          }
+        }
+      }
+    },
+    "This is what stands between you and silence. Walking needs no setup.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sessizliğe ulaşmanın tek yolu bu. Yürümek kurulum gerektirmez."
+          }
+        }
+      }
+    },
+    "Three small steps after the alarm. Leave one empty to use the suggestion.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alarmdan sonra üç küçük adım. Öneriyi kullanmak için boş bırak."
+          }
+        }
+      }
+    },
+    "Time from the first ring to your feet on the floor.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlk çalıştan ayaklarının yere basmasına kadar geçen süre."
+          }
+        }
+      }
+    },
+    "Time to get up": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalkma vakti"
+          }
+        }
+      }
+    },
+    "Time to move before work": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İşten önce hareket edecek zaman"
+          }
+        }
+      }
+    },
+    "Times every morning": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her sabahı ölçer"
+          }
+        }
+      }
+    },
+    "Today": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bugün"
+          }
+        }
+      }
+    },
+    "Toothpaste, a coffee jar. Anything with a barcode.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diş macunu, kahve kavanozu. Barkodu olan her şey."
+          }
+        }
+      }
+    },
+    "Try again": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekrar dene"
+          }
+        }
+      }
+    },
+    "Try it once": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir kez dene"
+          }
+        }
+      }
+    },
+    "Turn on the main light or open the curtains and show the camera. Nothing to set up.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ana ışığı aç ya da perdeleri aç, kameraya göster. Kurulum gerekmez."
+          }
+        }
+      }
+    },
+    "Turn on the main light or open the curtains, then point the camera at it.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ana ışığı aç ya da perdeleri aç, sonra kamerayı ona doğru tut."
+          }
+        }
+      }
+    },
+    "Two tones, loud early. For sleeping through alarms": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İki ton, erkenden yüksek. Alarmı duymadan uyuyanlar için"
+          }
+        }
+      }
+    },
+    "Type the sum.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplamı yaz."
+          }
+        }
+      }
+    },
+    "Unavailable until the last two minutes.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son iki dakikaya kadar kullanılamaz."
+          }
+        }
+      }
+    },
+    "Under 5 minutes": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 dakikadan az"
+          }
+        }
+      }
+    },
+    "Under my %@ target": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ hedefimin altında"
+          }
+        }
+      }
+    },
+    "Under your %@ target.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ hedefinin altında."
+          }
+        }
+      }
+    },
+    "Until the mission is done, it rings again every 3 minutes for half an hour.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görev bitene kadar yarım saat boyunca her 3 dakikada bir yeniden çalar."
+          }
+        }
+      }
+    },
+    "Up": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalk"
+          }
+        }
+      }
+    },
+    "Use a barcode instead": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bunun yerine barkod kullan"
+          }
+        }
+      }
+    },
+    "Use a different NFC tag": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başka bir NFC etiketi kullan"
+          }
+        }
+      }
+    },
+    "Use an NFC tag": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NFC etiketi kullan"
+          }
+        }
+      }
+    },
+    "Usual": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her zamanki"
+          }
+        }
+      }
+    },
+    "WAKE CHECK": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UYANIKLIK KONTROLÜ"
+          }
+        }
+      }
+    },
+    "WALK IT OFF": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YÜRÜ VE UYAN"
+          }
+        }
+      }
+    },
+    "WHAT IT ADDS UP TO": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TOPLAMDA NE EDİYOR"
+          }
+        }
+      }
+    },
+    "Wake check": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyanıklık kontrolü"
+          }
+        }
+      }
+    },
+    "Wake check in 5 minutes. Stay on your feet.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 dakika sonra uyanıklık kontrolü var. Ayakta kal."
+          }
+        }
+      }
+    },
+    "Wake check: are you still up?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyanıklık kontrolü: hâlâ ayakta mısın?"
+          }
+        }
+      }
+    },
+    "Walk %lld steps. Nothing to set up.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld adım yürü. Kurulum gerekmez."
+          }
+        }
+      }
+    },
+    "Walk %lld steps. Takes about ten seconds.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld adım yürü. Yaklaşık on saniye sürer."
+          }
+        }
+      }
+    },
+    "Walk it off": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yürü ve uyan"
+          }
+        }
+      }
+    },
+    "Walk to your anchor, a barcode (toothpaste, coffee jar) or an NFC sticker, and scan it.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çapana yürü ve tara: bir barkod (diş macunu, kahve kavanozu) ya da bir NFC etiketi."
+          }
+        }
+      }
+    },
+    "Walk to your tag and hold the top of your iPhone near it.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etiketine yürü ve iPhone'unun üst kısmını ona yaklaştır."
+          }
+        }
+      }
+    },
+    "Walk, turn on the light, scan your anchor or photograph a spot away from the bed. There is no snooze button.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yürü, ışığı aç, çapanı tara ya da yataktan uzakta bir noktayı fotoğrafla. Erteleme düğmesi yok."
+          }
+        }
+      }
+    },
+    "Weekdays": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hafta içi"
+          }
+        }
+      }
+    },
+    "What usually happens?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Genelde ne oluyor?"
+          }
+        }
+      }
+    },
+    "What would a faster start give you?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daha hızlı bir başlangıç sana ne kazandırır?"
+          }
+        }
+      }
+    },
+    "When do you need to be up?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaçta kalkman gerekiyor?"
+          }
+        }
+      }
+    },
+    "When your alarm rings, how long until you're out of bed?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alarmın çaldığında yataktan çıkman ne kadar sürüyor?"
+          }
+        }
+      }
+    },
+    "Wrong answer.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yanlış cevap."
+          }
+        }
+      }
+    },
+    "YOU SAID": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SÖYLEDİĞİN"
+          }
+        }
+      }
+    },
+    "YOUR PLAN": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PLANIN"
+          }
+        }
+      }
+    },
+    "You can add more alarms later.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daha sonra başka alarmlar da ekleyebilirsin."
+          }
+        }
+      }
+    },
+    "You said you stay in bed after the alarm. Walking gets you out of it with no setup. The anchor is the strictest.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alarmdan sonra yatakta kaldığını söyledin. Yürümek seni kurulum gerektirmeden yataktan çıkarır. En katısı çapadır."
+          }
+        }
+      }
+    },
+    "You're up.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalktın."
+          }
+        }
+      }
+    },
+    "Your %@ alarm is ready. It is armed the moment you start.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ alarmın hazır. Başladığın anda kurulur."
+          }
+        }
+      }
+    },
+    "Your Footfall trial ends tomorrow": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall denemen yarın bitiyor"
+          }
+        }
+      }
+    },
+    "Your anchor is a barcode.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çapan bir barkod."
+          }
+        }
+      }
+    },
+    "Your anchor is an NFC tag.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çapan bir NFC etiketi."
+          }
+        }
+      }
+    },
+    "Your backups are not covering the next morning.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedek alarmların sonraki sabahı kapsamıyor."
+          }
+        }
+      }
+    },
+    "Your first timed morning. Tomorrow you race it.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlk ölçülen sabahın. Yarın onunla yarışacaksın."
+          }
+        }
+      }
+    },
+    "Your next alarm starts the clock. It stops when your mission is done.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonraki alarmın saati başlatır. Görevin bitince durur."
+          }
+        }
+      }
+    },
+    "Your next alarm starts the clock. Your target is %@.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonraki alarmın saati başlatır. Hedefin %@."
+          }
+        }
+      }
+    },
+    "Your plan is active.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planın etkin."
+          }
+        }
+      }
+    },
+    "a year between the alarm and your feet on the floor.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "yılda, alarm ile ayaklarının yere basması arasında geçiyor."
+          }
+        }
+      }
+    },
+    "iPhone default": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone varsayılanı"
+          }
+        }
+      }
+    },
+    "step to go": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "adım kaldı"
+          }
+        }
+      }
+    },
+    "steps to go": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "adım kaldı"
+          }
+        }
+      }
+    },
+    "this morning": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bu sabah"
+          }
+        }
+      }
+    },
+    "your usual": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "her zamanki"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

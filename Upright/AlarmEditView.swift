@@ -23,7 +23,10 @@ struct AlarmEditView: View {
         }
     }
 
-    private let letters = ["S", "M", "T", "W", "T", "F", "S"]
+    /// The phone's own short weekday names ("Mon", "Pzt"), so they follow its language. Index 0 is Sunday.
+    private let letters = Calendar.current.shortStandaloneWeekdaySymbols
+    /// Calendar weekdays (1 = Sunday) in the order the phone's week starts.
+    private let order = (0..<7).map { (Calendar.current.firstWeekday - 1 + $0) % 7 + 1 }
     private var isNew: Bool { !store.alarms.contains { $0.id == alarm.id } }
 
     var body: some View {
@@ -34,17 +37,18 @@ struct AlarmEditView: View {
                         .datePickerStyle(.wheel).labelsHidden().frame(maxWidth: .infinity)
 
                     HStack(spacing: 8) {
-                        ForEach(1...7, id: \.self) { day in
+                        ForEach(order, id: \.self) { day in
                             let on = alarm.weekdays.contains(day)
                             Button {
                                 if on { alarm.weekdays.remove(day) } else { alarm.weekdays.insert(day) }
                             } label: {
                                 Text(letters[day - 1]).font(Theme.label)
+                                    .lineLimit(1).minimumScaleFactor(0.7)
                                     .frame(maxWidth: .infinity).frame(minHeight: 44)
                                     .foregroundStyle(on ? Theme.night : Theme.inkDim)
                                     .background(on ? Theme.sun : Theme.surface)
                                     .clipShape(Circle())
-                                    .accessibilityLabel(["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][day - 1])
+                                    .accessibilityLabel(Calendar.current.standaloneWeekdaySymbols[day - 1])
                                     .accessibilityAddTraits(on ? .isSelected : [])
                             }
                         }
@@ -171,12 +175,12 @@ struct AlarmEditView: View {
     /// Any NFC sticker works: only its identifier is read. Put it where you have to walk to.
     private func registerTag() {
         tagMessage = nil
-        tagReader.read(prompt: "Hold the top of your iPhone near the tag you want as your anchor.") { code in
+        tagReader.read(prompt: String(localized: "Hold the top of your iPhone near the tag you want as your anchor.")) { code in
             if let code {
                 store.anchorCode = code
-                tagMessage = "Tag saved. Leave it far from your bed."
+                tagMessage = String(localized: "Tag saved. Leave it far from your bed.")
             } else {
-                tagMessage = "No tag was read. Try again."
+                tagMessage = String(localized: "No tag was read. Try again.")
             }
         }
     }

@@ -114,7 +114,7 @@ struct MissionView: View {
             if let today, let shareImage {
                 ShareLink(
                     item: shareImage,
-                    preview: SharePreview("Feet on the floor in \(FloorTimes.clock(today.seconds))", image: shareImage)
+                    preview: SharePreview(String(localized: "Feet on the floor in \(FloorTimes.clock(today.seconds))"), image: shareImage)
                 ) {
                     Label("Share this morning", systemImage: "square.and.arrow.up")
                         .font(Theme.label).foregroundStyle(Theme.dawnInk)
@@ -166,7 +166,7 @@ struct MissionView: View {
 /// The running clock above a mission. It counts from when the alarm was due.
 struct FloorClockHeader: View {
     let start: Date
-    var label = "SINCE THE ALARM"
+    var label = String(localized: "SINCE THE ALARM")
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { context in
@@ -191,11 +191,11 @@ struct NextRingLine: View {
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { context in
             let left = max(Int(at.timeIntervalSince(context.date).rounded(.up)), 0)
-            Text(left > 0 ? "Next alarm in \(FloorTimes.clock(left)) unless you finish" : "Next alarm is ringing")
+            Text(left > 0 ? String(localized: "Next alarm in \(FloorTimes.clock(left)) unless you finish") : String(localized: "Next alarm is ringing"))
                 .font(Theme.label).foregroundStyle(Theme.inkDim)
                 .frame(maxWidth: .infinity)
                 .padding(.bottom, 4)
-                .accessibilityLabel(left > 0 ? "Next alarm in \(FloorTimes.spoken(left)) unless you finish" : "Next alarm is ringing")
+                .accessibilityLabel(left > 0 ? String(localized: "Next alarm in \(FloorTimes.spoken(left)) unless you finish") : String(localized: "Next alarm is ringing"))
         }
     }
 }
@@ -337,7 +337,7 @@ struct MathMissionView: View {
             b = Int.random(in: 12...49)
         } else {
             wrong = true
-            AccessibilityNotification.Announcement("Wrong answer.").post()
+            AccessibilityNotification.Announcement(String(localized: "Wrong answer.")).post()
         }
         answer = ""
     }

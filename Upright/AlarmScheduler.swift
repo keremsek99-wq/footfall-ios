@@ -307,7 +307,7 @@ enum AlarmScheduler {
     private static func register(
         id: UUID,
         schedule: Alarm.Schedule,
-        title: String,
+        title: LocalizedStringResource,
         missionID: UUID,
         tone: AlarmTone? = nil
     ) async -> Bool {
@@ -320,7 +320,7 @@ enum AlarmScheduler {
             sound = .default
         }
         let alert = AlarmPresentation.Alert(
-            title: LocalizedStringResource(stringLiteral: title),
+            title: title,
             stopButton: AlarmButton(
                 text: "Stop",
                 textColor: Theme.dawnInk,

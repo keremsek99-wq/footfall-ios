@@ -41,16 +41,16 @@ struct OnboardingView: View {
     #endif
 
     private let failures = [
-        "I turn it off and fall back asleep",
-        "I snooze until it's too late",
-        "I stay in bed on my phone",
-        "I sleep straight through it"
+        String(localized: "I turn it off and fall back asleep"),
+        String(localized: "I snooze until it's too late"),
+        String(localized: "I stay in bed on my phone"),
+        String(localized: "I sleep straight through it")
     ]
     private let goals = [
-        "A calm start, not a rush",
-        "Time to move before work",
-        "Never being late again",
-        "Feeling in control of my day"
+        String(localized: "A calm start, not a rush"),
+        String(localized: "Time to move before work"),
+        String(localized: "Never being late again"),
+        String(localized: "Feeling in control of my day")
     ]
 
     var body: some View {
@@ -109,19 +109,19 @@ struct OnboardingView: View {
         case .hook:
             hookPage
         case .minutes:
-            choices("When your alarm rings, how long until you're out of bed?",
+            choices(String(localized: "When your alarm rings, how long until you're out of bed?"),
                     options: MorningMath.answers.map(\.label),
                     selected: MorningMath.answers.first { $0.minutes == profile.minutesToUp }?.label ?? "") { label in
                 profile.minutesToUp = MorningMath.answers.first { $0.label == label }?.minutes
                 advanceAfterPick()
             }
         case .failure:
-            choices("What usually happens?", options: failures, selected: profile.failureMode) {
+            choices(String(localized: "What usually happens?"), options: failures, selected: profile.failureMode) {
                 profile.failureMode = $0
                 advanceAfterPick()
             }
         case .goal:
-            choices("What would a faster start give you?", options: goals, selected: profile.goal) {
+            choices(String(localized: "What would a faster start give you?"), options: goals, selected: profile.goal) {
                 profile.goal = $0
                 advanceAfterPick()
             }
@@ -131,7 +131,7 @@ struct OnboardingView: View {
             targetPage
         case .time:
             VStack(alignment: .leading, spacing: 16) {
-                page("When do you need to be up?", "You can add more alarms later.")
+                page(String(localized: "When do you need to be up?"), String(localized: "You can add more alarms later."))
                 DatePicker("", selection: $wake, displayedComponents: .hourAndMinute)
                     .datePickerStyle(.wheel).labelsHidden().frame(maxWidth: .infinity)
                 Picker("Days", selection: $everyDay) {
@@ -142,7 +142,7 @@ struct OnboardingView: View {
             }
         case .mission:
             VStack(alignment: .leading, spacing: 12) {
-                page("Pick your mission", recommendation)
+                page(String(localized: "Pick your mission"), recommendation)
                 ForEach(MissionKind.starter) { kind in
                     optionCard(title: kind.title, detail: kind.detail, symbol: kind.symbol,
                                selected: draft.mission == kind) { draft.mission = kind }
@@ -150,19 +150,19 @@ struct OnboardingView: View {
             }
         case .anchor:
             VStack(alignment: .leading, spacing: 16) {
-                page("Set your anchor",
-                     "Something that lives far from your bed. Tomorrow you scan it again to end the alarm.")
+                page(String(localized: "Set your anchor"),
+                     String(localized: "Something that lives far from your bed. Tomorrow you scan it again to end the alarm."))
                 let saved = store.anchorCode
-                optionCard(title: saved.map { !AnchorCode.isTag($0) } == true ? "Barcode saved" : "Scan a barcode",
-                           detail: "Toothpaste, a coffee jar. Anything with a barcode.",
+                optionCard(title: saved.map { !AnchorCode.isTag($0) } == true ? String(localized: "Barcode saved") : String(localized: "Scan a barcode"),
+                           detail: String(localized: "Toothpaste, a coffee jar. Anything with a barcode."),
                            symbol: "barcode.viewfinder",
                            selected: saved.map { !AnchorCode.isTag($0) } == true) { showScanner = true }
                 if TagReader.usable {
-                    optionCard(title: saved.map(AnchorCode.isTag) == true ? "Tag saved" : "Tap an NFC tag",
-                               detail: "Any NFC sticker. Faster than a barcode and works in the dark.",
+                    optionCard(title: saved.map(AnchorCode.isTag) == true ? String(localized: "Tag saved") : String(localized: "Tap an NFC tag"),
+                               detail: String(localized: "Any NFC sticker. Faster than a barcode and works in the dark."),
                                symbol: "wave.3.right",
                                selected: saved.map(AnchorCode.isTag) == true) {
-                        tagReader.read(prompt: "Hold the top of your iPhone near the tag you want as your anchor.") { code in
+                        tagReader.read(prompt: String(localized: "Hold the top of your iPhone near the tag you want as your anchor.")) { code in
                             if let code { store.anchorCode = code }
                         }
                     }
@@ -180,8 +180,8 @@ struct OnboardingView: View {
     private var hookPage: some View {
         VStack(alignment: .leading, spacing: 20) {
             Wordmark(size: 32)
-            page("How long does it take you to get out of bed?",
-                 "Footfall times every morning, from the first ring to your feet on the floor, and helps you bring that number down.")
+            page(String(localized: "How long does it take you to get out of bed?"),
+                 String(localized: "Footfall times every morning, from the first ring to your feet on the floor, and helps you bring that number down."))
             Card {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("FEET ON THE FLOOR IN").font(Theme.label).kerning(2).foregroundStyle(Theme.sun)
@@ -228,11 +228,13 @@ struct OnboardingView: View {
         let minutes = profile.minutesToUp ?? 10
         let recommended = MorningMath.recommendedTarget(forMinutes: minutes)
         return VStack(alignment: .leading, spacing: 12) {
-            page("Set your target",
-                 "From the first ring to your feet on the floor. You can change it later in Settings.")
+            page(String(localized: "Set your target"),
+                 String(localized: "From the first ring to your feet on the floor. You can change it later in Settings."))
             ForEach(MorningMath.targets(forMinutes: minutes), id: \.self) { seconds in
                 let back = MorningMath.hoursBack(currentMinutes: minutes, targetSeconds: seconds)
-                let detail = "Gives back about \(back) hours a year" + (seconds == recommended ? " · Recommended" : "")
+                let detail = seconds == recommended
+                    ? String(localized: "Gives back about \(back) hours a year · Recommended")
+                    : String(localized: "Gives back about \(back) hours a year")
                 optionCard(title: FloorTimes.clock(seconds), detail: detail, symbol: "stopwatch",
                            selected: profile.targetSeconds == seconds) { profile.targetSeconds = seconds }
             }
@@ -241,8 +243,8 @@ struct OnboardingView: View {
 
     private var practicePage: some View {
         VStack(alignment: .leading, spacing: 16) {
-            page("Try it once",
-                 "This is tomorrow morning, awake. The clock runs until your mission is done.")
+            page(String(localized: "Try it once"),
+                 String(localized: "This is tomorrow morning, awake. The clock runs until your mission is done."))
             if let practiceSeconds {
                 Card {
                     VStack(alignment: .leading, spacing: 6) {
@@ -256,7 +258,7 @@ struct OnboardingView: View {
                 Button("Run it again") { showPractice = true }
                     .font(Theme.label).foregroundStyle(Theme.sun).frame(minHeight: 44)
             } else {
-                optionCard(title: "Start the practice run", detail: practiceDetail,
+                optionCard(title: String(localized: "Start the practice run"), detail: practiceDetail,
                            symbol: draft.mission.symbol, selected: false) { showPractice = true }
             }
         }
@@ -270,19 +272,19 @@ struct OnboardingView: View {
             Text(scheduleText).font(Theme.body).foregroundStyle(Theme.inkDim)
             Card {
                 VStack(alignment: .leading, spacing: 12) {
-                    planRow("target", "Goal", profile.goal)
-                    planRow("stopwatch", "Target", FloorTimes.clock(target))
-                    planRow(draft.mission.symbol, "Mission", draft.mission.title)
-                    planRow("speaker.wave.2", "Sound", draft.sound.title)
-                    planRow("arrow.counterclockwise", "Wake check", "5 minutes after")
+                    planRow("target", String(localized: "Goal"), profile.goal)
+                    planRow("stopwatch", String(localized: "Target"), FloorTimes.clock(target))
+                    planRow(draft.mission.symbol, String(localized: "Mission"), draft.mission.title)
+                    planRow("speaker.wave.2", String(localized: "Sound"), draft.sound.title)
+                    planRow("arrow.counterclockwise", String(localized: "Wake check"), String(localized: "5 minutes after"))
                 }
             }
             Card {
                 VStack(alignment: .leading, spacing: 12) {
                     Text("HOW A MORNING GOES").font(Theme.label).kerning(2).foregroundStyle(Theme.inkDim)
-                    morningStep(1, "It rings through Silent and Focus, like the Clock app.")
-                    morningStep(2, "Stop opens your mission. The clock has been running since the first ring.")
-                    morningStep(3, "Mission done: you see your time against your target.")
+                    morningStep(1, String(localized: "It rings through Silent and Focus, like the Clock app."))
+                    morningStep(2, String(localized: "Stop opens your mission. The clock has been running since the first ring."))
+                    morningStep(3, String(localized: "Mission done: you see your time against your target."))
                 }
             }
             if back > 0 {
@@ -320,17 +322,17 @@ struct OnboardingView: View {
     private var target: Int { profile.targetSeconds ?? MorningMath.recommendedTarget(forMinutes: profile.minutesToUp ?? 10) }
 
     private var scheduleText: String {
-        if draft.weekdays.count == 7 { return "Every day" }
-        if draft.weekdays == [2, 3, 4, 5, 6] { return "Weekdays" }
-        return "Selected days"
+        if draft.weekdays.count == 7 { return String(localized: "Every day") }
+        if draft.weekdays == [2, 3, 4, 5, 6] { return String(localized: "Weekdays") }
+        return String(localized: "Selected days")
     }
 
     private var answerToFailure: String {
         switch profile.failureMode {
-        case failures[0]: return "The alarm only stops when your mission is done, away from the bed."
-        case failures[1]: return "There is no snooze button. Stop opens the mission."
-        case failures[2]: return "The clock keeps running until your feet are on the floor, and you see the time."
-        default: return "Until the mission is done, it rings again every 3 minutes for half an hour."
+        case failures[0]: return String(localized: "The alarm only stops when your mission is done, away from the bed.")
+        case failures[1]: return String(localized: "There is no snooze button. Stop opens the mission.")
+        case failures[2]: return String(localized: "The clock keeps running until your feet are on the floor, and you see the time.")
+        default: return String(localized: "Until the mission is done, it rings again every 3 minutes for half an hour.")
         }
     }
 
@@ -367,6 +369,8 @@ struct OnboardingView: View {
                         Text(detail).font(.subheadline).foregroundStyle(Theme.inkDim)
                     }
                 }
+                // A button label centres wrapped lines unless told otherwise.
+                .multilineTextAlignment(.leading)
                 Spacer()
                 Image(systemName: selected ? "checkmark.circle.fill" : "circle")
                     .foregroundStyle(selected ? Theme.sun : Theme.inkDim)
@@ -406,24 +410,24 @@ struct OnboardingView: View {
     private var recommendation: String {
         switch profile.failureMode {
         case failures[0], failures[2]:
-            return "You said you stay in bed after the alarm. Walking gets you out of it with no setup. The anchor is the strictest."
+            return String(localized: "You said you stay in bed after the alarm. Walking gets you out of it with no setup. The anchor is the strictest.")
         default:
-            return "This is what stands between you and silence. Walking needs no setup."
+            return String(localized: "This is what stands between you and silence. Walking needs no setup.")
         }
     }
 
     private var practiceDetail: String {
         switch draft.mission {
-        case .steps: return "Walk \(StepMission.wakeCheckTarget) steps. Takes about ten seconds."
-        case .anchor: return "Scan your anchor once more."
-        case .light: return "Point the camera at a light that is on."
-        case .photo, .math: return "Solve one sum."
+        case .steps: return String(localized: "Walk \(StepMission.wakeCheckTarget) steps. Takes about ten seconds.")
+        case .anchor: return String(localized: "Scan your anchor once more.")
+        case .light: return String(localized: "Point the camera at a light that is on.")
+        case .photo, .math: return String(localized: "Solve one sum.")
         }
     }
 
     // MARK: Flow
 
-    private var buttonTitle: String {
+    private var buttonTitle: LocalizedStringKey {
         switch step {
         case .hook: return "Start"
         case .cost: return "Set a target"
@@ -506,7 +510,7 @@ struct OnboardingView: View {
 
 /// Press and hold to commit. VoiceOver users get a single action instead of a hold.
 struct HoldButton: View {
-    let title: String
+    let title: LocalizedStringKey
     var enabled = true
     let onComplete: () -> Void
     private let duration = 1.2
@@ -575,7 +579,7 @@ private struct PracticeRunView: View {
         ZStack(alignment: .topLeading) {
             Theme.night.ignoresSafeArea()
             VStack(spacing: 0) {
-                FloorClockHeader(start: start, label: "PRACTICE RUN")
+                FloorClockHeader(start: start, label: String(localized: "PRACTICE RUN"))
                 MissionProof(
                     mission: mission,
                     alarmID: nil,

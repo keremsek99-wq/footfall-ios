@@ -244,7 +244,7 @@ struct PhotoMissionView: View {
     /// The person gave up after photos that did not match.
     let onGiveUp: () -> Void
     @State private var showCamera = false
-    @State private var message = "Photograph the same spot."
+    @State private var message = String(localized: "Photograph the same spot.")
     @State private var checking = false
     @State private var misses = 0
 
@@ -297,7 +297,7 @@ struct PhotoMissionView: View {
             onDone()
         } else {
             misses += 1
-            message = "That is not the spot. Try again from the same place."
+            message = String(localized: "That is not the spot. Try again from the same place.")
         }
     }
 }

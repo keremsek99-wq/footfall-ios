@@ -16,10 +16,10 @@ public struct UpTimeAnswer: Equatable, Sendable {
 /// own answer. Nothing is compared with other people.
 public enum MorningMath {
     public static let answers: [UpTimeAnswer] = [
-        UpTimeAnswer("Under 5 minutes", 3),
-        UpTimeAnswer("5–15 minutes", 10),
-        UpTimeAnswer("15–30 minutes", 22),
-        UpTimeAnswer("Over 30 minutes", 40)
+        UpTimeAnswer(String(localized: "Under 5 minutes"), 3),
+        UpTimeAnswer(String(localized: "5–15 minutes"), 10),
+        UpTimeAnswer(String(localized: "15–30 minutes"), 22),
+        UpTimeAnswer(String(localized: "Over 30 minutes"), 40)
     ]
 
     /// Target times offered, in seconds.
@@ -62,22 +62,22 @@ public enum FloorVerdict {
         var lines: [String] = []
         if let target {
             if today <= target {
-                lines.append("Under your \(FloorTimes.clock(target)) target.")
+                lines.append(String(localized: "Under your \(FloorTimes.clock(target)) target."))
             } else {
-                lines.append("\(FloorTimes.spoken(today - target)) over your \(FloorTimes.clock(target)) target.")
+                lines.append(String(localized: "\(FloorTimes.spoken(today - target)) over your \(FloorTimes.clock(target)) target."))
             }
         }
         if let usual {
             let gain = usual - today
             if abs(gain) < 5 {
-                lines.append("Right on your usual \(FloorTimes.clock(usual)).")
+                lines.append(String(localized: "Right on your usual \(FloorTimes.clock(usual))."))
             } else if gain > 0 {
-                lines.append("\(FloorTimes.spoken(gain)) faster than your usual \(FloorTimes.clock(usual)).")
+                lines.append(String(localized: "\(FloorTimes.spoken(gain)) faster than your usual \(FloorTimes.clock(usual))."))
             } else {
-                lines.append("\(FloorTimes.spoken(-gain)) slower than your usual \(FloorTimes.clock(usual)).")
+                lines.append(String(localized: "\(FloorTimes.spoken(-gain)) slower than your usual \(FloorTimes.clock(usual))."))
             }
         } else {
-            lines.append("Your first timed morning. Tomorrow you race it.")
+            lines.append(String(localized: "Your first timed morning. Tomorrow you race it."))
         }
         return lines
     }

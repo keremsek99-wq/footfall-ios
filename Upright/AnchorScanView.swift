@@ -58,8 +58,8 @@ struct AnchorScanView: View {
 
     private var title: String {
         switch mode {
-        case .register: return "Scan the barcode of your anchor"
-        case .verify: return "Get up and scan your anchor"
+        case .register: return String(localized: "Scan the barcode of your anchor")
+        case .verify: return String(localized: "Get up and scan your anchor")
         }
     }
 
@@ -72,7 +72,7 @@ struct AnchorScanView: View {
                 onMatch(BarcodeMatch.normalize(code))
             } else if !mismatch {
                 mismatch = true
-                AccessibilityNotification.Announcement("That's not your anchor.").post()
+                AccessibilityNotification.Announcement(String(localized: "That's not your anchor.")).post()
             }
         }
     }

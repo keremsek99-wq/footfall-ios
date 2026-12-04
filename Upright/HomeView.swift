@@ -88,7 +88,7 @@ struct HomeView: View {
         }
     }
 
-    private var backupGap: String { "Your backups are not covering the next morning." }
+    private var backupGap: String { String(localized: "Your backups are not covering the next morning.") }
 
     /// Same path as saving from the editor: the system alarms are changed first, the store follows.
     private func setEnabled(_ alarm: AlarmItem, _ on: Bool) {
@@ -136,8 +136,8 @@ private struct FloorTimeCard: View {
                 if list.isEmpty {
                     Text("--:--").font(Theme.numeral(44)).foregroundStyle(Theme.inkDim)
                         .accessibilityLabel("No time yet")
-                    Text(target.map { "Your next alarm starts the clock. Your target is \(FloorTimes.clock($0))." }
-                         ?? "Your next alarm starts the clock. It stops when your mission is done.")
+                    Text(target.map { String(localized: "Your next alarm starts the clock. Your target is \(FloorTimes.clock($0)).") }
+                         ?? String(localized: "Your next alarm starts the clock. It stops when your mission is done."))
                         .font(Theme.body).foregroundStyle(Theme.inkDim)
                 } else {
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
@@ -177,7 +177,7 @@ private struct FloorTimeCard: View {
         }
     }
 
-    private func stat(_ label: String, _ value: String) -> some View {
+    private func stat(_ label: LocalizedStringKey, _ value: String) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(value).font(.system(.headline, design: .rounded).monospacedDigit()).foregroundStyle(Theme.ink)
             Text(label).font(.footnote).foregroundStyle(Theme.inkDim)
@@ -191,9 +191,12 @@ private struct AlarmRow: View {
     let alarm: AlarmItem
     let onEdit: () -> Void
     let onToggle: (Bool) -> Void
-    private let letters = ["S", "M", "T", "W", "T", "F", "S"]
+    /// The phone's own short weekday names, so they follow its language. Index 0 is Sunday.
+    private let letters = Calendar.current.shortStandaloneWeekdaySymbols
+    /// Calendar weekdays (1 = Sunday) in the order the phone's week starts.
+    private let order = (0..<7).map { (Calendar.current.firstWeekday - 1 + $0) % 7 + 1 }
     private static func dayName(_ day: Int) -> String {
-        ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][day - 1]
+        Calendar.current.standaloneWeekdaySymbols[day - 1]
     }
 
     var body: some View {
@@ -204,8 +207,8 @@ private struct AlarmRow: View {
                         Text(alarm.timeText).font(Theme.numeral(36))
                             .foregroundStyle(alarm.enabled ? Theme.ink : Theme.inkDim)
                         HStack(spacing: 6) {
-                            ForEach(1...7, id: \.self) { day in
-                                Text(letters[day - 1]).font(Theme.label)
+                            ForEach(order, id: \.self) { day in
+                                Text(letters[day - 1]).font(.caption2.weight(.semibold))
                                     .foregroundStyle(alarm.weekdays.contains(day) ? Theme.sun : Theme.inkDim.opacity(0.5))
                                     .accessibilityLabel(Self.dayName(day))
                                     .accessibilityAddTraits(alarm.weekdays.contains(day) ? .isSelected : [])
@@ -287,6 +290,6 @@ private struct WakeCheckCard: View {
 
     private func remainingLabel(_ t: TimeInterval) -> String {
         let total = Int(t)
-        return "\(total / 60) minutes \(total % 60) seconds remaining"
+        return String(localized: "\(total / 60) minutes \(total % 60) seconds remaining")
     }
 }

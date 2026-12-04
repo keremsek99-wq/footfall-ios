@@ -14,11 +14,27 @@ public struct RoutineDay: Codable, Equatable, Sendable {
 /// "First minutes": up to three small steps after the mission. The person can rename them.
 public enum Routine {
     public static let defaults = [
+        String(localized: "Drink a glass of water"),
+        String(localized: "Open the curtains or step outside"),
+        String(localized: "Move for one minute")
+    ]
+    public static let kept = 60
+
+    /// The suggestions as earlier builds stored them, in English. A stored step equal to one of
+    /// these is treated as empty, so it shows in the phone's language.
+    public static let englishDefaults = [
         "Drink a glass of water",
         "Open the curtains or step outside",
         "Move for one minute"
     ]
-    public static let kept = 60
+
+    /// What to store: the person's own wording, or empty for a suggestion.
+    public static func stored(_ steps: [String]) -> [String] {
+        steps.map { step in
+            let text = step.trimmingCharacters(in: .whitespacesAndNewlines)
+            return englishDefaults.contains(text) || defaults.contains(text) ? "" : step
+        }
+    }
 
     /// Empty or blank entries fall back to the default in that position.
     public static func steps(_ custom: [String]?) -> [String] {
@@ -71,10 +87,11 @@ public struct WeekSummary: Equatable, Sendable {
     }
 
     public var text: String {
-        let count = mornings == 1 ? "1 morning" : "\(mornings) mornings"
-        var parts = ["Last 7 days: \(count)"]
-        if let underTarget { parts.append("\(underTarget) under target") }
-        parts.append("average \(FloorTimes.clock(mean))")
-        return parts.joined(separator: ", ") + "."
+        let count = mornings == 1 ? String(localized: "1 morning") : String(localized: "\(mornings) mornings")
+        let average = FloorTimes.clock(mean)
+        if let underTarget {
+            return String(localized: "Last 7 days: \(count), \(underTarget) under target, average \(average).")
+        }
+        return String(localized: "Last 7 days: \(count), average \(average).")
     }
 }
