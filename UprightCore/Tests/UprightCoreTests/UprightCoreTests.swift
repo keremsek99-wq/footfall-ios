@@ -1095,3 +1095,62 @@ final class RoutineStorageTests: XCTestCase {
         XCTAssertEqual(Routine.steps(["", "Stretch", ""]), [Routine.defaults[0], "Stretch", Routine.defaults[2]])
     }
 }
+
+final class WakeRegularityTests: XCTestCase {
+    private var calendar: Calendar {
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = TimeZone(identifier: "Europe/Istanbul")!
+        return c
+    }
+
+    /// A morning on 2026-12-<day> with the alarm at hour:minute.
+    private func morning(_ day: Int, _ hour: Int, _ minute: Int, seconds: Int = 0) -> FloorTime {
+        let date = calendar.date(from: DateComponents(year: 2026, month: 12, day: day, hour: hour, minute: minute))!
+        return FloorTime(firedAt: date, seconds: seconds)
+    }
+
+    private var now: Date { calendar.date(from: DateComponents(year: 2026, month: 12, day: 11, hour: 12))! }
+
+    func testTooFewMorningsGiveNothing() {
+        XCTAssertNil(WakeRegularity.make([morning(10, 7, 0), morning(11, 7, 0)], now: now, calendar: calendar))
+    }
+
+    func testTheSameTimeEveryDayIsSteady() {
+        // 7-11 December 2026 is Monday to Friday.
+        let list = (7...11).map { morning($0, 7, 0, seconds: 120) }
+        let r = WakeRegularity.make(list, now: now, calendar: calendar)
+        XCTAssertEqual(r?.mornings, 5)
+        XCTAssertEqual(r?.averageMinute, 7 * 60 + 2)
+        XCTAssertEqual(r?.spreadMinutes, 0)
+        XCTAssertEqual(r?.level, .steady)
+        XCTAssertNil(r?.weekendShiftMinutes)
+    }
+
+    func testLateWeekendsShowAsAShift() {
+        // 5-6 December are Saturday and Sunday.
+        let list = [morning(5, 9, 0), morning(6, 9, 0), morning(7, 7, 0), morning(8, 7, 0), morning(9, 7, 0)]
+        let r = WakeRegularity.make(list, now: now, calendar: calendar)
+        XCTAssertEqual(r?.weekendShiftMinutes, 120)
+        // Average 7:48; distances 72, 72, 48, 48, 48 -> 57.6.
+        XCTAssertEqual(r?.spreadMinutes, 58)
+        XCTAssertEqual(r?.level, .irregular)
+    }
+
+    func testOldMorningsAreLeftOut() {
+        let list = [morning(1, 5, 0), morning(9, 7, 0), morning(10, 7, 0), morning(11, 7, 0)]
+        XCTAssertEqual(WakeRegularity.make(list, now: now, calendar: calendar, days: 7)?.mornings, 3)
+    }
+
+    func testClockTimeWraps() {
+        XCTAssertEqual(WakeRegularity.clockTime(7 * 60 + 5), "07:05")
+        XCTAssertEqual(WakeRegularity.clockTime(1440 + 30), "00:30")
+    }
+
+    func testUnderTargetCountsTheLastThirtyDays() {
+        let list = [morning(9, 7, 0, seconds: 90), morning(10, 7, 0, seconds: 200), morning(11, 7, 0, seconds: 120)]
+        let r = FloorTimes.underTarget(list, target: 120, now: now, calendar: calendar)
+        XCTAssertEqual(r?.under, 2)
+        XCTAssertEqual(r?.total, 3)
+        XCTAssertNil(FloorTimes.underTarget(list, target: nil, now: now, calendar: calendar))
+    }
+}

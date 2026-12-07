@@ -83,3 +83,78 @@ public enum FloorTimes {
         value < 10 ? "0\(value)" : "\(value)"
     }
 }
+
+/// How steady the moment the person is on their feet is: alarm time plus time to floor,
+/// as a time of day, over recent mornings. Sleep regularity is linked to health more
+/// strongly than sleep length (Windred et al., SLEEP 2024), so this is the second number
+/// Footfall shows after the time to floor.
+public struct WakeRegularity: Equatable, Sendable {
+    public enum Level: Equatable, Sendable { case steady, shifting, irregular }
+
+    public static let minimumMornings = 3
+    /// Spread up to this many minutes counts as steady.
+    public static let steadyMinutes = 15
+    /// Spread above this many minutes counts as irregular.
+    public static let irregularMinutes = 45
+
+    public let mornings: Int
+    /// Average time of day on the feet, in minutes after midnight.
+    public let averageMinute: Int
+    /// Mean distance from that average, in minutes.
+    public let spreadMinutes: Int
+    /// Weekend average minus weekday average, in minutes. Nil without both.
+    public let weekendShiftMinutes: Int?
+
+    public var level: Level {
+        if spreadMinutes <= Self.steadyMinutes { return .steady }
+        if spreadMinutes > Self.irregularMinutes { return .irregular }
+        return .shifting
+    }
+
+    /// Mornings from the last `days` days, today included. Nil below `minimumMornings`.
+    public static func make(_ list: [FloorTime], now: Date, calendar: Calendar, days: Int = 14) -> WakeRegularity? {
+        guard let start = calendar.date(byAdding: .day, value: -(days - 1), to: calendar.startOfDay(for: now)) else { return nil }
+        let recent = list.filter { $0.firedAt >= start && $0.firedAt <= now.addingTimeInterval(FloorTimes.longest) }
+        guard recent.count >= minimumMornings else { return nil }
+        let minutes = recent.map { minuteOfDay($0, calendar: calendar) }
+        let average = Double(minutes.reduce(0, +)) / Double(minutes.count)
+        let spread = minutes.map { abs(Double($0) - average) }.reduce(0, +) / Double(minutes.count)
+        let weekend = recent.filter { calendar.isDateInWeekend($0.firedAt) }.map { minuteOfDay($0, calendar: calendar) }
+        let weekday = recent.filter { !calendar.isDateInWeekend($0.firedAt) }.map { minuteOfDay($0, calendar: calendar) }
+        var shift: Int?
+        if !weekend.isEmpty, !weekday.isEmpty {
+            let w = Double(weekend.reduce(0, +)) / Double(weekend.count)
+            let d = Double(weekday.reduce(0, +)) / Double(weekday.count)
+            shift = Int((w - d).rounded())
+        }
+        return WakeRegularity(
+            mornings: recent.count,
+            averageMinute: Int(average.rounded()),
+            spreadMinutes: Int(spread.rounded()),
+            weekendShiftMinutes: shift
+        )
+    }
+
+    /// "07:05".
+    public static func clockTime(_ minute: Int) -> String {
+        let m = ((minute % 1440) + 1440) % 1440
+        return String(format: "%02d:%02d", m / 60, m % 60)
+    }
+
+    private static func minuteOfDay(_ entry: FloorTime, calendar: Calendar) -> Int {
+        let up = entry.firedAt.addingTimeInterval(TimeInterval(entry.seconds))
+        let c = calendar.dateComponents([.hour, .minute], from: up)
+        return (c.hour ?? 0) * 60 + (c.minute ?? 0)
+    }
+}
+
+extension FloorTimes {
+    /// Mornings at or under the target in the last `days` days. Nil without a target or mornings.
+    public static func underTarget(_ list: [FloorTime], target: Int?, now: Date, calendar: Calendar, days: Int = 30) -> (under: Int, total: Int)? {
+        guard let target,
+              let start = calendar.date(byAdding: .day, value: -(days - 1), to: calendar.startOfDay(for: now)) else { return nil }
+        let recent = list.filter { $0.firedAt >= start }
+        guard !recent.isEmpty else { return nil }
+        return (recent.filter { $0.seconds <= target }.count, recent.count)
+    }
+}

@@ -501,6 +501,16 @@
         }
       }
     },
+    "After %lld alarm mornings this shows how steady your wake-up time is.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld alarm sabahından sonra burada kalkış saatinin ne kadar düzenli olduğu görünür."
+          }
+        }
+      }
+    },
     "Alarm ID": {
       "localizations": {
         "tr": {
@@ -791,6 +801,16 @@
         }
       }
     },
+    "Computed on this iPhone from your mornings. Nothing leaves the phone.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sabahlarından bu iPhone'da hesaplanır. Hiçbir şey telefondan çıkmaz."
+          }
+        }
+      }
+    },
     "Continue": {
       "localizations": {
         "tr": {
@@ -807,6 +827,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Satın alımlar geri yüklenemedi."
+          }
+        }
+      }
+    },
+    "Day": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gün"
           }
         }
       }
@@ -1231,6 +1261,16 @@
         }
       }
     },
+    "Insights": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İçgörüler"
+          }
+        }
+      }
+    },
     "It rings through Silent and Focus, like the Clock app.": {
       "localizations": {
         "tr": {
@@ -1431,6 +1471,16 @@
         }
       }
     },
+    "Moving a lot. One wake time every day, weekends included, is the habit research supports most.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çok oynuyor. Hafta sonu dahil her gün tek bir kalkış saati, araştırmaların en çok desteklediği alışkanlık."
+          }
+        }
+      }
+    },
     "Never being late again": {
       "localizations": {
         "tr": {
@@ -1611,6 +1661,16 @@
         }
       }
     },
+    "ON YOUR FEET AT · 14 DAYS": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AYAĞA KALKTIĞIN SAAT · 14 GÜN"
+          }
+        }
+      }
+    },
     "ONE PROMISE": {
       "localizations": {
         "tr": {
@@ -1697,6 +1757,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hâlâ ayakta olduğunu gösteren kısa bir kanıt açar."
+          }
+        }
+      }
+    },
+    "Opens insights: 30 days and how steady your wake-up time is.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İçgörüleri açar: son 30 gün ve kalkış saatinin ne kadar düzenli olduğu."
           }
         }
       }
@@ -1911,6 +1981,16 @@
         }
       }
     },
+    "Research links a steady wake time to better sleep, more than sleep length (Windred et al., SLEEP 2024).": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Araştırmalar düzenli kalkış saatini, uyku süresinden de çok, daha iyi uykuyla ilişkilendiriyor (Windred ve ark., SLEEP 2024)."
+          }
+        }
+      }
+    },
     "Restore": {
       "localizations": {
         "tr": {
@@ -2061,6 +2141,16 @@
         }
       }
     },
+    "Seconds": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saniye"
+          }
+        }
+      }
+    },
     "Selected days": {
       "localizations": {
         "tr": {
@@ -2117,6 +2207,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu sabahı paylaş"
+          }
+        }
+      }
+    },
+    "Shifting a little. Keeping one time every day makes mornings easier.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biraz oynuyor. Her gün tek bir saat tutmak sabahları kolaylaştırır."
           }
         }
       }
@@ -2321,6 +2421,16 @@
         }
       }
     },
+    "Steady. You are up at about the same time every morning.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düzenli. Her sabah aşağı yukarı aynı saatte kalkıyorsun."
+          }
+        }
+      }
+    },
     "Step %lld of %lld": {
       "localizations": {
         "tr": {
@@ -2401,6 +2511,16 @@
         }
       }
     },
+    "Streak": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seri"
+          }
+        }
+      }
+    },
     "Sunrise": {
       "localizations": {
         "tr": {
@@ -2437,6 +2557,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "AYAĞA KALKMA SÜRESİ"
+          }
+        }
+      }
+    },
+    "TIME TO FLOOR · 30 DAYS": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AYAĞA KALKMA SÜRESİ · 30 GÜN"
           }
         }
       }
@@ -2821,6 +2951,16 @@
         }
       }
     },
+    "Time to floor for the last 30 days": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son 30 günün ayağa kalkma süreleri"
+          }
+        }
+      }
+    },
     "Time to get up": {
       "localizations": {
         "tr": {
@@ -2977,6 +3117,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ hedefimin altında"
+          }
+        }
+      }
+    },
+    "Under target": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedef altı"
           }
         }
       }
@@ -3181,6 +3331,26 @@
         }
       }
     },
+    "Weekends you are up %lld minutes earlier than on weekdays.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hafta sonu hafta içine göre %lld dakika erken kalkıyorsun."
+          }
+        }
+      }
+    },
+    "Weekends you are up %lld minutes later than on weekdays. Under an hour makes Monday easier.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hafta sonu hafta içine göre %lld dakika geç kalkıyorsun. Farkı bir saatin altında tutmak pazartesiyi kolaylaştırır."
+          }
+        }
+      }
+    },
     "What gets you up?": {
       "localizations": {
         "tr": {
@@ -3351,6 +3521,16 @@
         }
       }
     },
+    "Your first alarm morning starts this record.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu kayıt ilk alarm sabahınla başlar."
+          }
+        }
+      }
+    },
     "Your first timed morning. Tomorrow you race it.": {
       "localizations": {
         "tr": {
@@ -3467,6 +3647,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "her zamanki"
+          }
+        }
+      }
+    },
+    "± %lld min": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "± %lld dk"
           }
         }
       }
