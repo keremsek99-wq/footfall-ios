@@ -47,6 +47,9 @@ struct InsightsView: View {
         let month = list.filter { $0.firedAt >= start }
         let under = FloorTimes.underTarget(list, target: target, now: .now, calendar: calendar)
         let usual = FloorTimes.usual(list, now: .now, calendar: calendar)
+        // Axis marks on whole minutes: 1, 2 or 5 apart, by the tallest bar.
+        let top = max(month.map(\.seconds).max() ?? 60, target ?? 0)
+        let step = top <= 240 ? 60 : (top <= 600 ? 120 : 300)
         return Card {
             VStack(alignment: .leading, spacing: 14) {
                 Text("TIME TO FLOOR · 30 DAYS").font(Theme.label).kerning(2).foregroundStyle(Theme.sun)
@@ -66,7 +69,7 @@ struct InsightsView: View {
                     }
                 }
                 .chartYAxis {
-                    AxisMarks(position: .leading, values: .automatic(desiredCount: 3)) { value in
+                    AxisMarks(position: .leading, values: .stride(by: Double(step))) { value in
                         AxisGridLine().foregroundStyle(Theme.line)
                         AxisValueLabel {
                             if let seconds = value.as(Int.self) {
