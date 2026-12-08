@@ -5,6 +5,7 @@ struct HomeView: View {
     @Environment(AppStore.self) private var store
     @State private var editing: AlarmItem?
     @State private var showSettings = false
+    @State private var showInsights = false
     @State private var testBuild = false
 
     var body: some View {
@@ -39,7 +40,9 @@ struct HomeView: View {
                         .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous)
                             .stroke(Theme.sun.opacity(0.4), style: StrokeStyle(lineWidth: 1, dash: [5])))
                 }
-                FloorTimeCard()
+                Button { showInsights = true } label: { FloorTimeCard() }
+                    .buttonStyle(.plain)
+                    .accessibilityHint("Opens insights: 30 days and how steady your wake-up time is.")
                 if store.routineOn, FloorTimes.today(store.floorTimes, now: .now, calendar: .current) != nil {
                     Card {
                         RoutineList(ink: Theme.ink, dim: Theme.inkDim, surface: Theme.night, line: Theme.line)
@@ -51,6 +54,9 @@ struct HomeView: View {
         .nightScreen()
         .sheet(item: $editing) { alarm in
             AlarmEditView(alarm: alarm)
+        }
+        .sheet(isPresented: $showInsights) {
+            InsightsView()
         }
         .sheet(isPresented: $showSettings) {
             SettingsView()
@@ -145,6 +151,9 @@ private struct FloorTimeCard: View {
                             .font(Theme.label).foregroundStyle(Theme.sun)
                             .accessibilityLabel(store.streak == 1 ? "1 day streak" : "\(store.streak) day streak")
                     }
+                    Image(systemName: "chevron.right").font(.footnote.weight(.semibold))
+                        .foregroundStyle(Theme.inkDim)
+                        .accessibilityHidden(true)
                 }
                 if list.isEmpty {
                     Text("--:--").font(Theme.numeral(44)).foregroundStyle(Theme.inkDim)

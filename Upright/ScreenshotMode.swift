@@ -46,10 +46,14 @@ enum ScreenshotMode {
         profile.goal = String(localized: "A calm start, not a rush")
         profile.failureMode = String(localized: "I snooze until it's too late")
 
-        let seconds = [312, 245, 198, 176, 150, 131, 102]
+        // Three weeks; the last seven are the week the other screens show.
+        let seconds = [402, 380, 455, 330, 298, 365, 340, 290, 310, 275, 260, 330, 240, 220,
+                       312, 245, 198, 176, 150, 131, 102]
         store.floorTimes = seconds.enumerated().compactMap { offset, value in
             guard let day = calendar.date(byAdding: .day, value: offset - (seconds.count - 1), to: now) else { return nil }
-            let fire = calendar.date(bySettingHour: 7, minute: 0, second: 0, of: day) ?? day
+            // Weekend alarms are later, as many people set them.
+            let hour = calendar.isDateInWeekend(day) ? 8 : 7
+            let fire = calendar.date(bySettingHour: hour, minute: 0, second: 0, of: day) ?? day
             return FloorTime(firedAt: fire, seconds: value)
         }
         store.profile = profile
@@ -81,6 +85,8 @@ struct ScreenshotRoot: View {
             PaywallView()
         case "settings":
             SettingsView()
+        case "insights":
+            InsightsView()
         case "edit":
             AlarmEditView(alarm: store.alarms[0])
         case let name where Self.onboardingSteps.contains(name):
