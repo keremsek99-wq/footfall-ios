@@ -138,9 +138,31 @@ def write(path, samples):
         f.writeframes(data.tobytes())
 
 
+def resolve():
+    """Played once when a mission is done, not an alarm: a suspended chord that settles
+    into major, 1.6 seconds, soft bells. The sun has come up."""
+    n = int(1.6 * RATE)
+    track = np.zeros(n)
+    # C5, F5, G5 (sus4), then F5 falls to E5: C major.
+    for freq, at in ((523.25, 0.0), (698.46, 0.04), (783.99, 0.08)):
+        place(track, tone(freq, 0.55, kind="bell", decay=3.0) * 0.5, at)
+    for freq, at in ((523.25, 0.5), (659.25, 0.52), (783.99, 0.54), (1046.5, 0.58)):
+        place(track, tone(freq, 1.05, kind="bell", decay=2.2) * 0.5, at)
+    fade = np.ones(n)
+    fade[-int(0.25 * RATE):] = np.linspace(1, 0, int(0.25 * RATE))
+    return track * fade
+
+
+# Sounds the app plays itself. Short, and not alarm tones.
+EFFECTS = {"footfall-resolve": resolve}
+
+
 if __name__ == "__main__":
     out = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
     out.mkdir(parents=True, exist_ok=True)
     for name, make in TONES.items():
+        write(out / f"{name}.wav", make())
+        print(name)
+    for name, make in EFFECTS.items():
         write(out / f"{name}.wav", make())
         print(name)
