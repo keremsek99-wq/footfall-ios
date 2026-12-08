@@ -60,6 +60,11 @@ The paywall restates the plan when the profile has an answer for the time to get
 
 The target can be changed in Settings. Home draws it as a line across the bars, and the dawn screen says whether the morning was under it.
 
+## Siri and the finishing sound
+
+- **"Is Footfall ready?"** (`AlarmReadyIntent`, App Shortcut): says when the next alarm rings and whether its backups are armed, the same answer as the Home ready line. Also "When does Footfall ring" and "Check Footfall"; Turkish phrases in `AppShortcuts.xcstrings`.
+- **Finishing sound**: `footfall-resolve.wav`, a 1.6-second suspended chord that settles into major, made by `Brand/sounds-src/make_tones.py` (`EFFECTS`). Played once when a mission is done, as the screen turns to dawn. Ambient audio session, so the silent switch mutes it.
+
 ## Research basis
 
 Decisions taken from published studies, not from guesswork. In-app copy says "linked to", never "proven".

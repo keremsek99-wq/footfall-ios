@@ -140,6 +140,8 @@ struct MissionView: View {
     private func complete() {
         guard !done else { return }
         done = true
+        // The signature moment: the screen turns to dawn and a chord settles.
+        MorningSound.playResolve()
         store.settleMission()
         store.recordFloorTime(firedAt: start, seconds: FloorTimes.seconds(from: start, to: .now))
         store.recordSuccess()

@@ -1,0 +1,36 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Check ${applicationName}": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} kontrol et"
+          }
+        }
+      }
+    },
+    "Is ${applicationName} ready": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} hazır mı"
+          }
+        }
+      }
+    },
+    "When does ${applicationName} ring": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} ne zaman çalacak"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

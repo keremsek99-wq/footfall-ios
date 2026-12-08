@@ -1001,6 +1001,16 @@
         }
       }
     },
+    "Footfall rings %@, but the backups are not armed. Open Footfall to fix it.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall %@ çalacak, ama yedekler kurulu değil. Düzeltmek için Footfall'u aç."
+          }
+        }
+      }
+    },
     "Footfall times every morning, from the first ring to your feet on the floor, and helps you bring that number down.": {
       "localizations": {
         "tr": {
@@ -1267,6 +1277,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "İçgörüler"
+          }
+        }
+      }
+    },
+    "Is my alarm ready?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alarmım hazır mı?"
           }
         }
       }
@@ -1571,6 +1591,16 @@
         }
       }
     },
+    "No alarm is set in Footfall.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall'da kurulu alarm yok."
+          }
+        }
+      }
+    },
     "No alarm set": {
       "localizations": {
         "tr": {
@@ -1647,6 +1677,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Henüz okunmadı. Etiketine yürü ve düğmeye dokun."
+          }
+        }
+      }
+    },
+    "Not ready: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hazır değil: %@"
           }
         }
       }
@@ -1951,6 +1991,16 @@
         }
       }
     },
+    "Ready. Footfall rings %@, then every 3 minutes until you are up.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hazır. Footfall %@ çalar, sonra sen kalkana kadar 3 dakikada bir tekrar eder."
+          }
+        }
+      }
+    },
     "Ready. It rings through Silent and Focus, then every 3 minutes until you are up.": {
       "localizations": {
         "tr": {
@@ -2107,6 +2157,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%%%lld tasarruf"
+          }
+        }
+      }
+    },
+    "Says when Footfall rings next and whether its backups are armed.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall'un ne zaman çalacağını ve yedeklerin kurulu olup olmadığını söyler."
           }
         }
       }
