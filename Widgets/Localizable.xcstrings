@@ -3,6 +3,30 @@
   "strings": {
     "Next alarm": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nächster Wecker"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Próxima alarma"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prochaine alarme"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "次のアラーム"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -13,6 +37,30 @@
     },
     "No alarm set": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Wecker gestellt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin alarma"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune alarme"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アラームなし"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -23,6 +71,30 @@
     },
     "No backups. Open Footfall.": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Backups. Öffne Footfall."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin respaldo. Abre Footfall."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas d’alarmes de secours. Ouvrez Footfall."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バックアップなし。Footfallを開いてください。"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -33,6 +105,30 @@
     },
     "Not scheduled. Open Footfall.": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht geplant. Öffne Footfall."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No programada. Abre Footfall."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non programmée. Ouvrez Footfall."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "セットされていません。Footfallを開いてください。"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -43,6 +139,30 @@
     },
     "Open Footfall": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall öffnen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir Footfall"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir Footfall"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfallを開く"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -53,6 +173,30 @@
     },
     "Open Footfall to finish your mission.": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne Footfall, um deine Aufgabe zu beenden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre Footfall para terminar tu misión."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez Footfall pour terminer votre mission."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfallを開いてミッションを終わらせてください。"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -63,6 +207,30 @@
     },
     "Ready, backups armed": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereit, Backups aktiv"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lista, respaldo activado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prête, secours armés"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "準備OK、バックアップ設定済み"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -73,6 +241,30 @@
     },
     "Still in bed. Finish your mission.": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch im Bett. Beende deine Aufgabe."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sigues en la cama. Termina tu misión."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toujours au lit. Terminez votre mission."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まだベッドの中です。ミッションを終わらせてください。"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -83,6 +275,30 @@
     },
     "Time to get up": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeit aufzustehen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hora de levantarse"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il est l’heure de se lever"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "起きる時間です"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -93,6 +309,30 @@
     },
     "Today": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heute"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoy"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aujourd’hui"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -103,6 +343,30 @@
     },
     "Tomorrow": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Morgen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mañana"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demain"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "明日"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -113,6 +377,30 @@
     },
     "Up": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En pie"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Debout"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "起床"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -123,6 +411,30 @@
     },
     "Wake check: are you still up?": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wachcheck: Bist du noch wach?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Control de despertar: ¿sigues en pie?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contrôle de réveil : êtes-vous toujours debout ?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "起床チェック：まだ起きていますか？"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -133,6 +445,30 @@
     },
     "When Footfall rings next, and whether that morning is covered.": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wann Footfall als Nächstes klingelt und ob der Morgen abgesichert ist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuándo suena Footfall la próxima vez y si esa mañana está cubierta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quand Footfall sonne ensuite, et si ce matin-là est couvert."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfallが次にいつ鳴るか、その朝がカバーされているか。"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",

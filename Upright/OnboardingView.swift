@@ -260,7 +260,8 @@ struct OnboardingView: View {
         let target = profile.targetSeconds ?? Self.defaultTarget
         return VStack(alignment: .leading, spacing: 16) {
             Text("ONE PROMISE").font(Theme.label).kerning(2).foregroundStyle(Theme.sun)
-            Text(first.map { "\($0.formatted(.dateTime.weekday(.wide))), \(draft.timeText)" } ?? draft.timeText)
+            // French and Spanish write weekdays in lower case; this one starts a heading.
+            Text(first.map { "\($0.formatted(.dateTime.weekday(.wide)).capitalizedFirst), \(draft.timeText)" } ?? draft.timeText)
                 .font(Theme.numeral(40)).foregroundStyle(Theme.ink)
                 .minimumScaleFactor(0.6).lineLimit(1)
             Text("On my feet within \(FloorTimes.spoken(target)) of the first ring.")
