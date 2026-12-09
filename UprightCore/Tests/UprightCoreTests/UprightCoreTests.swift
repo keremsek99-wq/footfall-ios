@@ -1351,3 +1351,50 @@ final class SleepLinkTests: XCTestCase {
         XCTAssertNil(SleepLink.make(pairs)?.afterShort)
     }
 }
+
+final class WeekendPlanTests: XCTestCase {
+    private var calendar: Calendar {
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = TimeZone(identifier: "Europe/Istanbul")!
+        c.locale = Locale(identifier: "tr_TR")
+        return c
+    }
+
+    private let weekdays = WeekendPlan.Alarm(minute: 7 * 60, weekdays: [2, 3, 4, 5, 6])
+
+    func testWeekendIsSaturdayAndSunday() {
+        XCTAssertEqual(WeekendPlan.weekendDays(calendar: calendar), [1, 7])
+    }
+
+    func testALateWeekendAlarmIsNamed() {
+        let weekend = WeekendPlan.Alarm(minute: 9 * 60 + 30, weekdays: [1, 7])
+        XCTAssertEqual(WeekendPlan.gap(editing: weekend, others: [weekdays], calendar: calendar), .thisIsLater(150))
+        XCTAssertEqual(WeekendPlan.gap(editing: weekdays, others: [weekend], calendar: calendar), .weekendIsLater(150))
+    }
+
+    func testUnderAnHourIsFine() {
+        let weekend = WeekendPlan.Alarm(minute: 7 * 60 + 59, weekdays: [7])
+        XCTAssertNil(WeekendPlan.gap(editing: weekend, others: [weekdays], calendar: calendar))
+        let hour = WeekendPlan.Alarm(minute: 8 * 60, weekdays: [7])
+        XCTAssertEqual(WeekendPlan.gap(editing: hour, others: [weekdays], calendar: calendar), .thisIsLater(60))
+    }
+
+    func testEveryDayOrOneOffAlarmsAreNotCompared() {
+        let everyDay = WeekendPlan.Alarm(minute: 10 * 60, weekdays: Set(1...7))
+        let once = WeekendPlan.Alarm(minute: 10 * 60, weekdays: [])
+        XCTAssertNil(WeekendPlan.gap(editing: everyDay, others: [weekdays], calendar: calendar))
+        XCTAssertNil(WeekendPlan.gap(editing: once, others: [weekdays], calendar: calendar))
+    }
+
+    func testTheEarliestWeekdayAlarmIsTheReference() {
+        let early = WeekendPlan.Alarm(minute: 6 * 60, weekdays: [2, 4])
+        let weekend = WeekendPlan.Alarm(minute: 8 * 60, weekdays: [1])
+        XCTAssertEqual(WeekendPlan.gap(editing: weekend, others: [weekdays, early], calendar: calendar), .thisIsLater(120))
+    }
+
+    func testDurationText() {
+        XCTAssertEqual(WeekendPlan.durationText(minutes: 150), "2 h 30 min")
+        XCTAssertEqual(WeekendPlan.durationText(minutes: 120), "2 h")
+        XCTAssertEqual(WeekendPlan.durationText(minutes: 45), "45 min")
+    }
+}

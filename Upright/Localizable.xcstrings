@@ -151,6 +151,16 @@
         }
       }
     },
+    "%lld h": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld sa"
+          }
+        }
+      }
+    },
     "%lld h %lld min": {
       "localizations": {
         "tr": {
@@ -167,6 +177,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld saat"
+          }
+        }
+      }
+    },
+    "%lld min": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld dk"
           }
         }
       }
@@ -3111,6 +3131,16 @@
         }
       }
     },
+    "This is %@ later than your weekday alarm. Under an hour makes Monday easier.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu, hafta içi alarmından %@ geç. Farkı bir saatin altında tutmak pazartesiyi kolaylaştırır."
+          }
+        }
+      }
+    },
     "This is tomorrow morning, awake. The clock runs until your mission is done.": {
       "localizations": {
         "tr": {
@@ -3787,6 +3817,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Denemen uyanıkken %@ sürdü. Yarın saat ilk çalışta başlayacak."
+          }
+        }
+      }
+    },
+    "Your weekend alarm is %@ later than this one. Under an hour makes Monday easier.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hafta sonu alarmın bundan %@ geç. Farkı bir saatin altında tutmak pazartesiyi kolaylaştırır."
           }
         }
       }
