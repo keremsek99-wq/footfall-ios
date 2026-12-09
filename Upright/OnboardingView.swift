@@ -526,7 +526,6 @@ private struct TryOut: View {
             }
         }
         .sensoryFeedback(.impact(weight: .light, intensity: 0.7), trigger: counter.mission.count)
-        .sensoryFeedback(.success, trigger: seconds != nil)
         .onAppear {
             start = .now
             guard canCount else { return }
@@ -539,6 +538,9 @@ private struct TryOut: View {
         guard seconds == nil else { return }
         let taken = max(1, Int(Date.now.timeIntervalSince(start ?? .now).rounded()))
         seconds = taken
+        // The same ending as a real morning. A hold already played the step.
+        MorningSound.playResolve()
+        if !held { MorningHaptics.footfall() }
         onDone(taken)
     }
 }
@@ -551,7 +553,6 @@ struct HoldButton: View {
     private let duration = 1.2
     @State private var progress: CGFloat = 0
     @State private var completed = false
-    @State private var fired = 0
 
     var body: some View {
         ZStack {
@@ -574,12 +575,13 @@ struct HoldButton: View {
         } onPressingChanged: { pressing in
             guard enabled, !completed else { return }
             if pressing {
+                MorningHaptics.beginHold(duration: duration)
                 withAnimation(.linear(duration: duration)) { progress = 1 }
             } else {
+                MorningHaptics.endHold()
                 withAnimation(.easeOut(duration: 0.2)) { progress = 0 }
             }
         }
-        .sensoryFeedback(.success, trigger: fired)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(title)
         .accessibilityAddTraits(.isButton)
@@ -593,7 +595,9 @@ struct HoldButton: View {
     private func finish() {
         completed = true
         progress = 1
-        fired += 1
+        // The hum stops and the step lands, as at the end of a mission.
+        MorningHaptics.endHold()
+        MorningHaptics.footfall()
         onComplete()
         Task { @MainActor in
             try? await Task.sleep(for: .seconds(1.2))

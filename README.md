@@ -71,6 +71,7 @@ The target can be changed in Settings. Home draws it as a line across the bars, 
 
 - **"Is Footfall ready?"** (`AlarmReadyIntent`, App Shortcut): says when the next alarm rings and whether its backups are armed, the same answer as the Home ready line. Also "When does Footfall ring" and "Check Footfall"; Turkish phrases in `AppShortcuts.xcstrings`.
 - **Finishing sound**: `footfall-resolve.wav`, a 1.6-second suspended chord that settles into major, made by `Brand/sounds-src/make_tones.py` (`EFFECTS`). Played once when a mission is done, as the screen turns to dawn. Ambient audio session, so the silent switch mutes it.
+- **Haptics** (`MorningHaptics`, scores in UprightCore `HapticScore`): the "footfall", a heavy heel tap, a lighter toe tap 90 ms later, and a soft swell that starts at 0.5 s, when the chord turns major, and fades with it. It plays at the end of every mission and of the onboarding try-out, and when a hold button completes. While a hold button fills, a hum grows with it and stops on release. Core Haptics; a heavy impact on phones without it. The haptic still plays with the silent switch on.
 
 ## Research basis
 

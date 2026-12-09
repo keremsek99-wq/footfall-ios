@@ -1240,3 +1240,39 @@ final class AlarmBoardTests: XCTestCase {
         XCTAssertEqual(try JSONDecoder().decode(AlarmBoard.self, from: data), board)
     }
 }
+
+final class HapticScoreTests: XCTestCase {
+    private func assertValid(_ score: HapticScore, file: StaticString = #filePath, line: UInt = #line) {
+        for tap in score.taps {
+            XCTAssertTrue((0...1).contains(tap.intensity) && (0...1).contains(tap.sharpness), file: file, line: line)
+            XCTAssertGreaterThanOrEqual(tap.at, 0, file: file, line: line)
+        }
+        if let swell = score.swell {
+            XCTAssertTrue((0...1).contains(swell.intensity) && (0...1).contains(swell.sharpness), file: file, line: line)
+            XCTAssertEqual(swell.envelope.map(\.time), swell.envelope.map(\.time).sorted(), file: file, line: line)
+            XCTAssertTrue(swell.envelope.allSatisfy { (0...swell.duration).contains($0.time) && (0...1).contains($0.level) },
+                          file: file, line: line)
+        }
+    }
+
+    func testFootfallLandsHeelFirstThenSwellsWithTheChord() {
+        let score = HapticScore.footfall
+        assertValid(score)
+        XCTAssertEqual(score.taps.first?.at, 0)
+        XCTAssertEqual(score.taps.map(\.intensity).max(), score.taps.first?.intensity)
+        XCTAssertEqual(score.swell?.at, HapticScore.chordSettles)
+        // The chord file is 1.6 s; the haptic ends before it does.
+        XCTAssertLessThanOrEqual(score.length, 1.6)
+        XCTAssertEqual(score.swell?.envelope.last?.level, 0)
+    }
+
+    func testHoldGrowsForTheWholeHold() {
+        let score = HapticScore.hold(duration: 1.2)
+        assertValid(score)
+        XCTAssertEqual(score.length, 1.2, accuracy: 0.0001)
+        let levels = score.swell?.envelope.map(\.level) ?? []
+        XCTAssertEqual(levels, levels.sorted())
+        XCTAssertEqual(levels.last, 1)
+        XCTAssertEqual(HapticScore.hold(duration: 0).length, 0.1, accuracy: 0.0001)
+    }
+}
