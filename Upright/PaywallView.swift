@@ -3,12 +3,16 @@ import SwiftUI
 import UprightCore
 import UserNotifications
 
-/// Hard paywall: shown right after onboarding, no close button, no free tier.
-/// It restates the plan the person just made, in their own numbers, then the price.
-/// Price, trial and renewal are read from StoreKit, and a trial is shown only to an
-/// account that is eligible for it. No countdown timers and no fake discounts.
+/// Shown once after onboarding, with "Start with one free alarm" under the plans, and
+/// later as a sheet when a Pro feature is tapped. It restates the plan the person made,
+/// says what Pro adds, then the price. Price, trial and renewal are read from StoreKit, and
+/// a trial is shown only to an account that is eligible for it. No countdown timers and
+/// no fake discounts.
 struct PaywallView: View {
     @Environment(AppStore.self) private var store
+    @Environment(\.dismiss) private var dismiss
+    /// Set after onboarding: the free choice. Nil in the sheet, which has a close button instead.
+    var onContinueFree: (() -> Void)?
     @State private var products: [Product] = []
     @State private var selected: Product?
     @State private var trialEligible: Set<String> = []
@@ -44,6 +48,13 @@ struct PaywallView: View {
             PrimaryButton(title: busy ? "…" : ctaTitle, enabled: selected != nil && !busy, action: buy)
             Text(renewalNote).font(.caption2).foregroundStyle(Theme.inkDim)
                 .frame(maxWidth: .infinity).multilineTextAlignment(.center)
+            if let onContinueFree {
+                Button(action: onContinueFree) {
+                    Text("Start with one free alarm")
+                        .font(Theme.label).foregroundStyle(Theme.ink)
+                        .frame(maxWidth: .infinity).frame(minHeight: 44)
+                }
+            }
             HStack(spacing: 18) {
                 Button("Restore") { Task { await restore() } }
                 Link("Terms", destination: termsURL)
@@ -55,8 +66,17 @@ struct PaywallView: View {
             .font(.footnote).foregroundStyle(Theme.inkDim).frame(maxWidth: .infinity)
         }
         .padding(24)
+        .overlay(alignment: .topTrailing) {
+            if onContinueFree == nil {
+                Button { dismiss() } label: {
+                    Image(systemName: "xmark").font(.body.weight(.semibold)).foregroundStyle(Theme.inkDim)
+                        .frame(width: 44, height: 44)
+                }
+                .accessibilityLabel("Close")
+                .padding(.trailing, 8)
+            }
+        }
         .nightScreen()
-        .accessibilityHint("There is no close button. The alarm is armed after you subscribe.")
         .task {
             await EntitlementRefresh.apply(to: store)
             await loadPlans()
@@ -67,8 +87,12 @@ struct PaywallView: View {
 
     private var hero: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("YOUR PLAN").font(Theme.label).kerning(2).foregroundStyle(Theme.sun)
-            if let minutes = store.profile.minutesToUp,
+            Text(onContinueFree == nil ? LocalizedStringKey("FOOTFALL PRO") : LocalizedStringKey("YOUR PLAN")).font(Theme.label).kerning(2).foregroundStyle(Theme.sun)
+            if onContinueFree == nil {
+                Text("More alarms, your record,\nevery sound.")
+                    .font(Theme.title).foregroundStyle(Theme.ink)
+                    .accessibilityAddTraits(.isHeader)
+            } else if let minutes = store.profile.minutesToUp,
                let target = store.profile.targetSeconds,
                let from = MorningMath.label(forMinutes: minutes) {
                 Text("From \(from)\nto \(FloorTimes.spoken(target)).")
@@ -84,21 +108,24 @@ struct PaywallView: View {
                     .font(Theme.title).foregroundStyle(Theme.ink)
                     .accessibilityAddTraits(.isHeader)
             }
-            if let alarm = store.alarms.first {
-                Label("Your \(alarm.timeText) alarm is ready. It is armed the moment you start.", systemImage: "alarm")
+            if onContinueFree != nil, let alarm = store.alarms.first {
+                Label("Your \(alarm.timeText) alarm is armed. It stays free; Pro adds the rest.", systemImage: "alarm")
                     .font(Theme.body).foregroundStyle(Theme.ink)
             }
         }
     }
 
+    /// What Pro adds. The free alarm already rings through Silent with backups and a mission.
     private var howItWorks: some View {
         VStack(alignment: .leading, spacing: 14) {
-            feature("bell.and.waves.left.and.right", String(localized: "Rings through Silent and Focus"),
-                    String(localized: "Like the Clock app, with a backup every 3 minutes for half an hour."))
-            feature("figure.walk", String(localized: "Stops only when you are up"),
-                    String(localized: "Walk, turn on the light, scan your anchor or photograph a spot away from the bed. There is no snooze button."))
-            feature("stopwatch", String(localized: "Times every morning"),
-                    String(localized: "From the first ring to your feet on the floor, against your target."))
+            feature("alarm.waves.left.and.right", String(localized: "Every alarm you need"),
+                    String(localized: "Weekdays, weekends and naps, each with its own mission and backups."))
+            feature("chart.bar.xaxis", String(localized: "Your 30-day record"),
+                    String(localized: "Time to floor, how steady your wake-up is, and sleep from Health."))
+            feature("speaker.wave.2.fill", String(localized: "Every sound"),
+                    String(localized: "Pulse, Chime, Siren and Drum, besides Sunrise."))
+            Text("Free: one alarm, with its mission, backups and wake check.")
+                .font(.footnote).foregroundStyle(Theme.inkDim)
         }
     }
 
@@ -315,6 +342,7 @@ struct PaywallView: View {
                         await TrialReminder.schedule(purchasedAt: transaction.purchaseDate, period: trial.period, after: after)
                     }
                     EntitlementRefresh.grantVerifiedPurchase(store)
+                    if onContinueFree == nil { dismiss() }
                 }
             } catch {
                 message = String(localized: "Purchase failed. Try again.")
@@ -332,6 +360,8 @@ struct PaywallView: View {
         await EntitlementRefresh.apply(to: store)
         if !store.isPro {
             message = String(localized: "No active Footfall plan was found for this Apple Account.")
+        } else if onContinueFree == nil {
+            dismiss()
         }
     }
 }

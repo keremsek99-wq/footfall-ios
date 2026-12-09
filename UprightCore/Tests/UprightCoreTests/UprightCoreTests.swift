@@ -536,11 +536,48 @@ final class StreakBookTests: XCTestCase {
     }
 }
 
-final class ProAlarmGateTests: XCTestCase {
-    func testAlarmsStayUntilOnboardingAndDropWhenThePlanIsGone() {
-        XCTAssertFalse(ProAlarmGate.shouldDisarm(onboarded: false, isPro: false))
-        XCTAssertFalse(ProAlarmGate.shouldDisarm(onboarded: true, isPro: true))
-        XCTAssertTrue(ProAlarmGate.shouldDisarm(onboarded: true, isPro: false))
+final class FreeTierTests: XCTestCase {
+    private let a = UUID()
+    private let b = UUID()
+    private let c = UUID()
+
+    func testProArmsEveryAlarm() {
+        let alarms = [FreeTier.Slot(id: a, enabled: true), FreeTier.Slot(id: b, enabled: true)]
+        XCTAssertTrue(FreeTier.mayArm(a, isPro: true, alarms: alarms))
+        XCTAssertTrue(FreeTier.mayArm(b, isPro: true, alarms: alarms))
+        XCTAssertEqual(FreeTier.paused(alarms, isPro: true), [])
+        XCTAssertTrue(FreeTier.mayEnable(c, isPro: true, alarms: alarms))
+        XCTAssertTrue(FreeTier.mayAdd(existing: 5, isPro: true))
+    }
+
+    func testWithoutProTheFirstAlarmThatIsOnRings() {
+        let alarms = [FreeTier.Slot(id: a, enabled: false), FreeTier.Slot(id: b, enabled: true),
+                      FreeTier.Slot(id: c, enabled: true)]
+        XCTAssertEqual(FreeTier.freeAlarm(alarms), b)
+        XCTAssertFalse(FreeTier.mayArm(a, isPro: false, alarms: alarms))
+        XCTAssertTrue(FreeTier.mayArm(b, isPro: false, alarms: alarms))
+        XCTAssertFalse(FreeTier.mayArm(c, isPro: false, alarms: alarms))
+        XCTAssertEqual(FreeTier.paused(alarms, isPro: false), [c])
+    }
+
+    func testOneAlarmOnAtATimeWithoutPro() {
+        let alarms = [FreeTier.Slot(id: a, enabled: true), FreeTier.Slot(id: b, enabled: false)]
+        XCTAssertFalse(FreeTier.mayEnable(b, isPro: false, alarms: alarms))
+        XCTAssertTrue(FreeTier.mayEnable(a, isPro: false, alarms: alarms))
+        let none = [FreeTier.Slot(id: a, enabled: false), FreeTier.Slot(id: b, enabled: false)]
+        XCTAssertTrue(FreeTier.mayEnable(b, isPro: false, alarms: none))
+    }
+
+    func testAddingStopsAtOneWithoutPro() {
+        XCTAssertTrue(FreeTier.mayAdd(existing: 0, isPro: false))
+        XCTAssertFalse(FreeTier.mayAdd(existing: 1, isPro: false))
+    }
+
+    func testTheFirstRunPaywallShowsOnceAfterOnboarding() {
+        XCTAssertFalse(FreeTier.showsFirstRunPaywall(onboarded: false, isPro: false, choseFree: false))
+        XCTAssertTrue(FreeTier.showsFirstRunPaywall(onboarded: true, isPro: false, choseFree: false))
+        XCTAssertFalse(FreeTier.showsFirstRunPaywall(onboarded: true, isPro: false, choseFree: true))
+        XCTAssertFalse(FreeTier.showsFirstRunPaywall(onboarded: true, isPro: true, choseFree: false))
     }
 
     func testColdLaunchObservesTheInitialScenePhase() throws {

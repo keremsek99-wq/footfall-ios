@@ -13,6 +13,7 @@ struct SettingsView: View {
     @Environment(AppStore.self) private var store
     @Environment(\.dismiss) private var dismiss
     @State private var managing = false
+    @State private var showPro = false
     @State private var message: String?
     @State private var testBuild = false
 
@@ -67,6 +68,11 @@ struct SettingsView: View {
                         NavigationLink { NightTestView() } label: { row("Night test", "moon.stars") }
                     }
                     heading("PLAN")
+                    if !store.isPro {
+                        Button { showPro = true } label: { row("Footfall Pro", "sun.horizon") }
+                        Text("Free: one alarm, with its mission, backups and wake check.")
+                            .font(.footnote).foregroundStyle(Theme.inkDim)
+                    }
                     Button { managing = true } label: { row("Manage subscription", "creditcard") }
                     Button { Task { await restore() } } label: { row("Restore purchases", "arrow.clockwise") }
                     if let message {
@@ -88,6 +94,7 @@ struct SettingsView: View {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
             }
             .manageSubscriptionsSheet(isPresented: $managing)
+            .sheet(isPresented: $showPro) { PaywallView() }
             .task { testBuild = await NightTestView.isTestBuild() }
         }
     }

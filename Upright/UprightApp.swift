@@ -49,8 +49,8 @@ struct RootView: View {
         Group {
             if !store.onboarded {
                 OnboardingView()
-            } else if !store.isPro {
-                PaywallView()
+            } else if FreeTier.showsFirstRunPaywall(onboarded: store.onboarded, isPro: store.isPro, choseFree: store.choseFree) {
+                PaywallView(onContinueFree: { store.choseFree = true })
             } else {
                 HomeView()
             }
@@ -74,15 +74,11 @@ struct RootView: View {
                 await EntitlementRefresh.apply(to: store)
             }
         }
-        // Hard paywall: nothing is scheduled with AlarmKit until the user is subscribed.
-        // Losing the plan while the app is already open has to drop the alarms then.
-        .onChange(of: store.isPro) { _, isPro in
+        // A plan starting arms every alarm that is on. A plan ending keeps the free alarm
+        // (the first one that is on) and takes the others out of AlarmKit.
+        .onChange(of: store.isPro) { _, _ in
             Task {
-                if ProAlarmGate.shouldDisarm(onboarded: store.onboarded, isPro: isPro) {
-                    disarmRegisteredAlarms()
-                    return
-                }
-                guard isPro else { return }
+                guard store.onboarded else { return }
                 var synced: [AlarmItem] = []
                 var notice: ScheduleNotice = .none
                 for alarm in store.alarms {
@@ -109,9 +105,9 @@ struct RootView: View {
         AlarmScheduler.noteAuthorization(in: store)
         await EntitlementRefresh.apply(to: store)
         guard store.onboarded else { return }
-        if ProAlarmGate.shouldDisarm(onboarded: store.onboarded, isPro: store.isPro) {
-            disarmRegisteredAlarms()
-            return
+        // Without Pro only the free alarm rings. With Pro nothing is paused.
+        for alarm in store.alarms where store.pausedAlarmIDs.contains(alarm.id) {
+            AlarmScheduler.cancelAll(for: alarm)
         }
         store.wakeCheck = await AlarmScheduler.restoreHeldWakeCheck(
             store.wakeCheck,
@@ -125,11 +121,6 @@ struct RootView: View {
             await AlarmScheduler.rearmExpired(in: store)
         }
         BackupHorizonTask.scheduleIfNeeded()
-    }
-
-    private func disarmRegisteredAlarms() {
-        for alarm in store.alarms { AlarmScheduler.cancelAll(for: alarm) }
-        store.wakeCheck = AlarmScheduler.retainWakeCheck(store.wakeCheck)
     }
 
     private var missionBinding: Binding<AlarmItem?> {

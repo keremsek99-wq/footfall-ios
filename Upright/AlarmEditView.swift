@@ -11,6 +11,7 @@ struct AlarmEditView: View {
     @StateObject private var tagReader = TagReader()
     @State private var tagMessage: String?
     @State private var showSpotCamera = false
+    @State private var showPro = false
     /// A spot photographed in this sheet. It is written to disk when the alarm is saved.
     @State private var newSpot: Data?
 
@@ -28,6 +29,14 @@ struct AlarmEditView: View {
     /// Calendar weekdays (1 = Sunday) in the order the phone's week starts.
     private let order = (0..<7).map { (Calendar.current.firstWeekday - 1 + $0) % 7 + 1 }
     private var isNew: Bool { !store.alarms.contains { $0.id == alarm.id } }
+
+    /// Without Pro: Sunrise, the iPhone sound and whatever this alarm already had.
+    private var lockedTones: Set<AlarmTone> {
+        guard !store.isPro else { return [] }
+        var open: Set<AlarmTone> = [.standard, .system]
+        if let saved = store.alarms.first(where: { $0.id == alarm.id })?.sound { open.insert(saved) }
+        return Set(AlarmTone.allCases).subtracting(open)
+    }
 
     /// Says so when this alarm and another plan a weekend wake-up an hour or more later.
     private var weekendNote: String? {
@@ -142,7 +151,8 @@ struct AlarmEditView: View {
                     }
 
                     Text("SOUND").font(Theme.label).kerning(2).foregroundStyle(Theme.inkDim)
-                    TonePicker(tone: Binding(get: { alarm.sound }, set: { alarm.tone = $0 }))
+                    TonePicker(tone: Binding(get: { alarm.sound }, set: { alarm.tone = $0 }),
+                               locked: lockedTones, onLocked: { showPro = true })
 
                     Card {
                         Toggle(isOn: $alarm.wakeCheck) {
@@ -179,6 +189,9 @@ struct AlarmEditView: View {
             }
             .onAppear {
                 time = Calendar.current.date(from: DateComponents(hour: alarm.hour, minute: alarm.minute)) ?? .now
+            }
+            .sheet(isPresented: $showPro) {
+                PaywallView()
             }
             .sheet(isPresented: $showScanner) {
                 AnchorScanView(mode: .register) { code in

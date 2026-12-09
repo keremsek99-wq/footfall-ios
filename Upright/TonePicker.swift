@@ -44,15 +44,19 @@ final class TonePreview: ObservableObject {
 /// Tone list for the alarm editor. Tapping a row picks it and plays a preview.
 struct TonePicker: View {
     @Binding var tone: AlarmTone
+    /// Pro tones without Pro: they play a preview, then open the plans instead of being chosen.
+    var locked: Set<AlarmTone> = []
+    var onLocked: () -> Void = {}
     @StateObject private var preview = TonePreview()
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             ForEach(AlarmTone.allCases) { option in
                 let selected = tone == option
+                let isLocked = locked.contains(option)
                 Button {
-                    tone = option
                     preview.play(option)
+                    if isLocked { onLocked() } else { tone = option }
                 } label: {
                     HStack(spacing: 12) {
                         Image(systemName: preview.playing == option ? "speaker.wave.3.fill" : "speaker.wave.1")
@@ -65,7 +69,7 @@ struct TonePicker: View {
                         }
                         .multilineTextAlignment(.leading)
                         Spacer()
-                        Image(systemName: selected ? "checkmark.circle.fill" : "circle")
+                        Image(systemName: isLocked ? "lock.fill" : (selected ? "checkmark.circle.fill" : "circle"))
                             .foregroundStyle(selected ? Theme.sun : Theme.inkDim)
                             .accessibilityHidden(true)
                     }
@@ -76,7 +80,7 @@ struct TonePicker: View {
                         .stroke(selected ? Theme.sun : Theme.line, lineWidth: selected ? 1.5 : 1))
                 }
                 .accessibilityAddTraits(selected ? .isSelected : [])
-                .accessibilityHint(option.fileName == nil ? "" : "Plays a preview.")
+                .accessibilityHint(isLocked ? "Plays a preview. Comes with Footfall Pro." : (option.fileName == nil ? "" : "Plays a preview."))
             }
             Text("Footfall tones start quieter and get louder over the first 20 seconds.")
                 .font(.footnote).foregroundStyle(Theme.inkDim)

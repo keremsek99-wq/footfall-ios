@@ -541,6 +541,16 @@
         }
       }
     },
+    "Add alarm · Pro": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alarm ekle · Pro"
+          }
+        }
+      }
+    },
     "After %@": {
       "localizations": {
         "tr": {
@@ -1041,12 +1051,32 @@
         }
       }
     },
+    "Every alarm you need": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İhtiyacın olan her alarm"
+          }
+        }
+      }
+    },
     "Every day": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Her gün"
+          }
+        }
+      }
+    },
+    "Every sound": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm sesler"
           }
         }
       }
@@ -1071,6 +1101,16 @@
         }
       }
     },
+    "FOOTFALL PRO": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FOOTFALL PRO"
+          }
+        }
+      }
+    },
     "Feeling in control of my day": {
       "localizations": {
         "tr": {
@@ -1087,6 +1127,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ içinde ayaktaydım"
+          }
+        }
+      }
+    },
+    "Footfall Pro": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall Pro"
           }
         }
       }
@@ -1121,22 +1171,22 @@
         }
       }
     },
+    "Free: one alarm, with its mission, backups and wake check.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ücretsiz: görevi, yedekleri ve uyanıklık kontrolüyle tek alarm."
+          }
+        }
+      }
+    },
     "From %@\nto %@.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ yerine\n%2$@."
-          }
-        }
-      }
-    },
-    "From the first ring to your feet on the floor, against your target.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "İlk çalıştan ayakların yere basana kadar, hedefine göre."
           }
         }
       }
@@ -1301,6 +1351,16 @@
         }
       }
     },
+    "Holding arms this alarm. Then the plans; one alarm is always free.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basılı tutunca bu alarm kurulur. Sonra planlar gelir; bir alarm her zaman ücretsiz."
+          }
+        }
+      }
+    },
     "How long does it take you to get out of bed?": {
       "localizations": {
         "tr": {
@@ -1367,6 +1427,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "İçgörüler"
+          }
+        }
+      }
+    },
+    "Insights come with Footfall Pro.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İçgörüler Footfall Pro ile gelir."
           }
         }
       }
@@ -1461,16 +1531,6 @@
         }
       }
     },
-    "Like the Clock app, with a backup every 3 minutes for half an hour.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Saat uygulaması gibi; yarım saat boyunca her 3 dakikada bir yedek alarmla."
-          }
-        }
-      }
-    },
     "Looks right": {
       "localizations": {
         "tr": {
@@ -1557,6 +1617,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Görev bitti: süreni hedefinle karşılaştırırsın."
+          }
+        }
+      }
+    },
+    "More alarms, your record,\nevery sound.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daha çok alarm, kayıtların,\ntüm sesler."
           }
         }
       }
@@ -1657,16 +1727,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ardından iOS, Footfall'un alarm olarak çalmasına izin isteyecek."
-          }
-        }
-      }
-    },
-    "Next, you choose a plan. The alarm is armed when it starts.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sırada plan seçimi var. Alarm, plan başladığında kurulur."
           }
         }
       }
@@ -2041,6 +2101,16 @@
         }
       }
     },
+    "Plays a preview. Comes with Footfall Pro.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önizleme çalar. Footfall Pro ile gelir."
+          }
+        }
+      }
+    },
     "Point the camera at a light that is on.": {
       "localizations": {
         "tr": {
@@ -2097,6 +2167,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nabız"
+          }
+        }
+      }
+    },
+    "Pulse, Chime, Siren and Drum, besides Sunrise.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gün doğumunun yanında Nabız, Çan, Siren ve Davul."
           }
         }
       }
@@ -2227,16 +2307,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hâlâ ayakta olduğunu onaylamazsan 5 dakika sonra yeniden çalar."
-          }
-        }
-      }
-    },
-    "Rings through Silent and Focus": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sessiz ve Odak modunda da çalar"
           }
         }
       }
@@ -2481,6 +2551,16 @@
         }
       }
     },
+    "Silent without Pro. Only your first alarm rings.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro olmadan sessiz. Yalnızca ilk alarmın çalar."
+          }
+        }
+      }
+    },
     "Siren": {
       "localizations": {
         "tr": {
@@ -2661,6 +2741,16 @@
         }
       }
     },
+    "Start with one free alarm": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tek ücretsiz alarmla başla"
+          }
+        }
+      }
+    },
     "Starting the camera": {
       "localizations": {
         "tr": {
@@ -2747,16 +2837,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Durdur görevini açar. Saat ilk çalıştan beri işliyor."
-          }
-        }
-      }
-    },
-    "Stops only when you are up": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sadece kalktığında susar"
           }
         }
       }
@@ -3141,16 +3221,6 @@
         }
       }
     },
-    "There is no close button. The alarm is armed after you subscribe.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kapatma düğmesi yok. Alarm abone olduktan sonra kurulur."
-          }
-        }
-      }
-    },
     "There is no snooze button. Stop opens the mission.": {
       "localizations": {
         "tr": {
@@ -3221,6 +3291,16 @@
         }
       }
     },
+    "Time to floor, how steady your wake-up is, and sleep from Health.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalkış süren, uyanış saatinin ne kadar düzenli olduğu ve Sağlık'tan uykun."
+          }
+        }
+      }
+    },
     "Time to get up": {
       "localizations": {
         "tr": {
@@ -3237,16 +3317,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "İşten önce hareket edecek zaman"
-          }
-        }
-      }
-    },
-    "Times every morning": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Her sabahı ölçer"
           }
         }
       }
@@ -3581,22 +3651,22 @@
         }
       }
     },
-    "Walk, turn on the light, scan your anchor or photograph a spot away from the bed. There is no snooze button.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yürü, ışığı aç, çapanı tara ya da yataktan uzakta bir noktayı fotoğrafla. Erteleme düğmesi yok."
-          }
-        }
-      }
-    },
     "Weekdays": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Hafta içi"
+          }
+        }
+      }
+    },
+    "Weekdays, weekends and naps, each with its own mission and backups.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hafta içi, hafta sonu ve şekerlemeler; her birinin kendi görevi ve yedekleri."
           }
         }
       }
@@ -3741,12 +3811,22 @@
         }
       }
     },
-    "Your %@ alarm is ready. It is armed the moment you start.": {
+    "Your %@ alarm is armed. It stays free; Pro adds the rest.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ alarmın hazır. Başladığın anda kurulur."
+            "value": "%@ alarmın kuruldu. O ücretsiz kalır; gerisini Pro ekler."
+          }
+        }
+      }
+    },
+    "Your 30-day record": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 günlük kaydın"
           }
         }
       }

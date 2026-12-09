@@ -175,6 +175,8 @@ final class AppStore {
     var anchorCode: String? { didSet { save() } }
     var onboarded = false { didSet { save() } }
     var isPro = false { didSet { save() } }
+    /// Picked the free alarm on the paywall after onboarding. That paywall is not shown again.
+    var choseFree = false { didSet { save() } }
     var streak = 0 { didSet { save() } }
     var lastSuccess: Date? { didSet { save() } }
     var wakeCheck: PendingWakeCheck? { didSet { save() } }
@@ -214,6 +216,7 @@ final class AppStore {
         var anchorCode: String?
         var onboarded: Bool
         var isPro: Bool
+        var choseFree: Bool?
         var streak: Int
         var lastSuccess: Date?
         var wakeCheck: PendingWakeCheck?
@@ -253,6 +256,7 @@ final class AppStore {
         anchorCode = s.anchorCode
         onboarded = s.onboarded
         isPro = s.isPro
+        choseFree = s.choseFree ?? false
         streak = s.streak
         lastSuccess = s.lastSuccess
         wakeCheck = s.wakeCheck
@@ -274,7 +278,7 @@ final class AppStore {
     private func save() {
         guard !loading else { return }
         let s = Snapshot(alarms: alarms, anchorCode: anchorCode, onboarded: onboarded,
-                         isPro: isPro, streak: streak, lastSuccess: lastSuccess, wakeCheck: wakeCheck,
+                         isPro: isPro, choseFree: choseFree, streak: streak, lastSuccess: lastSuccess, wakeCheck: wakeCheck,
                          profile: profile, reviewRequested: reviewRequested, floorTimes: floorTimes,
                          routineOn: routineOn, routineSteps: routineSteps, routineDays: routineDays,
                          nightRecords: nightRecords, missionOpenings: missionOpenings,
@@ -288,7 +292,7 @@ final class AppStore {
     /// What the next-alarm widget shows. Same inputs as the ready line on Home.
     var widgetBoard: AlarmBoard {
         AlarmBoard(
-            alarms: alarms.filter(\.enabled).map {
+            alarms: alarms.filter(isArmable).map {
                 AlarmBoard.Alarm(hour: $0.hour, minute: $0.minute, weekdays: $0.weekdays, backupUntil: $0.backupUntil)
             },
             blocked: scheduleNotice != .none
@@ -309,8 +313,45 @@ final class AppStore {
         return alarms.first { $0.id == id || $0.backupIDs.contains(id) }
     }
 
+    // MARK: Free tier (see FreeTier). With Pro every answer below is the same as `enabled`.
+
+    private func slots(with edit: AlarmItem? = nil) -> [FreeTier.Slot] {
+        var list = alarms
+        if let edit {
+            if let index = list.firstIndex(where: { $0.id == edit.id }) {
+                list[index] = edit
+            } else {
+                list.append(edit)
+            }
+        }
+        return list.map { FreeTier.Slot(id: $0.id, enabled: $0.enabled) }
+    }
+
+    /// May AlarmKit hold this alarm, counting the edit in hand? Always with Pro.
+    func mayArm(_ item: AlarmItem) -> Bool {
+        FreeTier.mayArm(item.id, isPro: isPro, alarms: slots(with: item))
+    }
+
+    /// On, and allowed to ring.
+    func isArmable(_ item: AlarmItem) -> Bool {
+        item.enabled && mayArm(item)
+    }
+
+    /// On but silent until Pro. Only after a plan ends with several alarms on.
+    var pausedAlarmIDs: Set<UUID> {
+        FreeTier.paused(slots(), isPro: isPro)
+    }
+
+    func mayEnable(_ item: AlarmItem) -> Bool {
+        FreeTier.mayEnable(item.id, isPro: isPro, alarms: slots())
+    }
+
+    var mayAddAlarm: Bool {
+        FreeTier.mayAdd(existing: alarms.count, isPro: isPro)
+    }
+
     var nextAlarm: (item: AlarmItem, date: Date)? {
-        alarms.filter(\.enabled)
+        alarms.filter(isArmable)
             .compactMap { a in a.nextFire().map { (a, $0) } }
             .min { $0.1 < $1.1 }
             .map { (item: $0.0, date: $0.1) }
