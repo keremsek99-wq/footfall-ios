@@ -29,6 +29,24 @@ struct AlarmEditView: View {
     private let order = (0..<7).map { (Calendar.current.firstWeekday - 1 + $0) % 7 + 1 }
     private var isNew: Bool { !store.alarms.contains { $0.id == alarm.id } }
 
+    /// Says so when this alarm and another plan a weekend wake-up an hour or more later.
+    private var weekendNote: String? {
+        let calendar = Calendar.current
+        let c = calendar.dateComponents([.hour, .minute], from: time)
+        let editing = WeekendPlan.Alarm(minute: (c.hour ?? 0) * 60 + (c.minute ?? 0), weekdays: alarm.weekdays)
+        let others = store.alarms
+            .filter { $0.enabled && $0.id != alarm.id }
+            .map { WeekendPlan.Alarm(minute: $0.hour * 60 + $0.minute, weekdays: $0.weekdays) }
+        switch WeekendPlan.gap(editing: editing, others: others, calendar: calendar) {
+        case .thisIsLater(let minutes):
+            return String(localized: "This is \(WeekendPlan.durationText(minutes: minutes)) later than your weekday alarm. Under an hour makes Monday easier.")
+        case .weekendIsLater(let minutes):
+            return String(localized: "Your weekend alarm is \(WeekendPlan.durationText(minutes: minutes)) later than this one. Under an hour makes Monday easier.")
+        case nil:
+            return nil
+        }
+    }
+
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -52,6 +70,11 @@ struct AlarmEditView: View {
                                     .accessibilityAddTraits(on ? .isSelected : [])
                             }
                         }
+                    }
+
+                    if let note = weekendNote {
+                        Label(note, systemImage: "calendar")
+                            .font(.subheadline).foregroundStyle(Theme.inkDim)
                     }
 
                     Text("MISSION").font(Theme.label).kerning(2).foregroundStyle(Theme.inkDim)
