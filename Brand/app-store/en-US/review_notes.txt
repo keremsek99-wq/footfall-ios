@@ -1,11 +1,15 @@
-Footfall schedules alarms with AlarmKit. Alarms are armed only while a subscription is active, so please subscribe with a sandbox account after onboarding.
+Footfall schedules alarms with AlarmKit. One alarm is free; no purchase or account is needed to test a morning.
 
 To test a morning:
-1. On Home, tap Add alarm. Set a time two minutes ahead and choose the Math mission, which works on any device.
-2. Save and lock the iPhone.
+1. Finish the five onboarding steps and hold the button on the last one. The alarm is armed then.
+2. On Home, open the alarm, set it two minutes ahead and choose the Math mission, which works on any device. Save and lock the iPhone.
 3. When the alarm rings, tap Stop. Footfall opens the mission.
 4. Solve three sums. The alarm ends and the result screen shows the time from the ring to the finished mission.
 
-The step mission counts steps with the motion sensors, and with Motion & Fitness when it is allowed. The anchor mission uses the camera for a barcode or NFC for a tag. The light and spot photo missions use the camera. If a permission is off, that mission becomes sums.
+Purchases: the paywall appears after onboarding and later from Settings > Footfall Pro, Add alarm (second alarm) and the Insights card. Yearly and monthly subscriptions and a lifetime purchase are listed; Restore Purchases is under them.
+
+HealthKit: Footfall only reads sleep analysis, on the Insights screen (Footfall Pro), after the user taps Connect Health. It writes nothing to Health and stores nothing; the screen says so.
+
+The step mission uses the motion sensors, and Motion & Fitness when allowed. The anchor mission uses the camera for a barcode or NFC for a tag. The light and spot photo missions use the camera. If a permission is off, that mission falls back to sums.
 
 There is no account or login. No data leaves the device.

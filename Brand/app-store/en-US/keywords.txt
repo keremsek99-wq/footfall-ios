@@ -1,1 +1,1 @@
-mission,heavy sleeper,snooze,morning,routine,loud,steps,habit,early riser,oversleep,walk,barcode
+mission,heavy,sleeper,loud,snooze,morning,routine,steps,walk,barcode,nfc,math,early,riser,oversleep
