@@ -87,6 +87,8 @@ struct ScreenshotRoot: View {
             SettingsView()
         case "insights":
             InsightsView()
+        case "widgets":
+            WidgetGallery()
         case "edit":
             AlarmEditView(alarm: store.alarms[0])
         case let name where Self.onboardingSteps.contains(name):
@@ -95,6 +97,60 @@ struct ScreenshotRoot: View {
         default:
             HomeView()
         }
+    }
+}
+/// The next-alarm widget's faces on a mock Lock Screen and in StandBy, for design review.
+/// Real widgets cannot be captured from the simulator in CI.
+struct WidgetGallery: View {
+    @Environment(AppStore.self) private var store
+
+    var body: some View {
+        let now = Date.now
+        let status = store.widgetBoard.status(at: now, calendar: .current)
+        let face = AlarmFace(status: status, now: now)
+        let unarmed = AlarmFace(status: .unarmed(status.fire ?? now), now: now)
+        ScrollView {
+            VStack(spacing: 18) {
+                // Lock Screen
+                VStack(spacing: 10) {
+                    InlineFace(face: face)
+                        .font(.system(size: 17, weight: .semibold))
+                    Text(now, format: .dateTime.hour().minute())
+                        .font(.system(size: 88, weight: .bold, design: .rounded))
+                    HStack(spacing: 12) {
+                        CircularFace(face: face, systemBackground: false)
+                            .frame(width: 72, height: 72)
+                            .background(.white.opacity(0.14), in: Circle())
+                        RectangularFace(face: face)
+                            .frame(width: 168, height: 72)
+                    }
+                    RectangularFace(face: unarmed)
+                        .frame(width: 252, height: 72)
+                }
+                .foregroundStyle(.white)
+                .padding(.vertical, 24)
+                .frame(maxWidth: .infinity)
+                .background(
+                    LinearGradient(colors: [Color(red: 0.13, green: 0.15, blue: 0.30), Color(red: 0.42, green: 0.22, blue: 0.28)],
+                                   startPoint: .top, endPoint: .bottom),
+                    in: RoundedRectangle(cornerRadius: 28, style: .continuous)
+                )
+                // Home Screen and StandBy (black, no background)
+                HStack(spacing: 14) {
+                    SmallFace(face: face)
+                        .padding(16)
+                        .frame(width: 170, height: 170)
+                        .background(FaceColor.night, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+                    SmallFace(face: unarmed)
+                        .padding(16)
+                        .frame(width: 170, height: 170)
+                        .background(Color.black, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+                        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).stroke(.white.opacity(0.1)))
+                }
+            }
+            .padding(16)
+        }
+        .background(Color.black.ignoresSafeArea())
     }
 }
 #endif

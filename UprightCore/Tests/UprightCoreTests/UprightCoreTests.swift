@@ -1154,3 +1154,89 @@ final class WakeRegularityTests: XCTestCase {
         XCTAssertNil(FloorTimes.underTarget(list, target: nil, now: now, calendar: calendar))
     }
 }
+
+final class AlarmBoardTests: XCTestCase {
+    private var calendar: Calendar {
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = TimeZone(identifier: "Europe/Istanbul")!
+        return c
+    }
+
+    /// 2026-12-<day> at hour:minute. 7 December 2026 is a Monday.
+    private func at(_ day: Int, _ hour: Int, _ minute: Int = 0) -> Date {
+        calendar.date(from: DateComponents(year: 2026, month: 12, day: day, hour: hour, minute: minute))!
+    }
+
+    private func weekdays(backupUntil: Date?) -> AlarmBoard.Alarm {
+        AlarmBoard.Alarm(hour: 7, minute: 0, weekdays: [2, 3, 4, 5, 6], backupUntil: backupUntil)
+    }
+
+    func testNoAlarmSaysSo() {
+        XCTAssertEqual(AlarmBoard().status(at: at(9, 12), calendar: calendar), .noAlarm)
+        XCTAssertEqual(AlarmBoard().changes(after: at(9, 12), calendar: calendar), [])
+    }
+
+    func testReadyWhenBackupsCoverTheNextRing() {
+        let board = AlarmBoard(alarms: [weekdays(backupUntil: at(11, 8))])
+        XCTAssertEqual(board.status(at: at(9, 12), calendar: calendar), .ready(at(10, 7)))
+    }
+
+    func testUnarmedWhenBackupsEndBeforeTheNextRing() {
+        let board = AlarmBoard(alarms: [weekdays(backupUntil: at(9, 7, 12))])
+        XCTAssertEqual(board.status(at: at(9, 12), calendar: calendar), .unarmed(at(10, 7)))
+        XCTAssertEqual(AlarmBoard(alarms: [weekdays(backupUntil: nil)]).status(at: at(9, 12), calendar: calendar),
+                       .unarmed(at(10, 7)))
+    }
+
+    func testBlockedKeepsTheTimeAndWinsOverReady() {
+        let board = AlarmBoard(alarms: [weekdays(backupUntil: at(20, 8))], blocked: true)
+        XCTAssertEqual(board.status(at: at(9, 12), calendar: calendar), .blocked(at(10, 7)))
+        XCTAssertEqual(AlarmBoard(blocked: true).status(at: at(9, 12), calendar: calendar), .blocked(nil))
+    }
+
+    func testTheEarliestAlarmWins() {
+        let weekend = AlarmBoard.Alarm(hour: 9, minute: 30, weekdays: [1, 7], backupUntil: nil)
+        let board = AlarmBoard(alarms: [weekend, weekdays(backupUntil: at(20, 8))])
+        // Friday noon: Saturday 09:30 comes before Monday 07:00.
+        XCTAssertEqual(board.status(at: at(11, 12), calendar: calendar), .unarmed(at(12, 9, 30)))
+    }
+
+    func testAtTheRingTheNextOneTakesOver() {
+        let board = AlarmBoard(alarms: [weekdays(backupUntil: at(20, 8))])
+        XCTAssertEqual(board.status(at: at(10, 7), calendar: calendar).fire, at(11, 7))
+    }
+
+    func testOneOffAlarmRingsAtTheNextMatchingTime() {
+        let once = AlarmBoard.Alarm(hour: 6, minute: 15, weekdays: [], backupUntil: nil)
+        XCTAssertEqual(AlarmBoard(alarms: [once]).status(at: at(9, 12), calendar: calendar).fire, at(10, 6, 15))
+    }
+
+    func testChangesHaveEveryMidnightBeforeTheRing() {
+        let board = AlarmBoard(alarms: [weekdays(backupUntil: nil)])
+        // Friday noon: the weekend's midnights, then Monday's ring.
+        XCTAssertEqual(board.changes(after: at(11, 12), calendar: calendar, limit: 4),
+                       [at(12, 0), at(13, 0), at(14, 0), at(14, 7)])
+    }
+
+    func testChangesAreSortedUniqueAndLimited() {
+        let board = AlarmBoard(alarms: [weekdays(backupUntil: nil), weekdays(backupUntil: nil)])
+        let changes = board.changes(after: at(9, 12), calendar: calendar, limit: 12)
+        XCTAssertEqual(changes.count, 12)
+        XCTAssertEqual(changes, changes.sorted())
+        XCTAssertEqual(Set(changes).count, changes.count)
+        XCTAssertTrue(changes.allSatisfy { $0 > at(9, 12) })
+        XCTAssertEqual(board.changes(after: at(9, 12), calendar: calendar, limit: 0), [])
+    }
+
+    func testDayWords() {
+        XCTAssertEqual(AlarmBoard.day(of: at(9, 23), at: at(9, 12), calendar: calendar), .today)
+        XCTAssertEqual(AlarmBoard.day(of: at(10, 7), at: at(9, 23, 59), calendar: calendar), .tomorrow)
+        XCTAssertEqual(AlarmBoard.day(of: at(11, 7), at: at(9, 12), calendar: calendar), .later)
+    }
+
+    func testRoundTripsThroughJSON() throws {
+        let board = AlarmBoard(alarms: [weekdays(backupUntil: at(11, 8))], blocked: true)
+        let data = try JSONEncoder().encode(board)
+        XCTAssertEqual(try JSONDecoder().decode(AlarmBoard.self, from: data), board)
+    }
+}
