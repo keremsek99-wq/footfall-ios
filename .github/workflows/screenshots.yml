@@ -6,6 +6,15 @@ name: screenshots
 
 on:
   workflow_dispatch:
+    inputs:
+      review_langs:
+        description: "Review languages, space separated (empty = all)"
+        required: false
+        default: ""
+      review_scenes:
+        description: "Review scenes, space separated (empty = all)"
+        required: false
+        default: ""
   # Also runs when the screenshot scenes change, so the images can be checked on the pull request.
   pull_request:
     paths:
@@ -83,6 +92,9 @@ jobs:
             | tail -20
 
       - name: Capture
+        env:
+          REVIEW_LANGS: ${{ inputs.review_langs }}
+          REVIEW_SCENES: ${{ inputs.review_scenes }}
         run: |
           set -euo pipefail
           APP=$(find build/Build/Products/Debug-iphonesimulator -maxdepth 1 -name "*.app" | head -1)
@@ -102,10 +114,12 @@ jobs:
           done
           sips -g pixelWidth -g pixelHeight shots/home.png
           # Every screen, in every app language, for design review. Not App Store images.
-          for lang in en tr de fr es ja; do
+          # A manual run can ask for fewer, e.g. review_langs=en review_scenes=paywall.
+          langs="${REVIEW_LANGS:-en tr de fr es ja}"
+          scenes="${REVIEW_SCENES:-trial time ritual permissions commit paywall pro home insights sleep widgets edit settings mission light math dawn}"
+          for lang in $langs; do
             mkdir -p "review/$lang"
-            for scene in trial time ritual permissions commit \
-                         paywall pro home insights sleep widgets edit settings mission light math dawn; do
+            for scene in $scenes; do
               xcrun simctl launch --terminate-running-process "$UDID" com.keremsekerci.footfall \
                 -screenshot "$scene" -AppleLanguages "($lang)" -AppleLocale "$lang"
               sleep 6
@@ -128,20 +142,25 @@ jobs:
             framed/
 
       # The images also go to an orphan branch, so they can be fetched with git.
+      # New images replace the same files on the branch; images not taken in this run stay.
       - name: Publish to assets/screenshots
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
+          remote="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           out=$(mktemp -d)
-          cp -R shots "$out/raw"
-          cp -R framed "$out/framed"
-          cp -R review "$out/review"
+          if ! git clone -q --depth 1 -b assets/screenshots "$remote" "$out" 2>/dev/null; then
+            git -C "$out" init -q
+            git -C "$out" checkout -q -b assets/screenshots
+          fi
+          mkdir -p "$out/raw" "$out/framed" "$out/review"
+          cp -R shots/. "$out/raw/"
+          cp -R framed/. "$out/framed/"
+          cp -R review/. "$out/review/"
           cd "$out"
-          git init -q
-          git checkout -q -b assets/screenshots
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .
-          git commit -qm "Screenshots from ${GITHUB_SHA}"
-          git push -qf "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" assets/screenshots
+          git add -A
+          git commit -qm "Screenshots from ${GITHUB_SHA}" || { echo "no image changed"; exit 0; }
+          git push -q "$remote" HEAD:assets/screenshots

@@ -9,9 +9,11 @@ monthly $4.99, lifetime $59.99. Other territories take Apple's equalised price, 
 the hand-set Turkish prices in "local".
 """
 import datetime
+import hashlib
 import os
 import sys
 import time
+from pathlib import Path
 
 import jwt
 import requests
@@ -80,6 +82,18 @@ LIFETIME = {
         "ja": ("Footfall Pro 買い切り", "すべてのPro機能を一度の支払いで。"),
     },
 }
+
+# What App Review needs to find and test the purchases. Set on every product.
+REVIEW_NOTE = (
+    "The plans are on the Footfall paywall. It appears right after onboarding (hold the button on the "
+    "last step), and later from Settings > Footfall Pro, from Add alarm when one alarm already exists, "
+    "and from the Insights card on Home. Yearly, monthly and lifetime are listed there; Restore Purchases "
+    "is under the plans. One alarm works without a purchase."
+)
+
+# Paywall image for the review screenshot: REVIEW_SHOT, set by the workflow from the latest
+# review screenshots. Missing file: the step is skipped.
+REVIEW_SHOT = os.environ.get("REVIEW_SHOT", "")
 
 GROUP_LOCALIZATIONS = {
     locale: ("Footfall Pro", "Footfall Alarm")
@@ -548,6 +562,98 @@ def summarize(sub_id, product):
     print(f"SUMMARY review screenshot HTTP {status} present={bool(shot)}")
 
 
+# --- Review contact ----------------------------------------------------------------------------
+
+def review_phone(own_app_id=None):
+    """The App Review contact phone: the REVIEW_PHONE secret, or else the phone already on file
+    in this account (another app's App Store or beta review details). Never printed."""
+    phone = os.environ.get("REVIEW_PHONE", "").strip()
+    if phone:
+        print("review phone: from REVIEW_PHONE")
+        return phone
+    for app, _ in pages("/v1/apps?limit=200"):
+        if app["id"] == own_app_id:
+            continue
+        name = app["attributes"].get("name")
+        for version, _ in pages(f"/v1/apps/{app['id']}/appStoreVersions?limit=10"):
+            status, payload = call("GET", f"/v1/appStoreVersions/{version['id']}/appStoreReviewDetail")
+            found = (((payload.get("data") or {}).get("attributes") or {}).get("contactPhone") or "").strip() \
+                if status == 200 else ""
+            if found:
+                print(f"review phone: from the App Store review details of {name}")
+                return found
+        status, payload = call("GET", f"/v1/apps/{app['id']}/betaAppReviewDetail")
+        found = (((payload.get("data") or {}).get("attributes") or {}).get("contactPhone") or "").strip() \
+            if status == 200 else ""
+        if found:
+            print(f"review phone: from the beta review details of {name}")
+            return found
+    print("review phone: none in REVIEW_PHONE or in this account")
+    return ""
+
+
+# --- Review note and review screenshot ---------------------------------------------------------
+
+def upload_review_shot(kind, owner_rel, owner_type, owner_id, existing_path):
+    """kind: subscriptionAppStoreReviewScreenshots or inAppPurchaseAppStoreReviewScreenshots."""
+    path = Path(REVIEW_SHOT) if REVIEW_SHOT else None
+    if not path or not path.is_file():
+        print(f"review screenshot skipped for {owner_id}: no REVIEW_SHOT file")
+        return
+    data = path.read_bytes()
+    checksum = hashlib.md5(data).hexdigest()
+    status, payload = call("GET", existing_path)
+    current = (payload.get("data") or None) if status == 200 else None
+    if current:
+        if current["attributes"].get("sourceFileChecksum") == checksum:
+            print(f"review screenshot current for {owner_id}")
+            return
+        status, payload = call("DELETE", f"/v1/{kind}/{current['id']}")
+        report(f"review screenshot remove {owner_id}", status, payload, ok=(200, 204))
+    status, payload = call("POST", f"/v1/{kind}", {
+        "data": {
+            "type": kind,
+            "attributes": {"fileName": "paywall.png", "fileSize": len(data)},
+            "relationships": {owner_rel: {"data": {"type": owner_type, "id": owner_id}}},
+        }
+    })
+    if not report(f"review screenshot reserve {owner_id}", status, payload):
+        return
+    shot = payload["data"]
+    for op in shot["attributes"].get("uploadOperations") or []:
+        chunk = data[op["offset"]: op["offset"] + op["length"]]
+        headers = {h["name"]: h["value"] for h in op.get("requestHeaders") or []}
+        response = requests.request(op["method"], op["url"], headers=headers, data=chunk, timeout=120)
+        if response.status_code >= 300:
+            print(f"  review screenshot upload part HTTP {response.status_code}")
+    status, payload = call("PATCH", f"/v1/{kind}/{shot['id']}", {
+        "data": {"type": kind, "id": shot["id"], "attributes": {"uploaded": True, "sourceFileChecksum": checksum}}
+    })
+    report(f"review screenshot commit {owner_id}", status, payload)
+
+
+def ensure_review_assets(sub_id):
+    status, payload = call("GET", f"/v1/subscriptions/{sub_id}")
+    if status == 200 and payload["data"]["attributes"].get("reviewNote") != REVIEW_NOTE:
+        status, payload = call("PATCH", f"/v1/subscriptions/{sub_id}", {
+            "data": {"type": "subscriptions", "id": sub_id, "attributes": {"reviewNote": REVIEW_NOTE}}
+        })
+        report(f"review note {sub_id}", status, payload)
+    upload_review_shot("subscriptionAppStoreReviewScreenshots", "subscription", "subscriptions", sub_id,
+                       f"/v1/subscriptions/{sub_id}/appStoreReviewScreenshot")
+
+
+def ensure_lifetime_review_assets(iap_id):
+    status, payload = call("GET", f"/v2/inAppPurchases/{iap_id}")
+    if status == 200 and payload["data"]["attributes"].get("reviewNote") != REVIEW_NOTE:
+        status, payload = call("PATCH", f"/v2/inAppPurchases/{iap_id}", {
+            "data": {"type": "inAppPurchases", "id": iap_id, "attributes": {"reviewNote": REVIEW_NOTE}}
+        })
+        report(f"lifetime review note", status, payload)
+    upload_review_shot("inAppPurchaseAppStoreReviewScreenshots", "inAppPurchaseV2", "inAppPurchases", iap_id,
+                       f"/v2/inAppPurchases/{iap_id}/appStoreReviewScreenshot")
+
+
 # --- Lifetime: a non-consumable in-app purchase -------------------------------------------
 
 def ensure_lifetime(app_id):
@@ -734,12 +840,14 @@ def main():
         ensure_prices(sub_id, product)
         ensure_local_prices(sub_id, product)
         ensure_trial(sub_id, product)
+        ensure_review_assets(sub_id)
     print(f"--- {LIFETIME['productId']}")
     iap_id = ensure_lifetime(app_id)
     if iap_id:
         ensure_lifetime_localizations(iap_id)
         ensure_lifetime_availability(iap_id)
         ensure_lifetime_prices(iap_id)
+        ensure_lifetime_review_assets(iap_id)
     print("=== final state")
     for sub_id, product in ids:
         summarize(sub_id, product)

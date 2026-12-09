@@ -8,13 +8,15 @@ on:
   workflow_dispatch:
     inputs:
       task:
-        description: "register = bundle id and app lookup; subscriptions = Footfall Pro yearly/monthly/lifetime, prices, trial, EN+TR names; metadata = App Store listing and screenshots"
+        description: "register = bundle id and app lookup; subscriptions = Footfall Pro yearly/monthly/lifetime, prices, trial, names, review note and screenshot; metadata = App Store listing and screenshots; beta = TestFlight Beta group and test info; beta-submit = also send the newest build to beta review (after G0)"
         type: choice
         default: register
         options:
           - register
           - subscriptions
           - metadata
+          - beta
+          - beta-submit
 
 permissions:
   contents: read
@@ -26,9 +28,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Framed screenshots from the screenshots workflow.
+      # Framed screenshots (metadata) and the English paywall review image (subscriptions)
+      # from the screenshots workflow.
       - uses: actions/checkout@v4
-        if: inputs.task == 'metadata'
+        if: inputs.task == 'metadata' || inputs.task == 'subscriptions'
         with:
           ref: assets/screenshots
           path: store-shots
@@ -63,7 +66,11 @@ jobs:
           printf '%s' "$ASC_KEY_P8" | sed 's/\\n/\n/g' > "$RUNNER_TEMP/keys/AuthKey.p8"
           chmod 600 "$RUNNER_TEMP/keys/AuthKey.p8"
           if [ "${TASK}" = "subscriptions" ]; then
-            ASC_KEY_PATH="$RUNNER_TEMP/keys/AuthKey.p8" python3 .github/scripts/asc_subscriptions.py
+            ASC_KEY_PATH="$RUNNER_TEMP/keys/AuthKey.p8" REVIEW_SHOT=store-shots/review/en/paywall.png \
+              python3 .github/scripts/asc_subscriptions.py
+          elif [ "${TASK}" = "beta" ] || [ "${TASK}" = "beta-submit" ]; then
+            STEP=setup; [ "${TASK}" = "beta-submit" ] && STEP=submit
+            ASC_KEY_PATH="$RUNNER_TEMP/keys/AuthKey.p8" BETA_STEP="$STEP" python3 .github/scripts/asc_beta.py
           elif [ "${TASK}" = "metadata" ]; then
             ASC_KEY_PATH="$RUNNER_TEMP/keys/AuthKey.p8" SHOTS_DIR=store-shots/framed python3 .github/scripts/asc_metadata.py
           else
