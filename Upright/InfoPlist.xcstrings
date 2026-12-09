@@ -41,6 +41,16 @@
         }
       }
     },
+    "NSHealthShareUsageDescription": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall, uykunun sabahlarını nasıl etkilediğini göstermek için Sağlık'tan uykunu okur. Uyku verisi bu iPhone'da kalır, Footfall tarafından saklanmaz."
+          }
+        }
+      }
+    },
     "NSMotionUsageDescription": {
       "localizations": {
         "tr": {

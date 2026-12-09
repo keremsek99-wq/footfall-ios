@@ -1276,3 +1276,78 @@ final class HapticScoreTests: XCTestCase {
         XCTAssertEqual(HapticScore.hold(duration: 0).length, 0.1, accuracy: 0.0001)
     }
 }
+
+final class SleepLinkTests: XCTestCase {
+    private let alarm = Date(timeIntervalSince1970: 1_800_000_000)
+
+    private func span(_ fromHoursBefore: Double, _ toHoursBefore: Double) -> DateInterval {
+        DateInterval(start: alarm.addingTimeInterval(-fromHoursBefore * 3600),
+                     end: alarm.addingTimeInterval(-toHoursBefore * 3600))
+    }
+
+    func testOverlappingSourcesCountOnce() {
+        // A watch and a sleep app both write 23:00 to 06:30 for a 07:00 alarm.
+        let asleep = SleepNight.asleepSeconds([span(8, 0.5), span(8, 0.5), span(7, 1)], before: alarm)
+        XCTAssertEqual(asleep, 7.5 * 3600)
+    }
+
+    func testGapsAreNotSleep() {
+        let asleep = SleepNight.asleepSeconds([span(8, 5), span(4.5, 0.5)], before: alarm)
+        XCTAssertEqual(asleep, 7 * 3600)
+    }
+
+    func testOnlyTheNightBeforeCounts() {
+        // An afternoon nap 20 hours before is outside the window; the night is clipped at 15 hours.
+        let asleep = SleepNight.asleepSeconds([span(21, 19), span(16, 1)], before: alarm)
+        XCTAssertEqual(asleep, 14 * 3600)
+    }
+
+    func testAShortTrackedNightIsNoData() {
+        XCTAssertNil(SleepNight.asleepSeconds([span(1.5, 0.5)], before: alarm))
+        XCTAssertNil(SleepNight.asleepSeconds([], before: alarm))
+    }
+
+    func testShortNightsThatSlowYouDownAreNamed() {
+        let pairs = [
+            SleepLink.Pair(sleep: 7.5 * 3600, seconds: 100),
+            SleepLink.Pair(sleep: 8 * 3600, seconds: 120),
+            SleepLink.Pair(sleep: 5.5 * 3600, seconds: 200),
+            SleepLink.Pair(sleep: 6 * 3600, seconds: 180)
+        ]
+        let link = SleepLink.make(pairs)
+        XCTAssertEqual(link?.nights, 4)
+        XCTAssertEqual(link?.afterLong, 110)
+        XCTAssertEqual(link?.afterShort, 190)
+        XCTAssertEqual(link?.verdict, .slowerAfterShort(80))
+        XCTAssertEqual(link?.averageSleep ?? 0, 6.75 * 3600, accuracy: 0.001)
+    }
+
+    func testSmallGapsAreNoClearDifference() {
+        let pairs = [
+            SleepLink.Pair(sleep: 7.5 * 3600, seconds: 300),
+            SleepLink.Pair(sleep: 8 * 3600, seconds: 300),
+            SleepLink.Pair(sleep: 5.5 * 3600, seconds: 330),
+            SleepLink.Pair(sleep: 6 * 3600, seconds: 330)
+        ]
+        // 30 seconds, but only 10 %.
+        XCTAssertEqual(SleepLink.make(pairs)?.verdict, .noClearDifference)
+    }
+
+    func testOneSideTooThinNeedsMore() {
+        let pairs = [
+            SleepLink.Pair(sleep: 7.5 * 3600, seconds: 100),
+            SleepLink.Pair(sleep: 8 * 3600, seconds: 120),
+            SleepLink.Pair(sleep: 5.5 * 3600, seconds: 400)
+        ]
+        let link = SleepLink.make(pairs)
+        XCTAssertNil(link?.afterShort)
+        XCTAssertEqual(link?.verdict, .needsMore)
+        XCTAssertNil(SleepLink.make([]))
+    }
+
+    func testSevenHoursCountsAsLong() {
+        let pairs = [SleepLink.Pair(sleep: 7 * 3600, seconds: 100), SleepLink.Pair(sleep: 7 * 3600, seconds: 100)]
+        XCTAssertEqual(SleepLink.make(pairs)?.afterLong, 100)
+        XCTAssertNil(SleepLink.make(pairs)?.afterShort)
+    }
+}

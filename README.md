@@ -112,6 +112,15 @@ The number the app is about: seconds from the time the alarm was due to the fini
 
 Home says "Day N" less loudly than before. The streak is now a stat on the time-to-floor card.
 
+### Sleep and getting up (Insights, Health)
+
+- Opt in from the Insights card ("Connect Health"); not part of onboarding. HealthKit read access to sleep analysis only, nothing written.
+- For each of the last 30 alarm mornings: asleep time (core, deep, REM, unspecified; "in bed" is not sleep) from 15 h before the alarm to 30 min after, overlapping sources merged (`SleepNight`). Nights under 2 h of tracked sleep are skipped.
+- `SleepLink` splits mornings at 7 h of sleep and compares the mean time to floor after each. It names a difference only when it is at least 20 s and 15 %, and only with 2 mornings on each side.
+- Read when Insights opens, kept in memory for that screen, never saved or sent. HealthKit hides whether read access was given, so a refusal shows as "no sleep data".
+- Basis: prior sleep loss makes post-waking impairment worse (Hilditch & McHill, Nat Sci Sleep 2019; Tassi & Muzet, Sleep Med Rev 2000). Adults need 7 h or more (Watson et al., SLEEP 2015, AASM/SRS consensus).
+- `docs/privacy.html` needs a Health line before an App Store release (separate change).
+
 ## Missions
 
 Five missions, one per alarm. No chaining and no difficulty levels in this version.

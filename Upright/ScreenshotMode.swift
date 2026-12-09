@@ -67,6 +67,17 @@ enum ScreenshotMode {
     }
 }
 
+extension ScreenshotMode {
+    /// Sleep for the seeded mornings: longer nights before the quicker mornings, as in the
+    /// research. Stands in for Health, which has no data in the simulator.
+    static func sampleSleep(_ mornings: [FloorTime]) -> SleepLink? {
+        SleepLink.make(mornings.map { morning in
+            let hours = 8.2 - Double(morning.seconds - 100) / 150
+            return SleepLink.Pair(sleep: hours * 3600, seconds: morning.seconds)
+        })
+    }
+}
+
 /// One screen per scene name.
 struct ScreenshotRoot: View {
     /// Onboarding pages in order; the index is the step.
@@ -87,6 +98,8 @@ struct ScreenshotRoot: View {
             SettingsView()
         case "insights":
             InsightsView()
+        case "sleep":
+            InsightsView(startAtBottom: true)
         case "widgets":
             WidgetGallery()
         case "edit":

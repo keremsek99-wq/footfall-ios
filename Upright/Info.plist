@@ -20,6 +20,8 @@
 	<array>
 		<string>D2760000850101</string>
 	</array>
+	<key>NSHealthShareUsageDescription</key>
+	<string>Footfall reads your sleep from Health to show how it affects your mornings. Sleep data stays on this iPhone and is not stored by Footfall.</string>
 	<key>NSMotionUsageDescription</key>
 	<string>Footfall counts your steps to end the alarm. Step counts stay on this phone.</string>
 	<key>NSSupportsLiveActivities</key>
