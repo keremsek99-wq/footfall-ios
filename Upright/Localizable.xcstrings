@@ -151,6 +151,16 @@
         }
       }
     },
+    "%lld h %lld min": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld sa %lld dk"
+          }
+        }
+      }
+    },
     "%lld hours": {
       "localizations": {
         "tr": {
@@ -511,6 +521,36 @@
         }
       }
     },
+    "After 7 h or more": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 sa ve üstü sonrası"
+          }
+        }
+      }
+    },
+    "After nights under 7 hours you take %@ longer to get up.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 saatin altındaki gecelerden sonra kalkman %@ daha uzun sürüyor."
+          }
+        }
+      }
+    },
+    "After under 7 h": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 sa altı sonrası"
+          }
+        }
+      }
+    },
     "Alarm ID": {
       "localizations": {
         "tr": {
@@ -801,12 +841,22 @@
         }
       }
     },
-    "Computed on this iPhone from your mornings. Nothing leaves the phone.": {
+    "Computed on this iPhone. Sleep from Health is read for this screen and not stored. Nothing leaves the phone.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sabahlarından bu iPhone'da hesaplanır. Hiçbir şey telefondan çıkmaz."
+            "value": "Bu iPhone'da hesaplanır. Sağlık'taki uyku yalnızca bu ekran için okunur, saklanmaz. Hiçbir şey telefondan çıkmaz."
+          }
+        }
+      }
+    },
+    "Connect Health": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sağlık'a bağlan"
           }
         }
       }
@@ -1501,6 +1551,16 @@
         }
       }
     },
+    "Needs %lld mornings on each side of 7 hours to compare.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Karşılaştırmak için 7 saatin iki yanında da en az %lld sabah gerekiyor."
+          }
+        }
+      }
+    },
     "Never being late again": {
       "localizations": {
         "tr": {
@@ -1627,6 +1687,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Açacak ışık yok mu? Bunun yerine toplama çöz"
+          }
+        }
+      }
+    },
+    "No sleep from Health for these mornings. Sleep is recorded by Apple Watch or a sleep app. Access can be changed in the Health app.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sabahlar için Sağlık'ta uyku verisi yok. Uykuyu Apple Watch ya da bir uyku uygulaması kaydeder. Erişimi Sağlık uygulamasından değiştirebilirsin."
           }
         }
       }
@@ -2151,6 +2221,16 @@
         }
       }
     },
+    "SLEEP AND GETTING UP · 30 DAYS": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UYKU VE KALKIŞ · 30 GÜN"
+          }
+        }
+      }
+    },
     "SOUND": {
       "localizations": {
         "tr": {
@@ -2241,6 +2321,16 @@
         }
       }
     },
+    "See whether short nights make your mornings slower. Footfall reads your sleep from Health on this iPhone, only to show it here.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kısa gecelerin sabahlarını yavaşlatıp yavaşlatmadığını gör. Footfall uykunu bu iPhone'daki Sağlık'tan okur, yalnızca burada göstermek için."
+          }
+        }
+      }
+    },
     "Selected days": {
       "localizations": {
         "tr": {
@@ -2321,6 +2411,16 @@
         }
       }
     },
+    "Short sleep deepens morning grogginess (Hilditch & McHill, 2019). Adults need 7 hours or more (Watson et al., 2015).": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kısa uyku sabah sersemliğini derinleştirir (Hilditch ve McHill, 2019). Yetişkinlerin 7 saat ve üstü uykuya ihtiyacı var (Watson ve ark., 2015)."
+          }
+        }
+      }
+    },
     "Show after the mission": {
       "localizations": {
         "tr": {
@@ -2357,6 +2457,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Denemeyi atla"
+          }
+        }
+      }
+    },
+    "So far, how long you sleep does not change how fast you get up.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şimdilik uyku süren, ne kadar hızlı kalktığını değiştirmiyor."
           }
         }
       }
@@ -3687,6 +3797,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "yılda, alarm ile ayaklarının yere basması arasında geçiyor."
+          }
+        }
+      }
+    },
+    "average sleep, %lld nights": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ortalama uyku, %lld gece"
           }
         }
       }
