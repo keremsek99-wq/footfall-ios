@@ -2,7 +2,7 @@
 
 The alarm ends when your feet hit the floor. You don't oversleep. You dismiss it.
 
-The name on screen is Footfall. The wordmark is lowercase `footfall`. The Xcode target is still Upright. The bundle id is `com.keremsekerci.footfall`. StoreKit product ids are `com.keremsekerci.footfall.pro.yearly` ($39.99, 3-day free trial) and `com.keremsekerci.footfall.pro.monthly` ($9.99). The earlier `app.upright.*` ids and the App Store Connect record made for `app.upright.ios` are no longer used.
+The name on screen is Footfall. The wordmark is lowercase `footfall`. The Xcode target is still Upright. The bundle id is `com.keremsekerci.footfall`. StoreKit product ids are `com.keremsekerci.footfall.pro.yearly` ($29.99, 7-day free trial), `com.keremsekerci.footfall.pro.monthly` ($4.99) and `com.keremsekerci.footfall.pro.lifetime` ($59.99, one payment, non-consumable). Prices approved 09.12.2026 from the product spec (Faz 1); `.github/scripts/asc_subscriptions.py` sets them in App Store Connect (Actions → asc-register → subscriptions). Turkey has hand-set prices: 749.99, 99.99 and 1,499.99 TRY. The earlier `app.upright.*` ids and the App Store Connect record made for `app.upright.ios` are no longer used.
 
 **Footfall is unverified.** `Brand/brand-sheet.html` says a web search found no consumer app with this exact name. That is not proof the name is available. Reserve it in App Store Connect and run a trademark search before shipping it.
 
@@ -56,7 +56,7 @@ Five steps, from the product spec (Faz 1). No questionnaire.
 
 The target starts at 2 minutes and is changed in Settings. Tone starts at Pulse for everyone.
 
-The paywall restates the plan when the profile has an answer for the time to get up ("From 5–15 minutes to 2 minutes"); new users see "Get out of bed faster. Starting tomorrow." Then three features, the plans, and the trial timeline. A trial is shown only when StoreKit says the account is eligible for it. "Remind me a day before it ends" is on by default; after a purchase with a trial it asks for notification permission and schedules one local notification (`TrialReminder`).
+The paywall restates the plan when the profile has an answer for the time to get up ("From 5–15 minutes to 2 minutes"); new users see "Get out of bed faster. Starting tomorrow." Then three features, the plans (yearly, monthly, lifetime), and the trial timeline. Lifetime reads "$59.99 once, yours to keep" and says it does not renew; it counts as Pro through `Transaction.currentEntitlements` like a subscription. A trial is shown only when StoreKit says the account is eligible for it. "Remind me a day before it ends" is on by default; after a purchase with a trial it asks for notification permission and schedules one local notification (`TrialReminder`).
 
 The target can be changed in Settings. Home draws it as a line across the bars, and the dawn screen says whether the morning was under it.
 

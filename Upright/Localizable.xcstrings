@@ -71,6 +71,16 @@
         }
       }
     },
+    "%@ once": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ tek ödeme"
+          }
+        }
+      }
+    },
     "%@ over your %@ target.": {
       "localizations": {
         "tr": {
@@ -117,6 +127,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "İptal etmediysen %@."
+          }
+        }
+      }
+    },
+    "%@, yours to keep": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, sonsuza dek senin"
           }
         }
       }
@@ -1837,6 +1857,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "İlk çalıştan sonra %@ içinde ayaktayım."
+          }
+        }
+      }
+    },
+    "One payment. It does not renew. Restore it on any iPhone with the same Apple Account.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tek ödeme, yenilenmez. Aynı Apple Hesabı'yla her iPhone'da geri yükleyebilirsin."
           }
         }
       }
