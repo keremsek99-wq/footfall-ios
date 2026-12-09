@@ -154,6 +154,21 @@ struct AlarmEditView: View {
                     TonePicker(tone: Binding(get: { alarm.sound }, set: { alarm.tone = $0 }),
                                locked: lockedTones, onLocked: { showPro = true })
 
+                    Text("SNOOZE").font(Theme.label).kerning(2).foregroundStyle(Theme.inkDim)
+                    Picker("Snooze", selection: Binding(get: { alarm.snoozeLimit }, set: { alarm.snoozes = $0 })) {
+                        Text("Off").tag(0)
+                        Text("Once").tag(1)
+                        Text("Twice").tag(2)
+                    }
+                    .pickerStyle(.segmented)
+                    if alarm.snoozeLimit == 0 {
+                        Text("Stop opens your mission. There is no snooze.")
+                            .font(.footnote).foregroundStyle(Theme.inkDim)
+                    } else {
+                        Text("Snooze waits for the next ring, about 3 minutes. Your time to floor keeps counting from the first ring.")
+                            .font(.footnote).foregroundStyle(Theme.inkDim)
+                    }
+
                     Card {
                         Toggle(isOn: $alarm.wakeCheck) {
                             VStack(alignment: .leading, spacing: 4) {

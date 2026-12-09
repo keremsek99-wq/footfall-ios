@@ -6495,6 +6495,40 @@
         }
       }
     },
+    "Off": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapalı"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オフ"
+          }
+        }
+      }
+    },
     "On my feet within %@ of the first ring.": {
       "localizations": {
         "de": {
@@ -6525,6 +6559,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "İlk çalıştan sonra %@ içinde ayaktayım."
+          }
+        }
+      }
+    },
+    "Once": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir kez"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einmal"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une fois"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una vez"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1回"
           }
         }
       }
@@ -7991,6 +8059,40 @@
         }
       }
     },
+    "SNOOZE": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ERTELEME"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SCHLUMMERN"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RAPPEL"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "POSPONER"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スヌーズ"
+          }
+        }
+      }
+    },
     "SOUND": {
       "localizations": {
         "de": {
@@ -8671,6 +8773,40 @@
         }
       }
     },
+    "Silences Footfall until the next ring.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall'u bir sonraki çalışa kadar susturur."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schaltet Footfall bis zum nächsten Klingeln stumm."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fait taire Footfall jusqu'à la prochaine sonnerie."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Silencia Footfall hasta el siguiente aviso."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "次に鳴るまでFootfallを止めます。"
+          }
+        }
+      }
+    },
     "Silent without Pro. Only your first alarm rings.": {
       "localizations": {
         "de": {
@@ -8803,6 +8939,142 @@
           "stringUnit": {
             "state": "translated",
             "value": "Denemeyi atla"
+          }
+        }
+      }
+    },
+    "Snooze": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ertele"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schlummern"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rappel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posponer"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スヌーズ"
+          }
+        }
+      }
+    },
+    "Snooze waits for the next ring, about 3 minutes. Your time to floor keeps counting from the first ring.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erteleme bir sonraki çalışa kadar sürer, yaklaşık 3 dakika. Ayağa kalkma süren ilk çalıştan itibaren saymaya devam eder."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schlummern dauert bis zum nächsten Klingeln, etwa 3 Minuten. Deine Zeit bis zum Boden läuft ab dem ersten Klingeln weiter."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le rappel dure jusqu'à la sonnerie suivante, environ 3 minutes. Votre temps jusqu’au sol continue de compter depuis la première sonnerie."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posponer dura hasta el siguiente aviso, unos 3 minutos. Tu tiempo hasta el suelo sigue contando desde el primer aviso."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スヌーズは次に鳴るまで、約3分です。床までの時間は最初のアラームから数え続けます。"
+          }
+        }
+      }
+    },
+    "Snoozed once. The clock kept counting.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir kez erteledin. Saat saymaya devam etti."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einmal geschlummert. Die Uhr lief weiter."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un rappel. Le chrono a continué."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pospusiste una vez. El reloj siguió contando."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スヌーズ1回。時間は数え続けていました。"
+          }
+        }
+      }
+    },
+    "Snoozed twice. The clock kept counting.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İki kez erteledin. Saat saymaya devam etti."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zweimal geschlummert. Die Uhr lief weiter."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deux rappels. Le chrono a continué."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pospusiste dos veces. El reloj siguió contando."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スヌーズ2回。時間は数え続けていました。"
           }
         }
       }
@@ -9653,6 +9925,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Durdur görevini açar. Saat ilk çalıştan beri işliyor."
+          }
+        }
+      }
+    },
+    "Stop opens your mission. There is no snooze.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durdur, görevini açar. Erteleme yok."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopp öffnet deine Aufgabe. Schlummern gibt es nicht."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrêter ouvre votre mission. Pas de rappel."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detener abre tu misión. No hay posponer."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "停止でミッションが開きます。スヌーズはありません。"
           }
         }
       }
@@ -11591,6 +11897,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ana ışığı ya da perdeleri aç. Işık, sabah sersemliğini atmanın en çok araştırılmış yollarından. Kurulum gerekmez."
+          }
+        }
+      }
+    },
+    "Twice": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İki kez"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zweimal"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deux fois"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dos veces"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2回"
           }
         }
       }
