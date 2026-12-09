@@ -28,10 +28,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Framed screenshots (metadata) and the English paywall review image (subscriptions)
-      # from the screenshots workflow.
+      # Framed screenshots from the screenshots workflow.
       - uses: actions/checkout@v4
-        if: inputs.task == 'metadata' || inputs.task == 'subscriptions'
+        if: inputs.task == 'metadata'
         with:
           ref: assets/screenshots
           path: store-shots
@@ -66,7 +65,7 @@ jobs:
           printf '%s' "$ASC_KEY_P8" | sed 's/\\n/\n/g' > "$RUNNER_TEMP/keys/AuthKey.p8"
           chmod 600 "$RUNNER_TEMP/keys/AuthKey.p8"
           if [ "${TASK}" = "subscriptions" ]; then
-            ASC_KEY_PATH="$RUNNER_TEMP/keys/AuthKey.p8" REVIEW_SHOT=store-shots/review/en/paywall.png \
+            ASC_KEY_PATH="$RUNNER_TEMP/keys/AuthKey.p8" REVIEW_SHOT=Brand/app-store/review/purchase-review.png \
               python3 .github/scripts/asc_subscriptions.py
           elif [ "${TASK}" = "beta" ] || [ "${TASK}" = "beta-submit" ]; then
             STEP=setup; [ "${TASK}" = "beta-submit" ] && STEP=submit
