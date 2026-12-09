@@ -16,7 +16,7 @@ from pathlib import Path
 import requests
 
 sys.path.insert(0, str(Path(__file__).parent))
-from asc_subscriptions import call, errors, find_app, pages  # noqa: E402
+from asc_subscriptions import call, errors, find_app, pages, review_phone  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 COPY = ROOT / "Brand/app-store/en-US"
@@ -167,7 +167,7 @@ def set_version_copy(localization_id):
     show("description, keywords, promo, URLs", status, payload)
 
 
-def set_review_detail(version_id):
+def set_review_detail(version_id, app_id=None):
     attributes = {
         "contactFirstName": "Kerem",
         "contactLastName": "Sekerci",
@@ -175,7 +175,7 @@ def set_review_detail(version_id):
         "demoAccountRequired": False,
         "notes": text("review_notes.txt"),
     }
-    phone = os.environ.get("REVIEW_PHONE", "").strip()
+    phone = review_phone(app_id)
     if phone:
         attributes["contactPhone"] = phone
     status, payload = call("GET", f"/v1/appStoreVersions/{version_id}/appStoreReviewDetail")
@@ -194,7 +194,7 @@ def set_review_detail(version_id):
         })
     show("review notes and contact", status, payload)
     if not phone:
-        print("review contact phone: not set (REVIEW_PHONE secret is empty)")
+        print("review contact phone: none found")
 
 
 def ensure_free(app_id):
@@ -304,7 +304,7 @@ def main():
     if localization_id is None:
         return 1
     set_version_copy(localization_id)
-    set_review_detail(version_id)
+    set_review_detail(version_id, app_id)
     shots = os.environ.get("SHOTS_DIR")
     if shots:
         set_id = screenshot_set(localization_id)

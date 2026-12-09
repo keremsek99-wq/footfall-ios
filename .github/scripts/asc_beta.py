@@ -12,7 +12,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from asc_subscriptions import call, find_app, pages, report  # noqa: E402
+from asc_subscriptions import call, find_app, pages, report, review_phone  # noqa: E402
 
 GROUP = "Beta"
 TESTER_LIMIT = 50
@@ -115,11 +115,11 @@ def ensure_review_detail(app_id):
         "demoAccountRequired": False,
         "notes": REVIEW_NOTES,
     }
-    phone = os.environ.get("REVIEW_PHONE", "").strip()
+    phone = review_phone(app_id)
     if phone:
         attributes["contactPhone"] = phone
     else:
-        print("beta review phone: not set (REVIEW_PHONE secret is empty); beta review needs one")
+        print("beta review phone: none found; beta review needs one")
     status, payload = call("PATCH", f"/v1/betaAppReviewDetails/{detail}", {
         "data": {"type": "betaAppReviewDetails", "id": detail, "attributes": attributes}
     })

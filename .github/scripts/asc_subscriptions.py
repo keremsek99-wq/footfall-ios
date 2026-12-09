@@ -562,6 +562,36 @@ def summarize(sub_id, product):
     print(f"SUMMARY review screenshot HTTP {status} present={bool(shot)}")
 
 
+# --- Review contact ----------------------------------------------------------------------------
+
+def review_phone(own_app_id=None):
+    """The App Review contact phone: the REVIEW_PHONE secret, or else the phone already on file
+    in this account (another app's App Store or beta review details). Never printed."""
+    phone = os.environ.get("REVIEW_PHONE", "").strip()
+    if phone:
+        print("review phone: from REVIEW_PHONE")
+        return phone
+    for app, _ in pages("/v1/apps?limit=200"):
+        if app["id"] == own_app_id:
+            continue
+        name = app["attributes"].get("name")
+        for version, _ in pages(f"/v1/apps/{app['id']}/appStoreVersions?limit=10"):
+            status, payload = call("GET", f"/v1/appStoreVersions/{version['id']}/appStoreReviewDetail")
+            found = (((payload.get("data") or {}).get("attributes") or {}).get("contactPhone") or "").strip() \
+                if status == 200 else ""
+            if found:
+                print(f"review phone: from the App Store review details of {name}")
+                return found
+        status, payload = call("GET", f"/v1/apps/{app['id']}/betaAppReviewDetail")
+        found = (((payload.get("data") or {}).get("attributes") or {}).get("contactPhone") or "").strip() \
+            if status == 200 else ""
+        if found:
+            print(f"review phone: from the beta review details of {name}")
+            return found
+    print("review phone: none in REVIEW_PHONE or in this account")
+    return ""
+
+
 # --- Review note and review screenshot ---------------------------------------------------------
 
 def upload_review_shot(kind, owner_rel, owner_type, owner_id, existing_path):
