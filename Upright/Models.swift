@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 import UprightCore
+import WidgetKit
 
 enum MissionKind: String, Codable, CaseIterable, Identifiable {
     case anchor   // scan a barcode or tap an NFC tag that lives away from the bed
@@ -189,7 +190,8 @@ final class AppStore {
     /// Night test (spec phase 0): the tester's records, and when the alarm opened the mission.
     var nightRecords: [NightRecord] = [] { didSet { save() } }
     var missionOpenings: [Date] = [] { didSet { save() } }
-    var scheduleNotice: ScheduleNotice = .none
+    /// Not saved: set again by the next schedule attempt. The widgets show it until then.
+    var scheduleNotice: ScheduleNotice = .none { didSet { publishBoard() } }
 
     /// Set by the App Intent when the alarm alert opens the app.
     /// Stored, so force-quitting the app does not end the mission.
@@ -230,7 +232,13 @@ final class AppStore {
     @ObservationIgnored private let key = "upright.store.v1"
     @ObservationIgnored private var loading = false
 
-    private init() { load() }
+    /// The last board the widgets were given.
+    @ObservationIgnored private var publishedBoard: AlarmBoard?
+
+    private init() {
+        load()
+        publishBoard()
+    }
 
     private func load() {
         guard let data = UserDefaults.standard.data(forKey: key),
@@ -274,6 +282,26 @@ final class AppStore {
         if let data = try? JSONEncoder().encode(s) {
             UserDefaults.standard.set(data, forKey: key)
         }
+        publishBoard()
+    }
+
+    /// What the next-alarm widget shows. Same inputs as the ready line on Home.
+    var widgetBoard: AlarmBoard {
+        AlarmBoard(
+            alarms: alarms.filter(\.enabled).map {
+                AlarmBoard.Alarm(hour: $0.hour, minute: $0.minute, weekdays: $0.weekdays, backupUntil: $0.backupUntil)
+            },
+            blocked: scheduleNotice != .none
+        )
+    }
+
+    /// Hands the widgets a new board when it changed. Reads nothing from AlarmKit and schedules nothing.
+    private func publishBoard() {
+        guard !loading else { return }
+        let board = widgetBoard
+        guard board != publishedBoard, SharedBoard.write(board) else { return }
+        publishedBoard = board
+        WidgetCenter.shared.reloadTimelines(ofKind: SharedBoard.widgetKind)
     }
 
     func alarm(for id: UUID?) -> AlarmItem? {

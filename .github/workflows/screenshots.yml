@@ -105,7 +105,7 @@ jobs:
           for lang in en tr; do
             mkdir -p "review/$lang"
             for scene in trial time ritual permissions commit \
-                         paywall home insights edit settings mission light math dawn; do
+                         paywall home insights widgets edit settings mission light math dawn; do
               xcrun simctl launch --terminate-running-process "$UDID" com.keremsekerci.footfall \
                 -screenshot "$scene" -AppleLanguages "($lang)" -AppleLocale "$lang"
               sleep 6

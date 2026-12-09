@@ -60,6 +60,13 @@ The paywall restates the plan when the profile has an answer for the time to get
 
 The target can be changed in Settings. Home draws it as a line across the bars, and the dawn screen says whether the morning was under it.
 
+## Next-alarm widget (Lock Screen, Home Screen, StandBy)
+
+- One widget, four sizes: Lock Screen rectangle, circle and inline line, and a small Home Screen widget that StandBy shows on the nightstand. It says when Footfall rings next and whether that morning is covered: "Ready, backups armed", "No backups. Open Footfall." or "Not scheduled. Open Footfall.", the same rule as the Home ready line.
+- The app writes an `AlarmBoard` (UprightCore: enabled alarm times, backup horizon, schedule warning) whenever its alarms change and reloads the timeline. The widget computes the rest itself: one entry per ring and per midnight, so "Wednesday" turns into "Tomorrow" and the next alarm takes over after a ring without the app running.
+- Storage is a shared keychain item (`Shared/SharedBoard.swift`), group `<team>.com.keremsekerci.footfall.shared` in both entitlements files. Not an App Group: a team-prefixed keychain group is covered by every provisioning profile, while App Groups need App ID setup that CI signing with an API key does not do reliably. Nothing in the board is secret.
+- Review image: screenshot scene `widgets` draws the faces on a mock Lock Screen and StandBy.
+
 ## Siri and the finishing sound
 
 - **"Is Footfall ready?"** (`AlarmReadyIntent`, App Shortcut): says when the next alarm rings and whether its backups are armed, the same answer as the Home ready line. Also "When does Footfall ring" and "Check Footfall"; Turkish phrases in `AppShortcuts.xcstrings`.

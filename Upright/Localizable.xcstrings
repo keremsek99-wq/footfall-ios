@@ -1611,6 +1611,16 @@
         }
       }
     },
+    "No backups. Open Footfall.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedek yok. Footfall'u aç."
+          }
+        }
+      }
+    },
     "No light to turn on? Solve sums instead": {
       "localizations": {
         "tr": {
@@ -1687,6 +1697,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hazır değil: %@"
+          }
+        }
+      }
+    },
+    "Not scheduled. Open Footfall.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurulmadı. Footfall'u aç."
           }
         }
       }
@@ -1987,6 +2007,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Okunuyor"
+          }
+        }
+      }
+    },
+    "Ready, backups armed": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hazır, yedekler kurulu"
           }
         }
       }
@@ -3057,6 +3087,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bugün"
+          }
+        }
+      }
+    },
+    "Tomorrow": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yarın"
           }
         }
       }

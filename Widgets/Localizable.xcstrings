@@ -1,12 +1,72 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "Next alarm": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıradaki alarm"
+          }
+        }
+      }
+    },
+    "No alarm set": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurulu alarm yok"
+          }
+        }
+      }
+    },
+    "No backups. Open Footfall.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedek yok. Footfall'u aç."
+          }
+        }
+      }
+    },
+    "Not scheduled. Open Footfall.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurulmadı. Footfall'u aç."
+          }
+        }
+      }
+    },
+    "Open Footfall": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall'u aç"
+          }
+        }
+      }
+    },
     "Open Footfall to finish your mission.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Görevini bitirmek için Footfall'u aç."
+          }
+        }
+      }
+    },
+    "Ready, backups armed": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hazır, yedekler kurulu"
           }
         }
       }
@@ -31,6 +91,26 @@
         }
       }
     },
+    "Today": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bugün"
+          }
+        }
+      }
+    },
+    "Tomorrow": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yarın"
+          }
+        }
+      }
+    },
     "Up": {
       "localizations": {
         "tr": {
@@ -47,6 +127,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Uyanıklık kontrolü: hâlâ ayakta mısın?"
+          }
+        }
+      }
+    },
+    "When Footfall rings next, and whether that morning is covered.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall'un ne zaman çalacağı ve o sabahın yedeklerle korunup korunmadığı."
           }
         }
       }
