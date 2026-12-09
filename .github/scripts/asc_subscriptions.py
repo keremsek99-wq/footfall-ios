@@ -37,6 +37,11 @@ PRODUCTS = [
         "localizations": {
             "en-US": ("Footfall Pro Yearly", "Unlimited mission alarms. Billed yearly."),
             "tr": ("Footfall Pro Yıllık", "Sınırsız görevli alarm. Yıllık ödenir."),
+            "de-DE": ("Footfall Pro Jährlich", "Unbegrenzte Wecker mit Aufgabe. Jährlich."),
+            "fr-FR": ("Footfall Pro Annuel", "Alarmes à mission illimitées. Annuel."),
+            "es-ES": ("Footfall Pro Anual", "Alarmas con misión ilimitadas. Anual."),
+            "es-MX": ("Footfall Pro Anual", "Alarmas con misión ilimitadas. Anual."),
+            "ja": ("Footfall Pro 年額", "ミッション付きアラームが無制限。年額払い。"),
         },
     },
     {
@@ -51,6 +56,11 @@ PRODUCTS = [
         "localizations": {
             "en-US": ("Footfall Pro Monthly", "Unlimited mission alarms. Billed monthly."),
             "tr": ("Footfall Pro Aylık", "Sınırsız görevli alarm. Aylık ödenir."),
+            "de-DE": ("Footfall Pro Monatlich", "Unbegrenzte Wecker mit Aufgabe. Monatlich."),
+            "fr-FR": ("Footfall Pro Mensuel", "Alarmes à mission illimitées. Mensuel."),
+            "es-ES": ("Footfall Pro Mensual", "Alarmas con misión ilimitadas. Mensual."),
+            "es-MX": ("Footfall Pro Mensual", "Alarmas con misión ilimitadas. Mensual."),
+            "ja": ("Footfall Pro 月額", "ミッション付きアラームが無制限。月額払い。"),
         },
     },
 ]
@@ -63,10 +73,18 @@ LIFETIME = {
     "localizations": {
         "en-US": ("Footfall Pro Lifetime", "Every Pro feature, paid once."),
         "tr": ("Footfall Pro Ömür Boyu", "Tüm Pro özellikler, tek ödeme."),
+        "de-DE": ("Footfall Pro Lebenslang", "Alle Pro-Funktionen, einmal bezahlt."),
+        "fr-FR": ("Footfall Pro à vie", "Toutes les fonctions Pro, payées une fois."),
+        "es-ES": ("Footfall Pro de por vida", "Todo Pro con un solo pago."),
+        "es-MX": ("Footfall Pro de por vida", "Todo Pro con un solo pago."),
+        "ja": ("Footfall Pro 買い切り", "すべてのPro機能を一度の支払いで。"),
     },
 }
 
-GROUP_LOCALIZATIONS = {"en-US": ("Footfall Pro", "Footfall Alarm"), "tr": ("Footfall Pro", "Footfall Alarm")}
+GROUP_LOCALIZATIONS = {
+    locale: ("Footfall Pro", "Footfall Alarm")
+    for locale in ("en-US", "tr", "de-DE", "fr-FR", "es-ES", "es-MX", "ja")
+}
 
 _token = {"value": None, "exp": 0}
 

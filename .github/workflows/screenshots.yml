@@ -101,8 +101,8 @@ jobs:
             echo "captured $scene"
           done
           sips -g pixelWidth -g pixelHeight shots/home.png
-          # Every screen, in English and Turkish, for design review. Not App Store images.
-          for lang in en tr; do
+          # Every screen, in every app language, for design review. Not App Store images.
+          for lang in en tr de fr es ja; do
             mkdir -p "review/$lang"
             for scene in trial time ritual permissions commit \
                          paywall home insights sleep widgets edit settings mission light math dawn; do

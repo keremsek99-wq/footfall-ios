@@ -67,9 +67,17 @@ The target can be changed in Settings. Home draws it as a line across the bars, 
 - Storage is a shared keychain item (`Shared/SharedBoard.swift`), group `<team>.com.keremsekerci.footfall.shared` in both entitlements files. Not an App Group: a team-prefixed keychain group is covered by every provisioning profile, while App Groups need App ID setup that CI signing with an API key does not do reliably. Nothing in the board is secret.
 - Review image: screenshot scene `widgets` draws the faces on a mock Lock Screen and StandBy.
 
+## Languages
+
+English (source), Turkish, German, French, Spanish and Japanese, in four String Catalogs: `Upright/Localizable.xcstrings`, `Widgets/Localizable.xcstrings`, `Upright/InfoPlist.xcstrings` (permission texts) and `Upright/AppShortcuts.xcstrings` (Siri phrases). Address: German "du", French "vous", Spanish "tú", Japanese polite. Health is "Health" / "Santé" / "Salud" / "ヘルスケア", as iOS names it. The German, French, Spanish and Japanese texts were translated without a native speaker; have each read by one before launch.
+
+- `localization.yml` exports all five languages and lists any key without a translation (`assets/localization/missing.txt`).
+- `screenshots.yml` captures every review scene in all six languages (`review/<lang>/` on `assets/screenshots`).
+- Store product names for the five languages are in `asc_subscriptions.py` (`es-ES` and `es-MX` share the Spanish).
+
 ## Siri and the finishing sound
 
-- **"Is Footfall ready?"** (`AlarmReadyIntent`, App Shortcut): says when the next alarm rings and whether its backups are armed, the same answer as the Home ready line. Also "When does Footfall ring" and "Check Footfall"; Turkish phrases in `AppShortcuts.xcstrings`.
+- **"Is Footfall ready?"** (`AlarmReadyIntent`, App Shortcut): says when the next alarm rings and whether its backups are armed, the same answer as the Home ready line. Also "When does Footfall ring" and "Check Footfall"; phrases in every app language in `AppShortcuts.xcstrings`.
 - **Finishing sound**: `footfall-resolve.wav`, a 1.6-second suspended chord that settles into major, made by `Brand/sounds-src/make_tones.py` (`EFFECTS`). Played once when a mission is done, as the screen turns to dawn. Ambient audio session, so the silent switch mutes it.
 - **Haptics** (`MorningHaptics`, scores in UprightCore `HapticScore`): the "footfall", a heavy heel tap, a lighter toe tap 90 ms later, and a soft swell that starts at 0.5 s, when the chord turns major, and fades with it. It plays at the end of every mission and of the onboarding try-out, and when a hold button completes. While a hold button fills, a hum grows with it and stops on release. Core Haptics; a heavy impact on phones without it. The haptic still plays with the silent switch on.
 
