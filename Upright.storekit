@@ -1,10 +1,22 @@
 {
   "identifier" : "A4C1E0B2",
-  "nonRenewingSubscriptions" : [
-
-  ],
+  "nonRenewingSubscriptions" : [],
   "products" : [
-
+    {
+      "displayPrice" : "59.99",
+      "familyShareable" : false,
+      "internalID" : "UPRIGHT_LIFETIME",
+      "localizations" : [
+        {
+          "description" : "Every Pro feature, paid once.",
+          "displayName" : "Lifetime",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.keremsekerci.footfall.pro.lifetime",
+      "referenceName" : "Lifetime",
+      "type" : "NonConsumable"
+    }
   ],
   "settings" : {
     "_applicationInternalID" : "0",
@@ -63,19 +75,13 @@
   "subscriptionGroups" : [
     {
       "id" : "2147483601",
-      "localizations" : [
-
-      ],
+      "localizations" : [],
       "name" : "Footfall",
       "subscriptions" : [
         {
-          "adHocOffers" : [
-
-          ],
-          "codeOffers" : [
-
-          ],
-          "displayPrice" : "39.99",
+          "adHocOffers" : [],
+          "codeOffers" : [],
+          "displayPrice" : "29.99",
           "familyShareable" : false,
           "groupNumber" : 1,
           "internalID" : "UPRIGHT_YEARLY",
@@ -83,7 +89,7 @@
             "internalID" : "UPRIGHT_YEARLY_TRIAL",
             "numberOfPeriods" : 1,
             "paymentMode" : "free",
-            "subscriptionPeriod" : "P3D"
+            "subscriptionPeriod" : "P1W"
           },
           "localizations" : [
             {
@@ -99,13 +105,9 @@
           "type" : "RecurringSubscription"
         },
         {
-          "adHocOffers" : [
-
-          ],
-          "codeOffers" : [
-
-          ],
-          "displayPrice" : "9.99",
+          "adHocOffers" : [],
+          "codeOffers" : [],
+          "displayPrice" : "4.99",
           "familyShareable" : false,
           "groupNumber" : 2,
           "internalID" : "UPRIGHT_MONTHLY",

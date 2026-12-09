@@ -1,8 +1,14 @@
-"""Create the Footfall Pro subscriptions in App Store Connect and report their state.
+"""Create the Footfall Pro subscriptions and the lifetime purchase in App Store Connect,
+bring their prices, trial and localizations to the values below, and report their state.
 
 Reads ASC_KEY_ID, ASC_ISSUER_ID, and ASC_KEY_PATH. Never prints those values.
-Safe to re-run: every step looks up what exists before it creates anything.
+Safe to re-run: every step looks up what exists before it creates or changes anything.
+
+Prices (approved 09.12.2026, product spec Faz 1): yearly $29.99 with a 7-day free trial,
+monthly $4.99, lifetime $59.99. Other territories take Apple's equalised price, except
+the hand-set Turkish prices in "local".
 """
+import datetime
 import os
 import sys
 import time
@@ -21,24 +27,46 @@ PRODUCTS = [
         "productId": "com.keremsekerci.footfall.pro.yearly",
         "name": "Footfall Pro Yearly",
         "period": "ONE_YEAR",
-        "price": "39.99",
+        "price": "29.99",
         "level": 1,
-        "trial": "THREE_DAYS",
+        "trial": "ONE_WEEK",
         "description": "Unlimited mission alarms. Billed yearly.",
         # Territory prices set by hand instead of Apple's equalised price. Nearest price point is used.
-        "local": {"TUR": "999.99"},
+        # Turkey keeps the earlier ratio to the US price (999.99 TRY for $39.99).
+        "local": {"TUR": "749.99"},
+        "localizations": {
+            "en-US": ("Footfall Pro Yearly", "Unlimited mission alarms. Billed yearly."),
+            "tr": ("Footfall Pro Yıllık", "Sınırsız görevli alarm. Yıllık ödenir."),
+        },
     },
     {
         "productId": "com.keremsekerci.footfall.pro.monthly",
         "name": "Footfall Pro Monthly",
         "period": "ONE_MONTH",
-        "price": "9.99",
+        "price": "4.99",
         "level": 1,
         "trial": None,
         "description": "Unlimited mission alarms. Billed monthly.",
-        "local": {"TUR": "199.99"},
+        "local": {"TUR": "99.99"},
+        "localizations": {
+            "en-US": ("Footfall Pro Monthly", "Unlimited mission alarms. Billed monthly."),
+            "tr": ("Footfall Pro Aylık", "Sınırsız görevli alarm. Aylık ödenir."),
+        },
     },
 ]
+
+LIFETIME = {
+    "productId": "com.keremsekerci.footfall.pro.lifetime",
+    "name": "Footfall Pro Lifetime",
+    "price": "59.99",
+    "local": {"TUR": "1499.99"},
+    "localizations": {
+        "en-US": ("Footfall Pro Lifetime", "Every Pro feature, paid once."),
+        "tr": ("Footfall Pro Ömür Boyu", "Tüm Pro özellikler, tek ödeme."),
+    },
+}
+
+GROUP_LOCALIZATIONS = {"en-US": ("Footfall Pro", "Footfall Alarm"), "tr": ("Footfall Pro", "Footfall Alarm")}
 
 _token = {"value": None, "exp": 0}
 
@@ -149,25 +177,26 @@ def ensure_group_localization(group_id):
     status, payload = call("GET", f"/v1/subscriptionGroups/{group_id}/subscriptionGroupLocalizations?limit=50")
     if not report("group localizations list", status, payload):
         return
-    for item in payload.get("data") or []:
-        if item["attributes"].get("locale") == LOCALE:
-            print(f"group localization exists id={item['id']}")
-            return
-    status, payload = call(
-        "POST",
-        "/v1/subscriptionGroupLocalizations",
-        {
-            "data": {
-                "type": "subscriptionGroupLocalizations",
-                "attributes": {"locale": LOCALE, "name": GROUP_NAME, "customAppName": "Footfall Alarm"},
-                "relationships": {
-                    "subscriptionGroup": {"data": {"type": "subscriptionGroups", "id": group_id}}
-                },
-            }
-        },
-    )
-    if report("group localization create", status, payload):
-        print(f"group localization created id={payload['data']['id']}")
+    have = {item["attributes"].get("locale") for item in payload.get("data") or []}
+    for locale, (name, app_name) in GROUP_LOCALIZATIONS.items():
+        if locale in have:
+            print(f"group localization exists locale={locale}")
+            continue
+        status, payload = call(
+            "POST",
+            "/v1/subscriptionGroupLocalizations",
+            {
+                "data": {
+                    "type": "subscriptionGroupLocalizations",
+                    "attributes": {"locale": locale, "name": name, "customAppName": app_name},
+                    "relationships": {
+                        "subscriptionGroup": {"data": {"type": "subscriptionGroups", "id": group_id}}
+                    },
+                }
+            },
+        )
+        if report(f"group localization create {locale}", status, payload):
+            print(f"group localization created locale={locale} id={payload['data']['id']}")
 
 
 def ensure_subscription(group_id, product):
@@ -205,23 +234,35 @@ def ensure_localization(sub_id, product):
     status, payload = call("GET", f"/v1/subscriptions/{sub_id}/subscriptionLocalizations?limit=50")
     if not report("localizations list", status, payload):
         return
-    for item in payload.get("data") or []:
-        if item["attributes"].get("locale") == LOCALE:
-            print(f"localization exists product={product['productId']} id={item['id']}")
-            return
-    status, payload = call(
-        "POST",
-        "/v1/subscriptionLocalizations",
-        {
-            "data": {
-                "type": "subscriptionLocalizations",
-                "attributes": {"locale": LOCALE, "name": product["name"], "description": product["description"]},
-                "relationships": {"subscription": {"data": {"type": "subscriptions", "id": sub_id}}},
-            }
-        },
-    )
-    if report(f"localization create {product['productId']}", status, payload):
-        print(f"localization created product={product['productId']} id={payload['data']['id']}")
+    existing = {item["attributes"].get("locale"): item for item in payload.get("data") or []}
+    for locale, (name, description) in product["localizations"].items():
+        item = existing.get(locale)
+        if item:
+            attrs = item["attributes"]
+            if attrs.get("name") == name and attrs.get("description") == description:
+                print(f"localization current product={product['productId']} locale={locale}")
+                continue
+            status, payload = call(
+                "PATCH",
+                f"/v1/subscriptionLocalizations/{item['id']}",
+                {"data": {"type": "subscriptionLocalizations", "id": item["id"],
+                          "attributes": {"name": name, "description": description}}},
+            )
+            report(f"localization update {product['productId']} {locale}", status, payload)
+            continue
+        status, payload = call(
+            "POST",
+            "/v1/subscriptionLocalizations",
+            {
+                "data": {
+                    "type": "subscriptionLocalizations",
+                    "attributes": {"locale": locale, "name": name, "description": description},
+                    "relationships": {"subscription": {"data": {"type": "subscriptions", "id": sub_id}}},
+                }
+            },
+        )
+        if report(f"localization create {product['productId']} {locale}", status, payload):
+            print(f"localization created product={product['productId']} locale={locale}")
 
 
 def territory_of(price_point):
@@ -245,23 +286,33 @@ def equalized_price_points(base_point_id):
     return points
 
 
-def existing_price_territories(sub_id):
-    have = set()
-    for item, _ in pages(f"/v1/subscriptions/{sub_id}/prices?include=territory&limit=200"):
-        territory = ((item.get("relationships") or {}).get("territory") or {}).get("data") or {}
-        if territory.get("id"):
-            have.add(territory["id"])
+def existing_price_points(sub_id):
+    """Territory -> every price point id it has a price entry for (current or scheduled)."""
+    have = {}
+    for item, _ in pages(f"/v1/subscriptions/{sub_id}/prices?include=territory,subscriptionPricePoint&limit=200"):
+        rel = item.get("relationships") or {}
+        territory = ((rel.get("territory") or {}).get("data") or {}).get("id")
+        point = ((rel.get("subscriptionPricePoint") or {}).get("data") or {}).get("id")
+        if territory and point:
+            have.setdefault(territory, set()).add(point)
     return have
 
 
-def create_price(sub_id, territory, point_id):
+def tomorrow():
+    return (datetime.datetime.utcnow().date() + datetime.timedelta(days=1)).isoformat()
+
+
+def create_price(sub_id, territory, point_id, start=None):
+    attributes = {"preserveCurrentPrice": False}
+    if start:
+        attributes["startDate"] = start
     status, payload = call(
         "POST",
         "/v1/subscriptionPrices",
         {
             "data": {
                 "type": "subscriptionPrices",
-                "attributes": {"preserveCurrentPrice": False},
+                "attributes": attributes,
                 "relationships": {
                     "subscription": {"data": {"type": "subscriptions", "id": sub_id}},
                     "subscriptionPricePoint": {"data": {"type": "subscriptionPricePoints", "id": point_id}},
@@ -274,28 +325,41 @@ def create_price(sub_id, territory, point_id):
 
 
 def ensure_prices(sub_id, product):
-    have = existing_price_territories(sub_id)
-    print(f"prices already set for {len(have)} territories product={product['productId']}")
+    """Every territory gets the planned price point. A territory that already has another
+    price gets a new one: immediately where App Store Connect allows it, otherwise from tomorrow."""
+    have = existing_price_points(sub_id)
+    print(f"prices exist for {len(have)} territories product={product['productId']}")
     base = find_base_price_point(sub_id, product["price"])
     if base is None:
         print(f"price error: no {BASE_TERRITORY} price point with customerPrice {product['price']}")
         return
     plan = [(BASE_TERRITORY, base, product["price"])] + equalized_price_points(base)
-    created = failed = 0
+    local = set((product.get("local") or {}).keys())
+    created = scheduled = current = failed = 0
     seen = set()
     for territory, point_id, customer_price in plan:
-        if territory in seen or territory in have:
+        if territory in seen or territory in local:
             continue
         seen.add(territory)
+        if point_id in have.get(territory, set()):
+            current += 1
+            continue
         status, payload = create_price(sub_id, territory, point_id)
+        if status != 201 and territory in have:
+            status, payload = create_price(sub_id, territory, point_id, start=tomorrow())
+            if status == 201:
+                scheduled += 1
+                continue
         if status == 201:
             created += 1
         else:
             failed += 1
-            print(f"price create {territory} HTTP {status}")
-            for line in errors(payload)[:2]:
-                print(f"  error: {line}")
-    print(f"prices product={product['productId']} created={created} failed={failed} planned={len(plan)}")
+            if failed <= 5:
+                print(f"price create {territory} HTTP {status}")
+                for line in errors(payload)[:2]:
+                    print(f"  error: {line}")
+    print(f"prices product={product['productId']} current={current} created={created} "
+          f"scheduled={scheduled} failed={failed} planned={len(plan)}")
 
 
 def current_price_point(sub_id, territory):
@@ -334,6 +398,8 @@ def ensure_local_prices(sub_id, product):
             print(f"local price {territory} already {price}")
             continue
         status, payload = create_price(sub_id, territory, point_id)
+        if status != 201:
+            status, payload = create_price(sub_id, territory, point_id, start=tomorrow())
         print(f"local price {territory} -> {price} HTTP {status}")
         if status != 201:
             for line in errors(payload)[:2]:
@@ -345,11 +411,25 @@ def all_territories():
 
 
 def ensure_trial(sub_id, product):
-    if not product["trial"]:
+    offers = [item for item, _ in pages(f"/v1/subscriptions/{sub_id}/introductoryOffers?limit=200")]
+    wanted = product["trial"]
+    stale = [o for o in offers
+             if not wanted or o["attributes"].get("duration") != wanted or o["attributes"].get("offerMode") != "FREE_TRIAL"]
+    removed = kept_failed = 0
+    for offer in stale:
+        status, payload = call("DELETE", f"/v1/subscriptionIntroductoryOffers/{offer['id']}")
+        if status in (200, 204):
+            removed += 1
+        else:
+            kept_failed += 1
+            if kept_failed <= 3:
+                report(f"trial delete {offer['id']}", status, payload, ok=(200, 204))
+    if stale:
+        print(f"old introductory offers product={product['productId']} removed={removed} failed={kept_failed}")
+    if not wanted:
         return
-    have = list(pages(f"/v1/subscriptions/{sub_id}/introductoryOffers?limit=200"))
-    if have:
-        print(f"introductory offers exist product={product['productId']} count={len(have)}")
+    if len(offers) - len(stale) > 0:
+        print(f"introductory offers current product={product['productId']} count={len(offers) - len(stale)}")
         return
     status, payload = call(
         "POST",
@@ -450,6 +530,167 @@ def summarize(sub_id, product):
     print(f"SUMMARY review screenshot HTTP {status} present={bool(shot)}")
 
 
+# --- Lifetime: a non-consumable in-app purchase -------------------------------------------
+
+def ensure_lifetime(app_id):
+    for item, _ in pages(f"/v1/apps/{app_id}/inAppPurchasesV2?limit=200"):
+        if item["attributes"].get("productId") == LIFETIME["productId"]:
+            print(f"lifetime exists id={item['id']} state={item['attributes'].get('state')}")
+            return item["id"]
+    status, payload = call(
+        "POST",
+        "/v2/inAppPurchases",
+        {
+            "data": {
+                "type": "inAppPurchases",
+                "attributes": {
+                    "name": LIFETIME["name"],
+                    "productId": LIFETIME["productId"],
+                    "inAppPurchaseType": "NON_CONSUMABLE",
+                    "familySharable": False,
+                },
+                "relationships": {"app": {"data": {"type": "apps", "id": app_id}}},
+            }
+        },
+    )
+    if not report("lifetime create", status, payload):
+        return None
+    print(f"lifetime created id={payload['data']['id']}")
+    return payload["data"]["id"]
+
+
+def ensure_lifetime_localizations(iap_id):
+    existing = {item["attributes"].get("locale"): item
+                for item, _ in pages(f"/v2/inAppPurchases/{iap_id}/inAppPurchaseLocalizations?limit=50")}
+    for locale, (name, description) in LIFETIME["localizations"].items():
+        item = existing.get(locale)
+        if item:
+            attrs = item["attributes"]
+            if attrs.get("name") == name and attrs.get("description") == description:
+                print(f"lifetime localization current locale={locale}")
+                continue
+            status, payload = call(
+                "PATCH",
+                f"/v1/inAppPurchaseLocalizations/{item['id']}",
+                {"data": {"type": "inAppPurchaseLocalizations", "id": item["id"],
+                          "attributes": {"name": name, "description": description}}},
+            )
+            report(f"lifetime localization update {locale}", status, payload)
+            continue
+        status, payload = call(
+            "POST",
+            "/v1/inAppPurchaseLocalizations",
+            {
+                "data": {
+                    "type": "inAppPurchaseLocalizations",
+                    "attributes": {"locale": locale, "name": name, "description": description},
+                    "relationships": {"inAppPurchaseV2": {"data": {"type": "inAppPurchases", "id": iap_id}}},
+                }
+            },
+        )
+        report(f"lifetime localization create {locale}", status, payload)
+
+
+def iap_price_point(iap_id, territory, target, exact):
+    want = float(target)
+    best = None
+    for item, _ in pages(f"/v2/inAppPurchases/{iap_id}/pricePoints?filter[territory]={territory}&limit=200"):
+        try:
+            price = float(item["attributes"].get("customerPrice"))
+        except (TypeError, ValueError):
+            continue
+        if exact and item["attributes"].get("customerPrice") == target:
+            return item["id"], price
+        gap = abs(price - want)
+        if not exact and (best is None or gap < best[0]):
+            best = (gap, item["id"], price)
+    return (best[1], best[2]) if best else None
+
+
+def ensure_lifetime_prices(iap_id):
+    """Base price in the US, Apple's equalised price elsewhere, hand-set local prices.
+    Posting a schedule replaces the previous one, so this is safe to repeat."""
+    base = iap_price_point(iap_id, BASE_TERRITORY, LIFETIME["price"], exact=True)
+    if base is None:
+        print(f"lifetime price error: no {BASE_TERRITORY} price point {LIFETIME['price']}")
+        return
+    manual = [(BASE_TERRITORY, base[0], base[1])]
+    for territory, target in (LIFETIME.get("local") or {}).items():
+        found = iap_price_point(iap_id, territory, target, exact=False)
+        if found:
+            manual.append((territory, found[0], found[1]))
+    included = []
+    refs = []
+    for index, (territory, point_id, price) in enumerate(manual):
+        local_id = f"${{price{index}}}"
+        refs.append({"type": "inAppPurchasePrices", "id": local_id})
+        included.append({
+            "type": "inAppPurchasePrices",
+            "id": local_id,
+            "attributes": {"startDate": None},
+            "relationships": {
+                "inAppPurchaseV2": {"data": {"type": "inAppPurchases", "id": iap_id}},
+                "inAppPurchasePricePoint": {"data": {"type": "inAppPurchasePricePoints", "id": point_id}},
+            },
+        })
+        print(f"lifetime price {territory} -> {price}")
+    status, payload = call(
+        "POST",
+        "/v1/inAppPurchasePriceSchedules",
+        {
+            "data": {
+                "type": "inAppPurchasePriceSchedules",
+                "relationships": {
+                    "inAppPurchase": {"data": {"type": "inAppPurchases", "id": iap_id}},
+                    "baseTerritory": {"data": {"type": "territories", "id": BASE_TERRITORY}},
+                    "manualPrices": {"data": refs},
+                },
+            },
+            "included": included,
+        },
+    )
+    report("lifetime price schedule", status, payload)
+
+
+def ensure_lifetime_availability(iap_id):
+    status, payload = call("GET", f"/v2/inAppPurchases/{iap_id}/inAppPurchaseAvailability")
+    if status == 200 and payload.get("data"):
+        print("lifetime availability exists")
+        return
+    territories = all_territories()
+    status, payload = call(
+        "POST",
+        "/v1/inAppPurchaseAvailabilities",
+        {
+            "data": {
+                "type": "inAppPurchaseAvailabilities",
+                "attributes": {"availableInNewTerritories": True},
+                "relationships": {
+                    "inAppPurchase": {"data": {"type": "inAppPurchases", "id": iap_id}},
+                    "availableTerritories": {"data": [{"type": "territories", "id": t} for t in territories]},
+                },
+            }
+        },
+    )
+    if report("lifetime availability create", status, payload):
+        print(f"lifetime availability territories={len(territories)}")
+
+
+def summarize_lifetime(iap_id):
+    status, payload = call("GET", f"/v2/inAppPurchases/{iap_id}")
+    if status == 200:
+        attrs = payload["data"]["attributes"]
+        print(f"SUMMARY product={attrs.get('productId')} id={iap_id} type={attrs.get('inAppPurchaseType')} "
+              f"state={attrs.get('state')}")
+    else:
+        report("lifetime summary", status, payload)
+    locs = list(pages(f"/v2/inAppPurchases/{iap_id}/inAppPurchaseLocalizations?limit=50"))
+    print(f"SUMMARY lifetime localizations={[(l['attributes'].get('locale'), l['attributes'].get('state')) for l, _ in locs]}")
+    status, payload = call("GET", f"/v2/inAppPurchases/{iap_id}/iapPriceSchedule?include=manualPrices,baseTerritory")
+    manual = [inc for inc in (payload.get("included") or []) if inc.get("type") == "inAppPurchasePrices"]
+    print(f"SUMMARY lifetime price schedule HTTP {status} manualPrices={len(manual)}")
+
+
 def main():
     missing = [n for n in ("ASC_KEY_ID", "ASC_ISSUER_ID", "ASC_KEY_PATH") if not os.environ.get(n)]
     if missing:
@@ -475,9 +716,17 @@ def main():
         ensure_prices(sub_id, product)
         ensure_local_prices(sub_id, product)
         ensure_trial(sub_id, product)
+    print(f"--- {LIFETIME['productId']}")
+    iap_id = ensure_lifetime(app_id)
+    if iap_id:
+        ensure_lifetime_localizations(iap_id)
+        ensure_lifetime_availability(iap_id)
+        ensure_lifetime_prices(iap_id)
     print("=== final state")
     for sub_id, product in ids:
         summarize(sub_id, product)
+    if iap_id:
+        summarize_lifetime(iap_id)
     return 0
 
 

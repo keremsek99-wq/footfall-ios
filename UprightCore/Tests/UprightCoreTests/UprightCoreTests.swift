@@ -576,8 +576,18 @@ final class StoreCatalogTests: XCTestCase {
         let json = try JSONSerialization.jsonObject(with: data) as? [String: Any]
         let groups = json?["subscriptionGroups"] as? [[String: Any]]
         let subscriptions = groups?.flatMap { $0["subscriptions"] as? [[String: Any]] ?? [] } ?? []
-        let ids = Set(subscriptions.compactMap { $0["productID"] as? String })
+        let oneTime = json?["products"] as? [[String: Any]] ?? []
+        let ids = Set((subscriptions + oneTime).compactMap { $0["productID"] as? String })
         XCTAssertEqual(ids, Set(StoreCatalog.all))
+        // Lifetime is a one-time purchase, not a subscription.
+        XCTAssertEqual(oneTime.compactMap { $0["productID"] as? String }, [StoreCatalog.lifetime])
+    }
+
+    func testLifetimeSortsLast() {
+        XCTAssertEqual(
+            StoreCatalog.ordered([StoreCatalog.lifetime, StoreCatalog.monthly, StoreCatalog.yearly]),
+            [StoreCatalog.yearly, StoreCatalog.monthly, StoreCatalog.lifetime]
+        )
     }
 }
 

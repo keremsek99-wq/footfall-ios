@@ -162,6 +162,9 @@ struct PaywallView: View {
 
     private var renewalNote: String {
         guard let product = selected else { return "" }
+        if product.subscription == nil {
+            return String(localized: "One payment. It does not renew. Restore it on any iPhone with the same Apple Account.")
+        }
         if let offer = introOffer {
             return String(localized: "Nothing to pay today. Free for \(periodText(offer.period)), then \(billing(product)). Renews automatically until cancelled.")
         }
@@ -180,9 +183,11 @@ struct PaywallView: View {
         }
     }
 
-    /// "$39.99 a year".
+    /// "$29.99 a year", or "$59.99 once" for lifetime.
     private func billing(_ product: Product) -> String {
-        guard let period = product.subscription?.subscriptionPeriod else { return product.displayPrice }
+        guard let period = product.subscription?.subscriptionPeriod else {
+            return String(localized: "\(product.displayPrice) once")
+        }
         let price = product.displayPrice
         let n = period.value
         switch (period.unit, n) {
@@ -238,6 +243,9 @@ struct PaywallView: View {
     }
 
     private func priceLine(_ product: Product) -> String {
+        if product.subscription == nil {
+            return String(localized: "\(billing(product)), yours to keep")
+        }
         if isYearly(product) {
             let monthly = (product.price / 12).formatted(product.priceFormatStyle)
             return String(localized: "\(billing(product)), \(monthly) a month")

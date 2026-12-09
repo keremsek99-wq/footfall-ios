@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       task:
-        description: "register = bundle id and app lookup; subscriptions = Footfall Pro products, prices and trial; metadata = App Store listing and screenshots"
+        description: "register = bundle id and app lookup; subscriptions = Footfall Pro yearly/monthly/lifetime, prices, trial, EN+TR names; metadata = App Store listing and screenshots"
         type: choice
         default: register
         options:
