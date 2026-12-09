@@ -67,6 +67,21 @@ The target can be changed in Settings. Home draws it as a line across the bars, 
 - Storage is a shared keychain item (`Shared/SharedBoard.swift`), group `<team>.com.keremsekerci.footfall.shared` in both entitlements files. Not an App Group: a team-prefixed keychain group is covered by every provisioning profile, while App Groups need App ID setup that CI signing with an API key does not do reliably. Nothing in the board is secret.
 - Review image: screenshot scene `widgets` draws the faces on a mock Lock Screen and StandBy.
 
+## Release plan (decided 09.12.2026)
+
+App Store target moved from April 2027 to mid-January 2027, only if G0 ends on 20.12 with zero misses. A single miss means fix, seven more nights, and no January date.
+
+| When | Step |
+|---|---|
+| 20.12 | G0 result |
+| 21–24.12 | Merge the free tier (#38) and the snooze limit; new build |
+| 21.12–04.01 | External TestFlight: `asc-register` → `beta` (group, test info, contact), then `beta-submit` (newest build to beta review). Public link, 50 testers |
+| same weeks | `subscriptions` again once sandbox shows the new prices (uploads the paywall review screenshot and review note to all three products); App Privacy answers in App Store Connect (no API); new store screenshots; EN/TR listing |
+| ~05.01 | Submit 1.0 with the three products |
+| ~10–15.01 | Manual release after approval |
+
+German, French, Spanish and Japanese store listings can follow in an update.
+
 ## Languages
 
 English (source), Turkish, German, French, Spanish and Japanese, in four String Catalogs: `Upright/Localizable.xcstrings`, `Widgets/Localizable.xcstrings`, `Upright/InfoPlist.xcstrings` (permission texts) and `Upright/AppShortcuts.xcstrings` (Siri phrases). Address: German "du", French "vous", Spanish "tú", Japanese polite. Health is "Health" / "Santé" / "Salud" / "ヘルスケア", as iOS names it. The German, French, Spanish and Japanese texts were translated without a native speaker; have each read by one before launch.
