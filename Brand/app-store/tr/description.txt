@@ -1,0 +1,37 @@
+Footfall, ayakların yere bastığında biten bir alarm. Kalkmanın ne kadar sürdüğünü, yani kalkış süreni ölçer ve bu sayıyı düşürmene yardım eder.
+
+BİR SABAH NASIL GEÇER
+• Alarm, Saat uygulaması gibi sessiz modda ve odak modlarında da çalar.
+• Durdur, görevini açar. Erteleme düğmesi yok.
+• Görev bitene kadar yarım saat boyunca 3 dakikada bir yedek alarm çalar. 5 dakika sonraki uyanıklık kontrolü kalktığından emin olur.
+• Bitirdiğinde ekran şafağa döner, bir akor çözülür ve elinde bir ayak sesi hissedersin.
+
+SENİ KALDIRAN GÖREVLER
+• Yürü ve uyan: 40 adım.
+• Işıkları aç: ışığı aç ya da perdeleri aç.
+• Çapa tarama: yatağından uzakta duran bir barkodu tara ya da NFC etiketine dokun.
+• Nokta fotoğrafı: kaydettiğin bir yerin fotoğrafını çek, örneğin lavabonun.
+• Matematik: nerede olursan ol üç toplama.
+
+SAYININ DÜŞÜŞÜNÜ İZLE
+• Son yedi sabahın; hedefin, alışkanlığın ve en iyinle karşılaştırmalı.
+• 30 günlük kalkış süren ve uyanış saatinin ne kadar düzenli olduğu.
+• Kısa gecelerin sabahlarını yavaşlatıp yavaşlatmadığını görmek için Sağlık'a bağlan.
+
+HEP GÖZÜNÜN ÖNÜNDE
+• Kilit ekranı, ana ekran ve StandBy widget'ları Footfall'un ne zaman çalacağını ve o sabahın güvende olup olmadığını gösterir.
+• Siri'ye sor: "Footfall hazır mı?"
+
+UYKU ARAŞTIRMALARINA DAYALI
+Footfall'un varsayılanları uyku araştırmalarının desteklediğini izler: her gün aynı uyanma saati, uyanır uyanmaz ışık ve yumuşak başlayıp yükselen alarm sesleri. Hafta sonu alarmın hafta içinden bir saatten fazla kayarsa bunu söyler.
+
+ÜCRETSİZ VE PRO
+Bir alarm, görevi, yedekleri ve uyanıklık kontrolüyle ücretsiz. Footfall Pro daha çok alarm, uykuyla birlikte 30 günlük kayıt ve tüm alarm seslerini ekler. Aylık ya da yıllık abonelik (yıllık plan ücretsiz denemeyle başlar) veya tek seferlik ömür boyu satın alma seçebilirsin.
+
+Ödeme, satın alma onaylandığında Apple Hesabından alınır. Abonelikler, mevcut dönemin bitiminden en az 24 saat önce iptal edilmezse otomatik olarak yenilenir. Aboneliklerini Apple Hesabı ayarlarından yönetebilir ya da iptal edebilirsin.
+
+Hesap yok. Sabahların iPhone'unda kalır.
+Türkçe, İngilizce, Almanca, Fransızca, İspanyolca ve Japonca.
+
+Kullanım Koşulları: https://keremsek99-wq.github.io/footfall-ios/terms.html
+Gizlilik Politikası: https://keremsek99-wq.github.io/footfall-ios/privacy.html

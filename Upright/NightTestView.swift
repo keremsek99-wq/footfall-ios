@@ -17,7 +17,8 @@ struct NightTestView: View {
     /// True in TestFlight, Xcode and Debug builds.
     static func isTestBuild() async -> Bool {
         #if DEBUG
-        return true
+        // Store screenshots show the app as customers get it.
+        return !ScreenshotMode.active
         #else
         guard let result = try? await AppTransaction.shared, case .verified(let transaction) = result else { return false }
         return transaction.environment != .production
