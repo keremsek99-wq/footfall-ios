@@ -80,11 +80,17 @@ App Store target moved from April 2027 to mid-January 2027, only if G0 ends on 2
 | 20.12 | G0 result |
 | 21–24.12 | Merge the free tier (#38) and the snooze limit; new build |
 | 21.12–04.01 | External TestFlight: `asc-register` → `beta` (group, test info, contact), then `beta-submit` (newest build to beta review). Public link, 50 testers |
-| same weeks | `subscriptions` again once sandbox shows the new prices (uploads the paywall review screenshot and review note to all three products); App Privacy answers in App Store Connect (no API); new store screenshots; EN/TR listing |
+| same weeks | `subscriptions` again once sandbox shows the new prices (uploads the paywall review screenshot and review note to all three products); App Privacy answers in App Store Connect (no API); `screenshots` from the release build, then `asc-register` → `metadata` (EN/TR listing and screenshots) |
 | ~05.01 | Submit 1.0 with the three products |
 | ~10–15.01 | Manual release after approval |
 
 German, French, Spanish and Japanese store listings can follow in an update.
+
+### Store listing
+
+- Text: `Brand/app-store/en-US/` and `Brand/app-store/tr/` (name, subtitle, keywords, promotional text, description). Review notes are English only (`en-US/review_notes.txt`). Limits: name and subtitle 30, keywords 100, promotional text 170, description 4000 characters.
+- Images: `screenshots.yml` captures seven store scenes (dawn, mission, home, sleep, widgets, ritual, trial) in English and Turkish, and `Brand/app-store/frame.py` adds the caption for each language. They land in `framed/en/` and `framed/tr/` on `assets/screenshots`.
+- Upload: `asc_metadata.py` (`asc-register` → `metadata`) fills every language in `LOCALES`. To add a language: a copy folder, captions in `frame.py`, the language in the store loop of `screenshots.yml`, and one line in `LOCALES`.
 
 ## Languages
 

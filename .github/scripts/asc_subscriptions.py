@@ -91,8 +91,9 @@ REVIEW_NOTE = (
     "is under the plans. One alarm works without a purchase."
 )
 
-# Paywall image for the review screenshot: REVIEW_SHOT, set by the workflow from the latest
-# review screenshots. Missing file: the step is skipped.
+# Paywall image for the review screenshot: REVIEW_SHOT, set by the workflow to
+# Brand/app-store/review/purchase-review.png (the Footfall Pro sheet with all three plans,
+# English, footer cropped). Missing file: the step is skipped.
 REVIEW_SHOT = os.environ.get("REVIEW_SHOT", "")
 
 GROUP_LOCALIZATIONS = {

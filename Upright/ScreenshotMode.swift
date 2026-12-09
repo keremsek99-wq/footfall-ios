@@ -120,7 +120,8 @@ struct WidgetGallery: View {
     @Environment(AppStore.self) private var store
 
     var body: some View {
-        let now = Date.now
+        // An evening clock that matches the 9:41 status bar of the screenshots.
+        let now = Calendar.current.date(bySettingHour: 21, minute: 41, second: 0, of: .now) ?? .now
         let status = store.widgetBoard.status(at: now, calendar: .current)
         let face = AlarmFace(status: status, now: now)
         let unarmed = AlarmFace(status: .unarmed(status.fire ?? now), now: now)

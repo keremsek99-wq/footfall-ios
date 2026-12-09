@@ -1,12 +1,16 @@
-"""Not run before launch (spec: April 2027). Fill the App Store listing for Footfall from Brand/app-store and the framed screenshots.
+"""Fill the App Store listing for Footfall from Brand/app-store and the framed screenshots.
 
-Sets: categories, name, subtitle, privacy URL, description, keywords, promotional text,
-support and marketing URLs, review notes and contact, a free app price, the age rating
-answers, and the 6.9-inch screenshots. Safe to re-run: it updates what exists and replaces
-the screenshots in the set.
+Run for the January 2027 release, after the G0 night test (see README, Release plan).
+Nothing here is public until the version is submitted and released.
 
-Reads ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_PATH, SHOTS_DIR (framed PNGs), and optionally
-REVIEW_PHONE. Never prints the key values.
+Sets per store language (LOCALES): name, subtitle, privacy URL, description, keywords,
+promotional text, support and marketing URLs and the 6.9-inch screenshots. Once per app:
+categories, review notes and contact (English), a free app price and the age rating
+answers. Safe to re-run: it updates what exists and replaces the screenshots in each set.
+A language without its own screenshots shows the English ones.
+
+Reads ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_PATH, SHOTS_DIR (framed PNGs in one folder per
+language, e.g. framed/en, framed/tr), and optionally REVIEW_PHONE. Never prints the key values.
 """
 import hashlib
 import os
@@ -19,14 +23,19 @@ sys.path.insert(0, str(Path(__file__).parent))
 from asc_subscriptions import call, errors, find_app, pages, review_phone  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-COPY = ROOT / "Brand/app-store/en-US"
-LOCALE = "en-US"
+# App Store locale -> (copy folder under Brand/app-store, screenshot folder under SHOTS_DIR).
+# The first one is the primary language.
+LOCALES = {
+    "en-US": ("en-US", "en"),
+    "tr": ("tr", "tr"),
+}
+PRIMARY = "en-US"
 VERSION = "1.0"
 SITE = "https://keremsek99-wq.github.io/footfall-ios"
 
 
-def text(name):
-    return (COPY / name).read_text().strip()
+def text(name, locale=PRIMARY):
+    return (ROOT / "Brand/app-store" / LOCALES[locale][0] / name).read_text().strip()
 
 
 def show(label, status, payload, ok=(200, 201, 204)):
@@ -59,26 +68,47 @@ def set_categories(info_id):
     show("categories", status, payload)
 
 
-def set_info_localization(info_id):
+def set_info_localization(info_id, locale):
     found = None
     for item, _ in pages(f"/v1/appInfos/{info_id}/appInfoLocalizations"):
-        if item["attributes"].get("locale") == LOCALE:
+        if item["attributes"].get("locale") == locale:
             found = item["id"]
     attributes = {
-        "name": text("name.txt"),
-        "subtitle": text("subtitle.txt"),
+        "name": text("name.txt", locale),
+        "subtitle": text("subtitle.txt", locale),
         "privacyPolicyUrl": f"{SITE}/privacy.html",
     }
+    if found is None:
+        status, payload = call("POST", "/v1/appInfoLocalizations", {
+            "data": {
+                "type": "appInfoLocalizations",
+                "attributes": {"locale": locale, **attributes},
+                "relationships": {"appInfo": {"data": {"type": "appInfos", "id": info_id}}},
+            }
+        })
+        if show(f"{locale} name, subtitle, privacy URL (new)", status, payload):
+            return
+        # The name may be taken. Create the language without it; the next run sets the rest.
+        attributes.pop("name")
+        status, payload = call("POST", "/v1/appInfoLocalizations", {
+            "data": {
+                "type": "appInfoLocalizations",
+                "attributes": {"locale": locale, **attributes},
+                "relationships": {"appInfo": {"data": {"type": "appInfos", "id": info_id}}},
+            }
+        })
+        show(f"{locale} subtitle, privacy URL (new, name not set)", status, payload)
+        return
     status, payload = call("PATCH", f"/v1/appInfoLocalizations/{found}", {
         "data": {"type": "appInfoLocalizations", "id": found, "attributes": attributes}
     })
-    if not show("name, subtitle, privacy URL", status, payload):
+    if not show(f"{locale} name, subtitle, privacy URL", status, payload):
         # The name may be taken. Keep the current name and set the rest.
         attributes.pop("name")
         status, payload = call("PATCH", f"/v1/appInfoLocalizations/{found}", {
             "data": {"type": "appInfoLocalizations", "id": found, "attributes": attributes}
         })
-        show("subtitle, privacy URL (name kept)", status, payload)
+        show(f"{locale} subtitle, privacy URL (name kept)", status, payload)
 
 
 def set_age_rating(info_id):
@@ -136,35 +166,35 @@ def set_version_string(version_id, current):
     show(f"version {current} -> {VERSION}", status, payload)
 
 
-def version_localization(version_id):
+def version_localization(version_id, locale):
     for item, _ in pages(f"/v1/appStoreVersions/{version_id}/appStoreVersionLocalizations"):
-        if item["attributes"].get("locale") == LOCALE:
+        if item["attributes"].get("locale") == locale:
             return item["id"]
     status, payload = call("POST", "/v1/appStoreVersionLocalizations", {
         "data": {
             "type": "appStoreVersionLocalizations",
-            "attributes": {"locale": LOCALE},
+            "attributes": {"locale": locale},
             "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": version_id}}},
         }
     })
-    return payload["data"]["id"] if show("create localization", status, payload) else None
+    return payload["data"]["id"] if show(f"{locale} create localization", status, payload) else None
 
 
-def set_version_copy(localization_id):
+def set_version_copy(localization_id, locale):
     status, payload = call("PATCH", f"/v1/appStoreVersionLocalizations/{localization_id}", {
         "data": {
             "type": "appStoreVersionLocalizations",
             "id": localization_id,
             "attributes": {
-                "description": text("description.txt"),
-                "keywords": text("keywords.txt"),
-                "promotionalText": text("promotional_text.txt"),
+                "description": text("description.txt", locale),
+                "keywords": text("keywords.txt", locale),
+                "promotionalText": text("promotional_text.txt", locale),
                 "supportUrl": SITE + "/",
                 "marketingUrl": SITE + "/",
             },
         }
     })
-    show("description, keywords, promo, URLs", status, payload)
+    show(f"{locale} description, keywords, promo, URLs", status, payload)
 
 
 def set_review_detail(version_id, app_id=None):
@@ -291,7 +321,8 @@ def main():
     info_id = editable_app_info(app_id)
     if info_id:
         set_categories(info_id)
-        set_info_localization(info_id)
+        for locale in LOCALES:
+            set_info_localization(info_id, locale)
         set_age_rating(info_id)
     else:
         print("no editable app info")
@@ -300,17 +331,23 @@ def main():
     if version_id is None:
         return 1
     set_version_string(version_id, current)
-    localization_id = version_localization(version_id)
-    if localization_id is None:
-        return 1
-    set_version_copy(localization_id)
-    set_review_detail(version_id, app_id)
     shots = os.environ.get("SHOTS_DIR")
-    if shots:
-        set_id = screenshot_set(localization_id)
-        if set_id:
-            upload_screenshots(set_id, shots)
-    return 0
+    failed = False
+    for locale, (_, shots_lang) in LOCALES.items():
+        localization_id = version_localization(version_id, locale)
+        if localization_id is None:
+            failed = True
+            continue
+        set_version_copy(localization_id, locale)
+        folder = Path(shots) / shots_lang if shots else None
+        if folder and folder.is_dir() and any(folder.glob("*.png")):
+            set_id = screenshot_set(localization_id)
+            if set_id:
+                upload_screenshots(set_id, folder)
+        elif shots:
+            print(f"{locale}: no screenshots in {folder}, the English ones are shown")
+    set_review_detail(version_id, app_id)
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":
