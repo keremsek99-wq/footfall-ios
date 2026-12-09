@@ -51,6 +51,16 @@
         }
       }
     },
+    "NSHealthUpdateUsageDescription": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall, Sağlık'a hiçbir şey yazmaz. Yalnızca uykunun sabahlarını nasıl etkilediğini göstermek için uykunu okur."
+          }
+        }
+      }
+    },
     "NSMotionUsageDescription": {
       "localizations": {
         "tr": {
