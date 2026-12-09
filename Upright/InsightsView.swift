@@ -192,6 +192,7 @@ struct InsightsView: View {
     private func sleepResult(_ link: SleepLink) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 10) {
             Text(SleepLink.hoursText(link.averageSleep)).font(Theme.numeral(36)).foregroundStyle(Theme.ink)
+                .lineLimit(1).minimumScaleFactor(0.6)
             Text("average sleep, \(link.nights) nights").font(Theme.body).foregroundStyle(Theme.inkDim)
         }
         .accessibilityElement(children: .combine)

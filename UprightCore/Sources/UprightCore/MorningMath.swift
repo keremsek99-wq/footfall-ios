@@ -26,8 +26,13 @@ public enum MorningMath {
     public static let targetChoices = [60, 120, 300, 600]
 
     /// The picked answer in lower case, for "From 5–15 minutes to 2:00".
+    /// The answer as it reads mid-sentence: only the first letter is lowered, so German
+    /// nouns keep their capital ("unter 5 Minuten").
     public static func label(forMinutes minutes: Int) -> String? {
-        answers.first { $0.minutes == minutes }.map { $0.label.lowercased() }
+        answers.first { $0.minutes == minutes }.map { label in
+            guard let first = label.first else { return label }
+            return first.lowercased() + label.dropFirst()
+        }
     }
 
     public static func hoursPerYear(minutesPerMorning minutes: Int) -> Int {
