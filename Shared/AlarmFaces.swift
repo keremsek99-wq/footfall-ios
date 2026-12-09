@@ -10,6 +10,14 @@ enum FaceColor {
     static let warning = Color(red: 1.0, green: 0.78, blue: 0.29)      // #FFC74A
 }
 
+extension String {
+    /// First letter upper case, the rest as it is: "mercredi" → "Mercredi" for a label on its own.
+    var capitalizedFirst: String {
+        guard let first else { return self }
+        return first.uppercased() + dropFirst()
+    }
+}
+
 /// The words of one widget moment: the board's status at the entry date.
 struct AlarmFace {
     let status: AlarmBoard.Status
@@ -40,7 +48,7 @@ struct AlarmFace {
         switch AlarmBoard.day(of: fire, at: now, calendar: calendar) {
         case .today: return String(localized: "Today")
         case .tomorrow: return String(localized: "Tomorrow")
-        case .later: return fire.formatted(.dateTime.weekday(.wide))
+        case .later: return fire.formatted(.dateTime.weekday(.wide)).capitalizedFirst
         }
     }
 

@@ -848,6 +848,7 @@ final class MorningMathTests: XCTestCase {
     func testTheLabelIsTheAnswerThatWasPicked() {
         XCTAssertEqual(MorningMath.label(forMinutes: 10), "5–15 minutes")
         XCTAssertNil(MorningMath.label(forMinutes: 7))
+        XCTAssertEqual(MorningMath.label(forMinutes: 3), "under 5 minutes")
     }
 
     func testVerdictAgainstTargetAndUsual() {

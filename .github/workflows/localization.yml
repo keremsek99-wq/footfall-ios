@@ -48,13 +48,13 @@ jobs:
           xcodebuild -exportLocalizations \
             -project Upright.xcodeproj \
             -localizationPath loc \
-            -exportLanguage tr \
+            -exportLanguage tr -exportLanguage de -exportLanguage fr -exportLanguage es -exportLanguage ja \
             -sdk iphonesimulator \
             CODE_SIGNING_ALLOWED=NO \
             | tail -30
           find loc -name "*.xliff" -print
 
-      - name: Report keys without Turkish
+      - name: Report keys without a translation
         run: |
           set -euo pipefail
           python3 .github/scripts/xliff_missing.py loc | tee missing.txt

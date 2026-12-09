@@ -3,6 +3,30 @@
   "strings": {
     "CFBundleDisplayName": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -13,6 +37,30 @@
     },
     "NFCReaderUsageDescription": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall liest die Kennung deines Anker-Tags, um den Wecker zu beenden. Auf den Tag wird nichts geschrieben."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall lee el identificador de tu etiqueta ancla para apagar la alarma. No se escribe nada en la etiqueta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall lit l’identifiant de votre tag d’ancre pour arrêter l’alarme. Rien n’est écrit sur le tag."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfallはアラームを止めるためにアンカータグの識別子を読み取ります。タグには何も書き込みません。"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -23,6 +71,30 @@
     },
     "NSAlarmKitUsageDescription": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall plant die Wecker, die du erstellst, und klingelt weiter, bis du zeigst, dass du aus dem Bett bist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall programa las alarmas que creas y sigue sonando hasta que demuestres que has salido de la cama."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall programme les alarmes que vous créez et continue de sonner jusqu’à ce que vous prouviez être sorti du lit."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfallはあなたが作成したアラームをセットし、ベッドから出たことを証明するまで鳴り続けます。"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -33,6 +105,30 @@
     },
     "NSCameraUsageDescription": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall nutzt die Kamera, um den Barcode deines Ankers zu scannen, zu prüfen, ob der Raum hell ist, und ein Foto eines Ortes weg von deinem Bett abzugleichen. Es wird nichts aufgezeichnet oder hochgeladen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall usa la cámara para escanear el código de barras de tu ancla, comprobar que la habitación está iluminada y comparar una foto de un lugar lejos de tu cama. No se graba ni se sube nada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall utilise l’appareil photo pour scanner le code-barres de votre ancre, vérifier que la pièce est éclairée et comparer la photo d’un endroit loin de votre lit. Rien n’est enregistré ni envoyé."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfallはカメラを使って、アンカーのバーコードをスキャンし、部屋が明るいかを確認し、ベッドから離れた場所の写真を照合します。何も記録・アップロードしません。"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -43,6 +139,30 @@
     },
     "NSHealthShareUsageDescription": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall liest deinen Schlaf aus Health, um zu zeigen, wie er deine Morgen beeinflusst. Schlafdaten bleiben auf diesem iPhone und werden von Footfall nicht gespeichert."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall lee tu sueño en Salud para mostrar cómo afecta a tus mañanas. Los datos de sueño se quedan en este iPhone y Footfall no los guarda."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall lit votre sommeil dans Santé pour montrer son effet sur vos matins. Les données de sommeil restent sur cet iPhone et ne sont pas conservées par Footfall."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfallはヘルスケアから睡眠を読み取り、朝への影響を表示します。睡眠データはこのiPhoneに残り、Footfallは保存しません。"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -53,6 +173,30 @@
     },
     "NSHealthUpdateUsageDescription": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall schreibt nichts in Health. Es liest nur deinen Schlaf, um zu zeigen, wie er deine Morgen beeinflusst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall no escribe nada en Salud. Solo lee tu sueño para mostrar cómo afecta a tus mañanas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall n’écrit rien dans Santé. Il lit seulement votre sommeil pour montrer son effet sur vos matins."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfallはヘルスケアに何も書き込みません。朝への影響を表示するために睡眠を読み取るだけです。"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -63,6 +207,30 @@
     },
     "NSMotionUsageDescription": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall zählt deine Schritte, um den Wecker zu beenden. Die Schrittzahlen bleiben auf diesem Telefon."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall cuenta tus pasos para apagar la alarma. Los pasos se quedan en este teléfono."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall compte vos pas pour arrêter l’alarme. Le nombre de pas reste sur ce téléphone."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfallはアラームを止めるために歩数を数えます。歩数はこのiPhoneの中だけに保存されます。"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
