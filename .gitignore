@@ -6,3 +6,5 @@ DerivedData/
 .build/
 build/
 Package.resolved
+__pycache__/
+*.pyc
