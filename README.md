@@ -85,6 +85,8 @@ The target can be changed in Settings. Home draws it as a line across the bars, 
 
 App Store target moved from April 2027 to mid-January 2027, only if G0 ends on 20.12 with zero misses. A single miss means fix, seven more nights, and no January date.
 
+Before submitting: the app's version is 1.0 from this stack on (TestFlight builds until 25 said 0.3.0, and App Store version 1.0 only takes a 1.0 build). `asc-register` → `metadata` sets the release to manual, so approval does not publish; `release-check` must end with READY.
+
 | When | Step |
 |---|---|
 | 20.12 | G0 result |
