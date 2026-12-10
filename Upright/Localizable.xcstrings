@@ -2347,40 +2347,6 @@
         }
       }
     },
-    "Anchor": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Anker"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ancla"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ancre"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "アンカー"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Çapa"
-          }
-        }
-      }
-    },
     "Anchor gone? Solve sums instead": {
       "localizations": {
         "de": {
@@ -3333,6 +3299,40 @@
         }
       }
     },
+    "Delete this alarm?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu alarm silinsin mi?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diesen Wecker löschen?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer cette alarme ?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Eliminar esta alarma?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このアラームを削除しますか？"
+          }
+        }
+      }
+    },
     "Done": {
       "localizations": {
         "de": {
@@ -3499,40 +3499,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu alarmı düzenler."
-          }
-        }
-      }
-    },
-    "Enabled": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aktiv"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Activada"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Activée"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "オン"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Açık"
           }
         }
       }
@@ -4043,6 +4009,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ yerine\n%2$@."
+          }
+        }
+      }
+    },
+    "From the first ring to your feet on the floor.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlk çalıştan ayakların yere basana kadar."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vom ersten Klingeln, bis deine Füße den Boden berühren."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De la première sonnerie à vos pieds sur le sol."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desde el primer aviso hasta que pisas el suelo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最初のアラームから足が床につくまで。"
           }
         }
       }
@@ -4625,6 +4625,40 @@
         }
       }
     },
+    "How long does getting up take now?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şu an kalkman ne kadar sürüyor?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie lange brauchst du jetzt zum Aufstehen?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Combien de temps mettez-vous à vous lever aujourd’hui ?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Cuánto tardas ahora en levantarte?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今、起き上がるまでどのくらいかかりますか？"
+          }
+        }
+      }
+    },
     "How long does it take you to get out of bed?": {
       "localizations": {
         "de": {
@@ -5101,40 +5135,6 @@
         }
       }
     },
-    "Light": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Licht"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Luz"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lumière"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "明かり"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Işık"
-          }
-        }
-      }
-    },
     "Lights on": {
       "localizations": {
         "de": {
@@ -5233,40 +5233,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Doğru görünüyor"
-          }
-        }
-      }
-    },
-    "MISSION": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AUFGABE"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MISIÓN"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MISSION"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ミッション"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "GÖREV"
           }
         }
       }
@@ -5679,6 +5645,40 @@
         }
       }
     },
+    "Needs setup": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurulum gerekli"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einrichtung nötig"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À configurer"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falta configurar"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定が必要"
+          }
+        }
+      }
+    },
     "Never being late again": {
       "localizations": {
         "de": {
@@ -6049,6 +6049,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yedek yok. Footfall'u aç."
+          }
+        }
+      }
+    },
+    "No day picked: it rings once.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gün seçilmedi: bir kez çalar."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Tag gewählt: klingelt einmal."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun jour choisi : elle sonne une fois."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ningún día elegido: suena una vez."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "曜日を選ばないと1回だけ鳴ります。"
           }
         }
       }
@@ -7005,40 +7039,6 @@
         }
       }
     },
-    "Photo": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Foto"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Foto"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Photo"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "写真"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fotoğraf"
-          }
-        }
-      }
-    },
     "Photograph the same spot you saved, such as the bathroom sink.": {
       "localizations": {
         "de": {
@@ -7137,6 +7137,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Noktayı fotoğrafla"
+          }
+        }
+      }
+    },
+    "Photograph your spot first. The alarm ends when you photograph it again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önce noktanın fotoğrafını çek. Alarm, aynı yeri yeniden fotoğrafladığında susar."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotografiere zuerst deinen Ort. Der Wecker endet, wenn du ihn erneut fotografierst."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photographiez d’abord votre endroit. L’alarme s’arrête quand vous le photographiez à nouveau."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primero fotografía tu lugar. La alarma termina cuando lo vuelvas a fotografiar."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まず場所を撮影してください。もう一度撮影するとアラームが止まります。"
           }
         }
       }
@@ -7889,6 +7923,40 @@
         }
       }
     },
+    "Rings %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ çalar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klingelt %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonne %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suena %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@に鳴ります"
+          }
+        }
+      }
+    },
     "Rings again 5 minutes later unless you confirm you're still up.": {
       "localizations": {
         "de": {
@@ -7919,6 +7987,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hâlâ ayakta olduğunu onaylamazsan 5 dakika sonra yeniden çalar."
+          }
+        }
+      }
+    },
+    "Rings in %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ sonra çalar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klingelt in %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonne dans %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suena en %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@後に鳴ります"
           }
         }
       }
@@ -8055,74 +8157,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "UYKU VE KALKIŞ · 30 GÜN"
-          }
-        }
-      }
-    },
-    "SNOOZE": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ERTELEME"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SCHLUMMERN"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "RAPPEL"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "POSPONER"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "スヌーズ"
-          }
-        }
-      }
-    },
-    "SOUND": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "TON"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SONIDO"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SON"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "サウンド"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SES"
           }
         }
       }
@@ -9249,6 +9283,40 @@
         }
       }
     },
+    "Somewhere you have to walk to, such as the bathroom sink.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yürüyerek gitmen gereken bir yer, örneğin banyo lavabosu."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Ort, zu dem du gehen musst, etwa das Waschbecken im Bad."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un endroit où vous devez marcher, comme le lavabo de la salle de bain."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un lugar al que tengas que caminar, como el lavabo del baño."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "歩いて行く必要がある場所。たとえば洗面台。"
+          }
+        }
+      }
+    },
     "Sound": {
       "localizations": {
         "de": {
@@ -9725,40 +9793,6 @@
         }
       }
     },
-    "Steps": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schritte"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pasos"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pas"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "歩数"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adım"
-          }
-        }
-      }
-    },
     "Steps not counting? Solve sums instead": {
       "localizations": {
         "de": {
@@ -9925,40 +9959,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Durdur görevini açar. Saat ilk çalıştan beri işliyor."
-          }
-        }
-      }
-    },
-    "Stop opens your mission. There is no snooze.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Durdur, görevini açar. Erteleme yok."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stopp öffnet deine Aufgabe. Schlummern gibt es nicht."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Arrêter ouvre votre mission. Pas de rappel."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Detener abre tu misión. No hay posponer."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "停止でミッションが開きます。スヌーズはありません。"
           }
         }
       }
@@ -10299,6 +10299,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fotoğrafı çek"
+          }
+        }
+      }
+    },
+    "Tap a sound to hear it.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dinlemek için bir sese dokun."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe auf einen Ton, um ihn zu hören."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchez un son pour l’écouter."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca un sonido para escucharlo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サウンドをタップすると試聴できます。"
           }
         }
       }
@@ -12241,108 +12275,6 @@
         }
       }
     },
-    "Use a barcode instead": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stattdessen einen Barcode nutzen"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Usar un código de barras"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Utiliser plutôt un code-barres"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "代わりにバーコードを使う"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bunun yerine barkod kullan"
-          }
-        }
-      }
-    },
-    "Use a different NFC tag": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Anderen NFC-Tag nutzen"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Usar otra etiqueta NFC"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Utiliser un autre tag NFC"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "別のNFCタグを使う"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Başka bir NFC etiketi kullan"
-          }
-        }
-      }
-    },
-    "Use an NFC tag": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "NFC-Tag nutzen"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Usar una etiqueta NFC"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Utiliser un tag NFC"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "NFCタグを使う"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "NFC etiketi kullan"
-          }
-        }
-      }
-    },
     "Usual": {
       "localizations": {
         "de": {
@@ -12819,6 +12751,40 @@
         }
       }
     },
+    "Weekends": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hafta sonu"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wochenende"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Week-end"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fines de semana"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "週末"
+          }
+        }
+      }
+    },
     "Weekends you are up %lld minutes earlier than on weekdays.": {
       "localizations": {
         "de": {
@@ -13193,6 +13159,40 @@
         }
       }
     },
+    "YOUR SPOT": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NOKTAN"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DEIN ORT"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VOTRE ENDROIT"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TU LUGAR"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "あなたの場所"
+          }
+        }
+      }
+    },
     "You can add more alarms later.": {
       "localizations": {
         "de": {
@@ -13397,70 +13397,36 @@
         }
       }
     },
-    "Your anchor is a barcode.": {
+    "Your anchor is not set up yet. Scan a barcode or tap an NFC tag.": {
       "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çapan henüz kurulmadı. Bir barkod tara ya da NFC etiketine dokun."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dein Anker ist ein Barcode."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tu ancla es un código de barras."
+            "value": "Dein Anker ist noch nicht eingerichtet. Scanne einen Barcode oder tippe auf ein NFC-Tag."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Votre ancre est un code-barres."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "アンカーはバーコードです。"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Çapan bir barkod."
-          }
-        }
-      }
-    },
-    "Your anchor is an NFC tag.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dein Anker ist ein NFC-Tag."
+            "value": "Votre ancre n’est pas encore configurée. Scannez un code-barres ou touchez un tag NFC."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tu ancla es una etiqueta NFC."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Votre ancre est un tag NFC."
+            "value": "Tu ancla aún no está configurada. Escanea un código de barras o toca una etiqueta NFC."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "アンカーはNFCタグです。"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Çapan bir NFC etiketi."
+            "value": "アンカーがまだ設定されていません。バーコードをスキャンするか、NFCタグにタッチしてください。"
           }
         }
       }

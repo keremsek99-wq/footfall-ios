@@ -156,6 +156,33 @@ struct OnboardingView: View {
             Label("Research favours the same wake time every day, weekends included. It makes mornings easier to keep.",
                   systemImage: "info.circle")
                 .font(.footnote).foregroundStyle(Theme.inkDim)
+            upTimeQuestion.padding(.top, 8)
+        }
+    }
+
+    /// One optional tap. The plans page turns it into "From 5–15 minutes to 2:00".
+    private var upTimeQuestion: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("How long does getting up take now?").font(.headline).foregroundStyle(Theme.ink)
+            Text("From the first ring to your feet on the floor.")
+                .font(.footnote).foregroundStyle(Theme.inkDim)
+            LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)], spacing: 8) {
+                ForEach(MorningMath.answers, id: \.minutes) { answer in
+                    let on = profile.minutesToUp == answer.minutes
+                    Button { profile.minutesToUp = on ? nil : answer.minutes } label: {
+                        Text(answer.label).font(.subheadline.weight(.semibold))
+                            .lineLimit(1).minimumScaleFactor(0.8)
+                            .frame(maxWidth: .infinity).frame(minHeight: 44)
+                            .foregroundStyle(on ? Theme.sun : Theme.ink)
+                            .background(on ? Theme.sun.opacity(0.14) : Theme.surface)
+                            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                            .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                .stroke(on ? Theme.sun : Theme.line, lineWidth: on ? 1.5 : 1))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(on ? .isSelected : [])
+                }
+            }
         }
     }
 
