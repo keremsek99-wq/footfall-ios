@@ -81,20 +81,20 @@ The target can be changed in Settings. Home draws it as a line across the bars, 
 - Storage is a shared keychain item (`Shared/SharedBoard.swift`), group `<team>.com.keremsekerci.footfall.shared` in both entitlements files. Not an App Group: a team-prefixed keychain group is covered by every provisioning profile, while App Groups need App ID setup that CI signing with an API key does not do reliably. Nothing in the board is secret.
 - Review image: screenshot scene `widgets` draws the faces on a mock Lock Screen and StandBy.
 
-## Release plan (decided 09.12.2026)
+## Release plan (decided 09.12.2026, brought forward on 10.12.2026)
 
-App Store target moved from April 2027 to mid-January 2027, only if G0 ends on 20.12 with zero misses. A single miss means fix, seven more nights, and no January date.
+On 10.12 Kerem approved moving the gate to the release binary: G0 restarts on the 1.0 build instead of finishing on build 24, and 1.0 goes to App Review in parallel, with a manual release. Release only after seven nights on 1.0 with zero misses; a single miss means fix, new build, new submission, seven more nights.
 
-Before submitting: the app's version is 1.0 from this stack on (TestFlight builds until 25 said 0.3.0, and App Store version 1.0 only takes a 1.0 build). `asc-register` → `metadata` sets the release to manual, so approval does not publish; `release-check` must end with READY.
+The app's version is 1.0 (TestFlight builds until 25 said 0.3.0, and App Store version 1.0 only takes a 1.0 build). `asc-register` → `metadata` sets the release to manual, so approval does not publish; `release-check` must end with READY except for the build until it is attached.
 
 | When | Step |
 |---|---|
-| 20.12 | G0 result |
-| 21–24.12 | Merge the free tier (#38) and the snooze limit; new build |
-| 21.12–04.01 | External TestFlight: `asc-register` → `beta` (group, test info, contact), then `beta-submit` (newest build to beta review). Public link, 50 testers |
-| same weeks | `subscriptions` again once sandbox shows the new prices (uploads the paywall review screenshot and review note to all three products); App Privacy answers in App Store Connect (no API); `screenshots` from the release build, then `asc-register` → `metadata` (EN/TR listing and screenshots) |
-| ~05.01 | Submit 1.0 with the three products |
-| ~10–15.01 | Manual release after approval |
+| 10.12 ✓ | Store page uploaded (`metadata`: eight languages, six with own screenshots, manual release, age rating). The three products are READY_TO_SUBMIT (review screenshot fixed, #51). App Privacy published 09.12 |
+| 10.12 | #38 free tier, #46 snooze, #47 editor, #48 store and version 1.0 merged in that order; 1.0 build to TestFlight; installed on both G0 phones |
+| 10–11.12 | Attach the 1.0 build, add the three products on the version page, submit 1.0 (release type manual) |
+| 11–17.12 | G0 on 1.0: seven nights, both phones. Daytime: edit and save an armed alarm, snooze, test ring with the phone locked and on Silent |
+| 18.12 | Zero misses: manual release. Apple's review is slower around 20–26 December, so the submission goes in now |
+| after release | External TestFlight (`beta`, `beta-submit`) for the next builds |
 
 German, French, Spanish and Japanese store listings are machine-written, like the app's strings; a native read is still wanted before or soon after launch.
 

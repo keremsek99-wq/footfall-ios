@@ -560,7 +560,8 @@ def summarize(sub_id, product):
     print(f"SUMMARY promotional images HTTP {status} count={len(payload.get('data') or [])}")
     status, payload = call("GET", f"/v1/subscriptions/{sub_id}/appStoreReviewScreenshot")
     shot = payload.get("data") if status == 200 else None
-    print(f"SUMMARY review screenshot HTTP {status} present={bool(shot)}")
+    delivery = ((shot or {}).get("attributes") or {}).get("assetDeliveryState") or {}
+    print(f"SUMMARY review screenshot HTTP {status} present={bool(shot)} delivery={delivery.get('state')}")
 
 
 # --- Review contact ----------------------------------------------------------------------------
@@ -606,7 +607,8 @@ def upload_review_shot(kind, owner_rel, owner_type, owner_id, existing_path):
     status, payload = call("GET", existing_path)
     current = (payload.get("data") or None) if status == 200 else None
     if current:
-        if current["attributes"].get("sourceFileChecksum") == checksum:
+        delivered = (current["attributes"].get("assetDeliveryState") or {}).get("state") == "COMPLETE"
+        if current["attributes"].get("sourceFileChecksum") == checksum and delivered:
             print(f"review screenshot current for {owner_id}")
             return
         status, payload = call("DELETE", f"/v1/{kind}/{current['id']}")
@@ -630,7 +632,19 @@ def upload_review_shot(kind, owner_rel, owner_type, owner_id, existing_path):
     status, payload = call("PATCH", f"/v1/{kind}/{shot['id']}", {
         "data": {"type": kind, "id": shot["id"], "attributes": {"uploaded": True, "sourceFileChecksum": checksum}}
     })
-    report(f"review screenshot commit {owner_id}", status, payload)
+    if not report(f"review screenshot commit {owner_id}", status, payload):
+        return
+    # Apple checks the image after the upload; a wrong size only shows up here.
+    for _ in range(24):
+        time.sleep(5)
+        status, payload = call("GET", f"/v1/{kind}/{shot['id']}")
+        delivery = (payload.get("data") or {}).get("attributes", {}).get("assetDeliveryState") or {}
+        state = delivery.get("state")
+        if state in ("COMPLETE", "FAILED"):
+            errs = [e.get("code") or e.get("description") for e in delivery.get("errors") or []]
+            print(f"review screenshot {owner_id} delivery={state}{' errors=' + ', '.join(errs) if errs else ''}")
+            return
+    print(f"review screenshot {owner_id} delivery still {state} after two minutes")
 
 
 def ensure_review_assets(sub_id):
