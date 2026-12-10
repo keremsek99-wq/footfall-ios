@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       task:
-        description: "register = bundle id and app lookup; subscriptions = Footfall Pro yearly/monthly/lifetime, prices, trial, names, review note and screenshot; metadata = App Store listing and screenshots; beta = TestFlight Beta group and test info; beta-submit = also send the newest build to beta review (after G0)"
+        description: "register = bundle id and app lookup; subscriptions = Footfall Pro yearly/monthly/lifetime, prices, trial, names, review note and screenshot; metadata = App Store listing and screenshots; beta = TestFlight Beta group and test info; beta-submit = also send the newest build to beta review (after G0); release-check = read-only list of what blocks the 1.0 submission"
         type: choice
         default: register
         options:
@@ -17,6 +17,7 @@ on:
           - metadata
           - beta
           - beta-submit
+          - release-check
 
 permissions:
   contents: read
@@ -70,6 +71,8 @@ jobs:
           elif [ "${TASK}" = "beta" ] || [ "${TASK}" = "beta-submit" ]; then
             STEP=setup; [ "${TASK}" = "beta-submit" ] && STEP=submit
             ASC_KEY_PATH="$RUNNER_TEMP/keys/AuthKey.p8" BETA_STEP="$STEP" python3 .github/scripts/asc_beta.py
+          elif [ "${TASK}" = "release-check" ]; then
+            ASC_KEY_PATH="$RUNNER_TEMP/keys/AuthKey.p8" python3 .github/scripts/asc_release.py
           elif [ "${TASK}" = "metadata" ]; then
             ASC_KEY_PATH="$RUNNER_TEMP/keys/AuthKey.p8" SHOTS_DIR=store-shots/framed python3 .github/scripts/asc_metadata.py
           else
