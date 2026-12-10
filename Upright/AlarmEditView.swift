@@ -256,7 +256,7 @@ struct AlarmEditView: View {
             }
             .buttonStyle(.plain)
             divider
-            row(symbol: "zzz", title: "Snooze") {
+            row(symbol: "zzz", title: "Snooze limit") {
                 Picker("Snooze", selection: Binding(get: { alarm.snoozeLimit }, set: { alarm.snoozes = $0 })) {
                     Text("Off").tag(0)
                     Text("Once").tag(1)

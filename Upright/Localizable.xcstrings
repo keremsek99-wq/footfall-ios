@@ -9011,6 +9011,40 @@
         }
       }
     },
+    "Snooze limit": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erteleme hakkı"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schlummern"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rappels"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posponer"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スヌーズ回数"
+          }
+        }
+      }
+    },
     "Snooze waits for the next ring, about 3 minutes. Your time to floor keeps counting from the first ring.": {
       "localizations": {
         "tr": {
