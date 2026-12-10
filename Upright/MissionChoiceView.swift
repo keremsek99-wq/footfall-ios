@@ -151,11 +151,14 @@ struct MissionChoiceView: View {
     }
 }
 
-/// The sound page of the alarm editor.
+/// The sound page of the alarm editor, with a real test ring at the bottom.
 struct SoundChoiceView: View {
     @Binding var tone: AlarmTone
     var locked: Set<AlarmTone>
     var onLocked: () -> Void
+
+    private enum TestState { case idle, waiting, set, failed }
+    @State private var test: TestState = .idle
 
     var body: some View {
         ScrollView {
@@ -164,11 +167,39 @@ struct SoundChoiceView: View {
                     .font(.subheadline).foregroundStyle(Theme.inkDim)
                     .padding(.bottom, 6)
                 TonePicker(tone: $tone, locked: locked, onLocked: onLocked)
+                testRing.padding(.top, 14)
             }
             .padding(20)
         }
         .nightScreen()
         .navigationTitle("Sound")
         .navigationBarTitleDisplayMode(.inline)
+        .onChange(of: tone) { _, _ in test = .idle }
+    }
+
+    /// The preview above plays inside the app. This is the alarm itself: it rings through
+    /// Silent and Focus, at the volume the morning will have.
+    private var testRing: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            ChoiceCard(title: String(localized: "Test the alarm"),
+                       detail: String(localized: "Rings in 10 seconds with this sound, through Silent and Focus. Lock your phone to hear it as you will in the morning."),
+                       symbol: "alarm.waves.left.and.right",
+                       selected: test == .set) {
+                guard test != .waiting else { return }
+                test = .waiting
+                Task {
+                    test = await AlarmScheduler.testRing(tone: tone) ? .set : .failed
+                }
+            }
+            switch test {
+            case .set:
+                Text("Ringing in 10 seconds.").font(.footnote).foregroundStyle(Theme.sun)
+            case .failed:
+                Text("The test did not schedule. Check that alarms are allowed for Footfall in Settings.")
+                    .font(.footnote).foregroundStyle(Theme.warning)
+            case .idle, .waiting:
+                EmptyView()
+            }
+        }
     }
 }

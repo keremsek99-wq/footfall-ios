@@ -2041,6 +2041,40 @@
         }
       }
     },
+    "Alarm": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alarm"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wecker"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alarme"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alarma"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アラーム"
+          }
+        }
+      }
+    },
     "Alarm ID": {
       "localizations": {
         "de": {
@@ -5033,6 +5067,40 @@
         }
       }
     },
+    "Label": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ad"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Libellé"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etiqueta"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ラベル"
+          }
+        }
+      }
+    },
     "Last 7 days: %@, %lld under target, average %@.": {
       "localizations": {
         "de": {
@@ -7923,6 +7991,40 @@
         }
       }
     },
+    "Ringing in 10 seconds.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 saniye sonra çalıyor."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klingelt in 10 Sekunden."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonnerie dans 10 secondes."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonará en 10 segundos."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10秒後に鳴ります。"
+          }
+        }
+      }
+    },
     "Rings %@": {
       "localizations": {
         "tr": {
@@ -8021,6 +8123,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@後に鳴ります"
+          }
+        }
+      }
+    },
+    "Rings in 10 seconds with this sound, through Silent and Focus. Lock your phone to hear it as you will in the morning.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sesle 10 saniye sonra, sessiz modda ve odak modlarında da çalar. Sabah duyacağın gibi duymak için telefonu kilitle."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klingelt in 10 Sekunden mit diesem Ton, auch im Stummmodus und bei Fokus. Sperre dein iPhone, um ihn so zu hören wie am Morgen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonne dans 10 secondes avec ce son, même en mode silencieux et avec un Mode de concentration. Verrouillez votre iPhone pour l’entendre comme le matin."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suena en 10 segundos con este sonido, también en silencio y con Concentración. Bloquea el iPhone para oírla como por la mañana."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このサウンドで10秒後に鳴ります。消音モードや集中モードでも鳴ります。朝と同じように聞くには、iPhoneをロックしてください。"
           }
         }
       }
@@ -10541,6 +10677,74 @@
         }
       }
     },
+    "Test alarm. This is how Footfall sounds in the morning.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deneme alarmı. Footfall sabah böyle çalar."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testwecker. So klingt Footfall am Morgen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alarme de test. Voici comment Footfall sonne le matin."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alarma de prueba. Así suena Footfall por la mañana."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テストアラーム。朝はこのように鳴ります。"
+          }
+        }
+      }
+    },
+    "Test the alarm": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alarmı dene"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wecker testen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tester l’alarme"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Probar la alarma"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アラームをテスト"
+          }
+        }
+      }
+    },
     "That answer is wrong.": {
       "localizations": {
         "de": {
@@ -11255,6 +11459,40 @@
         }
       }
     },
+    "The test did not schedule. Check that alarms are allowed for Footfall in Settings.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deneme kurulamadı. Ayarlar'da Footfall için alarm izninin açık olduğuna bak."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Test wurde nicht geplant. Prüfe in den Einstellungen, ob Footfall Wecker stellen darf."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le test n’a pas été programmé. Vérifiez dans Réglages que Footfall peut programmer des alarmes."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La prueba no se programó. Comprueba en Ajustes que Footfall puede programar alarmas."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テストを設定できませんでした。設定でFootfallのアラームが許可されているか確認してください。"
+          }
+        }
+      }
+    },
     "Then it is %@. Cancel in Settings before then and you pay nothing.": {
       "localizations": {
         "de": {
@@ -11459,36 +11697,36 @@
         }
       }
     },
-    "Three small steps after the alarm. Leave one empty to use the suggestion.": {
+    "Three small steps after the alarm. Tap one to write your own; clear it to get the suggestion back.": {
       "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alarmdan sonra üç küçük adım. Kendi adımını yazmak için birine dokun; silersen öneri geri gelir."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Drei kleine Schritte nach dem Wecker. Lass einen leer, um den Vorschlag zu nutzen."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tres pasos pequeños después de la alarma. Deja uno vacío para usar la sugerencia."
+            "value": "Drei kleine Schritte nach dem Wecker. Tippe auf einen, um deinen eigenen zu schreiben; leer gelassen gilt wieder der Vorschlag."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Trois petites étapes après l’alarme. Laissez-en une vide pour utiliser la suggestion."
+            "value": "Trois petites étapes après l’alarme. Touchez-en une pour écrire la vôtre ; videz-la pour retrouver la suggestion."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tres pequeños pasos tras la alarma. Toca uno para escribir el tuyo; si lo borras, vuelve la sugerencia."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "アラームのあとの3つの小さなステップ。空欄にすると提案が使われます。"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alarmdan sonra üç küçük adım. Öneriyi kullanmak için boş bırak."
+            "value": "アラームの後の3つの小さなステップ。タップして自分の言葉で書けます。空にすると提案に戻ります。"
           }
         }
       }

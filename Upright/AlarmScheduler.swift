@@ -136,6 +136,46 @@ enum AlarmScheduler {
         )
     }
 
+    // MARK: Test ring
+
+    /// The one test alarm. Never part of a saved alarm, so it has its own fixed id.
+    static let testRingID = UUID(uuidString: "6E0A4C1B-3F2D-4B8E-9A57-2C1D0E9F7A31")!
+    static let testRingDelay: TimeInterval = 10
+    /// While this is ahead, opening the app does not tidy the test alarm away.
+    private static var testRingUntil: Date?
+
+    /// A one-off alarm a few seconds from now with the chosen sound, so the person hears how
+    /// Footfall rings through Silent and Focus before the first morning. Stop only: no mission,
+    /// no backups, nothing recorded. Works without Pro.
+    static func testRing(tone: AlarmTone) async -> Bool {
+        guard await requestAuthorization() else { return false }
+        try? manager.cancel(id: testRingID)
+        let sound: AlertConfiguration.AlertSound
+        if let file = tone.fileName {
+            sound = .named(file)
+        } else {
+            sound = .default
+        }
+        let alert = AlarmPresentation.Alert(
+            title: "Test alarm. This is how Footfall sounds in the morning.",
+            stopButton: AlarmButton(text: "Stop", textColor: Theme.dawnInk, systemImageName: "stop.circle")
+        )
+        let attributes = AlarmAttributes(
+            presentation: AlarmPresentation(alert: alert),
+            metadata: UprightMetadata(),
+            tintColor: Theme.sun
+        )
+        let fire = Date.now.addingTimeInterval(testRingDelay)
+        let configuration = Configuration.alarm(schedule: .fixed(fire), attributes: attributes, sound: sound)
+        do {
+            _ = try await manager.schedule(id: testRingID, configuration: configuration)
+            testRingUntil = fire.addingTimeInterval(120)
+            return true
+        } catch {
+            return false
+        }
+    }
+
     /// AlarmKit holds this id and it is not ringing.
     private static func holds(_ id: UUID) -> Bool {
         (try? manager.alarms)?.contains { $0.id == id && $0.state != .alerting } ?? false
@@ -523,6 +563,7 @@ enum AlarmScheduler {
             }
         }
         let protected = Set(store.alarms.flatMap(\.backupIDs))
+        let testing = testRingUntil.map { $0 > .now } ?? false
         let cancel = BackupChainGuard.cancellable(
             proposed: actions.filter { $0.kind == .cancel }.map(\.id),
             protected: protected,
@@ -530,6 +571,8 @@ enum AlarmScheduler {
             scheduled: scheduled
         )
         for id in cancel where !isAlerting(id) {
+            // A test ring of the last two minutes is not a leftover.
+            if testing && id == testRingID { continue }
             try? manager.cancel(id: id)
         }
         if failed && store.scheduleNotice != .permissionOff {

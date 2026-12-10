@@ -98,6 +98,8 @@ struct AlarmItem: Codable, Identifiable, Equatable {
     var backupUntil: Date?
     /// Snoozes allowed per morning, 0 to 2. Optional so alarms saved before snooze still load (as 0).
     var snoozes: Int?
+    /// The person's own name for it ("Gym"). Optional so alarms saved before labels still load.
+    var label: String?
 
     var timeText: String { String(format: "%02d:%02d", hour, minute) }
     var sound: AlarmTone { tone ?? .standard }

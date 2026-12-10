@@ -235,6 +235,14 @@ struct AlarmEditView: View {
 
     private var settingsList: some View {
         VStack(spacing: 0) {
+            row(symbol: "tag", title: "Label") {
+                TextField("", text: Binding(get: { alarm.label ?? "" }, set: { alarm.label = String($0.prefix(30)) }),
+                          prompt: Text("Alarm").foregroundStyle(Theme.inkDim))
+                    .multilineTextAlignment(.trailing)
+                    .foregroundStyle(Theme.ink)
+                    .submitLabel(.done)
+            }
+            divider
             NavigationLink(value: Page.mission) {
                 row(symbol: alarm.mission.symbol, title: "Mission") {
                     if setupProblem != nil {
@@ -323,6 +331,8 @@ struct AlarmEditView: View {
         let c = Calendar.current.dateComponents([.hour, .minute], from: time)
         alarm.hour = c.hour ?? alarm.hour
         alarm.minute = c.minute ?? alarm.minute
+        let label = alarm.label?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        alarm.label = label.isEmpty ? nil : label
         if !alarm.enabled && store.mayEnable(alarm) { alarm.enabled = true }
         saving = true
         Task {
