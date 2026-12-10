@@ -114,7 +114,7 @@ struct OnboardingView: View {
         case .commit:
             VStack(spacing: 10) {
                 HoldButton(title: "Hold to commit", enabled: !committing, onComplete: commit)
-                Text("Next, you choose a plan. The alarm is armed when it starts.")
+                Text("Holding arms this alarm. Then the plans; one alarm is always free.")
                     .font(.footnote).foregroundStyle(Theme.inkDim)
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: .infinity)
@@ -397,9 +397,11 @@ struct OnboardingView: View {
                 return
             }
             if profile.targetSeconds == nil { profile.targetSeconds = Self.defaultTarget }
-            // Not scheduled yet: alarms are armed only after the subscription starts (see RootView).
             store.profile = profile
-            store.alarms = [draft]
+            // Armed now: one alarm is free, with or without a plan (see FreeTier).
+            let result = await AlarmScheduler.sync(draft)
+            store.alarms = [result.persist ? result.item : draft]
+            if !result.persist { store.scheduleNotice = result.notice }
             store.onboarded = true
         }
     }

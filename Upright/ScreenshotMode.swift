@@ -93,6 +93,8 @@ struct ScreenshotRoot: View {
         case "mission", "light", "math":
             MissionView(alarm: store.alarms[0])
         case "paywall":
+            PaywallView(onContinueFree: {})
+        case "pro":
             PaywallView()
         case "settings":
             SettingsView()

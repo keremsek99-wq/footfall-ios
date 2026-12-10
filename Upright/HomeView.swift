@@ -6,6 +6,7 @@ struct HomeView: View {
     @State private var editing: AlarmItem?
     @State private var showSettings = false
     @State private var showInsights = false
+    @State private var showPro = false
     @State private var testBuild = false
 
     var body: some View {
@@ -23,26 +24,35 @@ struct HomeView: View {
                 ForEach(store.alarms) { alarm in
                     AlarmRow(
                         alarm: alarm,
+                        paused: store.pausedAlarmIDs.contains(alarm.id),
                         onEdit: { editing = alarm },
-                        onToggle: { setEnabled(alarm, $0) }
+                        onToggle: { on in
+                            // Without Pro one alarm is on at a time.
+                            if on && !store.mayEnable(alarm) { showPro = true } else { setEnabled(alarm, on) }
+                        }
                     )
                 }
                 Button {
+                    guard store.mayAddAlarm else {
+                        showPro = true
+                        return
+                    }
                     // A new alarm starts with the mission already in use, so it can be saved without setup.
                     var fresh = AlarmItem()
                     fresh.mission = store.alarms.first?.mission ?? .steps
                     fresh.tone = .standard
                     editing = fresh
                 } label: {
-                    Label("Add alarm", systemImage: "plus")
+                    Label(store.mayAddAlarm ? LocalizedStringKey("Add alarm") : LocalizedStringKey("Add alarm · Pro"), systemImage: store.mayAddAlarm ? "plus" : "lock.fill")
                         .font(Theme.label).foregroundStyle(Theme.sun)
                         .frame(maxWidth: .infinity).frame(height: 52)
                         .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous)
                             .stroke(Theme.sun.opacity(0.4), style: StrokeStyle(lineWidth: 1, dash: [5])))
                 }
-                Button { showInsights = true } label: { FloorTimeCard() }
+                Button { if store.isPro { showInsights = true } else { showPro = true } } label: { FloorTimeCard() }
                     .buttonStyle(.plain)
-                    .accessibilityHint("Opens insights: 30 days and how steady your wake-up time is.")
+                    .accessibilityHint(store.isPro ? LocalizedStringKey("Opens insights: 30 days and how steady your wake-up time is.")
+                                                   : LocalizedStringKey("Insights come with Footfall Pro."))
                 if store.routineOn, FloorTimes.today(store.floorTimes, now: .now, calendar: .current) != nil {
                     Card {
                         RoutineList(ink: Theme.ink, dim: Theme.inkDim, surface: Theme.night, line: Theme.line)
@@ -60,6 +70,9 @@ struct HomeView: View {
         }
         .sheet(isPresented: $showSettings) {
             SettingsView()
+        }
+        .sheet(isPresented: $showPro) {
+            PaywallView()
         }
         .task { testBuild = await NightTestView.isTestBuild() }
     }
@@ -211,6 +224,8 @@ private struct FloorTimeCard: View {
 
 private struct AlarmRow: View {
     let alarm: AlarmItem
+    /// On, but silent until Pro (a plan ended with several alarms on).
+    var paused = false
     let onEdit: () -> Void
     let onToggle: (Bool) -> Void
     /// The phone's own short weekday names, so they follow its language. Index 0 is Sunday.
@@ -227,7 +242,7 @@ private struct AlarmRow: View {
                 Button(action: onEdit) {
                     VStack(alignment: .leading, spacing: 8) {
                         Text(alarm.timeText).font(Theme.numeral(36))
-                            .foregroundStyle(alarm.enabled ? Theme.ink : Theme.inkDim)
+                            .foregroundStyle(alarm.enabled && !paused ? Theme.ink : Theme.inkDim)
                         HStack(spacing: 6) {
                             ForEach(order, id: \.self) { day in
                                 Text(letters[day - 1]).font(.caption2.weight(.semibold))
@@ -240,6 +255,10 @@ private struct AlarmRow: View {
                                               : "\(alarm.mission.title) · \(alarm.sound.title)",
                               systemImage: alarm.mission.symbol)
                             .font(.footnote).foregroundStyle(Theme.inkDim)
+                        if paused {
+                            Label("Silent without Pro. Only your first alarm rings.", systemImage: "lock.fill")
+                                .font(.footnote).foregroundStyle(Theme.warning)
+                        }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .contentShape(Rectangle())

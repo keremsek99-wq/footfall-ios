@@ -52,11 +52,15 @@ Five steps, from the product spec (Faz 1). No questionnaire.
 2. Alarm time and days.
 3. What gets you up: walk, light, anchor or sums. The anchor (barcode or NFC tag) is set up on the same page.
 4. Permissions: alarms (required) and what the mission uses (Motion for steps, camera for light). A refusal of the mission permission is not fatal; the mission becomes sums.
-5. One promise: the first alarm, "On my feet within 2 minutes of the first ring", the plan, and hold to commit.
+5. One promise: the first alarm, "On my feet within 2 minutes of the first ring", the plan, and hold to commit. Holding arms the alarm; it is free.
 
 The target starts at 2 minutes and is changed in Settings. Tone starts at Pulse for everyone.
 
-The paywall restates the plan when the profile has an answer for the time to get up ("From 5–15 minutes to 2 minutes"); new users see "Get out of bed faster. Starting tomorrow." Then three features, the plans (yearly, monthly, lifetime), and the trial timeline. Lifetime reads "$59.99 once, yours to keep" and says it does not renew; it counts as Pro through `Transaction.currentEntitlements` like a subscription. A trial is shown only when StoreKit says the account is eligible for it. "Remind me a day before it ends" is on by default; after a purchase with a trial it asks for notification permission and schedules one local notification (`TrialReminder`).
+### Free and Pro
+
+One alarm is free and keeps the whole promise: it rings through Silent and Focus, has the 3-minute backups, the mission and the wake check (`FreeTier`). Pro adds more alarms, Insights (30 days, regularity, sleep) and the tones beyond Sunrise and the iPhone sound. Without Pro the free alarm is the first one that is on; one alarm can be on at a time, and "Add alarm" opens the plans. If a plan ends with several alarms on, the first one keeps ringing and the others show "Silent without Pro" and are taken out of AlarmKit. With Pro every check is the same as before (`isArmable` = `enabled`).
+
+The paywall shows once after onboarding, with "Start with one free alarm" under the plans, and later as a sheet with a close button from "Add alarm · Pro", the Insights card, a locked tone or Settings. It lists what Pro adds, then a line on what stays free. It restates the plan when the profile has an answer for the time to get up ("From 5–15 minutes to 2 minutes"); new users see "Get out of bed faster. Starting tomorrow." Then three features, the plans (yearly, monthly, lifetime), and the trial timeline. Lifetime reads "$59.99 once, yours to keep" and says it does not renew; it counts as Pro through `Transaction.currentEntitlements` like a subscription. A trial is shown only when StoreKit says the account is eligible for it. "Remind me a day before it ends" is on by default; after a purchase with a trial it asks for notification permission and schedules one local notification (`TrialReminder`).
 
 The target can be changed in Settings. Home draws it as a line across the bars, and the dawn screen says whether the morning was under it.
 

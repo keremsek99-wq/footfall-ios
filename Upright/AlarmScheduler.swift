@@ -64,15 +64,12 @@ enum AlarmScheduler {
         }
     }
 
-    /// Re-creates what AlarmKit holds for this alarm. Does nothing until the user is subscribed.
-    /// An alarm that is already ringing is left alone. A failed schedule does not cancel
-    /// the previous chain and is not recorded as armed.
+    /// Re-creates what AlarmKit holds for this alarm. An alarm that is off, or a second alarm
+    /// without Pro, holds nothing. An alarm that is already ringing is left alone. A failed
+    /// schedule does not cancel the previous chain and is not recorded as armed.
     static func sync(_ item: AlarmItem) async -> SyncResult {
-        guard AppStore.shared.isPro else {
-            return SyncResult(item: item, notice: .none, persist: true)
-        }
         var item = item
-        guard item.enabled else {
+        guard item.enabled, AppStore.shared.mayArm(item) else {
             cancelAll(for: item)
             item.backupIDs = item.backupIDs.filter(isAlerting)
             if item.backupIDs.isEmpty { item.backupUntil = nil }
@@ -104,7 +101,7 @@ enum AlarmScheduler {
     /// Fixed backups for every occurrence inside the next week, not only tomorrow.
     /// Ids are stable, so a later sync updates the same alarms instead of leaking old ones.
     static func withBackups(_ item: AlarmItem, after date: Date) async -> AlarmItem {
-        guard AppStore.shared.isPro else { return item }
+        guard AppStore.shared.mayArm(item) else { return item }
         var item = item
         let planned = ArmingPlan.make(
             alarmID: item.id,
@@ -155,13 +152,12 @@ enum AlarmScheduler {
     /// does not promise that refresh will run. A chain that is ringing or about
     /// to ring is left alone, so opening the app is not a way to drop it.
     static func rearmExpired(in store: AppStore) async {
-        guard store.isPro else { return }
         if authorizationDenied {
             store.scheduleNotice = .permissionOff
             return
         }
         await reconcileLive(in: store)
-        for alarm in store.alarms where alarm.enabled {
+        for alarm in store.alarms where store.isArmable(alarm) {
             guard store.activeMissionAlarmID == nil, !chainPending(alarm) else { continue }
             let wanted = ArmingPlan.make(
                 alarmID: alarm.id,
@@ -239,7 +235,7 @@ enum AlarmScheduler {
     }
 
     static func scheduleWakeCheck(for item: AlarmItem) async -> PendingWakeCheck? {
-        guard AppStore.shared.isPro else { return nil }
+        guard AppStore.shared.mayArm(item) else { return nil }
         let id = AlarmIdentity.wake(alarmID: item.id, dayKey: DayKey.make(.now, calendar: .current))
         let when = Date.now.addingTimeInterval(wakeCheckDelay)
         let scheduled = await register(
@@ -314,7 +310,8 @@ enum AlarmScheduler {
         missionID: UUID,
         tone: AlarmTone? = nil
     ) async -> Bool {
-        guard AppStore.shared.isPro else { return false }
+        // Callers decide which alarms ring; this only refuses an alarm paused without Pro.
+        guard !AppStore.shared.pausedAlarmIDs.contains(missionID) else { return false }
         let chosen = tone ?? AppStore.shared.alarms.first { $0.id == missionID }?.sound ?? .standard
         let sound: AlertConfiguration.AlertSound
         if let file = chosen.fileName {
@@ -469,7 +466,7 @@ enum AlarmScheduler {
         var plans: [PlannedAlarm] = []
         let now = Date.now
         let calendar = Calendar.current
-        for alarm in store.alarms where alarm.enabled {
+        for alarm in store.alarms where store.isArmable(alarm) {
             let made = ArmingPlan.make(
                 alarmID: alarm.id,
                 hour: alarm.hour,

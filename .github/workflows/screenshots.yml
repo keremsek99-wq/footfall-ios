@@ -120,7 +120,7 @@ jobs:
           # Every screen, in every app language, for design review. Not App Store images.
           # A manual run can ask for fewer, e.g. review_langs=en review_scenes=paywall.
           langs="${REVIEW_LANGS:-en tr de fr es ja}"
-          scenes="${REVIEW_SCENES:-trial time ritual permissions commit paywall home insights sleep widgets edit settings mission light math dawn}"
+          scenes="${REVIEW_SCENES:-trial time ritual permissions commit paywall pro home insights sleep widgets edit settings mission light math dawn}"
           for lang in $langs; do
             mkdir -p "review/$lang"
             for scene in $scenes; do

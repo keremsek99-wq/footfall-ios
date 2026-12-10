@@ -1837,6 +1837,40 @@
         }
       }
     },
+    "Add alarm · Pro": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wecker hinzufügen · Pro"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir alarma · Pro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter une alarme · Pro"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アラームを追加 · Pro"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alarm ekle · Pro"
+          }
+        }
+      }
+    },
     "After %@": {
       "localizations": {
         "de": {
@@ -3537,6 +3571,40 @@
         }
       }
     },
+    "Every alarm you need": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeder Wecker, den du brauchst"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todas las alarmas que necesites"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toutes les alarmes qu’il vous faut"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "必要なだけのアラーム"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İhtiyacın olan her alarm"
+          }
+        }
+      }
+    },
     "Every day": {
       "localizations": {
         "de": {
@@ -3567,6 +3635,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Her gün"
+          }
+        }
+      }
+    },
+    "Every sound": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeder Ton"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todos los sonidos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tous les sons"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべてのサウンド"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm sesler"
           }
         }
       }
@@ -3639,6 +3741,40 @@
         }
       }
     },
+    "FOOTFALL PRO": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FOOTFALL PRO"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FOOTFALL PRO"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FOOTFALL PRO"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FOOTFALL PRO"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FOOTFALL PRO"
+          }
+        }
+      }
+    },
     "Feeling in control of my day": {
       "localizations": {
         "de": {
@@ -3703,6 +3839,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ içinde ayaktaydım"
+          }
+        }
+      }
+    },
+    "Footfall Pro": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall Pro"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall Pro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall Pro"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall Pro"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footfall Pro"
           }
         }
       }
@@ -3809,6 +3979,40 @@
         }
       }
     },
+    "Free: one alarm, with its mission, backups and wake check.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kostenlos: ein Wecker mit Aufgabe, Backups und Wachcheck."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gratis: una alarma, con su misión, respaldo y control de despertar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gratuit : une alarme, avec sa mission, ses secours et son contrôle de réveil."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無料：ミッション、バックアップ、起床チェック付きのアラーム1つ。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ücretsiz: görevi, yedekleri ve uyanıklık kontrolüyle tek alarm."
+          }
+        }
+      }
+    },
     "From %@\nto %@.": {
       "localizations": {
         "de": {
@@ -3839,40 +4043,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ yerine\n%2$@."
-          }
-        }
-      }
-    },
-    "From the first ring to your feet on the floor, against your target.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vom ersten Klingeln, bis deine Füße den Boden berühren, gemessen an deinem Ziel."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Desde el primer timbre hasta que tus pies tocan el suelo, frente a tu objetivo."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "De la première sonnerie à vos pieds par terre, face à votre objectif."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "最初のアラームから足が床につくまで。目標と比べます。"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "İlk çalıştan ayakların yere basana kadar, hedefine göre."
           }
         }
       }
@@ -4421,6 +4591,40 @@
         }
       }
     },
+    "Holding arms this alarm. Then the plans; one alarm is always free.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gedrückt halten aktiviert diesen Wecker. Danach kommen die Pläne; ein Wecker ist immer kostenlos."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al mantener pulsado se activa esta alarma. Después, los planes; una alarma es siempre gratis."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maintenir arme cette alarme. Ensuite les formules ; une alarme reste toujours gratuite."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "長押しするとこのアラームがセットされます。次にプランが表示されます。アラーム1つはずっと無料です。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basılı tutunca bu alarm kurulur. Sonra planlar gelir; bir alarm her zaman ücretsiz."
+          }
+        }
+      }
+    },
     "How long does it take you to get out of bed?": {
       "localizations": {
         "de": {
@@ -4655,6 +4859,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "İçgörüler"
+          }
+        }
+      }
+    },
+    "Insights come with Footfall Pro.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einblicke gibt es mit Footfall Pro."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las estadísticas vienen con Footfall Pro."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les statistiques sont incluses dans Footfall Pro."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "インサイトはFootfall Proで使えます。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İçgörüler Footfall Pro ile gelir."
           }
         }
       }
@@ -4965,40 +5203,6 @@
         }
       }
     },
-    "Like the Clock app, with a backup every 3 minutes for half an hour.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wie die Uhr-App, mit einem Backup alle 3 Minuten für eine halbe Stunde."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Como la app Reloj, con una alarma de respaldo cada 3 minutos durante media hora."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Comme l’app Horloge, avec une alarme de secours toutes les 3 minutes pendant une demi-heure."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "時計アプリと同じように、30分間は3分ごとにバックアップが鳴ります。"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Saat uygulaması gibi; yarım saat boyunca her 3 dakikada bir yedek alarmla."
-          }
-        }
-      }
-    },
     "Looks right": {
       "localizations": {
         "de": {
@@ -5301,6 +5505,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Görev bitti: süreni hedefinle karşılaştırırsın."
+          }
+        }
+      }
+    },
+    "More alarms, your record,\nevery sound.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mehr Wecker, deine Bilanz,\njeder Ton."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más alarmas, tu registro,\ntodos los sonidos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus d’alarmes, votre historique,\ntous les sons."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "もっとアラームを、記録を、\nすべてのサウンドを。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daha çok alarm, kayıtların,\ntüm sesler."
           }
         }
       }
@@ -5641,40 +5879,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ardından iOS, Footfall'un alarm olarak çalmasına izin isteyecek."
-          }
-        }
-      }
-    },
-    "Next, you choose a plan. The alarm is armed when it starts.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Als Nächstes wählst du einen Plan. Der Wecker ist aktiv, sobald er beginnt."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A continuación eliges un plan. La alarma se activa en cuanto empieza."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ensuite, vous choisissez une formule. L’alarme est armée dès qu’elle commence."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "次にプランを選びます。プランが始まるとアラームがセットされます。"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sırada plan seçimi var. Alarm, plan başladığında kurulur."
           }
         }
       }
@@ -6937,6 +7141,40 @@
         }
       }
     },
+    "Plays a preview. Comes with Footfall Pro.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spielt eine Vorschau ab. Gehört zu Footfall Pro."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reproduce una muestra. Viene con Footfall Pro."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joue un aperçu. Inclus dans Footfall Pro."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "試聴します。Footfall Proで使えます。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önizleme çalar. Footfall Pro ile gelir."
+          }
+        }
+      }
+    },
     "Point the camera at a light that is on.": {
       "localizations": {
         "de": {
@@ -7137,6 +7375,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nabız"
+          }
+        }
+      }
+    },
+    "Pulse, Chime, Siren and Drum, besides Sunrise.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puls, Klang, Sirene und Trommel, zusätzlich zu Sonnenaufgang."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulso, Campanilla, Sirena y Tambor, además de Amanecer."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulsation, Carillon, Sirène et Tambour, en plus de Lever du soleil."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日の出に加えて、パルス、チャイム、サイレン、ドラム。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gün doğumunun yanında Nabız, Çan, Siren ve Davul."
           }
         }
       }
@@ -7579,40 +7851,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hâlâ ayakta olduğunu onaylamazsan 5 dakika sonra yeniden çalar."
-          }
-        }
-      }
-    },
-    "Rings through Silent and Focus": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Klingelt trotz Stumm und Fokus"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Suena en Silencio y en concentración"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sonne malgré Silence et Concentrations"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "消音・集中モードでも鳴る"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sessiz ve Odak modunda da çalar"
           }
         }
       }
@@ -8433,6 +8671,40 @@
         }
       }
     },
+    "Silent without Pro. Only your first alarm rings.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne Pro stumm. Nur dein erster Wecker klingelt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Silenciada sin Pro. Solo suena tu primera alarma."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Silencieuse sans Pro. Seule votre première alarme sonne."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Proがないと鳴りません。最初のアラームだけが鳴ります。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro olmadan sessiz. Yalnızca ilk alarmın çalar."
+          }
+        }
+      }
+    },
     "Siren": {
       "localizations": {
         "de": {
@@ -9045,6 +9317,40 @@
         }
       }
     },
+    "Start with one free alarm": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit einem kostenlosen Wecker starten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empezar con una alarma gratis"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commencer avec une alarme gratuite"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無料のアラーム1つで始める"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tek ücretsiz alarmla başla"
+          }
+        }
+      }
+    },
     "Starting the camera": {
       "localizations": {
         "de": {
@@ -9347,40 +9653,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Durdur görevini açar. Saat ilk çalıştan beri işliyor."
-          }
-        }
-      }
-    },
-    "Stops only when you are up": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stoppt erst, wenn du auf bist"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Solo se detiene cuando estás en pie"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "S’arrête seulement quand vous êtes debout"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "起きるまで止まらない"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sadece kalktığında susar"
           }
         }
       }
@@ -10677,40 +10949,6 @@
         }
       }
     },
-    "There is no close button. The alarm is armed after you subscribe.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Es gibt keinen Schließen-Knopf. Der Wecker ist aktiv, sobald du abonnierst."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No hay botón de cerrar. La alarma se activa al suscribirte."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Il n’y a pas de bouton Fermer. L’alarme est armée après l’abonnement."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "閉じるボタンはありません。登録するとアラームがセットされます。"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kapatma düğmesi yok. Alarm abone olduktan sonra kurulur."
-          }
-        }
-      }
-    },
     "There is no snooze button. Stop opens the mission.": {
       "localizations": {
         "de": {
@@ -10949,6 +11187,40 @@
         }
       }
     },
+    "Time to floor, how steady your wake-up is, and sleep from Health.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeit bis zum Boden, wie regelmäßig du aufwachst, und Schlaf aus Health."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiempo hasta el suelo, lo regular que es tu despertar y el sueño de Salud."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temps jusqu’au sol, régularité de votre réveil et sommeil de Santé."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "床までの時間、起床時刻の安定度、ヘルスケアの睡眠。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalkış süren, uyanış saatinin ne kadar düzenli olduğu ve Sağlık'tan uykun."
+          }
+        }
+      }
+    },
     "Time to get up": {
       "localizations": {
         "de": {
@@ -11013,40 +11285,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "İşten önce hareket edecek zaman"
-          }
-        }
-      }
-    },
-    "Times every morning": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Misst jeden Morgen"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cronometra cada mañana"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chronomètre chaque matin"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "毎朝の時間を計る"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Her sabahı ölçer"
           }
         }
       }
@@ -12173,40 +12411,6 @@
         }
       }
     },
-    "Walk, turn on the light, scan your anchor or photograph a spot away from the bed. There is no snooze button.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gehen, Licht anmachen, deinen Anker scannen oder einen Ort weg vom Bett fotografieren. Es gibt keine Schlummertaste."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Camina, enciende la luz, escanea tu ancla o fotografía un lugar lejos de la cama. No hay botón de posponer."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Marcher, allumer la lumière, scanner votre ancre ou photographier un endroit loin du lit. Il n’y a pas de bouton Répéter."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "歩く、明かりをつける、アンカーをスキャンする、ベッドから離れた場所を撮影する。スヌーズボタンはありません。"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yürü, ışığı aç, çapanı tara ya da yataktan uzakta bir noktayı fotoğrafla. Erteleme düğmesi yok."
-          }
-        }
-      }
-    },
     "Weekdays": {
       "localizations": {
         "de": {
@@ -12237,6 +12441,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hafta içi"
+          }
+        }
+      }
+    },
+    "Weekdays, weekends and naps, each with its own mission and backups.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wochentage, Wochenenden und Nickerchen, jeweils mit eigener Aufgabe und eigenen Backups."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entre semana, fines de semana y siestas, cada una con su misión y su respaldo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semaine, week-end et siestes, chacune avec sa mission et ses alarmes de secours."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "平日、週末、昼寝。それぞれに専用のミッションとバックアップ。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hafta içi, hafta sonu ve şekerlemeler; her birinin kendi görevi ve yedekleri."
           }
         }
       }
@@ -12717,36 +12955,70 @@
         }
       }
     },
-    "Your %@ alarm is ready. It is armed the moment you start.": {
+    "Your %@ alarm is armed. It stays free; Pro adds the rest.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dein Wecker um %@ ist bereit. Er ist aktiv, sobald du startest."
+            "value": "Dein Wecker um %@ ist aktiv. Er bleibt kostenlos; Pro bringt den Rest."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tu alarma de las %@ está lista. Se activa en cuanto empiezas."
+            "value": "Tu alarma de las %@ está activada. Sigue gratis; Pro añade el resto."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Votre alarme de %@ est prête. Elle est armée dès que vous commencez."
+            "value": "Votre alarme de %@ est armée. Elle reste gratuite ; Pro ajoute le reste."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@のアラームの準備ができました。始めるとすぐにセットされます。"
+            "value": "%@のアラームはセット済みです。このアラームは無料のまま、Proでほかの機能が加わります。"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ alarmın hazır. Başladığın anda kurulur."
+            "value": "%@ alarmın kuruldu. O ücretsiz kalır; gerisini Pro ekler."
+          }
+        }
+      }
+    },
+    "Your 30-day record": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine 30-Tage-Bilanz"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu registro de 30 días"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre historique sur 30 jours"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30日間の記録"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 günlük kaydın"
           }
         }
       }
