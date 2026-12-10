@@ -55,6 +55,10 @@ def check_version(app_id):
         note(f"version {VERSION} is {a.get('appStoreState')}, not editable")
     if a.get("releaseType") != "MANUAL":
         note(f"release type is {a.get('releaseType')}; MANUAL keeps the release date in our hands")
+    if not (a.get("copyright") or "").strip():
+        block("no copyright line on the version")
+    else:
+        ok(f"copyright {a.get('copyright')!r}")
     vid = version["id"]
 
     build = get(f"/v1/appStoreVersions/{vid}/build")
@@ -148,6 +152,24 @@ def check_app_info(app_id):
             block(f"{locale}: name or privacy URL empty")
         else:
             ok(f"{locale}: {a.get('name')!r} / {a.get('subtitle')!r}")
+
+
+def check_availability(app_id):
+    availability = get(f"/v1/apps/{app_id}/appAvailabilityV2")
+    if not (availability and availability.get("data")):
+        block("no app availability: choose countries in Pricing and Availability")
+        return
+    count = 0
+    china = None
+    for item, _ in pages(f"/v2/appAvailabilities/{availability['data']['id']}/territoryAvailabilities?include=territory&limit=200"):
+        rel = (item.get("relationships", {}).get("territory", {}).get("data") or {}).get("id")
+        if item["attributes"].get("available"):
+            count += 1
+        if rel == "CHN":
+            china = item["attributes"].get("available")
+    ok(f"available in {count} countries or regions")
+    if china:
+        note("China mainland is on: it needs an ICP filing and the new security assessment")
 
 
 def check_price(app_id):
@@ -281,7 +303,8 @@ def main():
     check_version(app_id)
     print("--- app information")
     check_app_info(app_id)
-    print("--- price")
+    print("--- availability and price")
+    check_availability(app_id)
     check_price(app_id)
     print("--- purchases")
     check_products(app_id)
