@@ -81,20 +81,20 @@ The target can be changed in Settings. Home draws it as a line across the bars, 
 - Storage is a shared keychain item (`Shared/SharedBoard.swift`), group `<team>.com.keremsekerci.footfall.shared` in both entitlements files. Not an App Group: a team-prefixed keychain group is covered by every provisioning profile, while App Groups need App ID setup that CI signing with an API key does not do reliably. Nothing in the board is secret.
 - Review image: screenshot scene `widgets` draws the faces on a mock Lock Screen and StandBy.
 
-## Release plan (decided 09.12.2026)
+## Release plan (decided 09.12.2026, submission moved to 22.12 on 10.12.2026)
 
 App Store target moved from April 2027 to mid-January 2027, only if G0 ends on 20.12 with zero misses. A single miss means fix, seven more nights, and no January date.
 
 | When | Step |
 |---|---|
+| 10.12 ✓ | Store page uploaded from `feature/store-locales` (`metadata`: eight languages, six with own screenshots, manual release, age rating). The three products are READY_TO_SUBMIT (review screenshot fixed, #51). App Privacy published 09.12 |
 | 20.12 | G0 result |
-| 21–24.12 | Merge the free tier (#38) and the snooze limit; new build |
-| 21.12–04.01 | External TestFlight: `asc-register` → `beta` (group, test info, contact), then `beta-submit` (newest build to beta review). Public link, 50 testers |
-| same weeks | `subscriptions` again once sandbox shows the new prices (uploads the paywall review screenshot and review note to all three products); App Privacy answers in App Store Connect (no API); `screenshots` from the release build, then `asc-register` → `metadata` (EN/TR listing and screenshots) |
-| ~05.01 | Submit 1.0 with the three products |
-| ~10–15.01 | Manual release after approval |
+| 21.12 | Zero misses only: merge #38 free tier, #46 snooze, #47 editor, #48 store and version 1.0, in that order; new 1.0 build to TestFlight; `metadata` and `release-check` again from main |
+| 22.12 | Attach the 1.0 build, add the three products on the version page, submit 1.0 (release type manual) after Kerem's yes |
+| 21.12–mid-January | Night tests of the 1.0 build (edit and save, snooze, test ring); external TestFlight (`beta`, `beta-submit`, public link, 50 testers). A problem means a fixed build and a new submission before release |
+| ~10–15.01 | Manual release |
 
-German, French, Spanish and Japanese store listings can follow in an update.
+German, French, Spanish and Japanese store listings are in #48, machine-written; a native read is still wanted.
 
 ### Store listing
 
