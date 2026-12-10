@@ -217,7 +217,7 @@ def check_products(app_id):
             seen.add(pid)
             state = a.get("state")
             shot = get(f"/v1/subscriptions/{sub['id']}/appStoreReviewScreenshot")
-            has_shot = bool(shot and shot.get("data"))
+            has_shot = "delivery=COMPLETE" in describe_shot(shot)
             line = f"{pid}: state={state} reviewScreenshot={has_shot}"
             if state in ("READY_TO_SUBMIT", "WAITING_FOR_REVIEW", "IN_REVIEW", "APPROVED"):
                 ok(line)
@@ -231,7 +231,7 @@ def check_products(app_id):
         if a.get("productId") != LIFETIME["productId"]:
             continue
         shot = get(f"/v2/inAppPurchases/{item['id']}/appStoreReviewScreenshot")
-        line = f"{a.get('productId')}: state={a.get('state')} reviewScreenshot={bool(shot and shot.get('data'))}"
+        line = f"{a.get('productId')}: state={a.get('state')} reviewScreenshot={'delivery=COMPLETE' in describe_shot(shot)}"
         if a.get("state") in ("READY_TO_SUBMIT", "WAITING_FOR_REVIEW", "IN_REVIEW", "APPROVED"):
             ok(line)
         else:
