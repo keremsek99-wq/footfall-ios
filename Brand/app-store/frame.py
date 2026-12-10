@@ -31,7 +31,7 @@ ORDER = [
 CAPTIONS = {
     "en": {
         "dawn": ("Time how fast\nyou get up", "From the first ring to your feet on the floor"),
-        "mission": ("The alarm stops\nwhen you're up", "Walk, scan or photograph. No snooze button"),
+        "mission": ("The alarm stops\nwhen you're up", "Walk, scan or photograph to stop it"),
         "home": ("Watch the\nnumber drop", "Your week, your usual, your best"),
         "sleep": ("See what your\nsleep does", "Short nights against your mornings, from Health"),
         "widgets": ("Ready on your\nLock Screen", "And on your nightstand in StandBy"),
@@ -40,7 +40,7 @@ CAPTIONS = {
     },
     "tr": {
         "dawn": ("Ne kadar hızlı\nkalktığını ölç", "İlk çalıştan ayakların yere basana kadar"),
-        "mission": ("Alarm sen\nkalkınca susar", "Yürü, tara ya da fotoğrafla. Erteleme yok"),
+        "mission": ("Alarm sen\nkalkınca susar", "Susturmak için yürü, tara ya da fotoğrafla"),
         "home": ("Sayının\ndüşüşünü izle", "Haftan, alışkanlığın, en iyin"),
         "sleep": ("Uykunun sabaha\netkisini gör", "Sağlık'tan uyku, sabahlarınla yan yana"),
         "widgets": ("Kilit ekranında\nhazır", "StandBy ile komodinde de"),

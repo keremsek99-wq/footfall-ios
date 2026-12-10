@@ -30,6 +30,28 @@ struct OpenMissionIntent: LiveActivityIntent {
     }
 }
 
+/// The Snooze button, on the first rings of an alarm that allows snoozing.
+/// Runs without opening the app. See `AlarmScheduler.snooze()`.
+struct SnoozeIntent: LiveActivityIntent {
+    static var title: LocalizedStringResource = "Snooze"
+    static var description = IntentDescription("Silences Footfall until the next ring.")
+    static var isDiscoverable: Bool { false }
+
+    @Parameter(title: "Alarm ID")
+    var alarmID: String
+
+    init() { alarmID = "" }
+    init(alarmID: String) { self.alarmID = alarmID }
+
+    @MainActor
+    func perform() async throws -> some IntentResult {
+        if AlarmScheduler.snooze() {
+            AppStore.shared.noteSnooze()
+        }
+        return .result()
+    }
+}
+
 @MainActor
 enum AlarmScheduler {
     typealias Configuration = AlarmManager.AlarmConfiguration<UprightMetadata>
@@ -84,7 +106,8 @@ enum AlarmScheduler {
             let time = Alarm.Schedule.Relative.Time(hour: item.hour, minute: item.minute)
             let schedule: Alarm.Schedule = .relative(Alarm.Schedule.Relative(time: time, repeats: repeats))
             let scheduled = await register(
-                id: item.id, schedule: schedule, title: "Time to get up", missionID: item.id, tone: item.sound
+                id: item.id, schedule: schedule, title: "Time to get up", missionID: item.id, tone: item.sound,
+                snooze: SnoozeRule.offersSnooze(ring: 0, allowed: item.snoozes)
             )
             if !scheduled {
                 if authorizationDenied {
@@ -129,7 +152,8 @@ enum AlarmScheduler {
                 schedule: .fixed(fire),
                 title: "Still in bed. Finish your mission.",
                 missionID: item.id,
-                tone: item.sound
+                tone: item.sound,
+                snooze: SnoozeRule.offersSnooze(ring: plan.ring, allowed: item.snoozes)
             )
             attempts.append(BackupAttempt(id: plan.id, fire: fire, alerting: false, scheduled: scheduled))
         }
@@ -303,12 +327,14 @@ enum AlarmScheduler {
     }
 
     /// `tone` nil means the saved alarm's tone, looked up by `missionID`.
+    /// `snooze` swaps "Start mission" for "Snooze". Stop still opens the mission.
     private static func register(
         id: UUID,
         schedule: Alarm.Schedule,
         title: LocalizedStringResource,
         missionID: UUID,
-        tone: AlarmTone? = nil
+        tone: AlarmTone? = nil,
+        snooze: Bool = false
     ) async -> Bool {
         // Callers decide which alarms ring; this only refuses an alarm paused without Pro.
         guard !AppStore.shared.pausedAlarmIDs.contains(missionID) else { return false }
@@ -326,11 +352,9 @@ enum AlarmScheduler {
                 textColor: Theme.dawnInk,
                 systemImageName: "stop.circle"
             ),
-            secondaryButton: AlarmButton(
-                text: "Start mission",
-                textColor: Theme.dawnInk,
-                systemImageName: "figure.walk"
-            ),
+            secondaryButton: snooze
+                ? AlarmButton(text: "Snooze", textColor: Theme.dawnInk, systemImageName: "zzz")
+                : AlarmButton(text: "Start mission", textColor: Theme.dawnInk, systemImageName: "figure.walk"),
             secondaryButtonBehavior: .custom
         )
         let attributes = AlarmAttributes(
@@ -339,11 +363,17 @@ enum AlarmScheduler {
             tintColor: Theme.sun
         )
         let intent = OpenMissionIntent(alarmID: missionID.uuidString)
+        let secondary: any LiveActivityIntent
+        if snooze {
+            secondary = SnoozeIntent(alarmID: missionID.uuidString)
+        } else {
+            secondary = intent
+        }
         let configuration = Configuration.alarm(
             schedule: schedule,
             attributes: attributes,
             stopIntent: intent,
-            secondaryIntent: intent,
+            secondaryIntent: secondary,
             sound: sound
         )
         do {
@@ -368,6 +398,25 @@ enum AlarmScheduler {
             return
         }
         try? manager.cancel(id: id)
+    }
+
+    /// The Snooze button. Silences what is ringing only when another ring is already
+    /// set within a few minutes (`SnoozeRule.window`); otherwise it keeps ringing, so a
+    /// snooze cannot end the morning. Schedules nothing. True when it silenced.
+    static func snooze() -> Bool {
+        guard let live = try? manager.alarms else { return false }
+        let upcoming = live.compactMap { alarm -> Date? in
+            guard alarm.state != .alerting else { return nil }
+            switch alarm.schedule {
+            case .fixed(let date):
+                return date
+            default:
+                return nil
+            }
+        }
+        guard SnoozeRule.maySilence(now: .now, scheduledRings: upcoming) else { return false }
+        silenceRinging()
+        return true
     }
 
     /// Stops every alarm of the app that is ringing now. Scheduled backups are kept.
@@ -511,10 +560,17 @@ enum AlarmScheduler {
             let repeats: Alarm.Schedule.Relative.Recurrence = days.isEmpty ? .never : .weekly(days)
             let time = Alarm.Schedule.Relative.Time(hour: item.hour, minute: item.minute)
             let schedule: Alarm.Schedule = .relative(Alarm.Schedule.Relative(time: time, repeats: repeats))
-            return await register(id: plan.id, schedule: schedule, title: "Time to get up", missionID: item.id, tone: item.sound)
+            return await register(
+                id: plan.id, schedule: schedule, title: "Time to get up", missionID: item.id, tone: item.sound,
+                snooze: SnoozeRule.offersSnooze(ring: 0, allowed: item.snoozes)
+            )
         case .backup:
             guard let fire = plan.fireDate else { return false }
-            return await register(id: plan.id, schedule: .fixed(fire), title: "Still in bed. Finish your mission.", missionID: plan.ownerID)
+            let allowed = store.alarms.first { $0.id == plan.ownerID }?.snoozes
+            return await register(
+                id: plan.id, schedule: .fixed(fire), title: "Still in bed. Finish your mission.", missionID: plan.ownerID,
+                snooze: SnoozeRule.offersSnooze(ring: plan.ring, allowed: allowed)
+            )
         }
     }
 

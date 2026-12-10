@@ -14,14 +14,17 @@ public struct PlannedAlarm: Equatable, Sendable {
     public var fingerprint: String
     public var fireDate: Date?
     public var dayKey: String?
+    /// Position in the morning's chain: 0 is the main alarm, n is backup n. 0 for a wake check.
+    public var ring: Int
 
-    public init(id: UUID, ownerID: UUID, kind: PlannedKind, fingerprint: String, fireDate: Date?, dayKey: String?) {
+    public init(id: UUID, ownerID: UUID, kind: PlannedKind, fingerprint: String, fireDate: Date?, dayKey: String?, ring: Int = 0) {
         self.id = id
         self.ownerID = ownerID
         self.kind = kind
         self.fingerprint = fingerprint
         self.fireDate = fireDate
         self.dayKey = dayKey
+        self.ring = ring
     }
 }
 
@@ -84,7 +87,8 @@ public enum ArmingPlan {
                         kind: .backup,
                         fingerprint: "backup|\(slot.dayKey)|\(hour):\(minute)|\(index)",
                         fireDate: fire,
-                        dayKey: slot.dayKey
+                        dayKey: slot.dayKey,
+                        ring: index
                     )
                 )
             }

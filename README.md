@@ -115,9 +115,21 @@ Decisions taken from published studies, not from guesswork. In-app copy says "li
 - **Walking helps you feel awake, not think faster.** Thirty seconds of exercise after waking lowered sleepiness ratings but not cognitive scores (Kovac et al., Physiology & Behavior 2021).
 - **Every day is the default schedule.** Sleep regularity predicted mortality better than sleep duration in 60,977 UK Biobank participants (Windred et al., SLEEP 2024). Most alarm users build sleep debt across the work week (Roenneberg).
 - **A late weekend alarm is flagged when it is set.** A weekend wake-up far later than on workdays is "social jetlag" (Wittmann et al., Chronobiology International 2006). The alarm editor names a planned gap of an hour or more between a weekend-only and a workday-only alarm (`WeekendPlan`); Insights names the gap that actually happened.
-- **Snooze is limited, not banned (after G0).** Snoozing ends more than half of logged nights (Robbins et al., Scientific Reports 2025, Sleep Cycle data). Thirty minutes of snoozing did not harm habitual snoozers (Sundelin et al., J Sleep Res 2023); a small study found it prolongs sleep inertia (Ogawa et al. 2022).
+- **Snooze is limited, not banned.** Snoozing ends more than half of logged nights (Robbins et al., Scientific Reports 2025, Sleep Cycle data). Thirty minutes of snoozing did not harm habitual snoozers (Sundelin et al., J Sleep Res 2023); a small study found it prolongs sleep inertia (Ogawa et al. 2022). Off by default; see Snooze below.
 - **No smart-alarm or 90-minute-cycle claims.** Phone and accelerometer-only trackers detect sleep and wake, not stages; sleep cycles vary widely around a 96-minute median (Cajochen et al., Sleep Health 2024).
 - **Sleep inertia is worst in the first 30 minutes and in the biological night** (Scheer et al. 2008), which is why the wake check comes 5 minutes after the mission.
+
+## Snooze
+
+Off by default. The alarm editor allows it once or twice per morning (`AlarmItem.snoozes`, `SnoozeRule` in UprightCore).
+
+- On the first rings only. With "Twice", the main alarm and backup 1 show Snooze in place of Start mission; backup 2 onward show Start mission. That caps a morning at two snoozes without counting them. Stop still opens the mission on every ring.
+- A snooze lasts until the next ring of the backup chain, about 3 minutes. Nothing new is scheduled: `SnoozeIntent` runs without opening the app and only stops what is ringing.
+- It silences only when another Footfall alarm is already set within 4 minutes (`SnoozeRule.window`). When the backups were not armed (the app not opened for two alarm mornings), Snooze leaves the alarm ringing and Stop is the way out. A snooze cannot be the end of the morning.
+- The time to floor keeps counting from the first ring. The dawn screen says "Snoozed once/twice. The clock kept counting." Snoozes per morning are kept on the phone, last 60 days.
+- An alarm saved before snooze existed reads as Off, so its rings are unchanged. Changing the setting re-registers the alarm and its backups.
+
+To test on the phone (not covered by G0): set Twice, let it ring, tap Snooze twice. Each snooze is silent until the next backup; the third ring shows Start mission. Then quit the app for two alarm mornings and check that Snooze on the main alarm keeps it ringing.
 
 ## After the mission
 

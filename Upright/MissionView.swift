@@ -92,6 +92,18 @@ struct MissionView: View {
                     }
                     Text("Day \(store.streak)").font(Theme.label).kerning(1)
                         .foregroundStyle(Theme.dawnInk.opacity(0.6)).padding(.top, 4)
+                    switch store.snoozes(on: .now) {
+                    case 0:
+                        EmptyView()
+                    case 1:
+                        Text("Snoozed once. The clock kept counting.")
+                            .font(Theme.body).foregroundStyle(Theme.dawnInk.opacity(0.6))
+                            .multilineTextAlignment(.center)
+                    default:
+                        Text("Snoozed twice. The clock kept counting.")
+                            .font(Theme.body).foregroundStyle(Theme.dawnInk.opacity(0.6))
+                            .multilineTextAlignment(.center)
+                    }
                     if alarm.wakeCheck && store.wakeCheck != nil {
                         Text("Wake check in 5 minutes. Stay on your feet.")
                             .font(Theme.body).foregroundStyle(Theme.dawnInk.opacity(0.6))

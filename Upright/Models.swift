@@ -104,9 +104,12 @@ struct AlarmItem: Codable, Identifiable, Equatable {
     var backupIDs: [UUID] = []
     /// Fire date of the last armed backup. When this is in the past the chain must be re-armed.
     var backupUntil: Date?
+    /// Snoozes allowed per morning, 0 to 2. Optional so alarms saved before snooze still load (as 0).
+    var snoozes: Int?
 
     var timeText: String { String(format: "%02d:%02d", hour, minute) }
     var sound: AlarmTone { tone ?? .standard }
+    var snoozeLimit: Int { SnoozeRule.clamped(snoozes) }
 
     /// Next date this alarm fires, strictly after `date`.
     func nextFire(after date: Date = .now) -> Date? {
@@ -192,6 +195,8 @@ final class AppStore {
     /// Night test (spec phase 0): the tester's records, and when the alarm opened the mission.
     var nightRecords: [NightRecord] = [] { didSet { save() } }
     var missionOpenings: [Date] = [] { didSet { save() } }
+    /// Snoozes per morning, keyed by day. Written by the Snooze button.
+    var snoozeLog: [String: Int] = [:] { didSet { save() } }
     /// Not saved: set again by the next schedule attempt. The widgets show it until then.
     var scheduleNotice: ScheduleNotice = .none { didSet { publishBoard() } }
 
@@ -228,6 +233,7 @@ final class AppStore {
         var routineDays: [RoutineDay]?
         var nightRecords: [NightRecord]?
         var missionOpenings: [Date]?
+        var snoozeLog: [String: Int]?
         var activeMissionAlarmID: UUID?
         var activeMissionSince: Date?
     }
@@ -268,6 +274,7 @@ final class AppStore {
         routineDays = Array((s.routineDays ?? []).suffix(Routine.kept))
         nightRecords = s.nightRecords ?? []
         missionOpenings = s.missionOpenings ?? []
+        snoozeLog = s.snoozeLog ?? [:]
         if MissionHold.isLive(startedAt: s.activeMissionSince, now: .now) {
             activeMissionSince = s.activeMissionSince
             activeMissionAlarmID = s.activeMissionAlarmID
@@ -281,7 +288,7 @@ final class AppStore {
                          isPro: isPro, choseFree: choseFree, streak: streak, lastSuccess: lastSuccess, wakeCheck: wakeCheck,
                          profile: profile, reviewRequested: reviewRequested, floorTimes: floorTimes,
                          routineOn: routineOn, routineSteps: routineSteps, routineDays: routineDays,
-                         nightRecords: nightRecords, missionOpenings: missionOpenings,
+                         nightRecords: nightRecords, missionOpenings: missionOpenings, snoozeLog: snoozeLog,
                          activeMissionAlarmID: activeMissionAlarmID, activeMissionSince: activeMissionSince)
         if let data = try? JSONEncoder().encode(s) {
             UserDefaults.standard.set(data, forKey: key)
@@ -390,6 +397,14 @@ final class AppStore {
     var routine: [String] { Routine.steps(routineSteps) }
 
     /// Called when the alarm's button opens the app. Used by the night test.
+    func noteSnooze(at date: Date = .now) {
+        snoozeLog = SnoozeLog.added(snoozeLog, dayKey: DayKey.make(date, calendar: .current))
+    }
+
+    func snoozes(on date: Date = .now) -> Int {
+        snoozeLog[DayKey.make(date, calendar: .current)] ?? 0
+    }
+
     func noteMissionOpened(at date: Date = .now) {
         missionOpenings = Array((missionOpenings + [date]).suffix(60))
     }

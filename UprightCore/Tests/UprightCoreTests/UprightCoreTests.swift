@@ -1446,3 +1446,56 @@ final class WeekendPlanTests: XCTestCase {
         XCTAssertEqual(WeekendPlan.durationText(minutes: 45), "45 min")
     }
 }
+
+final class SnoozeRuleTests: XCTestCase {
+    func testClampedReadsMissingAndOutOfRangeValues() {
+        XCTAssertEqual(SnoozeRule.clamped(nil), 0)
+        XCTAssertEqual(SnoozeRule.clamped(-1), 0)
+        XCTAssertEqual(SnoozeRule.clamped(1), 1)
+        XCTAssertEqual(SnoozeRule.clamped(5), 2)
+    }
+
+    func testOnlyTheFirstRingsOfferSnooze() {
+        XCTAssertFalse(SnoozeRule.offersSnooze(ring: 0, allowed: nil))
+        XCTAssertFalse(SnoozeRule.offersSnooze(ring: 0, allowed: 0))
+        XCTAssertTrue(SnoozeRule.offersSnooze(ring: 0, allowed: 1))
+        XCTAssertFalse(SnoozeRule.offersSnooze(ring: 1, allowed: 1))
+        XCTAssertTrue(SnoozeRule.offersSnooze(ring: 1, allowed: 2))
+        XCTAssertFalse(SnoozeRule.offersSnooze(ring: 2, allowed: 2))
+        XCTAssertFalse(SnoozeRule.offersSnooze(ring: 2, allowed: 9))
+    }
+
+    func testSilencesOnlyWithAnotherRingInsideTheWindow() {
+        let now = Date(timeIntervalSince1970: 1_000_000)
+        XCTAssertTrue(SnoozeRule.maySilence(now: now, scheduledRings: [now.addingTimeInterval(170)]))
+        XCTAssertTrue(SnoozeRule.maySilence(now: now, scheduledRings: [now.addingTimeInterval(SnoozeRule.window)]))
+        XCTAssertFalse(SnoozeRule.maySilence(now: now, scheduledRings: []))
+        XCTAssertFalse(SnoozeRule.maySilence(now: now, scheduledRings: [now.addingTimeInterval(-10)]))
+        XCTAssertFalse(SnoozeRule.maySilence(now: now, scheduledRings: [now.addingTimeInterval(SnoozeRule.window + 1)]))
+    }
+
+    func testBackupsCarryTheirRingNumber() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "UTC")!
+        let now = calendar.date(from: DateComponents(year: 2026, month: 12, day: 21, hour: 22))!
+        let planned = ArmingPlan.make(
+            alarmID: UUID(), hour: 7, minute: 0, weekdays: [2, 3, 4, 5, 6], now: now, calendar: calendar
+        )
+        XCTAssertEqual(planned.first?.kind, .main)
+        XCTAssertEqual(planned.first?.ring, 0)
+        let firstMorning = planned.filter { $0.kind == .backup && $0.dayKey == planned.first?.dayKey }
+        XCTAssertEqual(firstMorning.map(\.ring), Array(1...BackupPlanner.backupCount))
+    }
+
+    func testLogCountsPerMorningAndKeepsTheLastDays() {
+        var log: [String: Int] = [:]
+        log = SnoozeLog.added(log, dayKey: "2026-12-21")
+        log = SnoozeLog.added(log, dayKey: "2026-12-21")
+        log = SnoozeLog.added(log, dayKey: "2026-12-22")
+        XCTAssertEqual(log["2026-12-21"], 2)
+        XCTAssertEqual(log["2026-12-22"], 1)
+        let trimmed = SnoozeLog.added(log, dayKey: "2026-12-23", keep: 2)
+        XCTAssertNil(trimmed["2026-12-21"])
+        XCTAssertEqual(trimmed.count, 2)
+    }
+}

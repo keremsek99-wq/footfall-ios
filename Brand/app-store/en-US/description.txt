@@ -2,7 +2,7 @@ Footfall is an alarm that ends when your feet are on the floor. It times how lon
 
 HOW A MORNING WORKS
 • The alarm rings through Silent and Focus, like the Clock app.
-• Stop opens your mission. There is no snooze button.
+• Stop opens your mission. Snooze is off unless you allow it once or twice, and the clock keeps counting.
 • Until the mission is done, a backup rings every 3 minutes for half an hour. A wake check 5 minutes later makes sure you stayed up.
 • When you finish, the screen turns to dawn, a chord settles and a footstep lands in your hand.
 
