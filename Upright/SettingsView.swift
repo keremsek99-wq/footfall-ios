@@ -55,12 +55,20 @@ struct SettingsView: View {
                     if store.routineOn {
                         ForEach(0..<Routine.defaults.count, id: \.self) { index in
                             Card {
-                                TextField(Routine.defaults[index], text: stepBinding(index))
-                                    .font(Theme.body).foregroundStyle(Theme.ink)
-                                    .submitLabel(.done)
+                                HStack(spacing: 12) {
+                                    Text(verbatim: "\(index + 1)").font(Theme.label).foregroundStyle(Theme.sun)
+                                        .accessibilityHidden(true)
+                                    // The suggestion shows as the step itself; typing replaces it.
+                                    TextField("", text: stepBinding(index),
+                                              prompt: Text(Routine.defaults[index]).foregroundStyle(Theme.ink))
+                                        .font(Theme.body).foregroundStyle(Theme.ink)
+                                        .submitLabel(.done)
+                                    Image(systemName: "pencil").foregroundStyle(Theme.inkDim)
+                                        .accessibilityHidden(true)
+                                }
                             }
                         }
-                        Text("Three small steps after the alarm. Leave one empty to use the suggestion.")
+                        Text("Three small steps after the alarm. Tap one to write your own; clear it to get the suggestion back.")
                             .font(.footnote).foregroundStyle(Theme.inkDim)
                     }
                     if testBuild {

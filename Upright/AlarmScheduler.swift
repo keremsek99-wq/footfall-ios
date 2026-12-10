@@ -100,25 +100,85 @@ enum AlarmScheduler {
         if authorizationDenied {
             return SyncResult(item: item, notice: .permissionOff, persist: false)
         }
-        if !isAlerting(item.id) {
-            let days = item.weekdays.sorted().compactMap(localeWeekday)
-            let repeats: Alarm.Schedule.Relative.Recurrence = days.isEmpty ? .never : .weekly(days)
-            let time = Alarm.Schedule.Relative.Time(hour: item.hour, minute: item.minute)
-            let schedule: Alarm.Schedule = .relative(Alarm.Schedule.Relative(time: time, repeats: repeats))
-            let scheduled = await register(
-                id: item.id, schedule: schedule, title: "Time to get up", missionID: item.id, tone: item.sound,
-                snooze: SnoozeRule.offersSnooze(ring: 0, allowed: item.snoozes)
-            )
-            if !scheduled {
-                if authorizationDenied {
-                    return SyncResult(item: item, notice: .permissionOff, persist: false)
+        if !isAlerting(item.id), !(await registerMain(item)) {
+            if authorizationDenied {
+                return SyncResult(item: item, notice: .permissionOff, persist: false)
+            }
+            guard holds(item.id) else {
+                return SyncResult(item: item, notice: .didNotSchedule(keptPrevious: false), persist: false)
+            }
+            // An edit schedules the main alarm again under the id AlarmKit already holds.
+            // If AlarmKit will not replace it in place, cancel it and schedule the edit.
+            // If that fails too, put the saved version back, so a failed edit never
+            // leaves the morning without its alarm.
+            try? manager.cancel(id: item.id)
+            if !(await registerMain(item)) {
+                var restored = false
+                if let previous = AppStore.shared.alarms.first(where: { $0.id == item.id }), previous.enabled {
+                    restored = await registerMain(previous)
                 }
-                let kept = (try? manager.alarms)?.contains { $0.id == item.id } ?? false
-                return SyncResult(item: item, notice: .didNotSchedule(keptPrevious: kept), persist: false)
+                return SyncResult(item: item, notice: .didNotSchedule(keptPrevious: restored), persist: false)
             }
         }
         item = await withBackups(item, after: .now)
         return SyncResult(item: item, notice: .none, persist: true)
+    }
+
+    /// The repeating main alarm of a saved alarm: ring 0 of every morning.
+    private static func registerMain(_ item: AlarmItem) async -> Bool {
+        let days = item.weekdays.sorted().compactMap(localeWeekday)
+        let repeats: Alarm.Schedule.Relative.Recurrence = days.isEmpty ? .never : .weekly(days)
+        let time = Alarm.Schedule.Relative.Time(hour: item.hour, minute: item.minute)
+        let schedule: Alarm.Schedule = .relative(Alarm.Schedule.Relative(time: time, repeats: repeats))
+        return await register(
+            id: item.id, schedule: schedule, title: "Time to get up", missionID: item.id, tone: item.sound,
+            snooze: SnoozeRule.offersSnooze(ring: 0, allowed: item.snoozes)
+        )
+    }
+
+    // MARK: Test ring
+
+    /// The one test alarm. Never part of a saved alarm, so it has its own fixed id.
+    static let testRingID = UUID(uuidString: "6E0A4C1B-3F2D-4B8E-9A57-2C1D0E9F7A31")!
+    static let testRingDelay: TimeInterval = 10
+    /// While this is ahead, opening the app does not tidy the test alarm away.
+    private static var testRingUntil: Date?
+
+    /// A one-off alarm a few seconds from now with the chosen sound, so the person hears how
+    /// Footfall rings through Silent and Focus before the first morning. Stop only: no mission,
+    /// no backups, nothing recorded. Works without Pro.
+    static func testRing(tone: AlarmTone) async -> Bool {
+        guard await requestAuthorization() else { return false }
+        try? manager.cancel(id: testRingID)
+        let sound: AlertConfiguration.AlertSound
+        if let file = tone.fileName {
+            sound = .named(file)
+        } else {
+            sound = .default
+        }
+        let alert = AlarmPresentation.Alert(
+            title: "Test alarm. This is how Footfall sounds in the morning.",
+            stopButton: AlarmButton(text: "Stop", textColor: Theme.dawnInk, systemImageName: "stop.circle")
+        )
+        let attributes = AlarmAttributes(
+            presentation: AlarmPresentation(alert: alert),
+            metadata: UprightMetadata(),
+            tintColor: Theme.sun
+        )
+        let fire = Date.now.addingTimeInterval(testRingDelay)
+        let configuration = Configuration.alarm(schedule: .fixed(fire), attributes: attributes, sound: sound)
+        do {
+            _ = try await manager.schedule(id: testRingID, configuration: configuration)
+            testRingUntil = fire.addingTimeInterval(120)
+            return true
+        } catch {
+            return false
+        }
+    }
+
+    /// AlarmKit holds this id and it is not ringing.
+    private static func holds(_ id: UUID) -> Bool {
+        (try? manager.alarms)?.contains { $0.id == id && $0.state != .alerting } ?? false
     }
 
     /// Fixed backups for every occurrence inside the next week, not only tomorrow.
@@ -147,7 +207,7 @@ enum AlarmScheduler {
                 attempts.append(BackupAttempt(id: plan.id, fire: fire, alerting: true, scheduled: false))
                 continue
             }
-            let scheduled = await register(
+            var scheduled = await register(
                 id: plan.id,
                 schedule: .fixed(fire),
                 title: "Still in bed. Finish your mission.",
@@ -155,6 +215,12 @@ enum AlarmScheduler {
                 tone: item.sound,
                 snooze: SnoozeRule.offersSnooze(ring: plan.ring, allowed: item.snoozes)
             )
+            if !scheduled, holds(plan.id) {
+                // A backup id names its morning, time and place in the chain, so the alarm
+                // AlarmKit already holds under it rings at this very time. Keep it rather than
+                // leave a gap; only a sound or snooze change is lost.
+                scheduled = true
+            }
             attempts.append(BackupAttempt(id: plan.id, fire: fire, alerting: false, scheduled: scheduled))
         }
         let merged = BackupArmingPlan.merge(
@@ -497,6 +563,7 @@ enum AlarmScheduler {
             }
         }
         let protected = Set(store.alarms.flatMap(\.backupIDs))
+        let testing = testRingUntil.map { $0 > .now } ?? false
         let cancel = BackupChainGuard.cancellable(
             proposed: actions.filter { $0.kind == .cancel }.map(\.id),
             protected: protected,
@@ -504,6 +571,8 @@ enum AlarmScheduler {
             scheduled: scheduled
         )
         for id in cancel where !isAlerting(id) {
+            // A test ring of the last two minutes is not a leftover.
+            if testing && id == testRingID { continue }
             try? manager.cancel(id: id)
         }
         if failed && store.scheduleNotice != .permissionOff {
@@ -556,14 +625,7 @@ enum AlarmScheduler {
             return await register(id: plan.id, schedule: .fixed(fire), title: "Wake check: are you still up?", missionID: plan.ownerID)
         case .main:
             guard let item = store.alarms.first(where: { $0.id == plan.ownerID }) else { return false }
-            let days = item.weekdays.sorted().compactMap(localeWeekday)
-            let repeats: Alarm.Schedule.Relative.Recurrence = days.isEmpty ? .never : .weekly(days)
-            let time = Alarm.Schedule.Relative.Time(hour: item.hour, minute: item.minute)
-            let schedule: Alarm.Schedule = .relative(Alarm.Schedule.Relative(time: time, repeats: repeats))
-            return await register(
-                id: plan.id, schedule: schedule, title: "Time to get up", missionID: item.id, tone: item.sound,
-                snooze: SnoozeRule.offersSnooze(ring: 0, allowed: item.snoozes)
-            )
+            return await registerMain(item)
         case .backup:
             guard let fire = plan.fireDate else { return false }
             let allowed = store.alarms.first { $0.id == plan.ownerID }?.snoozes

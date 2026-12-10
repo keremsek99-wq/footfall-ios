@@ -241,6 +241,11 @@ private struct AlarmRow: View {
             HStack(spacing: 12) {
                 Button(action: onEdit) {
                     VStack(alignment: .leading, spacing: 8) {
+                        if let label = alarm.label {
+                            Text(label).font(.subheadline.weight(.semibold))
+                                .foregroundStyle(alarm.enabled && !paused ? Theme.ink : Theme.inkDim)
+                                .lineLimit(1)
+                        }
                         Text(alarm.timeText).font(Theme.numeral(36))
                             .foregroundStyle(alarm.enabled && !paused ? Theme.ink : Theme.inkDim)
                         HStack(spacing: 6) {

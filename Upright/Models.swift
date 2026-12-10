@@ -12,6 +12,8 @@ enum MissionKind: String, Codable, CaseIterable, Identifiable {
 
     /// Offered during onboarding. The spot photo needs a setup shot and is added from the alarm editor.
     static let starter: [MissionKind] = [.steps, .light, .anchor, .math]
+    /// The alarm editor's mission page: the onboarding order, with the spot photo before sums.
+    static let editorOrder: [MissionKind] = [.steps, .light, .anchor, .photo, .math]
 
     var id: String { rawValue }
     var title: String {
@@ -20,16 +22,6 @@ enum MissionKind: String, Codable, CaseIterable, Identifiable {
         case .steps: return String(localized: "Walk it off")
         case .light: return String(localized: "Lights on")
         case .photo: return String(localized: "Spot photo")
-        case .math: return String(localized: "Math")
-        }
-    }
-    /// Fits a five-way segmented control.
-    var short: String {
-        switch self {
-        case .anchor: return String(localized: "Anchor")
-        case .steps: return String(localized: "Steps")
-        case .light: return String(localized: "Light")
-        case .photo: return String(localized: "Photo")
         case .math: return String(localized: "Math")
         }
     }
@@ -106,6 +98,8 @@ struct AlarmItem: Codable, Identifiable, Equatable {
     var backupUntil: Date?
     /// Snoozes allowed per morning, 0 to 2. Optional so alarms saved before snooze still load (as 0).
     var snoozes: Int?
+    /// The person's own name for it ("Gym"). Optional so alarms saved before labels still load.
+    var label: String?
 
     var timeText: String { String(format: "%02d:%02d", hour, minute) }
     var sound: AlarmTone { tone ?? .standard }
