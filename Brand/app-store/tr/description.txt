@@ -2,6 +2,7 @@ Footfall, ayakların yere bastığında biten bir alarm. Kalkmanın ne kadar sü
 
 BİR SABAH NASIL GEÇER
 • Alarm, Saat uygulaması gibi sessiz modda ve odak modlarında da çalar.
+• Bir gece önceden dene: 10 saniye sonra gerçek bir alarm çalar, sabah duyacağın sesle.
 • Durdur, görevini açar. Erteleme kapalıdır; istersen bir ya da iki kez açarsın, saat yine de sayar.
 • Görev bitene kadar yarım saat boyunca 3 dakikada bir yedek alarm çalar. 5 dakika sonraki uyanıklık kontrolü kalktığından emin olur.
 • Bitirdiğinde ekran şafağa döner, bir akor çözülür ve elinde bir ayak sesi hissedersin.

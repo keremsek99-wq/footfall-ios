@@ -1,0 +1,38 @@
+Footfall is an alarm that ends when your feet are on the floor. It times how long getting up takes, your time to floor, and helps you bring that number down.
+
+HOW A MORNING WORKS
+• The alarm rings through Silent and Focus, like the Clock app.
+• Test it the night before: a real alarm rings in 10 seconds, at the volume the morning will have.
+• Stop opens your mission. Snooze is off unless you allow it once or twice, and the clock keeps counting.
+• Until the mission is done, a backup rings every 3 minutes for half an hour. A wake check 5 minutes later makes sure you stayed up.
+• When you finish, the screen turns to dawn, a chord settles and a footstep lands in your hand.
+
+MISSIONS THAT GET YOU UP
+• Walk it off: 40 steps.
+• Lights on: turn on the light or open the curtains.
+• Anchor scan: scan a barcode or tap an NFC sticker that lives away from your bed.
+• Spot photo: photograph a spot you saved, such as the bathroom sink.
+• Math: three sums, wherever you are.
+
+WATCH THE NUMBER DROP
+• Your last seven mornings against your target, your usual and your best.
+• 30 days of time to floor, and how steady your wake-up time is.
+• Connect Health to see whether short nights make your mornings slower.
+
+ALWAYS IN VIEW
+• Lock Screen, Home Screen and StandBy widgets show when Footfall rings next and whether that morning is covered.
+• Ask Siri: "Is Footfall ready?"
+
+BUILT ON SLEEP RESEARCH
+Footfall's defaults follow what sleep research supports: the same wake-up time every day, light soon after waking, and alarm sounds that start soft and rise. It tells you when a weekend alarm drifts more than an hour from your weekdays.
+
+FREE AND PRO
+One alarm is free, with its mission, backups and wake check. Footfall Pro adds more alarms, the 30-day record with sleep, and every alarm sound. Choose a monthly or yearly subscription (the yearly plan starts with a free trial) or a one-time lifetime purchase.
+
+Payment is charged to your Apple Account at confirmation of purchase. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel them in your Apple Account settings.
+
+No account. Your mornings stay on your iPhone.
+Available in English, Turkish, German, French, Spanish and Japanese.
+
+Terms of Use: https://keremsek99-wq.github.io/footfall-ios/terms.html
+Privacy Policy: https://keremsek99-wq.github.io/footfall-ios/privacy.html

@@ -1,0 +1,38 @@
+Footfall ist ein Wecker, der erst endet, wenn deine Füße auf dem Boden stehen. Er misst, wie lange das Aufstehen dauert, deine Zeit bis zum Boden, und hilft dir, diese Zahl zu senken.
+
+SO LÄUFT EIN MORGEN
+• Der Wecker klingelt auch im Stummmodus und bei Fokus, wie die Uhr-App.
+• Teste ihn am Abend vorher: Ein echter Wecker klingelt in 10 Sekunden, so laut wie am Morgen.
+• Stopp öffnet deine Aufgabe. Schlummern ist aus, außer du erlaubst es ein- oder zweimal, und die Uhr läuft weiter.
+• Bis die Aufgabe erledigt ist, klingelt eine halbe Stunde lang alle 3 Minuten ein Ersatzwecker. Ein Wachcheck 5 Minuten später sorgt dafür, dass du wach bleibst.
+• Wenn du fertig bist, wird der Bildschirm zur Morgendämmerung, ein Akkord klingt aus und ein Schritt landet spürbar in deiner Hand.
+
+AUFGABEN, DIE DICH AUFSTEHEN LASSEN
+• Losgehen: 40 Schritte.
+• Licht an: Licht einschalten oder Vorhänge öffnen.
+• Anker-Scan: einen Barcode scannen oder ein NFC-Tag antippen, das weit weg vom Bett liegt.
+• Ortsfoto: einen gespeicherten Ort fotografieren, etwa das Waschbecken im Bad.
+• Rechnen: drei Aufgaben, egal wo du bist.
+
+SIEH DIE ZAHL SINKEN
+• Deine letzten sieben Morgen im Vergleich zu Ziel, Durchschnitt und Bestwert.
+• 30 Tage Zeit bis zum Boden und wie gleichmäßig deine Aufstehzeit ist.
+• Verbinde Health und sieh, ob kurze Nächte deine Morgen langsamer machen.
+
+IMMER IM BLICK
+• Widgets für Sperrbildschirm, Home-Bildschirm und StandBy zeigen, wann Footfall als Nächstes klingelt und ob dieser Morgen abgesichert ist.
+• Frag Siri: „Ist Footfall bereit?"
+
+AUF SCHLAFFORSCHUNG GEBAUT
+Die Voreinstellungen folgen dem, was die Schlafforschung stützt: jeden Tag dieselbe Aufstehzeit, Licht kurz nach dem Aufwachen und Wecktöne, die leise beginnen und lauter werden. Footfall sagt dir, wenn ein Wochenendwecker mehr als eine Stunde von deinen Wochentagen abweicht.
+
+KOSTENLOS UND PRO
+Ein Wecker ist kostenlos, mit Aufgabe, Ersatzweckern und Wachcheck. Footfall Pro bringt weitere Wecker, den 30-Tage-Verlauf mit Schlaf und alle Wecktöne. Wähle ein Monats- oder Jahresabo (das Jahresabo beginnt mit einem kostenlosen Testzeitraum) oder einen einmaligen Kauf auf Lebenszeit.
+
+Die Zahlung wird bei Bestätigung des Kaufs deinem Apple Account belastet. Abos verlängern sich automatisch, wenn sie nicht spätestens 24 Stunden vor Ende des laufenden Zeitraums gekündigt werden. Verwalten oder kündigen kannst du sie in den Einstellungen deines Apple Accounts.
+
+Kein Konto. Deine Morgen bleiben auf deinem iPhone.
+Verfügbar auf Deutsch, Englisch, Französisch, Spanisch, Japanisch und Türkisch.
+
+Nutzungsbedingungen: https://keremsek99-wq.github.io/footfall-ios/terms.html
+Datenschutzerklärung: https://keremsek99-wq.github.io/footfall-ios/privacy.html

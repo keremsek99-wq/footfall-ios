@@ -94,12 +94,13 @@ App Store target moved from April 2027 to mid-January 2027, only if G0 ends on 2
 | ~05.01 | Submit 1.0 with the three products |
 | ~10–15.01 | Manual release after approval |
 
-German, French, Spanish and Japanese store listings can follow in an update.
+German, French, Spanish and Japanese store listings are machine-written, like the app's strings; a native read is still wanted before or soon after launch.
 
 ### Store listing
 
-- Text: `Brand/app-store/en-US/` and `Brand/app-store/tr/` (name, subtitle, keywords, promotional text, description). Review notes are English only (`en-US/review_notes.txt`). Limits: name and subtitle 30, keywords 100, promotional text 170, description 4000 characters.
-- Images: `screenshots.yml` captures seven store scenes (dawn, mission, home, sleep, widgets, ritual, trial) in English and Turkish, and `Brand/app-store/frame.py` adds the caption for each language. They land in `framed/en/` and `framed/tr/` on `assets/screenshots`.
+- Text: one folder per App Store locale under `Brand/app-store/`: en-US, en-GB, tr, de-DE, fr-FR, es-ES, es-MX, ja (name, subtitle, keywords, promotional text, description). Review notes are English only (`en-US/review_notes.txt`). Limits: name and subtitle 30, keywords 100, promotional text 170, description 4000 characters. A keyword never repeats a word of the same locale's name or subtitle.
+- Keywords by storefront. Each storefront also indexes a second locale: the US indexes es-MX, Japan indexes en-US, and Germany, France, Spain, Turkey and most others index en-GB. So es-MX carries English words the US listing lacks, and en-GB carries the English words for Europe and Turkey.
+- Images: `screenshots.yml` captures seven store scenes (dawn, mission, home, sleep, widgets, ritual, trial) in en, tr, de, fr, es and ja, and `Brand/app-store/frame.py` adds the caption for each language (Hiragino Sans for Japanese on the runner). They land in `framed/<lang>/` on `assets/screenshots`; en-GB uses the English images and es-MX the Spanish ones.
 - Upload: `asc_metadata.py` (`asc-register` → `metadata`) fills every language in `LOCALES`. To add a language: a copy folder, captions in `frame.py`, the language in the store loop of `screenshots.yml`, and one line in `LOCALES`.
 
 ## Languages

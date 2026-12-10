@@ -1,0 +1,1 @@
+alarme,lever,dormeur,profond,fort,snooze,matin,routine,pas,marche,code-barres,nfc,calcul,tôt

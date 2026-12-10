@@ -1,7 +1,7 @@
 """Frames simulator screenshots for the App Store: caption on top, the screen below with
 rounded corners. Output keeps the input size (1320x2868 from a 6.9-inch simulator).
 
-Run: python3 Brand/app-store/frame.py <raw-dir> <out-dir> [en|tr]
+Run: python3 Brand/app-store/frame.py <raw-dir> <out-dir> [en|tr|de|fr|es|ja]
 """
 import sys
 from pathlib import Path
@@ -10,6 +10,22 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
 FONT = ROOT / "Brand/fonts/Nunito-Black.ttf"
+# Nunito has no Japanese. The macOS runner has Hiragino Sans; (file, face index).
+JAPANESE_FONTS = [
+    ("/System/Library/Fonts/ヒラギノ角ゴシック W8.ttc", 0),
+    ("/System/Library/Fonts/Hiragino Sans GB.ttc", 0),
+    ("/System/Library/Fonts/Supplemental/Arial Unicode.ttf", 0),
+    ("/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc", 0),  # Linux, face 0 is JP
+]
+
+
+def font(language: str, size: int):
+    if language == "ja":
+        for path, index in JAPANESE_FONTS:
+            if Path(path).exists():
+                return ImageFont.truetype(path, size, index=index)
+        sys.exit("No Japanese font found for the captions")
+    return ImageFont.truetype(str(FONT), size)
 NIGHT = (11, 11, 15)
 DAWN = (255, 243, 229)
 SUN = (255, 106, 43)
@@ -47,6 +63,42 @@ CAPTIONS = {
         "ritual": ("Seni neyin\nkaldıracağını seç", "Yürüyüş, ışık, çapa ya da toplama"),
         "trial": ("On adım.\nGüneş doğdu.", "Yarın sabahtan önce dene"),
     },
+    "de": {
+        "dawn": ("Miss, wie schnell\ndu aufstehst", "Vom ersten Klingeln bis zu den Füßen am Boden"),
+        "mission": ("Der Wecker endet,\nwenn du stehst", "Gehen, scannen oder fotografieren"),
+        "home": ("Sieh die Zahl\nsinken", "Deine Woche, dein Schnitt, dein Bestwert"),
+        "sleep": ("Sieh, was dein\nSchlaf bewirkt", "Kurze Nächte und deine Morgen, aus Health"),
+        "widgets": ("Bereit auf dem\nSperrbildschirm", "Und auf dem Nachttisch mit StandBy"),
+        "ritual": ("Wähle, was dich\naufstehen lässt", "Gehen, Licht, ein Anker oder Rechnen"),
+        "trial": ("Zehn Schritte.\nDie Sonne geht auf.", "Probier es vor morgen früh"),
+    },
+    "fr": {
+        "dawn": ("Mesurez la vitesse\nde votre lever", "De la première sonnerie aux pieds sur le sol"),
+        "mission": ("L’alarme s’arrête\nune fois debout", "Marchez, scannez ou photographiez"),
+        "home": ("Regardez le\nchiffre baisser", "Votre semaine, votre moyenne, votre record"),
+        "sleep": ("Voyez l’effet\nde votre sommeil", "Les nuits courtes face à vos matins, avec Santé"),
+        "widgets": ("Prêt sur l’écran\nverrouillé", "Et sur la table de nuit avec StandBy"),
+        "ritual": ("Choisissez ce qui\nvous fait lever", "Marche, lumière, ancre ou calcul"),
+        "trial": ("Dix pas.\nLe soleil est levé.", "Essayez avant demain matin"),
+    },
+    "es": {
+        "dawn": ("Mide lo rápido\nque te levantas", "Del primer aviso a los pies en el suelo"),
+        "mission": ("La alarma para\ncuando te levantas", "Camina, escanea o fotografía"),
+        "home": ("Mira cómo\nbaja el número", "Tu semana, tu media, tu mejor marca"),
+        "sleep": ("Mira lo que\nhace tu sueño", "Noches cortas frente a tus mañanas, con Salud"),
+        "widgets": ("Lista en la\npantalla bloqueada", "Y en la mesita de noche con StandBy"),
+        "ritual": ("Elige lo que\nte levanta", "Caminar, luz, un ancla o sumas"),
+        "trial": ("Diez pasos.\nSale el sol.", "Pruébalo antes de mañana"),
+    },
+    "ja": {
+        "dawn": ("起き上がる速さを\n計ろう", "最初のアラームから足が床につくまで"),
+        "mission": ("起き上がると\nアラームが止まる", "歩く、スキャン、撮影で止める"),
+        "home": ("数字が下がるのを\n見よう", "今週、いつもの時間、ベスト"),
+        "sleep": ("睡眠が朝に\n与える影響", "ヘルスケアの睡眠と朝を比べる"),
+        "widgets": ("ロック画面で\nいつでも確認", "スタンバイでナイトテーブルにも"),
+        "ritual": ("起きる方法を\n選ぼう", "歩数、明かり、アンカー、計算"),
+        "trial": ("10歩。\n太陽がのぼる。", "明日の朝の前に試そう"),
+    },
 }
 
 
@@ -58,14 +110,14 @@ def rounded(img, radius):
     return out
 
 
-def frame(raw: Path, headline: str, small: str, background):
+def frame(raw: Path, headline: str, small: str, background, language: str = "en"):
     shot = Image.open(raw).convert("RGB")
     width, height = shot.size
     canvas = Image.new("RGB", (width, height), background)
     draw = ImageDraw.Draw(canvas)
     dark = background == NIGHT
-    big = ImageFont.truetype(str(FONT), int(width * 0.092))
-    little = ImageFont.truetype(str(FONT), int(width * 0.036))
+    big = font(language, int(width * (0.082 if language == "ja" else 0.092)))
+    little = font(language, int(width * 0.036))
     top = int(height * 0.055)
     draw.multiline_text((width / 2, top), headline, font=big, fill=INK if dark else DAWN_INK,
                         anchor="ma", align="center", spacing=int(width * 0.012))
@@ -96,5 +148,5 @@ if __name__ == "__main__":
             continue
         index += 1
         headline, small = captions[scene]
-        frame(path, headline, small, background).save(out_dir / f"{index:02d}-{scene}.png", optimize=True)
+        frame(path, headline, small, background, language).save(out_dir / f"{index:02d}-{scene}.png", optimize=True)
         print(f"framed {language} {scene}")
