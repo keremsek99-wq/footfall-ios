@@ -126,9 +126,11 @@ def check_app_info(app_id):
         block("no primary category")
     rating = get(f"/v1/appInfos/{iid}/ageRatingDeclaration")
     if rating and rating.get("data"):
-        # Overrides, URLs and the kids band are optional and stay empty for this app.
+        # Overrides, URLs, the kids band, the Korean GRAC number and the social media age
+        # question (asked only of social apps) are optional and stay empty for this app.
+        optional = ("override", "url", "kidsageband", "grac", "socialmediaagerestricted")
         unanswered = [k for k, v in rating["data"]["attributes"].items()
-                      if v is None and "override" not in k.lower() and "url" not in k.lower() and k != "kidsAgeBand"]
+                      if v is None and not any(o in k.lower() for o in optional)]
         if unanswered:
             block(f"age rating unanswered: {', '.join(sorted(unanswered))}")
         else:
