@@ -192,12 +192,17 @@ def editable_version(app_id):
     return None, None
 
 
+COPYRIGHT = "2026 Kerem Şekerci"
+
+
 def set_release_type(version_id):
-    """Approval does not publish; the release goes out when we press it (or release-now)."""
+    """Approval does not publish; the release goes out when we press it. Also the copyright
+    line, which App Review requires."""
     status, payload = call("PATCH", f"/v1/appStoreVersions/{version_id}", {
-        "data": {"type": "appStoreVersions", "id": version_id, "attributes": {"releaseType": "MANUAL"}}
+        "data": {"type": "appStoreVersions", "id": version_id,
+                 "attributes": {"releaseType": "MANUAL", "copyright": COPYRIGHT}}
     })
-    show("release type manual", status, payload)
+    show("release type manual, copyright", status, payload)
 
 
 def set_version_string(version_id, current):
