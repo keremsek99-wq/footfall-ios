@@ -90,8 +90,8 @@ The app's version is 1.0 (TestFlight builds until 25 said 0.3.0, and App Store v
 | When | Step |
 |---|---|
 | 10.12 ✓ | Store page uploaded (`metadata`: eight languages, six with own screenshots, manual release, age rating). The three products are READY_TO_SUBMIT (review screenshot fixed, #51). App Privacy published 09.12 |
-| 10.12 | #38 free tier, #46 snooze, #47 editor, #48 store and version 1.0 merged in that order; 1.0 build to TestFlight; installed on both G0 phones |
-| 10–11.12 | Attach the 1.0 build, add the three products on the version page, submit 1.0 (release type manual) |
+| 10.12 ✓ | #38 free tier, #46 snooze, #47 editor, #48 store and version 1.0 merged in that order; build 1.0 (26) on TestFlight (internal group). Install on both G0 phones tonight |
+| 10.12 ✓ | Build 26 attached; Content Rights (no third-party content) and Regulated Medical Device (no) declared; 1.0 submitted with the Footfall Pro group, yearly, monthly and lifetime (five items). Waiting for Review, release type manual |
 | 11–17.12 | G0 on 1.0: seven nights, both phones. Daytime: edit and save an armed alarm, snooze, test ring with the phone locked and on Silent |
 | 18.12 | Zero misses: manual release. Apple's review is slower around 20–26 December, so the submission goes in now |
 | after release | External TestFlight (`beta`, `beta-submit`) for the next builds |
