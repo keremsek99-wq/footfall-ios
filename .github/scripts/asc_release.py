@@ -121,7 +121,7 @@ def check_app_info(app_id):
         unanswered = [k for k, v in rating["data"]["attributes"].items()
                       if v is None and "override" not in k.lower() and "url" not in k.lower() and k != "kidsAgeBand"]
         if unanswered:
-            block(f"age rating unanswered: {', '.join(sorted(unanswered)[:6])}{' ...' if len(unanswered) > 6 else ''}")
+            block(f"age rating unanswered: {', '.join(sorted(unanswered))}")
         else:
             ok("age rating answered")
     else:
