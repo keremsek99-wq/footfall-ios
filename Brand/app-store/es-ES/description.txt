@@ -1,0 +1,38 @@
+Footfall es un despertador que solo se apaga cuando tus pies tocan el suelo. Mide cuánto tardas en levantarte, tu tiempo hasta el suelo, y te ayuda a bajar ese número.
+
+ASÍ ES UNA MAÑANA
+• La alarma suena también en silencio y con Concentración, como la app Reloj.
+• Pruébala la noche anterior: una alarma real suena en 10 segundos, con el volumen de la mañana.
+• Detener abre tu misión. Posponer está desactivado salvo que lo permitas una o dos veces, y el reloj sigue contando.
+• Hasta que termines la misión, una alarma de respaldo suena cada 3 minutos durante media hora. Un control de despertar 5 minutos después comprueba que sigues en pie.
+• Al terminar, la pantalla se vuelve amanecer, suena un acorde y sientes un paso en la mano.
+
+MISIONES QUE TE LEVANTAN
+• A caminar: 40 pasos.
+• Luz encendida: enciende la luz o abre las cortinas.
+• Escaneo del ancla: escanea un código de barras o toca una etiqueta NFC lejos de la cama.
+• Foto del lugar: fotografía un lugar guardado, como el lavabo del baño.
+• Sumas: tres sumas, estés donde estés.
+
+MIRA CÓMO BAJA EL NÚMERO
+• Tus últimas siete mañanas frente a tu objetivo, tu media y tu mejor marca.
+• 30 días de tiempo hasta el suelo y lo constante que es tu hora de levantarte.
+• Conecta Salud para ver si las noches cortas hacen más lentas tus mañanas.
+
+SIEMPRE A LA VISTA
+• Los widgets de la pantalla bloqueada, la pantalla de inicio y StandBy muestran cuándo suena Footfall y si esa mañana está cubierta.
+• Pregúntale a Siri: «¿Está listo Footfall?»
+
+BASADO EN LA INVESTIGACIÓN DEL SUEÑO
+Los ajustes iniciales siguen lo que respalda la investigación: la misma hora de levantarse cada día, luz poco después de despertar y sonidos que empiezan suaves y suben. Footfall te avisa cuando una alarma de fin de semana se aleja más de una hora de los días laborables.
+
+GRATIS Y PRO
+Una alarma es gratis, con su misión, sus respaldos y su control de despertar. Footfall Pro añade más alarmas, el historial de 30 días con el sueño y todos los sonidos. Elige una suscripción mensual o anual (la anual empieza con una prueba gratuita) o una compra única de por vida.
+
+El pago se carga a tu cuenta de Apple al confirmar la compra. Las suscripciones se renuevan automáticamente salvo que se cancelen al menos 24 horas antes del final del periodo actual. Gestiónalas o cancélalas en los ajustes de tu cuenta de Apple.
+
+Sin cuenta. Tus mañanas se quedan en tu iPhone.
+Disponible en español, inglés, alemán, francés, japonés y turco.
+
+Términos de uso: https://keremsek99-wq.github.io/footfall-ios/terms.html
+Política de privacidad: https://keremsek99-wq.github.io/footfall-ios/privacy.html

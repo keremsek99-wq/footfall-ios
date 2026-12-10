@@ -1,0 +1,38 @@
+Footfall est un réveil qui ne s’arrête que lorsque vos pieds touchent le sol. Il mesure le temps qu’il vous faut pour vous lever, votre temps jusqu’au sol, et vous aide à le réduire.
+
+UN MATIN AVEC FOOTFALL
+• L’alarme sonne même en mode silencieux et avec un mode de concentration, comme l’app Horloge.
+• Testez-la la veille : une vraie alarme sonne dans 10 secondes, au volume du matin.
+• Arrêter ouvre votre mission. Le rappel est désactivé, sauf si vous l’autorisez une ou deux fois, et le chrono continue.
+• Tant que la mission n’est pas faite, une alarme de secours sonne toutes les 3 minutes pendant une demi-heure. Un contrôle de réveil 5 minutes plus tard vérifie que vous êtes resté debout.
+• À la fin, l’écran passe à l’aube, un accord se pose et un pas se fait sentir dans votre main.
+
+DES MISSIONS QUI VOUS LÈVENT
+• En marche : 40 pas.
+• Lumière allumée : allumez la lumière ou ouvrez les rideaux.
+• Scan de l’ancre : scannez un code-barres ou touchez un tag NFC placé loin du lit.
+• Photo d’endroit : photographiez un endroit enregistré, comme le lavabo de la salle de bain.
+• Calcul : trois additions, où que vous soyez.
+
+REGARDEZ LE CHIFFRE BAISSER
+• Vos sept derniers matins face à votre objectif, votre moyenne et votre record.
+• 30 jours de temps jusqu’au sol, et la régularité de votre heure de lever.
+• Connectez Santé pour voir si les nuits courtes ralentissent vos matins.
+
+TOUJOURS EN VUE
+• Les widgets de l’écran verrouillé, de l’écran d’accueil et de StandBy montrent quand Footfall sonne et si ce matin est couvert.
+• Demandez à Siri : « Footfall est-il prêt ? »
+
+FONDÉ SUR LA RECHERCHE SUR LE SOMMEIL
+Les réglages par défaut suivent ce que soutient la recherche : la même heure de lever chaque jour, de la lumière peu après le réveil et des sonneries qui commencent doucement puis montent. Footfall vous prévient quand une alarme du week-end s’écarte de plus d’une heure de la semaine.
+
+GRATUIT ET PRO
+Une alarme est gratuite, avec sa mission, ses alarmes de secours et son contrôle de réveil. Footfall Pro ajoute d’autres alarmes, l’historique de 30 jours avec le sommeil et toutes les sonneries. Choisissez un abonnement mensuel ou annuel (l’annuel commence par un essai gratuit) ou un achat unique à vie.
+
+Le paiement est débité de votre compte Apple à la confirmation de l’achat. Les abonnements se renouvellent automatiquement s’ils ne sont pas résiliés au moins 24 heures avant la fin de la période en cours. Gérez-les ou résiliez-les dans les réglages de votre compte Apple.
+
+Pas de compte. Vos matins restent sur votre iPhone.
+Disponible en français, anglais, allemand, espagnol, japonais et turc.
+
+Conditions d’utilisation : https://keremsek99-wq.github.io/footfall-ios/terms.html
+Politique de confidentialité : https://keremsek99-wq.github.io/footfall-ios/privacy.html

@@ -81,25 +81,28 @@ The target can be changed in Settings. Home draws it as a line across the bars, 
 - Storage is a shared keychain item (`Shared/SharedBoard.swift`), group `<team>.com.keremsekerci.footfall.shared` in both entitlements files. Not an App Group: a team-prefixed keychain group is covered by every provisioning profile, while App Groups need App ID setup that CI signing with an API key does not do reliably. Nothing in the board is secret.
 - Review image: screenshot scene `widgets` draws the faces on a mock Lock Screen and StandBy.
 
-## Release plan (decided 09.12.2026, submission moved to 22.12 on 10.12.2026)
+## Release plan (decided 09.12.2026, brought forward on 10.12.2026)
 
-App Store target moved from April 2027 to mid-January 2027, only if G0 ends on 20.12 with zero misses. A single miss means fix, seven more nights, and no January date.
+On 10.12 Kerem approved moving the gate to the release binary: G0 restarts on the 1.0 build instead of finishing on build 24, and 1.0 goes to App Review in parallel, with a manual release. Release only after seven nights on 1.0 with zero misses; a single miss means fix, new build, new submission, seven more nights.
+
+The app's version is 1.0 (TestFlight builds until 25 said 0.3.0, and App Store version 1.0 only takes a 1.0 build). `asc-register` → `metadata` sets the release to manual, so approval does not publish; `release-check` must end with READY except for the build until it is attached.
 
 | When | Step |
 |---|---|
-| 10.12 ✓ | Store page uploaded from `feature/store-locales` (`metadata`: eight languages, six with own screenshots, manual release, age rating). The three products are READY_TO_SUBMIT (review screenshot fixed, #51). App Privacy published 09.12 |
-| 20.12 | G0 result |
-| 21.12 | Zero misses only: merge #38 free tier, #46 snooze, #47 editor, #48 store and version 1.0, in that order; new 1.0 build to TestFlight; `metadata` and `release-check` again from main |
-| 22.12 | Attach the 1.0 build, add the three products on the version page, submit 1.0 (release type manual) after Kerem's yes |
-| 21.12–mid-January | Night tests of the 1.0 build (edit and save, snooze, test ring); external TestFlight (`beta`, `beta-submit`, public link, 50 testers). A problem means a fixed build and a new submission before release |
-| ~10–15.01 | Manual release |
+| 10.12 ✓ | Store page uploaded (`metadata`: eight languages, six with own screenshots, manual release, age rating). The three products are READY_TO_SUBMIT (review screenshot fixed, #51). App Privacy published 09.12 |
+| 10.12 | #38 free tier, #46 snooze, #47 editor, #48 store and version 1.0 merged in that order; 1.0 build to TestFlight; installed on both G0 phones |
+| 10–11.12 | Attach the 1.0 build, add the three products on the version page, submit 1.0 (release type manual) |
+| 11–17.12 | G0 on 1.0: seven nights, both phones. Daytime: edit and save an armed alarm, snooze, test ring with the phone locked and on Silent |
+| 18.12 | Zero misses: manual release. Apple's review is slower around 20–26 December, so the submission goes in now |
+| after release | External TestFlight (`beta`, `beta-submit`) for the next builds |
 
-German, French, Spanish and Japanese store listings are in #48, machine-written; a native read is still wanted.
+German, French, Spanish and Japanese store listings are machine-written, like the app's strings; a native read is still wanted before or soon after launch.
 
 ### Store listing
 
-- Text: `Brand/app-store/en-US/` and `Brand/app-store/tr/` (name, subtitle, keywords, promotional text, description). Review notes are English only (`en-US/review_notes.txt`). Limits: name and subtitle 30, keywords 100, promotional text 170, description 4000 characters.
-- Images: `screenshots.yml` captures seven store scenes (dawn, mission, home, sleep, widgets, ritual, trial) in English and Turkish, and `Brand/app-store/frame.py` adds the caption for each language. They land in `framed/en/` and `framed/tr/` on `assets/screenshots`.
+- Text: one folder per App Store locale under `Brand/app-store/`: en-US, en-GB, tr, de-DE, fr-FR, es-ES, es-MX, ja (name, subtitle, keywords, promotional text, description). Review notes are English only (`en-US/review_notes.txt`). Limits: name and subtitle 30, keywords 100, promotional text 170, description 4000 characters. A keyword never repeats a word of the same locale's name or subtitle.
+- Keywords by storefront. Each storefront also indexes a second locale: the US indexes es-MX, Japan indexes en-US, and Germany, France, Spain, Turkey and most others index en-GB. So es-MX carries English words the US listing lacks, and en-GB carries the English words for Europe and Turkey.
+- Images: `screenshots.yml` captures seven store scenes (dawn, mission, home, sleep, widgets, ritual, trial) in en, tr, de, fr, es and ja, and `Brand/app-store/frame.py` adds the caption for each language (Hiragino Sans for Japanese on the runner). They land in `framed/<lang>/` on `assets/screenshots`; en-GB uses the English images and es-MX the Spanish ones.
 - Upload: `asc_metadata.py` (`asc-register` → `metadata`) fills every language in `LOCALES`. To add a language: a copy folder, captions in `frame.py`, the language in the store loop of `screenshots.yml`, and one line in `LOCALES`.
 
 ## Languages

@@ -25,9 +25,17 @@ from asc_subscriptions import call, errors, find_app, pages, review_phone  # noq
 ROOT = Path(__file__).resolve().parents[2]
 # App Store locale -> (copy folder under Brand/app-store, screenshot folder under SHOTS_DIR).
 # The first one is the primary language.
+# en-GB and es-MX matter beyond their own countries: Germany, France, Spain, Turkey and most
+# other storefronts also index en-GB keywords, and the US storefront indexes es-MX.
 LOCALES = {
     "en-US": ("en-US", "en"),
+    "en-GB": ("en-GB", "en"),
     "tr": ("tr", "tr"),
+    "de-DE": ("de-DE", "de"),
+    "fr-FR": ("fr-FR", "fr"),
+    "es-ES": ("es-ES", "es"),
+    "es-MX": ("es-MX", "es"),
+    "ja": ("ja", "ja"),
 }
 PRIMARY = "en-US"
 VERSION = "1.0"
@@ -117,11 +125,15 @@ def set_age_rating(info_id):
         show("age rating lookup", status, payload)
         return
     declaration = payload["data"]["id"]
+    live = payload["data"]["attributes"]
     none = "NONE"
+    # The 2025 questionnaire (API 4.x). Footfall has none of these, except that its sleep
+    # insight and research notes are wellness content.
     attributes = {
         "alcoholTobaccoOrDrugUseOrReferences": none,
         "contests": none,
         "gamblingSimulated": none,
+        "gunsOrOtherWeapons": none,
         "horrorOrFearThemes": none,
         "matureOrSuggestiveThemes": none,
         "medicalOrTreatmentInformation": none,
@@ -131,13 +143,36 @@ def set_age_rating(info_id):
         "violenceCartoonOrFantasy": none,
         "violenceRealistic": none,
         "violenceRealisticProlongedGraphicOrSadistic": none,
+        "advertising": False,
+        "ageAssurance": False,
         "gambling": False,
+        "healthOrWellnessTopics": True,
+        "lootBox": False,
+        "messagingAndChat": False,
+        "parentalControls": False,
+        "socialMedia": False,
         "unrestrictedWebAccess": False,
+        "userGeneratedContent": False,
     }
+    known = {k: v for k, v in attributes.items() if k in live}
     status, payload = call("PATCH", f"/v1/ageRatingDeclarations/{declaration}", {
-        "data": {"type": "ageRatingDeclarations", "id": declaration, "attributes": attributes}
+        "data": {"type": "ageRatingDeclarations", "id": declaration, "attributes": known}
     })
     show("age rating", status, payload)
+    # Questions Apple added after this list: try "no", as a flag and then as a level.
+    optional = ("override", "url", "kidsageband", "grac", "socialmediaagerestricted")
+    for key, value in live.items():
+        if value is not None or key in attributes or any(o in key.lower() for o in optional):
+            continue
+        for answer in (False, none):
+            status, payload = call("PATCH", f"/v1/ageRatingDeclarations/{declaration}", {
+                "data": {"type": "ageRatingDeclarations", "id": declaration, "attributes": {key: answer}}
+            })
+            if status == 200:
+                print(f"age rating {key} = {answer} (new question; check its wording in App Store Connect)")
+                break
+        else:
+            show(f"age rating {key}", status, payload)
 
 
 def editable_version(app_id):
@@ -155,6 +190,14 @@ def editable_version(app_id):
     if show("create version", status, payload):
         return payload["data"]["id"], VERSION
     return None, None
+
+
+def set_release_type(version_id):
+    """Approval does not publish; the release goes out when we press it (or release-now)."""
+    status, payload = call("PATCH", f"/v1/appStoreVersions/{version_id}", {
+        "data": {"type": "appStoreVersions", "id": version_id, "attributes": {"releaseType": "MANUAL"}}
+    })
+    show("release type manual", status, payload)
 
 
 def set_version_string(version_id, current):
@@ -331,6 +374,7 @@ def main():
     if version_id is None:
         return 1
     set_version_string(version_id, current)
+    set_release_type(version_id)
     shots = os.environ.get("SHOTS_DIR")
     failed = False
     for locale, (_, shots_lang) in LOCALES.items():

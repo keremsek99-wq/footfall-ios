@@ -106,7 +106,7 @@ jobs:
             --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
           xcrun simctl install "$UDID" "$APP"
           # Store images, one folder per store language (Brand/app-store/<locale>).
-          for lang in en tr; do
+          for lang in en tr de fr es ja; do
             mkdir -p "shots/$lang"
             for scene in dawn mission home sleep widgets ritual trial; do
               xcrun simctl launch --terminate-running-process "$UDID" com.keremsekerci.footfall \
@@ -136,7 +136,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m pip install --quiet --break-system-packages pillow
-          for lang in en tr; do
+          for lang in en tr de fr es ja; do
             python3 Brand/app-store/frame.py "shots/$lang" "framed/$lang" "$lang"
           done
 
