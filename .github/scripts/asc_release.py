@@ -78,9 +78,18 @@ def check_version(app_id):
             block(f"{locale}: empty {', '.join(empty)}")
         sets = [s for s, _ in pages(f"/v1/appStoreVersionLocalizations/{loc['id']}/appScreenshotSets?limit=50")]
         shots = 0
+        failed = []
         for s in sets:
             if s["attributes"].get("screenshotDisplayType") == SCREEN:
-                shots = len([x for x, _ in pages(f"/v1/appScreenshotSets/{s['id']}/appScreenshots?limit=50")])
+                for x, _ in pages(f"/v1/appScreenshotSets/{s['id']}/appScreenshots?limit=50"):
+                    delivery = x["attributes"].get("assetDeliveryState") or {}
+                    if delivery.get("state") == "COMPLETE":
+                        shots += 1
+                    else:
+                        codes = [e.get("code") for e in delivery.get("errors") or []]
+                        failed.append(f"{x['attributes'].get('fileName')} {delivery.get('state')} {' '.join(c for c in codes if c)}".strip())
+        if failed:
+            block(f"{locale}: screenshots not accepted: {'; '.join(failed)}")
         if shots:
             ok(f"{locale}: copy and {shots} screenshots")
         elif locale == "en-US":
