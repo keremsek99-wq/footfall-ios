@@ -148,6 +148,64 @@ def check_price(app_id):
         block("no app price: run asc-register -> metadata (sets free)")
 
 
+def detail(text):
+    print(f"DETAIL {text}")
+
+
+def describe_shot(payload):
+    data = (payload or {}).get("data")
+    if not data:
+        return "none"
+    a = data["attributes"]
+    delivery = a.get("assetDeliveryState") or {}
+    size = a.get("imageAsset") or {}
+    errs = [e.get("description") or e.get("code") for e in delivery.get("errors") or []]
+    return (f"{a.get('fileName')} {size.get('width')}x{size.get('height')} "
+            f"delivery={delivery.get('state')}{' errors=' + '; '.join(errs) if errs else ''}")
+
+
+def diagnose_subscription(sub, group_id):
+    """What a subscription that is not ready to submit still lacks, as far as the API shows."""
+    sid = sub["id"]
+    a = sub["attributes"]
+    detail(f"{a.get('productId')}: period={a.get('subscriptionPeriod')} groupLevel={a.get('groupLevel')} "
+           f"reviewNote={'set' if a.get('reviewNote') else 'EMPTY'} familySharable={a.get('familySharable')}")
+    detail(f"  review screenshot: {describe_shot(get(f'/v1/subscriptions/{sid}/appStoreReviewScreenshot'))}")
+    for loc, _ in pages(f"/v1/subscriptions/{sid}/subscriptionLocalizations?limit=50"):
+        la = loc["attributes"]
+        detail(f"  localization {la.get('locale')}: state={la.get('state')} "
+               f"name={len(la.get('name') or '')}ch description={len(la.get('description') or '')}ch")
+    prices = [p for p, _ in pages(f"/v1/subscriptions/{sid}/prices?limit=200")]
+    detail(f"  prices: {len(prices)} territories")
+    availability = get(f"/v1/subscriptions/{sid}/subscriptionAvailability?include=availableTerritories")
+    if availability and availability.get("data"):
+        territories = [i for i in availability.get("included") or [] if i.get("type") == "territories"]
+        detail(f"  availability: newTerritories={availability['data']['attributes'].get('availableInNewTerritories')} "
+               f"territories(first page)={len(territories)}")
+    else:
+        detail("  availability: NONE")
+    for loc, _ in pages(f"/v1/subscriptionGroups/{group_id}/subscriptionGroupLocalizations?limit=50"):
+        la = loc["attributes"]
+        detail(f"  group localization {la.get('locale')}: state={la.get('state')} name={la.get('name')!r}")
+
+
+def diagnose_iap(item):
+    iid = item["id"]
+    a = item["attributes"]
+    detail(f"{a.get('productId')}: type={a.get('inAppPurchaseType')} reviewNote={'set' if a.get('reviewNote') else 'EMPTY'} "
+           f"familySharable={a.get('familySharable')}")
+    detail(f"  review screenshot: {describe_shot(get(f'/v2/inAppPurchases/{iid}/appStoreReviewScreenshot'))}")
+    for loc, _ in pages(f"/v2/inAppPurchases/{iid}/inAppPurchaseLocalizations?limit=50"):
+        la = loc["attributes"]
+        detail(f"  localization {la.get('locale')}: state={la.get('state')} "
+               f"name={len(la.get('name') or '')}ch description={len(la.get('description') or '')}ch")
+    schedule = get(f"/v2/inAppPurchases/{iid}/iapPriceSchedule?include=manualPrices")
+    manual = [i for i in (schedule or {}).get("included") or [] if i.get("type") == "inAppPurchasePrices"]
+    detail(f"  price schedule: {'present' if schedule and schedule.get('data') else 'NONE'} manualPrices={len(manual)}")
+    availability = get(f"/v2/inAppPurchases/{iid}/inAppPurchaseAvailability")
+    detail(f"  availability: {'present' if availability and availability.get('data') else 'NONE'}")
+
+
 def check_products(app_id):
     wanted = {p["productId"] for p in PRODUCTS}
     groups = (get(f"/v1/apps/{app_id}/subscriptionGroups?limit=50") or {}).get("data") or []
@@ -165,6 +223,7 @@ def check_products(app_id):
                 ok(line)
             else:
                 block(line)
+                diagnose_subscription(sub, group["id"])
     for pid in sorted(wanted - seen):
         block(f"{pid}: missing")
     for item, _ in pages(f"/v1/apps/{app_id}/inAppPurchasesV2?limit=200"):
@@ -177,6 +236,7 @@ def check_products(app_id):
             ok(line)
         else:
             block(line)
+            diagnose_iap(item)
         break
     else:
         block(f"{LIFETIME['productId']}: missing")
