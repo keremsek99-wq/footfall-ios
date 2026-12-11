@@ -15,8 +15,9 @@ public enum MissionHold {
 }
 
 public enum MorningStreak {
-    /// Days with no alarm scheduled do not break the streak. A scheduled
-    /// morning that went by without a finished mission does.
+    /// Days with no alarm scheduled do not break the streak, and neither does a morning
+    /// that was skipped on purpose (`skippedDayKeys`). A scheduled morning that went by
+    /// without a finished mission does.
     /// `scheduledWeekdays` uses Calendar numbers, 1 = Sunday. Empty means
     /// every day counts, which is the rule for one-off alarms.
     public static func next(
@@ -25,6 +26,7 @@ public enum MorningStreak {
         now: Date,
         scheduledWeekdays: Set<Int>,
         calendar: Calendar,
+        skippedDayKeys: Set<String> = [],
         longestGapDays: Int = 8
     ) -> Int {
         guard let lastSuccess else { return 1 }
@@ -37,7 +39,8 @@ public enum MorningStreak {
             skipped += 1
             if skipped > longestGapDays { return 1 }
             let weekday = calendar.component(.weekday, from: day)
-            if scheduledWeekdays.isEmpty || scheduledWeekdays.contains(weekday) { return 1 }
+            let skipped = skippedDayKeys.contains(DayKey.make(day, calendar: calendar))
+            if !skipped && (scheduledWeekdays.isEmpty || scheduledWeekdays.contains(weekday)) { return 1 }
             cursor = day
         }
         return max(current, 0) + 1

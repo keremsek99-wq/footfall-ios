@@ -96,6 +96,8 @@ The app's version is 1.0 (TestFlight builds until 25 said 0.3.0, and App Store v
 | 18.12 | Zero misses: manual release. Apple's review is slower around 20–26 December, so the submission goes in now |
 | after release | External TestFlight (`beta`, `beta-submit`) for the next builds |
 
+Build 1.0 (26) was built from `988a00a`. Commits after it on `main` up to `2dfc44b` are tooling and docs only. A fix found in G0 branches from `988a00a` (`fix/1.0-…`), not from `main`, so it does not carry 1.1 work; the TestFlight workflow is dispatched on that branch with build 27 or later.
+
 German, French, Spanish and Japanese store listings are machine-written, like the app's strings; a native read is still wanted before or soon after launch.
 
 ### Store listing
@@ -143,6 +145,18 @@ Off by default. The alarm editor allows it once or twice per morning (`AlarmItem
 - An alarm saved before snooze existed reads as Off, so its rings are unchanged. Changing the setting re-registers the alarm and its backups.
 
 To test on the phone (not covered by G0): set Twice, let it ring, tap Snooze twice. Each snooze is silent until the next backup; the third ring shows Start mission. Then quit the app for two alarm mornings and check that Snooze on the main alarm keeps it ringing.
+
+## Skip a morning (1.1)
+
+One morning of a repeating alarm can stay quiet: a holiday, a day off, an early flight. Home shows "Skip Fri 25 Dec" under each repeating alarm that is on; once skipped, the card says "Skipping Fri 25 Dec. Rings again Mon 28 Dec." with Undo. One skip per alarm at a time, always the next ring. A one-off alarm has no Skip; it is turned off instead. Free and Pro alike.
+
+- AlarmKit cannot skip one occurrence of a repeating alarm. While a morning is skipped, the main alarm repeats without that weekday, and the same weekday a week later rings from a fixed alarm (ring 0 of that morning's chain, id `AlarmIdentity.backup(index: 0)`). That ring brings the weekday back even if the app is never opened: it opens the mission, and the app registers the full week again (`missionCompleted`, and `reconcileLive` on any later open). A once-a-week alarm holds no main alarm while skipped; its resume morning gets a backup chain even when it is past the eight-day horizon. Pure logic in UprightCore `SkipPlan` and `ArmingPlan.make(skipDayKey:)`, with tests.
+- The skipped morning has no chain, and the next two mornings keep theirs. After its ring time the skip is over by itself: the plan holds the whole week again and the stored key is cleared when the app opens.
+- Within 3 hours of the ring, Skip asks for the alarm's mission first (`SkipPlan.proofWindow`), so a half-asleep tap at 5 a.m. is not a way out of the morning. The 3 hours are a product choice, not a study. Skip is not offered while that alarm's morning is owed.
+- A new time or new days in the editor drop the skip. Turning the alarm off drops it too.
+- A skipped morning does not break the streak (`MorningStreak.next(skippedDayKeys:)`; the last 30 skipped days are kept). Home's next alarm, the "Rings in" line and the widgets pass over it (`NextRing`).
+
+To test on the phone before 1.1 goes out: skip tomorrow's ring of a workday alarm; check that it stays quiet and the next workday rings with its chain. Skip a once-a-week alarm, leave the app closed, and check that it rings a week later and then keeps its normal week. Skip inside the last 3 hours and check that the mission comes first.
 
 ## After the mission
 
@@ -243,10 +257,9 @@ Fail: only a banner, no ring on a locked phone, a backup missing inside the 30-m
 
 ## Still open
 
-- Locked-phone overnight test of the 30-minute chain. The Xcode 26.3 simulator run does not cover it. Dense AlarmKit alarms are reported to drop.
+- Locked-phone overnight test of the 30-minute chain: G0 on build 26, 11–17.12. The simulator does not ring AlarmKit on a locked phone, and dense AlarmKit alarms are reported to drop.
 - Force-quit and deleting the app still end the alarms. That is an iOS limit.
-- GitHub Pages turned on for `/docs` on `main`. Until then the Terms and Privacy links on the paywall do not load. The two pages were drafted from what the app does; they have not had a legal review.
-- A new App Store Connect app record for `com.keremsekerci.footfall`. The API does not create it. After that, run `asc-register` with `task=subscriptions` to create the two products, prices and the trial.
-- TestFlight upload. The workflow is in the repo, and it will not upload until `ASC_KEY_ID`, `ASC_ISSUER_ID`, and `ASC_KEY_P8` are set on this repo and an App Store Connect app record exists. Footfall is still an unverified name.
-- Footfall reserved in App Store Connect, plus a trademark search.
-- The mark compared with other alarm icons. A sun on a horizon is a common idea.
+- Terms and Privacy (`docs/`) were drafted from what the app does; they have not had a legal review.
+- A native read of the German, French, Spanish and Japanese listings and strings.
+- Skip a morning (1.1) has not rung on a phone yet; see its test list above.
+- The mark compared with other alarm icons, and a trademark search for Footfall. A sun on a horizon is a common idea.

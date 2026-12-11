@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import UprightCore
 
 struct HomeView: View {
@@ -8,6 +9,14 @@ struct HomeView: View {
     @State private var showInsights = false
     @State private var showPro = false
     @State private var testBuild = false
+    /// A skip asked for close to the ring. It is set once the mission is done.
+    @State private var skipProof: SkipRequest?
+
+    struct SkipRequest: Identifiable {
+        let alarm: AlarmItem
+        let slot: FireSlot
+        var id: String { alarm.id.uuidString + slot.dayKey }
+    }
 
     var body: some View {
         ScrollView {
@@ -29,7 +38,9 @@ struct HomeView: View {
                         onToggle: { on in
                             // Without Pro one alarm is on at a time.
                             if on && !store.mayEnable(alarm) { showPro = true } else { setEnabled(alarm, on) }
-                        }
+                        },
+                        onSkip: { requestSkip(alarm) },
+                        onUndoSkip: { setSkip(alarm, nil) }
                     )
                 }
                 Button {
@@ -73,6 +84,30 @@ struct HomeView: View {
         }
         .sheet(isPresented: $showPro) {
             PaywallView()
+        }
+        // Skipping inside the last hours before the ring is earned with the alarm's own mission.
+        .fullScreenCover(item: $skipProof) { request in
+            VStack(alignment: .leading, spacing: 8) {
+                HStack(alignment: .top, spacing: 8) {
+                    Button { skipProof = nil } label: {
+                        Image(systemName: "xmark").foregroundStyle(Theme.ink)
+                            .frame(width: 44, height: 44)
+                    }
+                    .accessibilityLabel("Back")
+                    Text("Skipping this close to the alarm takes your mission. It is the same proof as in the morning.")
+                        .font(.footnote).foregroundStyle(Theme.inkDim)
+                        .padding(.top, 12)
+                }
+                .padding(.horizontal, 12)
+                MissionProof(mission: request.alarm.mission, alarmID: request.alarm.id) {
+                    skipProof = nil
+                    // The ring may have come while the mission was running. Then there is nothing left to skip.
+                    guard request.slot.fireDate > .now else { return }
+                    setSkip(request.alarm, request.slot.dayKey)
+                }
+            }
+            .background(Theme.night.ignoresSafeArea())
+            .preferredColorScheme(.dark)
         }
         .task { testBuild = await NightTestView.isTestBuild() }
     }
@@ -123,9 +158,11 @@ struct HomeView: View {
     private var backupGap: String { String(localized: "Your backups are not covering the next morning.") }
 
     /// Same path as saving from the editor: the system alarms are changed first, the store follows.
+    /// Turning an alarm off also drops a skip it had.
     private func setEnabled(_ alarm: AlarmItem, _ on: Bool) {
         var updated = alarm
         updated.enabled = on
+        if !on { updated.skipDay = nil }
         Task {
             let result = await AlarmScheduler.sync(updated)
             guard result.persist else {
@@ -135,7 +172,45 @@ struct HomeView: View {
             if let i = store.alarms.firstIndex(where: { $0.id == result.item.id }) {
                 store.alarms[i] = result.item
             }
+            if !on, let previous = alarm.skipped() { store.noteSkip(previous.dayKey, on: false) }
             store.scheduleNotice = .none
+        }
+    }
+
+    /// "Skip": far from the ring it is one tap; close to it, the mission comes first.
+    /// Nothing happens while this alarm's morning is owed.
+    private func requestSkip(_ alarm: AlarmItem) {
+        guard let slot = alarm.skippable(), AlarmScheduler.owedMission(in: store) != alarm.id else { return }
+        if SkipPlan.needsProof(skippedFire: slot.fireDate, now: .now) {
+            skipProof = SkipRequest(alarm: alarm, slot: slot)
+        } else {
+            setSkip(alarm, slot.dayKey)
+        }
+    }
+
+    /// Sets or clears the skipped morning through the same sync as every other change.
+    private func setSkip(_ alarm: AlarmItem, _ dayKey: String?) {
+        guard let current = store.alarms.first(where: { $0.id == alarm.id }) else { return }
+        var updated = current
+        let previous = current.skipped()?.dayKey
+        updated.skipDay = dayKey
+        Task {
+            let result = await AlarmScheduler.sync(updated)
+            guard result.persist else {
+                store.scheduleNotice = result.notice
+                UINotificationFeedbackGenerator().notificationOccurred(.error)
+                return
+            }
+            if let i = store.alarms.firstIndex(where: { $0.id == result.item.id }) {
+                store.alarms[i] = result.item
+            }
+            if let dayKey {
+                store.noteSkip(dayKey, on: true)
+            } else if let previous {
+                store.noteSkip(previous, on: false)
+            }
+            store.scheduleNotice = .none
+            UINotificationFeedbackGenerator().notificationOccurred(.success)
         }
     }
 }
@@ -228,6 +303,8 @@ private struct AlarmRow: View {
     var paused = false
     let onEdit: () -> Void
     let onToggle: (Bool) -> Void
+    var onSkip: () -> Void = {}
+    var onUndoSkip: () -> Void = {}
     /// The phone's own short weekday names, so they follow its language. Index 0 is Sunday.
     private let letters = Calendar.current.shortStandaloneWeekdaySymbols
     /// Calendar weekdays (1 = Sunday) in the order the phone's week starts.
@@ -238,43 +315,90 @@ private struct AlarmRow: View {
 
     var body: some View {
         Card {
-            HStack(spacing: 12) {
-                Button(action: onEdit) {
-                    VStack(alignment: .leading, spacing: 8) {
-                        if let label = alarm.label {
-                            Text(label).font(.subheadline.weight(.semibold))
+            VStack(alignment: .leading, spacing: 0) {
+                HStack(spacing: 12) {
+                    Button(action: onEdit) {
+                        VStack(alignment: .leading, spacing: 8) {
+                            if let label = alarm.label {
+                                Text(label).font(.subheadline.weight(.semibold))
+                                    .foregroundStyle(alarm.enabled && !paused ? Theme.ink : Theme.inkDim)
+                                    .lineLimit(1)
+                            }
+                            Text(alarm.timeText).font(Theme.numeral(36))
                                 .foregroundStyle(alarm.enabled && !paused ? Theme.ink : Theme.inkDim)
-                                .lineLimit(1)
-                        }
-                        Text(alarm.timeText).font(Theme.numeral(36))
-                            .foregroundStyle(alarm.enabled && !paused ? Theme.ink : Theme.inkDim)
-                        HStack(spacing: 6) {
-                            ForEach(order, id: \.self) { day in
-                                Text(letters[day - 1]).font(.caption2.weight(.semibold))
-                                    .foregroundStyle(alarm.weekdays.contains(day) ? Theme.sun : Theme.inkDim.opacity(0.5))
-                                    .accessibilityLabel(Self.dayName(day))
-                                    .accessibilityAddTraits(alarm.weekdays.contains(day) ? .isSelected : [])
+                            HStack(spacing: 6) {
+                                ForEach(order, id: \.self) { day in
+                                    Text(letters[day - 1]).font(.caption2.weight(.semibold))
+                                        .foregroundStyle(alarm.weekdays.contains(day) ? Theme.sun : Theme.inkDim.opacity(0.5))
+                                        .accessibilityLabel(Self.dayName(day))
+                                        .accessibilityAddTraits(alarm.weekdays.contains(day) ? .isSelected : [])
+                                }
+                            }
+                            Label(alarm.wakeCheck ? "\(alarm.mission.title) · \(alarm.sound.title) · wake check"
+                                                  : "\(alarm.mission.title) · \(alarm.sound.title)",
+                                  systemImage: alarm.mission.symbol)
+                                .font(.footnote).foregroundStyle(Theme.inkDim)
+                            if paused {
+                                Label("Silent without Pro. Only your first alarm rings.", systemImage: "lock.fill")
+                                    .font(.footnote).foregroundStyle(Theme.warning)
                             }
                         }
-                        Label(alarm.wakeCheck ? "\(alarm.mission.title) · \(alarm.sound.title) · wake check"
-                                              : "\(alarm.mission.title) · \(alarm.sound.title)",
-                              systemImage: alarm.mission.symbol)
-                            .font(.footnote).foregroundStyle(Theme.inkDim)
-                        if paused {
-                            Label("Silent without Pro. Only your first alarm rings.", systemImage: "lock.fill")
-                                .font(.footnote).foregroundStyle(Theme.warning)
-                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .contentShape(Rectangle())
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .contentShape(Rectangle())
+                    .buttonStyle(.plain)
+                    .accessibilityHint("Edits this alarm.")
+                    Toggle("Alarm on", isOn: Binding(get: { alarm.enabled }, set: onToggle))
+                        .labelsHidden()
+                        .tint(Theme.sun)
                 }
-                .buttonStyle(.plain)
-                .accessibilityHint("Edits this alarm.")
-                Toggle("Alarm on", isOn: Binding(get: { alarm.enabled }, set: onToggle))
-                    .labelsHidden()
-                    .tint(Theme.sun)
+                if alarm.enabled && !paused {
+                    skipLine
+                }
             }
         }
+    }
+
+    /// "Skip Fri 25 Dec" for a repeating alarm, or the skipped morning with Undo.
+    @ViewBuilder
+    private var skipLine: some View {
+        if let skipped = alarm.skipped() {
+            HStack(spacing: 8) {
+                Label {
+                    Text(skippedText(skipped.fireDate))
+                } icon: {
+                    Image(systemName: "moon.zzz.fill").foregroundStyle(Theme.sun)
+                }
+                .font(.footnote).foregroundStyle(Theme.inkDim)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                Button("Undo", action: onUndoSkip)
+                    .font(.footnote.weight(.semibold)).foregroundStyle(Theme.sun)
+                    .frame(minHeight: 44)
+                    .accessibilityHint("The alarm rings that morning after all.")
+            }
+            .padding(.top, 4)
+        } else if let next = alarm.skippable() {
+            Button(action: onSkip) {
+                Label(String(localized: "Skip \(Self.dayText(next.fireDate))"), systemImage: "moon.zzz")
+                    .font(.footnote.weight(.semibold)).foregroundStyle(Theme.sun)
+                    .frame(minHeight: 44)
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint("That morning stays quiet. The alarm rings as usual after it.")
+            .padding(.top, 4)
+        }
+    }
+
+    private func skippedText(_ fire: Date) -> String {
+        guard let back = alarm.nextFire() else {
+            return String(localized: "Skipping \(Self.dayText(fire)).")
+        }
+        return String(localized: "Skipping \(Self.dayText(fire)). Rings again \(Self.dayText(back)).")
+    }
+
+    /// "Fri 25 Dec", in the phone's language.
+    private static func dayText(_ date: Date) -> String {
+        date.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated))
     }
 }
 

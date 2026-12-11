@@ -124,9 +124,23 @@ enum AlarmScheduler {
         return SyncResult(item: item, notice: .none, persist: true)
     }
 
-    /// The repeating main alarm of a saved alarm: ring 0 of every morning.
+    /// The repeating main alarm of a saved alarm: ring 0 of every morning. While a morning is
+    /// skipped it repeats without that weekday (`SkipPlan`); a once-a-week alarm then holds no
+    /// main alarm at all, and its next morning rings from the fixed resume alarm.
     private static func registerMain(_ item: AlarmItem) async -> Bool {
-        let days = item.weekdays.sorted().compactMap(localeWeekday)
+        let shape = SkipPlan.shape(
+            hour: item.hour,
+            minute: item.minute,
+            weekdays: item.weekdays,
+            skipDayKey: item.skipDay,
+            now: .now,
+            calendar: .current
+        )
+        if shape.skipped != nil && shape.mainWeekdays.isEmpty {
+            if !isAlerting(item.id) { try? manager.cancel(id: item.id) }
+            return true
+        }
+        let days = shape.mainWeekdays.sorted().compactMap(localeWeekday)
         let repeats: Alarm.Schedule.Relative.Recurrence = days.isEmpty ? .never : .weekly(days)
         let time = Alarm.Schedule.Relative.Time(hour: item.hour, minute: item.minute)
         let schedule: Alarm.Schedule = .relative(Alarm.Schedule.Relative(time: time, repeats: repeats))
@@ -192,7 +206,8 @@ enum AlarmScheduler {
             minute: item.minute,
             weekdays: item.weekdays,
             now: date,
-            calendar: .current
+            calendar: .current,
+            skipDayKey: item.skipDay
         )
         let capped = ArmingPlan.capFixed(planned.filter { $0.kind == .backup })
         var alerting: Set<UUID> = []
@@ -210,7 +225,7 @@ enum AlarmScheduler {
             var scheduled = await register(
                 id: plan.id,
                 schedule: .fixed(fire),
-                title: "Still in bed. Finish your mission.",
+                title: plan.ring == 0 ? "Time to get up" : "Still in bed. Finish your mission.",
                 missionID: item.id,
                 tone: item.sound,
                 snooze: SnoozeRule.offersSnooze(ring: plan.ring, allowed: item.snoozes)
@@ -247,6 +262,11 @@ enum AlarmScheduler {
             return
         }
         await reconcileLive(in: store)
+        // A skipped morning that has gone by: the plan above already holds the whole week
+        // again, so the stored key can go.
+        for index in store.alarms.indices where store.alarms[index].skipDay != nil {
+            if store.alarms[index].skipped() == nil { store.alarms[index].skipDay = nil }
+        }
         for alarm in store.alarms where store.isArmable(alarm) {
             guard store.activeMissionAlarmID == nil, !chainPending(alarm) else { continue }
             let wanted = ArmingPlan.make(
@@ -255,7 +275,8 @@ enum AlarmScheduler {
                 minute: alarm.minute,
                 weekdays: alarm.weekdays,
                 now: .now,
-                calendar: .current
+                calendar: .current,
+                skipDayKey: alarm.skipDay
             )
             .filter { $0.kind == .backup }
             .compactMap(\.fireDate)
@@ -529,7 +550,22 @@ enum AlarmScheduler {
             item.backupUntil = nil
             return item
         }
+        if item.skipDay != nil && item.skipped() == nil {
+            // The skipped morning is behind us (this may be its resume ring): the main alarm
+            // repeats on every one of its days again.
+            item.skipDay = nil
+            _ = await replaceMain(item)
+        }
         return await withBackups(item, after: horizon)
+    }
+
+    /// Registers the main alarm again under its id. If AlarmKit will not replace it in place,
+    /// cancels it and registers again.
+    private static func replaceMain(_ item: AlarmItem) async -> Bool {
+        if await registerMain(item) { return true }
+        guard holds(item.id) else { return false }
+        try? manager.cancel(id: item.id)
+        return await registerMain(item)
     }
 
     /// Compares AlarmKit's id and schedule with the stored plan. A missing or
@@ -591,7 +627,8 @@ enum AlarmScheduler {
                 minute: alarm.minute,
                 weekdays: alarm.weekdays,
                 now: now,
-                calendar: calendar
+                calendar: calendar,
+                skipDayKey: alarm.skipDay
             )
             plans.append(contentsOf: ArmingPlan.capFixed(made).kept)
         }
@@ -630,7 +667,9 @@ enum AlarmScheduler {
             guard let fire = plan.fireDate else { return false }
             let allowed = store.alarms.first { $0.id == plan.ownerID }?.snoozes
             return await register(
-                id: plan.id, schedule: .fixed(fire), title: "Still in bed. Finish your mission.", missionID: plan.ownerID,
+                id: plan.id, schedule: .fixed(fire),
+                title: plan.ring == 0 ? "Time to get up" : "Still in bed. Finish your mission.",
+                missionID: plan.ownerID,
                 snooze: SnoozeRule.offersSnooze(ring: plan.ring, allowed: allowed)
             )
         }
