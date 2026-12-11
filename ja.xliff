@@ -1,0 +1,2427 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.2" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 http://docs.oasis-open.org/xliff/v1.2/os/xliff-core-1.2-strict.xsd">
+  <file original="Upright/AppShortcuts.xcstrings" source-language="en" target-language="ja" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="27.2" build-num="27B52"/>
+    </header>
+    <body>
+      <trans-unit id="Check ${applicationName}" xml:space="preserve">
+        <source>Check ${applicationName}</source>
+        <target state="translated">${applicationName}を確認</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Is ${applicationName} ready" xml:space="preserve">
+        <source>
+          <mrk mtype="x-set" mid="0">Is ${applicationName} ready</mrk>
+          <mrk mtype="x-set" mid="1">When does ${applicationName} ring</mrk>
+          <mrk mtype="x-set" mid="2">Check ${applicationName}</mrk>
+        </source>
+        <target state="needs-review-l10n">${applicationName}の準備はできてる</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="When does ${applicationName} ring" xml:space="preserve">
+        <source>When does ${applicationName} ring</source>
+        <target state="translated">${applicationName}はいつ鳴る</target>
+        <note/>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="Upright/InfoPlist.xcstrings" source-language="en" target-language="ja" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="27.2" build-num="27B52"/>
+    </header>
+    <body>
+      <trans-unit id="CFBundleDisplayName" xml:space="preserve">
+        <source>Footfall</source>
+        <target state="needs-review-l10n">Footfall</target>
+        <note>Bundle display name</note>
+      </trans-unit>
+      <trans-unit id="CFBundleName" xml:space="preserve">
+        <source>Upright</source>
+        <note>Bundle name</note>
+      </trans-unit>
+      <trans-unit id="NFCReaderUsageDescription" xml:space="preserve">
+        <source>Footfall reads the identifier of your anchor tag to end the alarm. Nothing is written to the tag.</source>
+        <target state="needs-review-l10n">Footfallはアラームを止めるためにアンカータグの識別子を読み取ります。タグには何も書き込みません。</target>
+        <note>Privacy - NFC Scan Usage Description</note>
+      </trans-unit>
+      <trans-unit id="NSAlarmKitUsageDescription" xml:space="preserve">
+        <source>Footfall schedules the alarms you create and keeps ringing until you prove you are out of bed.</source>
+        <target state="needs-review-l10n">Footfallはあなたが作成したアラームをセットし、ベッドから出たことを証明するまで鳴り続けます。</target>
+        <note>Privacy - Alarm Kit Usage Description</note>
+      </trans-unit>
+      <trans-unit id="NSCameraUsageDescription" xml:space="preserve">
+        <source>Footfall uses the camera to scan your anchor barcode, to check that the room is lit, and to match a photo of a spot away from your bed. Nothing is recorded or uploaded.</source>
+        <target state="needs-review-l10n">Footfallはカメラを使って、アンカーのバーコードをスキャンし、部屋が明るいかを確認し、ベッドから離れた場所の写真を照合します。何も記録・アップロードしません。</target>
+        <note>Privacy - Camera Usage Description</note>
+      </trans-unit>
+      <trans-unit id="NSHealthShareUsageDescription" xml:space="preserve">
+        <source>Footfall reads your sleep from Health to show how it affects your mornings. Sleep data stays on this iPhone and is not stored by Footfall.</source>
+        <target state="needs-review-l10n">Footfallはヘルスケアから睡眠を読み取り、朝への影響を表示します。睡眠データはこのiPhoneに残り、Footfallは保存しません。</target>
+        <note>Privacy - Health Share Usage Description</note>
+      </trans-unit>
+      <trans-unit id="NSHealthUpdateUsageDescription" xml:space="preserve">
+        <source>Footfall does not write to Health. It only reads your sleep to show how it affects your mornings.</source>
+        <target state="needs-review-l10n">Footfallはヘルスケアに何も書き込みません。朝への影響を表示するために睡眠を読み取るだけです。</target>
+        <note>Privacy - Health Update Usage Description</note>
+      </trans-unit>
+      <trans-unit id="NSMotionUsageDescription" xml:space="preserve">
+        <source>Footfall counts your steps to end the alarm. Step counts stay on this phone.</source>
+        <target state="needs-review-l10n">Footfallはアラームを止めるために歩数を数えます。歩数はこのiPhoneの中だけに保存されます。</target>
+        <note>Privacy - Motion Usage Description</note>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="Upright/Localizable.xcstrings" source-language="en" target-language="ja" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="27.2" build-num="27B52"/>
+    </header>
+    <body>
+      <trans-unit id="" xml:space="preserve">
+        <source/>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ %@" xml:space="preserve">
+        <source>%1$@ %2$@</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ a day" xml:space="preserve">
+        <source>%@ a day</source>
+        <target state="translated">1日%@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ a month" xml:space="preserve">
+        <source>%@ a month</source>
+        <target state="translated">月額%@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ a week" xml:space="preserve">
+        <source>%@ a week</source>
+        <target state="translated">週%@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ a year" xml:space="preserve">
+        <source>%@ a year</source>
+        <target state="translated">年額%@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ every %@" xml:space="preserve">
+        <source>%@ every %@</source>
+        <target state="translated">%@ごとに%@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ faster than your usual %@." xml:space="preserve">
+        <source>%@ faster than your usual %@.</source>
+        <target state="translated">いつもの%2$@より%1$@速い。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ free" xml:space="preserve">
+        <source>%@ free</source>
+        <target state="translated">%@無料</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ once" xml:space="preserve">
+        <source>%@ once</source>
+        <target state="translated">%@（買い切り）</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ over your %@ target." xml:space="preserve">
+        <source>%@ over your %@ target.</source>
+        <target state="translated">目標の%2$@を%1$@オーバー。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ slower than your usual %@." xml:space="preserve">
+        <source>%@ slower than your usual %@.</source>
+        <target state="translated">いつもの%2$@より%1$@遅い。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ · %@" xml:space="preserve">
+        <source>%1$@ · %2$@</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ · %@ · wake check" xml:space="preserve">
+        <source>%@ · %@ · wake check</source>
+        <target state="translated">%@ · %@ · 起床チェック</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@, %@" xml:space="preserve">
+        <source>%1$@, %2$@</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@, %@ a month" xml:space="preserve">
+        <source>%@, %@ a month</source>
+        <target state="translated">%@（月あたり%@）</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@, unless you cancelled." xml:space="preserve">
+        <source>%@, unless you cancelled.</source>
+        <target state="translated">%@（解約しない場合）</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@, yours to keep" xml:space="preserve">
+        <source>%@, yours to keep</source>
+        <target state="translated">%@、ずっと使えます</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@. Renews automatically until cancelled." xml:space="preserve">
+        <source>%@. Renews automatically until cancelled.</source>
+        <target state="translated">%@。解約するまで自動更新されます。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld" xml:space="preserve">
+        <source>%lld</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld + %lld" xml:space="preserve">
+        <source>%1$lld + %2$lld</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld / %lld" xml:space="preserve">
+        <source>%1$lld / %2$lld</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld day streak" xml:space="preserve">
+        <source>%lld day streak</source>
+        <target state="translated">%lld日連続</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld days" xml:space="preserve">
+        <source>%lld days</source>
+        <target state="translated">%lld日</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld h" xml:space="preserve">
+        <source>%lld h</source>
+        <target state="translated">%lld時間</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld h %lld min" xml:space="preserve">
+        <source>%lld h %lld min</source>
+        <target state="translated">%lld時間%lld分</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld hours" xml:space="preserve">
+        <source>%lld hours</source>
+        <target state="translated">%lld時間</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld min" xml:space="preserve">
+        <source>%lld min</source>
+        <target state="translated">%lld分</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld minutes" xml:space="preserve">
+        <source>%lld minutes</source>
+        <target state="translated">%lld分</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld minutes %lld seconds remaining" xml:space="preserve">
+        <source>%lld minutes %lld seconds remaining</source>
+        <target state="translated">残り%lld分%lld秒</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld months" xml:space="preserve">
+        <source>%lld months</source>
+        <target state="translated">%lldか月</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld mornings" xml:space="preserve">
+        <source>%lld mornings</source>
+        <target state="translated">%lld回の朝</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld of %lld" xml:space="preserve">
+        <source>%lld of %lld</source>
+        <target state="translated">%lld / %lld</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld of %lld solved" xml:space="preserve">
+        <source>%lld of %lld solved</source>
+        <target state="translated">%lld / %lld 問正解</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld of %lld steps" xml:space="preserve">
+        <source>%lld of %lld steps</source>
+        <target state="translated">%lld / %lld 歩</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld percent of the light needed" xml:space="preserve">
+        <source>%lld percent of the light needed</source>
+        <target state="translated">必要な明るさの%lldパーセント</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld plus %lld" xml:space="preserve">
+        <source>%lld plus %lld</source>
+        <target state="translated">%lld たす %lld</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld seconds" xml:space="preserve">
+        <source>%lld seconds</source>
+        <target state="translated">%lld秒</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld weeks" xml:space="preserve">
+        <source>%lld weeks</source>
+        <target state="translated">%lld週間</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld years" xml:space="preserve">
+        <source>%lld years</source>
+        <target state="translated">%lld年</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="--:--" xml:space="preserve">
+        <source>--:--</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="1 day" xml:space="preserve">
+        <source>1 day</source>
+        <target state="translated">1日</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="1 day streak" xml:space="preserve">
+        <source>1 day streak</source>
+        <target state="translated">1日連続</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="1 minute" xml:space="preserve">
+        <source>1 minute</source>
+        <target state="translated">1分</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="1 month" xml:space="preserve">
+        <source>1 month</source>
+        <target state="translated">1か月</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="1 morning" xml:space="preserve">
+        <source>1 morning</source>
+        <target state="translated">1回の朝</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="1 second" xml:space="preserve">
+        <source>1 second</source>
+        <target state="translated">1秒</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="1 week" xml:space="preserve">
+        <source>1 week</source>
+        <target state="translated">1週間</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="1 year" xml:space="preserve">
+        <source>1 year</source>
+        <target state="translated">1年</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="5 minutes after" xml:space="preserve">
+        <source>5 minutes after</source>
+        <target state="translated">5分後</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="5–15 minutes" xml:space="preserve">
+        <source>5–15 minutes</source>
+        <target state="translated">5〜15分</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="15–30 minutes" xml:space="preserve">
+        <source>15–30 minutes</source>
+        <target state="translated">15〜30分</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="38 seconds faster than your usual 2:48." xml:space="preserve">
+        <source>38 seconds faster than your usual 2:48.</source>
+        <target state="translated">いつもの2:48より38秒速い。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="A calm start, not a rush" xml:space="preserve">
+        <source>A calm start, not a rush</source>
+        <target state="translated">慌てず、落ち着いたスタート</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="A day before it ends" xml:space="preserve">
+        <source>A day before it ends</source>
+        <target state="translated">終了の1日前</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="A low beat that carries through sleep" xml:space="preserve">
+        <source>A low beat that carries through sleep</source>
+        <target state="translated">眠りの中まで届く低いビート</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="A reminder that the trial is ending." xml:space="preserve">
+        <source>A reminder that the trial is ending.</source>
+        <target state="translated">無料体験が終わるお知らせ。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="A second step counter, more accurate on long walks. Steps stay on this phone." xml:space="preserve">
+        <source>A second step counter, more accurate on long walks. Steps stay on this phone.</source>
+        <target state="translated">長く歩いたときにより正確な2つ目の歩数計。歩数はこのiPhoneの中だけに保存されます。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="A soft melody that speeds up. Recommended: melodic alarms are linked to less grogginess" xml:space="preserve">
+        <source>A soft melody that speeds up. Recommended: melodic alarms are linked to less grogginess</source>
+        <target state="translated">だんだん速くなるやさしいメロディ。おすすめ：メロディのあるアラームは寝起きのぼんやりを軽くすると言われています</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="ANCHOR TAG" xml:space="preserve">
+        <source>ANCHOR TAG</source>
+        <target state="translated">アンカータグ</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="About %lld hours a year back, estimated from your answer." xml:space="preserve">
+        <source>About %lld hours a year back, estimated from your answer.</source>
+        <target state="translated">あなたの回答から推定して、年間約%lld時間が戻ります。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add alarm" xml:space="preserve">
+        <source>Add alarm</source>
+        <target state="translated">アラームを追加</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add alarm · Pro" xml:space="preserve">
+        <source>Add alarm · Pro</source>
+        <target state="translated">アラームを追加 · Pro</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="After %@" xml:space="preserve">
+        <source>After %@</source>
+        <target state="translated">%@後</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="After %lld alarm mornings this shows how steady your wake-up time is." xml:space="preserve">
+        <source>After %lld alarm mornings this shows how steady your wake-up time is.</source>
+        <target state="translated">アラームの朝が%lld回たまると、起床時刻がどれだけ安定しているかをここに表示します。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="After 7 h or more" xml:space="preserve">
+        <source>After 7 h or more</source>
+        <target state="translated">7時間以上のあと</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="After nights under 7 hours you take %@ longer to get up." xml:space="preserve">
+        <source>After nights under 7 hours you take %@ longer to get up.</source>
+        <target state="translated">7時間未満の夜のあとは、起きるのに%@長くかかっています。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="After under 7 h" xml:space="preserve">
+        <source>After under 7 h</source>
+        <target state="translated">7時間未満のあと</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Alarm" xml:space="preserve">
+        <source>Alarm</source>
+        <target state="translated">アラーム</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Alarm ID" xml:space="preserve">
+        <source>Alarm ID</source>
+        <target state="translated">アラームID</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Alarm on" xml:space="preserve">
+        <source>Alarm on</source>
+        <target state="translated">アラームオン</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Alarm permission is off. Enable it in Settings." xml:space="preserve">
+        <source>Alarm permission is off. Enable it in Settings.</source>
+        <target state="translated">アラームの許可がオフです。設定でオンにしてください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Alarm permission is off. Turn it on for Footfall in Settings, then come back." xml:space="preserve">
+        <source>Alarm permission is off. Turn it on for Footfall in Settings, then come back.</source>
+        <target state="translated">アラームの許可がオフです。設定でFootfallをオンにしてから戻ってください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Alarm permission is off. Turn it on for Footfall in Settings, then hold again." xml:space="preserve">
+        <source>Alarm permission is off. Turn it on for Footfall in Settings, then hold again.</source>
+        <target state="translated">アラームの許可がオフです。設定でFootfallをオンにしてから、もう一度長押ししてください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Alarms" xml:space="preserve">
+        <source>Alarms</source>
+        <target state="translated">アラーム</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Allow" xml:space="preserve">
+        <source>Allow</source>
+        <target state="translated">許可する</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Allowed" xml:space="preserve">
+        <source>Allowed</source>
+        <target state="translated">許可済み</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="An example of a morning in Footfall." xml:space="preserve">
+        <source>An example of a morning in Footfall.</source>
+        <target state="translated">Footfallでの朝の一例。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Anchor gone? Solve sums instead" xml:space="preserve">
+        <source>Anchor gone? Solve sums instead</source>
+        <target state="translated">アンカーがない？計算問題を解く</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Anchor scan" xml:space="preserve">
+        <source>Anchor scan</source>
+        <target state="translated">アンカーのスキャン</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Answer" xml:space="preserve">
+        <source>Answer</source>
+        <target state="translated">答え</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Any NFC sticker. Faster than a barcode and works in the dark." xml:space="preserve">
+        <source>Any NFC sticker. Faster than a barcode and works in the dark.</source>
+        <target state="translated">どんなNFCステッカーでもOK。バーコードより速く、暗くても使えます。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Back" xml:space="preserve">
+        <source>Back</source>
+        <target state="translated">戻る</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Backups heard: %lld" xml:space="preserve">
+        <source>Backups heard: %lld</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Barcode saved" xml:space="preserve">
+        <source>Barcode saved</source>
+        <target state="translated">バーコードを保存しました</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Bells with a gentle start" xml:space="preserve">
+        <source>Bells with a gentle start</source>
+        <target state="translated">やさしく始まるベル</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Best" xml:space="preserve">
+        <source>Best</source>
+        <target state="translated">ベスト</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Brighter. Keep going." xml:space="preserve">
+        <source>Brighter. Keep going.</source>
+        <target state="translated">明るくなってきました。その調子。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Camera" xml:space="preserve">
+        <source>Camera</source>
+        <target state="translated">カメラ</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Camera access is off. Allow it in Settings to save a spot." xml:space="preserve">
+        <source>Camera access is off. Allow it in Settings to save a spot.</source>
+        <target state="translated">カメラへのアクセスがオフです。場所を保存するには設定で許可してください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Camera unavailable. Allow camera access in Settings." xml:space="preserve">
+        <source>Camera unavailable. Allow camera access in Settings.</source>
+        <target state="translated">カメラを使用できません。設定でカメラへのアクセスを許可してください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Cancel" xml:space="preserve">
+        <source>Cancel</source>
+        <target state="translated">キャンセル</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Cancel any time in Settings and you pay nothing." xml:space="preserve">
+        <source>Cancel any time in Settings and you pay nothing.</source>
+        <target state="translated">設定からいつでも解約でき、料金はかかりません。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Check" xml:space="preserve">
+        <source>Check</source>
+        <target state="translated">確認</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Checks that the room is lit. Nothing is recorded." xml:space="preserve">
+        <source>Checks that the room is lit. Nothing is recorded.</source>
+        <target state="translated">部屋が明るいかを確認します。何も記録しません。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Chime" xml:space="preserve">
+        <source>Chime</source>
+        <target state="translated">チャイム</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Close" xml:space="preserve">
+        <source>Close</source>
+        <target state="translated">閉じる</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Come back in the last 2 minutes to prove you're still up." xml:space="preserve">
+        <source>Come back in the last 2 minutes to prove you're still up.</source>
+        <target state="translated">最後の2分間に戻ってきて、起きていることを証明してください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Computed on this iPhone. Sleep from Health is read for this screen and not stored. Nothing leaves the phone." xml:space="preserve">
+        <source>Computed on this iPhone. Sleep from Health is read for this screen and not stored. Nothing leaves the phone.</source>
+        <target state="translated">このiPhone上で計算しています。ヘルスケアの睡眠データはこの画面のために読み取るだけで、保存しません。iPhoneの外には何も送りません。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Connect Health" xml:space="preserve">
+        <source>Connect Health</source>
+        <target state="translated">ヘルスケアに接続</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Continue" xml:space="preserve">
+        <source>Continue</source>
+        <target state="translated">続ける</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Could not restore purchases." xml:space="preserve">
+        <source>Could not restore purchases.</source>
+        <target state="translated">購入を復元できませんでした。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Day" xml:space="preserve">
+        <source>Day</source>
+        <target state="translated">日</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Day %lld" xml:space="preserve">
+        <source>Day %lld</source>
+        <target state="translated">%lld日目</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Day 1" xml:space="preserve">
+        <source>Day 1</source>
+        <target state="translated">1日目</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Days" xml:space="preserve">
+        <source>Days</source>
+        <target state="translated">曜日</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Delete alarm" xml:space="preserve">
+        <source>Delete alarm</source>
+        <target state="translated">アラームを削除</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Delete this alarm?" xml:space="preserve">
+        <source>Delete this alarm?</source>
+        <target state="translated">このアラームを削除しますか？</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Did it ring?" xml:space="preserve">
+        <source>Did it ring?</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Done" xml:space="preserve">
+        <source>Done</source>
+        <target state="translated">完了</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Drink a glass of water" xml:space="preserve">
+        <source>Drink a glass of water</source>
+        <target state="translated">水を1杯飲む</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Drum" xml:space="preserve">
+        <source>Drum</source>
+        <target state="translated">ドラム</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Edit alarm" xml:space="preserve">
+        <source>Edit alarm</source>
+        <target state="translated">アラームを編集</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Edits this alarm." xml:space="preserve">
+        <source>Edits this alarm.</source>
+        <target state="translated">このアラームを編集します。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Estimated from your answer: %@ a morning." xml:space="preserve">
+        <source>Estimated from your answer: %@ a morning.</source>
+        <target state="translated">あなたの回答からの推定：1回の朝に%@。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Every alarm you need" xml:space="preserve">
+        <source>Every alarm you need</source>
+        <target state="translated">必要なだけのアラーム</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Every day" xml:space="preserve">
+        <source>Every day</source>
+        <target state="translated">毎日</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Every sound" xml:space="preserve">
+        <source>Every sound</source>
+        <target state="translated">すべてのサウンド</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Export report" xml:space="preserve">
+        <source>Export report</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="FEET ON THE FLOOR IN" xml:space="preserve">
+        <source>FEET ON THE FLOOR IN</source>
+        <target state="translated">足が床につくまで</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="FIRST MINUTES" xml:space="preserve">
+        <source>FIRST MINUTES</source>
+        <target state="translated">最初の数分</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="FOOTFALL PRO" xml:space="preserve">
+        <source>FOOTFALL PRO</source>
+        <target state="translated">FOOTFALL PRO</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Feeling in control of my day" xml:space="preserve">
+        <source>Feeling in control of my day</source>
+        <target state="translated">1日をコントロールできている感覚</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Feet on the floor in %@" xml:space="preserve">
+        <source>Feet on the floor in %@</source>
+        <target state="translated">足が床につくまで%@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Footfall" xml:space="preserve">
+        <source>Footfall</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Footfall Pro" xml:space="preserve">
+        <source>Footfall Pro</source>
+        <target state="translated">Footfall Pro</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Footfall rings %@, but the backups are not armed. Open Footfall to fix it." xml:space="preserve">
+        <source>Footfall rings %@, but the backups are not armed. Open Footfall to fix it.</source>
+        <target state="translated">Footfallは%@に鳴りますが、バックアップが設定されていません。Footfallを開いて直してください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Footfall times every morning, from the first ring to your feet on the floor, and helps you bring that number down." xml:space="preserve">
+        <source>Footfall times every morning, from the first ring to your feet on the floor, and helps you bring that number down.</source>
+        <target state="translated">Footfallは毎朝、最初のアラームから足が床につくまでの時間を計り、その数字を縮める手助けをします。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Footfall tones start quieter and get louder over the first 20 seconds." xml:space="preserve">
+        <source>Footfall tones start quieter and get louder over the first 20 seconds.</source>
+        <target state="translated">Footfallのサウンドは小さく始まり、最初の20秒で大きくなります。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Free: one alarm, with its mission, backups and wake check." xml:space="preserve">
+        <source>Free: one alarm, with its mission, backups and wake check.</source>
+        <target state="translated">無料：ミッション、バックアップ、起床チェック付きのアラーム1つ。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="From %@&#10;to %@." xml:space="preserve">
+        <source>From %@
+to %@.</source>
+        <target state="translated">%@から
+%@へ。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="From the first ring to your feet on the floor." xml:space="preserve">
+        <source>From the first ring to your feet on the floor.</source>
+        <target state="translated">最初のアラームから足が床につくまで。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="From the first ring to your feet on the floor. You can change it later in Settings." xml:space="preserve">
+        <source>From the first ring to your feet on the floor. You can change it later in Settings.</source>
+        <target state="translated">最初のアラームから足が床につくまで。あとで設定から変更できます。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Full access. Your alarm is armed." xml:space="preserve">
+        <source>Full access. Your alarm is armed.</source>
+        <target state="translated">すべての機能が使えます。アラームはセット済みです。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="GATE G0" xml:space="preserve">
+        <source>GATE G0</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Get out of bed and walk. Phone in your hand or your pocket. Every step counts the moment you take it." xml:space="preserve">
+        <source>Get out of bed and walk. Phone in your hand or your pocket. Every step counts the moment you take it.</source>
+        <target state="translated">ベッドから出て歩きましょう。iPhoneは手に持っても、ポケットに入れてもOK。一歩ごとにすぐカウントされます。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Get out of bed faster.&#10;Starting tomorrow." xml:space="preserve">
+        <source>Get out of bed faster.
+Starting tomorrow.</source>
+        <target state="translated">もっと早くベッドから出よう。
+明日から。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Get up and scan your anchor" xml:space="preserve">
+        <source>Get up and scan your anchor</source>
+        <target state="translated">起きてアンカーをスキャン</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Gives back about %lld hours a year" xml:space="preserve">
+        <source>Gives back about %lld hours a year</source>
+        <target state="translated">年間約%lld時間が戻ります</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Gives back about %lld hours a year · Recommended" xml:space="preserve">
+        <source>Gives back about %lld hours a year · Recommended</source>
+        <target state="translated">年間約%lld時間が戻ります · おすすめ</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Goal" xml:space="preserve">
+        <source>Goal</source>
+        <target state="translated">目標</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Got it." xml:space="preserve">
+        <source>Got it.</source>
+        <target state="translated">わかりました。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="HELP" xml:space="preserve">
+        <source>HELP</source>
+        <target state="translated">ヘルプ</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="HOW A MORNING GOES" xml:space="preserve">
+        <source>HOW A MORNING GOES</source>
+        <target state="translated">朝の流れ</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Hold the button to commit. Footfall keeps the time every morning and shows it to you." xml:space="preserve">
+        <source>Hold the button to commit. Footfall keeps the time every morning and shows it to you.</source>
+        <target state="translated">ボタンを長押しして決めましょう。Footfallは毎朝の時間を計って表示します。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Hold the top of your iPhone near the tag you want as your anchor." xml:space="preserve">
+        <source>Hold the top of your iPhone near the tag you want as your anchor.</source>
+        <target state="translated">アンカーにしたいタグにiPhoneの上部を近づけてください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Hold the top of your iPhone near your anchor tag." xml:space="preserve">
+        <source>Hold the top of your iPhone near your anchor tag.</source>
+        <target state="translated">アンカータグにiPhoneの上部を近づけてください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Hold to commit" xml:space="preserve">
+        <source>Hold to commit</source>
+        <target state="translated">長押しして決める</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Hold to raise the sun" xml:space="preserve">
+        <source>Hold to raise the sun</source>
+        <target state="translated">長押しで太陽を昇らせる</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Holding arms this alarm. Then the plans; one alarm is always free." xml:space="preserve">
+        <source>Holding arms this alarm. Then the plans; one alarm is always free.</source>
+        <target state="translated">長押しするとこのアラームがセットされます。次にプランが表示されます。アラーム1つはずっと無料です。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="How long does getting up take now?" xml:space="preserve">
+        <source>How long does getting up take now?</source>
+        <target state="translated">今、起き上がるまでどのくらいかかりますか？</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="How long does it take you to get out of bed?" xml:space="preserve">
+        <source>How long does it take you to get out of bed?</source>
+        <target state="translated">ベッドから出るまでにどれくらいかかりますか？</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="I sleep straight through it" xml:space="preserve">
+        <source>I sleep straight through it</source>
+        <target state="translated">鳴っても気づかず寝ている</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="I snooze until it's too late" xml:space="preserve">
+        <source>I snooze until it's too late</source>
+        <target state="translated">手遅れになるまでスヌーズする</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="I stay in bed on my phone" xml:space="preserve">
+        <source>I stay in bed on my phone</source>
+        <target state="translated">ベッドでスマホを見続ける</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="I turn it off and fall back asleep" xml:space="preserve">
+        <source>I turn it off and fall back asleep</source>
+        <target state="translated">止めて二度寝する</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="I'm still up" xml:space="preserve">
+        <source>I'm still up</source>
+        <target state="translated">起きています</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Insights" xml:space="preserve">
+        <source>Insights</source>
+        <target state="translated">インサイト</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Insights come with Footfall Pro." xml:space="preserve">
+        <source>Insights come with Footfall Pro.</source>
+        <target state="translated">インサイトはFootfall Proで使えます。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Is my alarm ready?" xml:space="preserve">
+        <source>Is my alarm ready?</source>
+        <target state="translated">アラームの準備はできてる？</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="It rings through Silent and Focus, like the Clock app." xml:space="preserve">
+        <source>It rings through Silent and Focus, like the Clock app.</source>
+        <target state="translated">時計アプリと同じように、消音モードや集中モードでも鳴ります。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="It was the sound I picked" xml:space="preserve">
+        <source>It was the sound I picked</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="LIGHTS ON" xml:space="preserve">
+        <source>LIGHTS ON</source>
+        <target state="translated">明かりをつける</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Label" xml:space="preserve">
+        <source>Label</source>
+        <target state="translated">ラベル</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Last 7 days: %@, %lld under target, average %@." xml:space="preserve">
+        <source>Last 7 days: %@, %lld under target, average %@.</source>
+        <target state="translated">過去7日間：%@、目標以内%lld回、平均%@。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Last 7 days: %@, average %@." xml:space="preserve">
+        <source>Last 7 days: %@, average %@.</source>
+        <target state="translated">過去7日間：%@、平均%@。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Let it ring" xml:space="preserve">
+        <source>Let it ring</source>
+        <target state="translated">鳴らしたままにする</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Lights on" xml:space="preserve">
+        <source>Lights on</source>
+        <target state="translated">明かりをつける</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Lights on." xml:space="preserve">
+        <source>Lights on.</source>
+        <target state="translated">明かりがつきました。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Looks right" xml:space="preserve">
+        <source>Looks right</source>
+        <target state="translated">これでOK</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="MORNING" xml:space="preserve">
+        <source>MORNING</source>
+        <target state="translated">朝</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Manage subscription" xml:space="preserve">
+        <source>Manage subscription</source>
+        <target state="translated">サブスクリプションを管理</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Matches the photo of your spot. Nothing is uploaded." xml:space="preserve">
+        <source>Matches the photo of your spot. Nothing is uploaded.</source>
+        <target state="translated">保存した場所の写真と照合します。何もアップロードしません。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Matching" xml:space="preserve">
+        <source>Matching</source>
+        <target state="translated">照合中</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Math" xml:space="preserve">
+        <source>Math</source>
+        <target state="translated">計算</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Mission" xml:space="preserve">
+        <source>Mission</source>
+        <target state="translated">ミッション</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Mission done: you see your time against your target." xml:space="preserve">
+        <source>Mission done: you see your time against your target.</source>
+        <target state="translated">ミッション完了：目標と比べた時間が表示されます。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="More alarms, your record,&#10;every sound." xml:space="preserve">
+        <source>More alarms, your record,
+every sound.</source>
+        <target state="translated">もっとアラームを、記録を、
+すべてのサウンドを。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Motion" xml:space="preserve">
+        <source>Motion</source>
+        <target state="translated">モーション</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Move for one minute" xml:space="preserve">
+        <source>Move for one minute</source>
+        <target state="translated">1分間体を動かす</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Moving a lot. One wake time every day, weekends included, is the habit research supports most." xml:space="preserve">
+        <source>Moving a lot. One wake time every day, weekends included, is the habit research supports most.</source>
+        <target state="translated">ばらつきが大きいです。週末も含めて毎日同じ時刻に起きることが、研究で最も支持されている習慣です。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="NIGHT TEST" xml:space="preserve">
+        <source>NIGHT TEST</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="NIGHTS" xml:space="preserve">
+        <source>NIGHTS</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Needs %lld mornings on each side of 7 hours to compare." xml:space="preserve">
+        <source>Needs %lld mornings on each side of 7 hours to compare.</source>
+        <target state="translated">比べるには、7時間の前後それぞれに%lld回の朝が必要です。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Needs setup" xml:space="preserve">
+        <source>Needs setup</source>
+        <target state="translated">設定が必要</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Never being late again" xml:space="preserve">
+        <source>Never being late again</source>
+        <target state="translated">もう遅刻しない</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="New alarm" xml:space="preserve">
+        <source>New alarm</source>
+        <target state="translated">新規アラーム</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Next alarm %@" xml:space="preserve">
+        <source>Next alarm %@</source>
+        <target state="translated">次のアラーム %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Next alarm in %@ unless you finish" xml:space="preserve">
+        <source>Next alarm in %@ unless you finish</source>
+        <target state="translated">終わらなければ%@後に次のアラーム</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Next alarm is ringing" xml:space="preserve">
+        <source>Next alarm is ringing</source>
+        <target state="translated">次のアラームが鳴っています</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Next alarm: %@" xml:space="preserve">
+        <source>Next alarm: %@</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Next, iOS asks to let Footfall ring as an alarm." xml:space="preserve">
+        <source>Next, iOS asks to let Footfall ring as an alarm.</source>
+        <target state="translated">次に、Footfallをアラームとして鳴らす許可をiOSが求めます。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Night test" xml:space="preserve">
+        <source>Night test</source>
+        <target state="translated">ナイトテスト</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No active Footfall plan was found for this Apple Account." xml:space="preserve">
+        <source>No active Footfall plan was found for this Apple Account.</source>
+        <target state="translated">このApple Accountで有効なFootfallのプランが見つかりませんでした。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No alarm is set in Footfall." xml:space="preserve">
+        <source>No alarm is set in Footfall.</source>
+        <target state="translated">Footfallにアラームが設定されていません。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No alarm is set. Add one for tomorrow morning first." xml:space="preserve">
+        <source>No alarm is set. Add one for tomorrow morning first.</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No alarm set" xml:space="preserve">
+        <source>No alarm set</source>
+        <target state="translated">アラームなし</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No backups. Open Footfall." xml:space="preserve">
+        <source>No backups. Open Footfall.</source>
+        <target state="translated">バックアップなし。Footfallを開いてください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No day picked: it rings once." xml:space="preserve">
+        <source>No day picked: it rings once.</source>
+        <target state="translated">曜日を選ばないと1回だけ鳴ります。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No light to turn on? Solve sums instead" xml:space="preserve">
+        <source>No light to turn on? Solve sums instead</source>
+        <target state="translated">つける明かりがない？計算問題を解く</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No sleep from Health for these mornings. Sleep is recorded by Apple Watch or a sleep app. Access can be changed in the Health app." xml:space="preserve">
+        <source>No sleep from Health for these mornings. Sleep is recorded by Apple Watch or a sleep app. Access can be changed in the Health app.</source>
+        <target state="translated">この期間の朝についてヘルスケアに睡眠データがありません。睡眠はApple Watchや睡眠アプリが記録します。アクセスはヘルスケアアプリで変更できます。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No tag was read. Try again." xml:space="preserve">
+        <source>No tag was read. Try again.</source>
+        <target state="translated">タグを読み取れませんでした。もう一度お試しください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No time yet" xml:space="preserve">
+        <source>No time yet</source>
+        <target state="translated">まだ記録なし</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Not allowed" xml:space="preserve">
+        <source>Not allowed</source>
+        <target state="translated">許可されていません</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Not asked yet" xml:space="preserve">
+        <source>Not asked yet</source>
+        <target state="translated">まだ確認していません</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Not matching? Solve sums instead" xml:space="preserve">
+        <source>Not matching? Solve sums instead</source>
+        <target state="translated">一致しない？計算問題を解く</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Not read yet. Walk to your tag and tap the button." xml:space="preserve">
+        <source>Not read yet. Walk to your tag and tap the button.</source>
+        <target state="translated">まだ読み取っていません。タグのところまで歩いてボタンをタップしてください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Not ready: %@" xml:space="preserve">
+        <source>Not ready: %@</source>
+        <target state="translated">準備ができていません：%@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Not scheduled. Open Footfall." xml:space="preserve">
+        <source>Not scheduled. Open Footfall.</source>
+        <target state="translated">セットされていません。Footfallを開いてください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Notes, e.g. banner swiped away, no lock screen alert" xml:space="preserve">
+        <source>Notes, e.g. banner swiped away, no lock screen alert</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Nothing to pay today. Free for %@, then %@. Renews automatically until cancelled." xml:space="preserve">
+        <source>Nothing to pay today. Free for %@, then %@. Renews automatically until cancelled.</source>
+        <target state="translated">今日のお支払いはありません。%@は無料、その後%@。解約するまで自動更新されます。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="ON YOUR FEET AT · 14 DAYS" xml:space="preserve">
+        <source>ON YOUR FEET AT · 14 DAYS</source>
+        <target state="translated">起きた時刻 · 14日間</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="ONE PROMISE" xml:space="preserve">
+        <source>ONE PROMISE</source>
+        <target state="translated">ひとつの約束</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Off" xml:space="preserve">
+        <source>Off</source>
+        <target state="translated">オフ</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="On my feet within %@ of the first ring." xml:space="preserve">
+        <source>On my feet within %@ of the first ring.</source>
+        <target state="translated">最初のアラームから%@以内に起きる。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Once" xml:space="preserve">
+        <source>Once</source>
+        <target state="translated">1回</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="One payment. It does not renew. Restore it on any iPhone with the same Apple Account." xml:space="preserve">
+        <source>One payment. It does not renew. Restore it on any iPhone with the same Apple Account.</source>
+        <target state="translated">1回のお支払いで、更新はありません。同じApple AccountのどのiPhoneでも復元できます。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Open Footfall" xml:space="preserve">
+        <source>Open Footfall</source>
+        <target state="translated">Footfallを開く</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Open Footfall to finish your mission." xml:space="preserve">
+        <source>Open Footfall to finish your mission.</source>
+        <target state="translated">Footfallを開いてミッションを終わらせてください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Open Settings" xml:space="preserve">
+        <source>Open Settings</source>
+        <target state="translated">設定を開く</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Open the curtains or step outside" xml:space="preserve">
+        <source>Open the curtains or step outside</source>
+        <target state="translated">カーテンを開けるか外に出る</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Opened %@ after the scheduled time." xml:space="preserve">
+        <source>Opened %@ after the scheduled time.</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Opens Footfall on the morning mission." xml:space="preserve">
+        <source>Opens Footfall on the morning mission.</source>
+        <target state="translated">朝のミッションでFootfallを開きます。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Opens Settings, where the night test is." xml:space="preserve">
+        <source>Opens Settings, where the night test is.</source>
+        <target state="translated">ナイトテストのある設定を開きます。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Opens a short proof that you are still up." xml:space="preserve">
+        <source>Opens a short proof that you are still up.</source>
+        <target state="translated">起きていることを確認する短い画面を開きます。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Opens insights: 30 days and how steady your wake-up time is." xml:space="preserve">
+        <source>Opens insights: 30 days and how steady your wake-up time is.</source>
+        <target state="translated">インサイトを開きます：30日間と起床時刻の安定度。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Over 30 minutes" xml:space="preserve">
+        <source>Over 30 minutes</source>
+        <target state="translated">30分以上</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="PLAN" xml:space="preserve">
+        <source>PLAN</source>
+        <target state="translated">プラン</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="PRACTICE RUN" xml:space="preserve">
+        <source>PRACTICE RUN</source>
+        <target state="translated">練習</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Photograph the same spot you saved, such as the bathroom sink." xml:space="preserve">
+        <source>Photograph the same spot you saved, such as the bathroom sink.</source>
+        <target state="translated">保存した場所（洗面台など）を撮影してください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Photograph the same spot." xml:space="preserve">
+        <source>Photograph the same spot.</source>
+        <target state="translated">同じ場所を撮影してください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Photograph the spot" xml:space="preserve">
+        <source>Photograph the spot</source>
+        <target state="translated">場所を撮影</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Photograph your spot first. The alarm ends when you photograph it again." xml:space="preserve">
+        <source>Photograph your spot first. The alarm ends when you photograph it again.</source>
+        <target state="translated">まず場所を撮影してください。もう一度撮影するとアラームが止まります。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pick your mission" xml:space="preserve">
+        <source>Pick your mission</source>
+        <target state="translated">ミッションを選ぶ</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Plays a preview." xml:space="preserve">
+        <source>Plays a preview.</source>
+        <target state="translated">試聴します。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Plays a preview. Comes with Footfall Pro." xml:space="preserve">
+        <source>Plays a preview. Comes with Footfall Pro.</source>
+        <target state="translated">試聴します。Footfall Proで使えます。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Point the camera at a light that is on." xml:space="preserve">
+        <source>Point the camera at a light that is on.</source>
+        <target state="translated">ついている明かりにカメラを向けてください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Press and hold." xml:space="preserve">
+        <source>Press and hold.</source>
+        <target state="translated">長押ししてください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Privacy" xml:space="preserve">
+        <source>Privacy</source>
+        <target state="translated">プライバシー</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Privacy Policy" xml:space="preserve">
+        <source>Privacy Policy</source>
+        <target state="translated">プライバシーポリシー</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Prove it now or the alarm rings again." xml:space="preserve">
+        <source>Prove it now or the alarm rings again.</source>
+        <target state="translated">今すぐ証明しないと、アラームがまた鳴ります。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pulse" xml:space="preserve">
+        <source>Pulse</source>
+        <target state="translated">パルス</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pulse, Chime, Siren and Drum, besides Sunrise." xml:space="preserve">
+        <source>Pulse, Chime, Siren and Drum, besides Sunrise.</source>
+        <target state="translated">日の出に加えて、パルス、チャイム、サイレン、ドラム。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Purchase failed. Try again." xml:space="preserve">
+        <source>Purchase failed. Try again.</source>
+        <target state="translated">購入できませんでした。もう一度お試しください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Reaching %@ gives back about %lld hours a year, estimated from your answer." xml:space="preserve">
+        <source>Reaching %@ gives back about %lld hours a year, estimated from your answer.</source>
+        <target state="translated">%@を達成すると、あなたの回答から推定して年間約%lld時間が戻ります。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Reading" xml:space="preserve">
+        <source>Reading</source>
+        <target state="translated">読み取り中</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Ready, backups armed" xml:space="preserve">
+        <source>Ready, backups armed</source>
+        <target state="translated">準備OK、バックアップ設定済み</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Ready. Footfall rings %@, then every 3 minutes until you are up." xml:space="preserve">
+        <source>Ready. Footfall rings %@, then every 3 minutes until you are up.</source>
+        <target state="translated">準備OK。Footfallは%@に鳴り、起きるまで3分ごとに鳴ります。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Ready. It rings through Silent and Focus, then every 3 minutes until you are up." xml:space="preserve">
+        <source>Ready. It rings through Silent and Focus, then every 3 minutes until you are up.</source>
+        <target state="translated">準備OK。消音モードや集中モードでも鳴り、起きるまで3分ごとに鳴ります。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Remind me a day before it ends" xml:space="preserve">
+        <source>Remind me a day before it ends</source>
+        <target state="translated">終了の1日前に知らせる</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Research favours the same wake time every day, weekends included. It makes mornings easier to keep." xml:space="preserve">
+        <source>Research favours the same wake time every day, weekends included. It makes mornings easier to keep.</source>
+        <target state="translated">研究では、週末も含めて毎日同じ時刻に起きることが勧められています。朝が楽に続きます。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Research links a steady wake time to better sleep, more than sleep length (Windred et al., SLEEP 2024)." xml:space="preserve">
+        <source>Research links a steady wake time to better sleep, more than sleep length (Windred et al., SLEEP 2024).</source>
+        <target state="translated">研究では、睡眠時間よりも起床時刻の安定のほうが良い睡眠と結びついています（Windred et al., SLEEP 2024）。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Restore" xml:space="preserve">
+        <source>Restore</source>
+        <target state="translated">復元</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Restore purchases" xml:space="preserve">
+        <source>Restore purchases</source>
+        <target state="translated">購入を復元</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Right on your usual %@." xml:space="preserve">
+        <source>Right on your usual %@.</source>
+        <target state="translated">いつもの%@ぴったり。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Ringing in 10 seconds." xml:space="preserve">
+        <source>Ringing in 10 seconds.</source>
+        <target state="translated">10秒後に鳴ります。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Rings %@" xml:space="preserve">
+        <source>Rings %@</source>
+        <target state="translated">%@に鳴ります</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Rings again 5 minutes later unless you confirm you're still up." xml:space="preserve">
+        <source>Rings again 5 minutes later unless you confirm you're still up.</source>
+        <target state="translated">起きていることを確認しないと、5分後にもう一度鳴ります。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Rings in %@" xml:space="preserve">
+        <source>Rings in %@</source>
+        <target state="translated">%@後に鳴ります</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Rings in 10 seconds with this sound, through Silent and Focus. Lock your phone to hear it as you will in the morning." xml:space="preserve">
+        <source>Rings in 10 seconds with this sound, through Silent and Focus. Lock your phone to hear it as you will in the morning.</source>
+        <target state="translated">このサウンドで10秒後に鳴ります。消音モードや集中モードでも鳴ります。朝と同じように聞くには、iPhoneをロックしてください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Rings through Silent and Focus, like the Clock app." xml:space="preserve">
+        <source>Rings through Silent and Focus, like the Clock app.</source>
+        <target state="translated">時計アプリと同じように、消音モードや集中モードでも鳴ります。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Run it again" xml:space="preserve">
+        <source>Run it again</source>
+        <target state="translated">もう一度</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="SINCE THE ALARM" xml:space="preserve">
+        <source>SINCE THE ALARM</source>
+        <target state="translated">アラームから</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="SLEEP AND GETTING UP · 30 DAYS" xml:space="preserve">
+        <source>SLEEP AND GETTING UP · 30 DAYS</source>
+        <target state="translated">睡眠と起床 · 30日間</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="SPOT PHOTO" xml:space="preserve">
+        <source>SPOT PHOTO</source>
+        <target state="translated">場所の写真</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Save" xml:space="preserve">
+        <source>Save</source>
+        <target state="translated">保存</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Save %lld%%" xml:space="preserve">
+        <source>Save %lld%%</source>
+        <target state="translated">%lld%%お得</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Save this night" xml:space="preserve">
+        <source>Save this night</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Saved" xml:space="preserve">
+        <source>Saved</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Says when Footfall rings next and whether its backups are armed." xml:space="preserve">
+        <source>Says when Footfall rings next and whether its backups are armed.</source>
+        <target state="translated">Footfallが次にいつ鳴るか、バックアップが設定されているかを伝えます。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Scan a barcode" xml:space="preserve">
+        <source>Scan a barcode</source>
+        <target state="translated">バーコードをスキャン</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Scan the barcode of your anchor" xml:space="preserve">
+        <source>Scan the barcode of your anchor</source>
+        <target state="translated">アンカーのバーコードをスキャン</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Scan your anchor once more." xml:space="preserve">
+        <source>Scan your anchor once more.</source>
+        <target state="translated">もう一度アンカーをスキャンしてください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Seconds" xml:space="preserve">
+        <source>Seconds</source>
+        <target state="translated">秒</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="See whether short nights make your mornings slower. Footfall reads your sleep from Health on this iPhone, only to show it here." xml:space="preserve">
+        <source>See whether short nights make your mornings slower. Footfall reads your sleep from Health on this iPhone, only to show it here.</source>
+        <target state="translated">短い夜が朝を遅くしているかを確かめましょう。FootfallはこのiPhoneのヘルスケアから睡眠を読み取り、ここに表示するためだけに使います。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Selected days" xml:space="preserve">
+        <source>Selected days</source>
+        <target state="translated">選んだ曜日</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Set a target" xml:space="preserve">
+        <source>Set a target</source>
+        <target state="translated">目標を設定</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Set your anchor" xml:space="preserve">
+        <source>Set your anchor</source>
+        <target state="translated">アンカーを設定</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Set your target" xml:space="preserve">
+        <source>Set your target</source>
+        <target state="translated">目標を設定する</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Settings" xml:space="preserve">
+        <source>Settings</source>
+        <target state="translated">設定</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Seven nights, one condition each, on two iPhones. A late or missing alarm is a miss." xml:space="preserve">
+        <source>Seven nights, one condition each, on two iPhones. A late or missing alarm is a miss.</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Share this morning" xml:space="preserve">
+        <source>Share this morning</source>
+        <target state="translated">この朝を共有</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Shifting a little. Keeping one time every day makes mornings easier." xml:space="preserve">
+        <source>Shifting a little. Keeping one time every day makes mornings easier.</source>
+        <target state="translated">少しばらついています。毎日同じ時刻にすると朝が楽になります。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Short beeps in fours" xml:space="preserve">
+        <source>Short beeps in fours</source>
+        <target state="translated">4回ずつ鳴る短いビープ</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Short sleep deepens morning grogginess (Hilditch &amp; McHill, 2019). Adults need 7 hours or more (Watson et al., 2015)." xml:space="preserve">
+        <source>Short sleep deepens morning grogginess (Hilditch &amp; McHill, 2019). Adults need 7 hours or more (Watson et al., 2015).</source>
+        <target state="translated">睡眠が短いと寝起きのぼんやりが強くなります（Hilditch &amp; McHill, 2019）。大人には7時間以上の睡眠が必要です（Watson et al., 2015）。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Show after the mission" xml:space="preserve">
+        <source>Show after the mission</source>
+        <target state="translated">ミッション後に表示</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Silences Footfall until the next ring." xml:space="preserve">
+        <source>Silences Footfall until the next ring.</source>
+        <target state="translated">次に鳴るまでFootfallを止めます。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Silent without Pro. Only your first alarm rings." xml:space="preserve">
+        <source>Silent without Pro. Only your first alarm rings.</source>
+        <target state="translated">Proがないと鳴りません。最初のアラームだけが鳴ります。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Siren" xml:space="preserve">
+        <source>Siren</source>
+        <target state="translated">サイレン</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Skip %@" xml:space="preserve">
+        <source>Skip %@</source>
+        <target state="translated">%@をスキップ</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Skip for now" xml:space="preserve">
+        <source>Skip for now</source>
+        <target state="translated">あとで</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Skip the try-out" xml:space="preserve">
+        <source>Skip the try-out</source>
+        <target state="translated">お試しをスキップ</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Skipping %@." xml:space="preserve">
+        <source>Skipping %@.</source>
+        <target state="translated">%@はスキップします。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Skipping %@. Rings again %@." xml:space="preserve">
+        <source>Skipping %@. Rings again %@.</source>
+        <target state="translated">%1$@はスキップします。次は%2$@に鳴ります。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Skipping this close to the alarm takes your mission. It is the same proof as in the morning." xml:space="preserve">
+        <source>Skipping this close to the alarm takes your mission. It is the same proof as in the morning.</source>
+        <target state="translated">アラームの直前にスキップするには、ミッションが必要です。朝と同じ方法で証明してください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Snooze" xml:space="preserve">
+        <source>Snooze</source>
+        <target state="translated">スヌーズ</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Snooze limit" xml:space="preserve">
+        <source>Snooze limit</source>
+        <target state="translated">スヌーズ回数</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Snooze waits for the next ring, about 3 minutes. Your time to floor keeps counting from the first ring." xml:space="preserve">
+        <source>Snooze waits for the next ring, about 3 minutes. Your time to floor keeps counting from the first ring.</source>
+        <target state="translated">スヌーズは次に鳴るまで、約3分です。床までの時間は最初のアラームから数え続けます。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Snoozed once. The clock kept counting." xml:space="preserve">
+        <source>Snoozed once. The clock kept counting.</source>
+        <target state="translated">スヌーズ1回。時間は数え続けていました。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Snoozed twice. The clock kept counting." xml:space="preserve">
+        <source>Snoozed twice. The clock kept counting.</source>
+        <target state="translated">スヌーズ2回。時間は数え続けていました。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="So far, how long you sleep does not change how fast you get up." xml:space="preserve">
+        <source>So far, how long you sleep does not change how fast you get up.</source>
+        <target state="translated">今のところ、睡眠時間は起きる速さに影響していません。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Soft notes that speed up" xml:space="preserve">
+        <source>Soft notes that speed up</source>
+        <target state="translated">だんだん速くなるやさしい音</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Solve one sum." xml:space="preserve">
+        <source>Solve one sum.</source>
+        <target state="translated">計算問題を1問解いてください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Solve three sums. Works anywhere, weaker than the others." xml:space="preserve">
+        <source>Solve three sums. Works anywhere, weaker than the others.</source>
+        <target state="translated">計算問題を3問解きます。どこでもできますが、ほかより効果は弱めです。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Something that lives far from your bed. Tomorrow you scan it again to end the alarm." xml:space="preserve">
+        <source>Something that lives far from your bed. Tomorrow you scan it again to end the alarm.</source>
+        <target state="translated">ベッドから遠くにある物。明日はそれをもう一度スキャンしてアラームを止めます。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Somewhere you have to walk to, such as the bathroom sink." xml:space="preserve">
+        <source>Somewhere you have to walk to, such as the bathroom sink.</source>
+        <target state="translated">歩いて行く必要がある場所。たとえば洗面台。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Sound" xml:space="preserve">
+        <source>Sound</source>
+        <target state="translated">サウンド</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Spot photo" xml:space="preserve">
+        <source>Spot photo</source>
+        <target state="translated">場所の写真</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Spot saved. Retake it." xml:space="preserve">
+        <source>Spot saved. Retake it.</source>
+        <target state="translated">場所を保存しました。撮り直す。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Stand up and walk. Phone in your hand." xml:space="preserve">
+        <source>Stand up and walk. Phone in your hand.</source>
+        <target state="translated">立ち上がって歩きましょう。iPhoneは手に持って。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Start" xml:space="preserve">
+        <source>Start</source>
+        <target state="translated">始める</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Start Footfall" xml:space="preserve">
+        <source>Start Footfall</source>
+        <target state="translated">Footfallを始める</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Start mission" xml:space="preserve">
+        <source>Start mission</source>
+        <target state="translated">ミッションを開始</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Start my free %@" xml:space="preserve">
+        <source>Start my free %@</source>
+        <target state="translated">%@の無料体験を始める</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Start the day" xml:space="preserve">
+        <source>Start the day</source>
+        <target state="translated">1日を始める</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Start the practice run" xml:space="preserve">
+        <source>Start the practice run</source>
+        <target state="translated">練習を始める</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Start with one free alarm" xml:space="preserve">
+        <source>Start with one free alarm</source>
+        <target state="translated">無料のアラーム1つで始める</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Starting the camera" xml:space="preserve">
+        <source>Starting the camera</source>
+        <target state="translated">カメラを起動中</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Steady. You are up at about the same time every morning." xml:space="preserve">
+        <source>Steady. You are up at about the same time every morning.</source>
+        <target state="translated">安定しています。毎朝ほぼ同じ時刻に起きています。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Step %lld of %lld" xml:space="preserve">
+        <source>Step %lld of %lld</source>
+        <target state="translated">ステップ%lld / %lld</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Steps not counting? Solve sums instead" xml:space="preserve">
+        <source>Steps not counting? Solve sums instead</source>
+        <target state="translated">歩数がカウントされない？計算問題を解く</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Still dark." xml:space="preserve">
+        <source>Still dark.</source>
+        <target state="translated">まだ暗いです。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Still in bed. Finish your mission." xml:space="preserve">
+        <source>Still in bed. Finish your mission.</source>
+        <target state="translated">まだベッドの中です。ミッションを終わらせてください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Stop" xml:space="preserve">
+        <source>Stop</source>
+        <target state="translated">停止</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Stop opens your mission. The clock has been running since the first ring." xml:space="preserve">
+        <source>Stop opens your mission. The clock has been running since the first ring.</source>
+        <target state="translated">停止するとミッションが開きます。時計は最初のアラームから動いています。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Streak" xml:space="preserve">
+        <source>Streak</source>
+        <target state="translated">連続記録</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Sunrise" xml:space="preserve">
+        <source>Sunrise</source>
+        <target state="translated">日の出</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Support" xml:space="preserve">
+        <source>Support</source>
+        <target state="translated">サポート</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="TESTING" xml:space="preserve">
+        <source>TESTING</source>
+        <target state="translated">テスト</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="THIS MORNING · %@" xml:space="preserve">
+        <source>THIS MORNING · %@</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="TIME TO FLOOR" xml:space="preserve">
+        <source>TIME TO FLOOR</source>
+        <target state="translated">床までの時間</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="TIME TO FLOOR · 30 DAYS" xml:space="preserve">
+        <source>TIME TO FLOOR · 30 DAYS</source>
+        <target state="translated">床までの時間 · 30日間</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="TONIGHT" xml:space="preserve">
+        <source>TONIGHT</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tag gone? Solve sums instead" xml:space="preserve">
+        <source>Tag gone? Solve sums instead</source>
+        <target state="translated">タグがない？計算問題を解く</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tag saved" xml:space="preserve">
+        <source>Tag saved</source>
+        <target state="translated">タグを保存しました</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tag saved. Leave it far from your bed." xml:space="preserve">
+        <source>Tag saved. Leave it far from your bed.</source>
+        <target state="translated">タグを保存しました。ベッドから遠くに置いておきましょう。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Take the photo" xml:space="preserve">
+        <source>Take the photo</source>
+        <target state="translated">写真を撮る</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tap a sound to hear it." xml:space="preserve">
+        <source>Tap a sound to hear it.</source>
+        <target state="translated">サウンドをタップすると試聴できます。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tap an NFC tag" xml:space="preserve">
+        <source>Tap an NFC tag</source>
+        <target state="translated">NFCタグにタッチ</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tap your tag" xml:space="preserve">
+        <source>Tap your tag</source>
+        <target state="translated">タグにタッチ</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Target" xml:space="preserve">
+        <source>Target</source>
+        <target state="translated">目標</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Terms" xml:space="preserve">
+        <source>Terms</source>
+        <target state="translated">利用規約</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Terms of Use" xml:space="preserve">
+        <source>Terms of Use</source>
+        <target state="translated">利用規約</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Test alarm. This is how Footfall sounds in the morning." xml:space="preserve">
+        <source>Test alarm. This is how Footfall sounds in the morning.</source>
+        <target state="translated">テストアラーム。朝はこのように鳴ります。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Test the alarm" xml:space="preserve">
+        <source>Test the alarm</source>
+        <target state="translated">アラームをテスト</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That answer is wrong." xml:space="preserve">
+        <source>That answer is wrong.</source>
+        <target state="translated">その答えは違います。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That did not schedule." xml:space="preserve">
+        <source>That did not schedule.</source>
+        <target state="translated">セットできませんでした。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That did not schedule. Your previous alarm is still set." xml:space="preserve">
+        <source>That did not schedule. Your previous alarm is still set.</source>
+        <target state="translated">セットできませんでした。前のアラームはそのままです。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That is a different tag." xml:space="preserve">
+        <source>That is a different tag.</source>
+        <target state="translated">別のタグです。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That is a different tag. Find your anchor tag." xml:space="preserve">
+        <source>That is a different tag. Find your anchor tag.</source>
+        <target state="translated">別のタグです。アンカータグを探してください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That is more than %lld full days." xml:space="preserve">
+        <source>That is more than %lld full days.</source>
+        <target state="translated">丸%lld日以上です。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That is not the spot. Try again from the same place." xml:space="preserve">
+        <source>That is not the spot. Try again from the same place.</source>
+        <target state="translated">その場所ではありません。同じ位置からもう一度お試しください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That is your time to floor. Footfall measures it every morning, from the first ring." xml:space="preserve">
+        <source>That is your time to floor. Footfall measures it every morning, from the first ring.</source>
+        <target state="translated">これが床までの時間です。Footfallは毎朝、最初のアラームから計ります。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That morning stays quiet. The alarm rings as usual after it." xml:space="preserve">
+        <source>That morning stays quiet. The alarm rings as usual after it.</source>
+        <target state="translated">その朝は鳴りません。その後はいつも通り鳴ります。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That tag could not be read. Try again." xml:space="preserve">
+        <source>That tag could not be read. Try again.</source>
+        <target state="translated">そのタグを読み取れませんでした。もう一度お試しください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That was awake. Tomorrow the clock starts at the first ring, half asleep. That is what your %@ target is for." xml:space="preserve">
+        <source>That was awake. Tomorrow the clock starts at the first ring, half asleep. That is what your %@ target is for.</source>
+        <target state="translated">これは起きている状態での時間です。明日は寝ぼけたまま、最初のアラームから時計が動きます。そのための%@の目標です。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That's it. Hold it there." xml:space="preserve">
+        <source>That's it. Hold it there.</source>
+        <target state="translated">それです。そのまま動かさないで。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That's not your anchor." xml:space="preserve">
+        <source>That's not your anchor.</source>
+        <target state="translated">それはアンカーではありません。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The alarm ends when this is done. Walking needs no setup. The anchor is the strictest." xml:space="preserve">
+        <source>The alarm ends when this is done. Walking needs no setup. The anchor is the strictest.</source>
+        <target state="translated">これが終わるとアラームが止まります。歩くのは準備不要。アンカーがいちばん厳しい方法です。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The alarm only stops when your mission is done, away from the bed." xml:space="preserve">
+        <source>The alarm only stops when your mission is done, away from the bed.</source>
+        <target state="translated">ベッドから離れてミッションを終えるまで、アラームは止まりません。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The alarm rings that morning after all." xml:space="preserve">
+        <source>The alarm rings that morning after all.</source>
+        <target state="translated">その朝もアラームが鳴ります。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The alarm stops when you are on your feet." xml:space="preserve">
+        <source>The alarm stops when you are on your feet.</source>
+        <target state="translated">立ち上がるとアラームが止まります。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The clock keeps running until your feet are on the floor, and you see the time." xml:space="preserve">
+        <source>The clock keeps running until your feet are on the floor, and you see the time.</source>
+        <target state="translated">足が床につくまで時計は動き続け、時間が表示されます。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The morning is counted." xml:space="preserve">
+        <source>The morning is counted.</source>
+        <target state="translated">今朝の記録ができました。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The plans did not load. Check your connection and try again." xml:space="preserve">
+        <source>The plans did not load. Check your connection and try again.</source>
+        <target state="translated">プランを読み込めませんでした。接続を確認してもう一度お試しください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The plans did not load. Try again in a moment." xml:space="preserve">
+        <source>The plans did not load. Try again in a moment.</source>
+        <target state="translated">プランを読み込めませんでした。少ししてからもう一度お試しください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The spot you saved" xml:space="preserve">
+        <source>The spot you saved</source>
+        <target state="translated">保存した場所</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The standard alarm sound" xml:space="preserve">
+        <source>The standard alarm sound</source>
+        <target state="translated">標準のアラーム音</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The test did not schedule. Check that alarms are allowed for Footfall in Settings." xml:space="preserve">
+        <source>The test did not schedule. Check that alarms are allowed for Footfall in Settings.</source>
+        <target state="translated">テストを設定できませんでした。設定でFootfallのアラームが許可されているか確認してください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Then it is %@. Cancel in Settings before then and you pay nothing." xml:space="preserve">
+        <source>Then it is %@. Cancel in Settings before then and you pay nothing.</source>
+        <target state="translated">その後は%@です。それまでに設定で解約すれば、料金はかかりません。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="There is no close button. The alarm ends when the mission is finished." xml:space="preserve">
+        <source>There is no close button. The alarm ends when the mission is finished.</source>
+        <target state="translated">閉じるボタンはありません。ミッションが終わるとアラームが止まります。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="There is no snooze button. Stop opens the mission." xml:space="preserve">
+        <source>There is no snooze button. Stop opens the mission.</source>
+        <target state="translated">スヌーズボタンはありません。停止するとミッションが開きます。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="This is %@ later than your weekday alarm. Under an hour makes Monday easier." xml:space="preserve">
+        <source>This is %@ later than your weekday alarm. Under an hour makes Monday easier.</source>
+        <target state="translated">平日のアラームより%@遅いです。差を1時間以内にすると月曜日が楽になります。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="This is tomorrow morning, awake. The clock runs until your mission is done." xml:space="preserve">
+        <source>This is tomorrow morning, awake. The clock runs until your mission is done.</source>
+        <target state="translated">これは明日の朝の練習です。ミッションが終わるまで時計が動きます。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="This is what stands between you and silence. Walking needs no setup." xml:space="preserve">
+        <source>This is what stands between you and silence. Walking needs no setup.</source>
+        <target state="translated">これが静けさまでの最後の関門です。歩くのは準備不要です。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Three small steps after the alarm. Tap one to write your own; clear it to get the suggestion back." xml:space="preserve">
+        <source>Three small steps after the alarm. Tap one to write your own; clear it to get the suggestion back.</source>
+        <target state="translated">アラームの後の3つの小さなステップ。タップして自分の言葉で書けます。空にすると提案に戻ります。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Time from the first ring to your feet on the floor." xml:space="preserve">
+        <source>Time from the first ring to your feet on the floor.</source>
+        <target state="translated">最初のアラームから足が床につくまでの時間。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Time to floor for the last 30 days" xml:space="preserve">
+        <source>Time to floor for the last 30 days</source>
+        <target state="translated">過去30日間の床までの時間</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Time to floor, how steady your wake-up is, and sleep from Health." xml:space="preserve">
+        <source>Time to floor, how steady your wake-up is, and sleep from Health.</source>
+        <target state="translated">床までの時間、起床時刻の安定度、ヘルスケアの睡眠。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Time to get up" xml:space="preserve">
+        <source>Time to get up</source>
+        <target state="translated">起きる時間です</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Time to move before work" xml:space="preserve">
+        <source>Time to move before work</source>
+        <target state="translated">仕事の前に体を動かす時間</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Today" xml:space="preserve">
+        <source>Today</source>
+        <target state="translated">今日</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tomorrow" xml:space="preserve">
+        <source>Tomorrow</source>
+        <target state="translated">明日</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tonight: %@" xml:space="preserve">
+        <source>Tonight: %@</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Toothpaste, a coffee jar. Anything with a barcode." xml:space="preserve">
+        <source>Toothpaste, a coffee jar. Anything with a barcode.</source>
+        <target state="translated">歯みがき粉、コーヒーの瓶など。バーコードがあれば何でもOK。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Try again" xml:space="preserve">
+        <source>Try again</source>
+        <target state="translated">再試行</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Try it now: walk ten steps and the sun comes up. Tomorrow it is the only way to end the alarm." xml:space="preserve">
+        <source>Try it now: walk ten steps and the sun comes up. Tomorrow it is the only way to end the alarm.</source>
+        <target state="translated">今試してみましょう：10歩歩くと太陽が昇ります。明日はそれがアラームを止める唯一の方法です。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Try it once" xml:space="preserve">
+        <source>Try it once</source>
+        <target state="translated">一度試す</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Turn on the main light or open the curtains and show the camera. Nothing to set up." xml:space="preserve">
+        <source>Turn on the main light or open the curtains and show the camera. Nothing to set up.</source>
+        <target state="translated">メインの照明をつけるかカーテンを開けて、カメラに映してください。準備は不要です。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Turn on the main light or open the curtains, then point the camera at it." xml:space="preserve">
+        <source>Turn on the main light or open the curtains, then point the camera at it.</source>
+        <target state="translated">メインの照明をつけるかカーテンを開けて、カメラを向けてください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Turn on the main light or open the curtains. Light is one of the best-studied ways to shake off grogginess. Nothing to set up." xml:space="preserve">
+        <source>Turn on the main light or open the curtains. Light is one of the best-studied ways to shake off grogginess. Nothing to set up.</source>
+        <target state="translated">メインの照明をつけるかカーテンを開けてください。光は寝起きのぼんやりを晴らす方法として最もよく研究されています。準備は不要です。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Twice" xml:space="preserve">
+        <source>Twice</source>
+        <target state="translated">2回</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Two tones, loud early. For sleeping through alarms" xml:space="preserve">
+        <source>Two tones, loud early. For sleeping through alarms</source>
+        <target state="translated">2つの音で、最初から大きく鳴ります。アラームに気づかず寝てしまう人に</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Type the sum." xml:space="preserve">
+        <source>Type the sum.</source>
+        <target state="translated">答えを入力してください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Unavailable until the last two minutes." xml:space="preserve">
+        <source>Unavailable until the last two minutes.</source>
+        <target state="translated">最後の2分間になるまで使えません。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Under 5 minutes" xml:space="preserve">
+        <source>Under 5 minutes</source>
+        <target state="translated">5分未満</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Under my %@ target" xml:space="preserve">
+        <source>Under my %@ target</source>
+        <target state="translated">目標の%@以内</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Under target" xml:space="preserve">
+        <source>Under target</source>
+        <target state="translated">目標以内</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Under your %@ target." xml:space="preserve">
+        <source>Under your %@ target.</source>
+        <target state="translated">目標の%@以内。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Undo" xml:space="preserve">
+        <source>Undo</source>
+        <target state="translated">取り消す</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Until the mission is done, it rings again every 3 minutes for half an hour." xml:space="preserve">
+        <source>Until the mission is done, it rings again every 3 minutes for half an hour.</source>
+        <target state="translated">ミッションが終わるまで、30分間は3分ごとにもう一度鳴ります。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Up" xml:space="preserve">
+        <source>Up</source>
+        <target state="translated">起床</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Usual" xml:space="preserve">
+        <source>Usual</source>
+        <target state="translated">いつも</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="WAKE CHECK" xml:space="preserve">
+        <source>WAKE CHECK</source>
+        <target state="translated">起床チェック</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="WALK IT OFF" xml:space="preserve">
+        <source>WALK IT OFF</source>
+        <target state="translated">歩いて目を覚ます</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="WHAT IT ADDS UP TO" xml:space="preserve">
+        <source>WHAT IT ADDS UP TO</source>
+        <target state="translated">積み重なると</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Wake check" xml:space="preserve">
+        <source>Wake check</source>
+        <target state="translated">起床チェック</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Wake check in 5 minutes. Stay on your feet." xml:space="preserve">
+        <source>Wake check in 5 minutes. Stay on your feet.</source>
+        <target state="translated">5分後に起床チェック。立ったままでいてください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Wake check: are you still up?" xml:space="preserve">
+        <source>Wake check: are you still up?</source>
+        <target state="translated">起床チェック：まだ起きていますか？</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Walk %lld steps. Nothing to set up." xml:space="preserve">
+        <source>Walk %lld steps. Nothing to set up.</source>
+        <target state="translated">%lld歩歩きましょう。準備は不要です。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Walk %lld steps. Takes about ten seconds." xml:space="preserve">
+        <source>Walk %lld steps. Takes about ten seconds.</source>
+        <target state="translated">%lld歩歩きましょう。約10秒です。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Walk it off" xml:space="preserve">
+        <source>Walk it off</source>
+        <target state="translated">歩いて目を覚ます</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Walk to your anchor, a barcode (toothpaste, coffee jar) or an NFC sticker, and scan it." xml:space="preserve">
+        <source>Walk to your anchor, a barcode (toothpaste, coffee jar) or an NFC sticker, and scan it.</source>
+        <target state="translated">アンカー（歯みがき粉やコーヒー瓶のバーコード、またはNFCステッカー）まで歩いてスキャンしてください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Walk to your tag and hold the top of your iPhone near it." xml:space="preserve">
+        <source>Walk to your tag and hold the top of your iPhone near it.</source>
+        <target state="translated">タグのところまで歩いて、iPhoneの上部を近づけてください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Weekdays" xml:space="preserve">
+        <source>Weekdays</source>
+        <target state="translated">平日</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Weekdays, weekends and naps, each with its own mission and backups." xml:space="preserve">
+        <source>Weekdays, weekends and naps, each with its own mission and backups.</source>
+        <target state="translated">平日、週末、昼寝。それぞれに専用のミッションとバックアップ。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Weekends" xml:space="preserve">
+        <source>Weekends</source>
+        <target state="translated">週末</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Weekends you are up %lld minutes earlier than on weekdays." xml:space="preserve">
+        <source>Weekends you are up %lld minutes earlier than on weekdays.</source>
+        <target state="translated">週末は平日より%lld分早く起きています。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Weekends you are up %lld minutes later than on weekdays. Under an hour makes Monday easier." xml:space="preserve">
+        <source>Weekends you are up %lld minutes later than on weekdays. Under an hour makes Monday easier.</source>
+        <target state="translated">週末は平日より%lld分遅く起きています。差を1時間以内にすると月曜日が楽になります。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="What gets you up?" xml:space="preserve">
+        <source>What gets you up?</source>
+        <target state="translated">何で起きますか？</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="What usually happens?" xml:space="preserve">
+        <source>What usually happens?</source>
+        <target state="translated">いつもはどうなりますか？</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="What would a faster start give you?" xml:space="preserve">
+        <source>What would a faster start give you?</source>
+        <target state="translated">朝のスタートが速くなったら何が得られますか？</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="When do you need to be up?" xml:space="preserve">
+        <source>When do you need to be up?</source>
+        <target state="translated">何時に起きる必要がありますか？</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="When your alarm rings, how long until you're out of bed?" xml:space="preserve">
+        <source>When your alarm rings, how long until you're out of bed?</source>
+        <target state="translated">アラームが鳴ってから、ベッドを出るまでどれくらいかかりますか？</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Wrong answer." xml:space="preserve">
+        <source>Wrong answer.</source>
+        <target state="translated">不正解です。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="YOU SAID" xml:space="preserve">
+        <source>YOU SAID</source>
+        <target state="translated">あなたの回答</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="YOUR ANCHOR" xml:space="preserve">
+        <source>YOUR ANCHOR</source>
+        <target state="translated">あなたのアンカー</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="YOUR PLAN" xml:space="preserve">
+        <source>YOUR PLAN</source>
+        <target state="translated">あなたのプラン</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="YOUR SPOT" xml:space="preserve">
+        <source>YOUR SPOT</source>
+        <target state="translated">あなたの場所</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="You can add more alarms later." xml:space="preserve">
+        <source>You can add more alarms later.</source>
+        <target state="translated">アラームはあとで追加できます。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="You said you stay in bed after the alarm. Walking gets you out of it with no setup. The anchor is the strictest." xml:space="preserve">
+        <source>You said you stay in bed after the alarm. Walking gets you out of it with no setup. The anchor is the strictest.</source>
+        <target state="translated">アラームのあともベッドに残ってしまうとのこと。歩けば準備なしでベッドから出られます。アンカーがいちばん厳しい方法です。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="You're up." xml:space="preserve">
+        <source>You're up.</source>
+        <target state="translated">起きました。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your %@ alarm is armed. It stays free; Pro adds the rest." xml:space="preserve">
+        <source>Your %@ alarm is armed. It stays free; Pro adds the rest.</source>
+        <target state="translated">%@のアラームはセット済みです。このアラームは無料のまま、Proでほかの機能が加わります。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your 30-day record" xml:space="preserve">
+        <source>Your 30-day record</source>
+        <target state="translated">30日間の記録</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your Footfall trial ends tomorrow" xml:space="preserve">
+        <source>Your Footfall trial ends tomorrow</source>
+        <target state="translated">Footfallの無料体験は明日終了します</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your anchor is not set up yet. Scan a barcode or tap an NFC tag." xml:space="preserve">
+        <source>Your anchor is not set up yet. Scan a barcode or tap an NFC tag.</source>
+        <target state="translated">アンカーがまだ設定されていません。バーコードをスキャンするか、NFCタグにタッチしてください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your backups are not covering the next morning." xml:space="preserve">
+        <source>Your backups are not covering the next morning.</source>
+        <target state="translated">バックアップが次の朝をカバーしていません。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your first alarm morning starts this record." xml:space="preserve">
+        <source>Your first alarm morning starts this record.</source>
+        <target state="translated">最初のアラームの朝からこの記録が始まります。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your first timed morning. Tomorrow you race it." xml:space="preserve">
+        <source>Your first timed morning. Tomorrow you race it.</source>
+        <target state="translated">初めて計測した朝です。明日はこの記録に挑戦です。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your next alarm starts the clock. It stops when your mission is done." xml:space="preserve">
+        <source>Your next alarm starts the clock. It stops when your mission is done.</source>
+        <target state="translated">次のアラームで時計がスタートします。ミッションが終わると止まります。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your next alarm starts the clock. Your target is %@." xml:space="preserve">
+        <source>Your next alarm starts the clock. Your target is %@.</source>
+        <target state="translated">次のアラームで時計がスタートします。目標は%@です。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your plan is active." xml:space="preserve">
+        <source>Your plan is active.</source>
+        <target state="translated">プランは有効です。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your try-out took %@, awake. Tomorrow the clock starts at the first ring." xml:space="preserve">
+        <source>Your try-out took %@, awake. Tomorrow the clock starts at the first ring.</source>
+        <target state="translated">お試しは起きた状態で%@でした。明日は最初のアラームから時計がスタートします。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your weekend alarm is %@ later than this one. Under an hour makes Monday easier." xml:space="preserve">
+        <source>Your weekend alarm is %@ later than this one. Under an hour makes Monday easier.</source>
+        <target state="translated">週末のアラームはこれより%@遅いです。差を1時間以内にすると月曜日が楽になります。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="a year between the alarm and your feet on the floor." xml:space="preserve">
+        <source>a year between the alarm and your feet on the floor.</source>
+        <target state="translated">1年間でアラームから足が床につくまでにかかる時間。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="average sleep, %lld nights" xml:space="preserve">
+        <source>average sleep, %lld nights</source>
+        <target state="translated">平均睡眠、%lld夜</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="footfall" xml:space="preserve">
+        <source>footfall</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="iOS asks once. Without the alarm permission Footfall cannot wake you." xml:space="preserve">
+        <source>iOS asks once. Without the alarm permission Footfall cannot wake you.</source>
+        <target state="translated">iOSが確認するのは一度だけです。アラームの許可がないとFootfallはあなたを起こせません。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="iPhone default" xml:space="preserve">
+        <source>iPhone default</source>
+        <target state="translated">iPhoneのデフォルト</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="step to go" xml:space="preserve">
+        <source>step to go</source>
+        <target state="translated">歩</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="steps to go" xml:space="preserve">
+        <source>steps to go</source>
+        <target state="translated">歩</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="this morning" xml:space="preserve">
+        <source>this morning</source>
+        <target state="translated">今朝</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="your usual" xml:space="preserve">
+        <source>your usual</source>
+        <target state="translated">いつも</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="± %lld min" xml:space="preserve">
+        <source>± %lld min</source>
+        <target state="translated">± %lld分</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="…" xml:space="preserve">
+        <source>…</source>
+        <note/>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="Widgets/en.lproj/InfoPlist.strings" datatype="plaintext" source-language="en" target-language="ja">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="27.2" build-num="27B52"/>
+    </header>
+    <body>
+      <trans-unit id="CFBundleDisplayName" xml:space="preserve">
+        <source>Footfall</source>
+        <note>Bundle display name</note>
+      </trans-unit>
+      <trans-unit id="CFBundleName" xml:space="preserve">
+        <source>UprightWidgets</source>
+        <note>Bundle name</note>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="Widgets/Localizable.xcstrings" source-language="en" target-language="ja" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="27.2" build-num="27B52"/>
+    </header>
+    <body>
+      <trans-unit id="Next alarm" xml:space="preserve">
+        <source>Next alarm</source>
+        <target state="translated">次のアラーム</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No alarm set" xml:space="preserve">
+        <source>No alarm set</source>
+        <target state="translated">アラームなし</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No backups. Open Footfall." xml:space="preserve">
+        <source>No backups. Open Footfall.</source>
+        <target state="translated">バックアップなし。Footfallを開いてください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Not scheduled. Open Footfall." xml:space="preserve">
+        <source>Not scheduled. Open Footfall.</source>
+        <target state="translated">セットされていません。Footfallを開いてください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Open Footfall" xml:space="preserve">
+        <source>Open Footfall</source>
+        <target state="translated">Footfallを開く</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Open Footfall to finish your mission." xml:space="preserve">
+        <source>Open Footfall to finish your mission.</source>
+        <target state="translated">Footfallを開いてミッションを終わらせてください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Ready, backups armed" xml:space="preserve">
+        <source>Ready, backups armed</source>
+        <target state="translated">準備OK、バックアップ設定済み</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Still in bed. Finish your mission." xml:space="preserve">
+        <source>Still in bed. Finish your mission.</source>
+        <target state="translated">まだベッドの中です。ミッションを終わらせてください。</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Time to get up" xml:space="preserve">
+        <source>Time to get up</source>
+        <target state="translated">起きる時間です</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Today" xml:space="preserve">
+        <source>Today</source>
+        <target state="translated">今日</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tomorrow" xml:space="preserve">
+        <source>Tomorrow</source>
+        <target state="translated">明日</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Up" xml:space="preserve">
+        <source>Up</source>
+        <target state="translated">起床</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Wake check: are you still up?" xml:space="preserve">
+        <source>Wake check: are you still up?</source>
+        <target state="translated">起床チェック：まだ起きていますか？</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="When Footfall rings next, and whether that morning is covered." xml:space="preserve">
+        <source>When Footfall rings next, and whether that morning is covered.</source>
+        <target state="translated">Footfallが次にいつ鳴るか、その朝がカバーされているか。</target>
+        <note/>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

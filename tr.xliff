@@ -1,0 +1,2427 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.2" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 http://docs.oasis-open.org/xliff/v1.2/os/xliff-core-1.2-strict.xsd">
+  <file original="Upright/AppShortcuts.xcstrings" source-language="en" target-language="tr" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="27.2" build-num="27B52"/>
+    </header>
+    <body>
+      <trans-unit id="Check ${applicationName}" xml:space="preserve">
+        <source>Check ${applicationName}</source>
+        <target state="translated">${applicationName} kontrol et</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Is ${applicationName} ready" xml:space="preserve">
+        <source>
+          <mrk mtype="x-set" mid="0">Is ${applicationName} ready</mrk>
+          <mrk mtype="x-set" mid="1">When does ${applicationName} ring</mrk>
+          <mrk mtype="x-set" mid="2">Check ${applicationName}</mrk>
+        </source>
+        <target state="needs-review-l10n">${applicationName} hazır mı</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="When does ${applicationName} ring" xml:space="preserve">
+        <source>When does ${applicationName} ring</source>
+        <target state="translated">${applicationName} ne zaman çalacak</target>
+        <note/>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="Upright/InfoPlist.xcstrings" source-language="en" target-language="tr" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="27.2" build-num="27B52"/>
+    </header>
+    <body>
+      <trans-unit id="CFBundleDisplayName" xml:space="preserve">
+        <source>Footfall</source>
+        <target state="needs-review-l10n">Footfall</target>
+        <note>Bundle display name</note>
+      </trans-unit>
+      <trans-unit id="CFBundleName" xml:space="preserve">
+        <source>Upright</source>
+        <note>Bundle name</note>
+      </trans-unit>
+      <trans-unit id="NFCReaderUsageDescription" xml:space="preserve">
+        <source>Footfall reads the identifier of your anchor tag to end the alarm. Nothing is written to the tag.</source>
+        <target state="needs-review-l10n">Footfall alarmı kapatmak için çapa etiketinin kimliğini okur. Etikete hiçbir şey yazılmaz.</target>
+        <note>Privacy - NFC Scan Usage Description</note>
+      </trans-unit>
+      <trans-unit id="NSAlarmKitUsageDescription" xml:space="preserve">
+        <source>Footfall schedules the alarms you create and keeps ringing until you prove you are out of bed.</source>
+        <target state="needs-review-l10n">Footfall kurduğun alarmları planlar ve yataktan kalktığını kanıtlayana kadar çalmaya devam eder.</target>
+        <note>Privacy - Alarm Kit Usage Description</note>
+      </trans-unit>
+      <trans-unit id="NSCameraUsageDescription" xml:space="preserve">
+        <source>Footfall uses the camera to scan your anchor barcode, to check that the room is lit, and to match a photo of a spot away from your bed. Nothing is recorded or uploaded.</source>
+        <target state="needs-review-l10n">Footfall kamerayı çapa barkodunu taramak, odanın aydınlık olduğunu kontrol etmek ve yatağından uzaktaki bir noktanın fotoğrafını eşleştirmek için kullanır. Hiçbir şey kaydedilmez veya yüklenmez.</target>
+        <note>Privacy - Camera Usage Description</note>
+      </trans-unit>
+      <trans-unit id="NSHealthShareUsageDescription" xml:space="preserve">
+        <source>Footfall reads your sleep from Health to show how it affects your mornings. Sleep data stays on this iPhone and is not stored by Footfall.</source>
+        <target state="needs-review-l10n">Footfall, uykunun sabahlarını nasıl etkilediğini göstermek için Sağlık'tan uykunu okur. Uyku verisi bu iPhone'da kalır, Footfall tarafından saklanmaz.</target>
+        <note>Privacy - Health Share Usage Description</note>
+      </trans-unit>
+      <trans-unit id="NSHealthUpdateUsageDescription" xml:space="preserve">
+        <source>Footfall does not write to Health. It only reads your sleep to show how it affects your mornings.</source>
+        <target state="needs-review-l10n">Footfall, Sağlık'a hiçbir şey yazmaz. Yalnızca uykunun sabahlarını nasıl etkilediğini göstermek için uykunu okur.</target>
+        <note>Privacy - Health Update Usage Description</note>
+      </trans-unit>
+      <trans-unit id="NSMotionUsageDescription" xml:space="preserve">
+        <source>Footfall counts your steps to end the alarm. Step counts stay on this phone.</source>
+        <target state="needs-review-l10n">Footfall alarmı kapatmak için adımlarını sayar. Adım sayıları bu telefonda kalır.</target>
+        <note>Privacy - Motion Usage Description</note>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="Upright/Localizable.xcstrings" source-language="en" target-language="tr" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="27.2" build-num="27B52"/>
+    </header>
+    <body>
+      <trans-unit id="" xml:space="preserve">
+        <source/>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ %@" xml:space="preserve">
+        <source>%1$@ %2$@</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ a day" xml:space="preserve">
+        <source>%@ a day</source>
+        <target state="translated">Günlük %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ a month" xml:space="preserve">
+        <source>%@ a month</source>
+        <target state="translated">Aylık %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ a week" xml:space="preserve">
+        <source>%@ a week</source>
+        <target state="translated">Haftalık %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ a year" xml:space="preserve">
+        <source>%@ a year</source>
+        <target state="translated">Yıllık %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ every %@" xml:space="preserve">
+        <source>%@ every %@</source>
+        <target state="translated">%2$@ için %1$@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ faster than your usual %@." xml:space="preserve">
+        <source>%@ faster than your usual %@.</source>
+        <target state="translated">Her zamanki %2$@ sürenden %1$@ daha hızlı.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ free" xml:space="preserve">
+        <source>%@ free</source>
+        <target state="translated">%@ ücretsiz</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ once" xml:space="preserve">
+        <source>%@ once</source>
+        <target state="translated">%@ tek ödeme</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ over your %@ target." xml:space="preserve">
+        <source>%@ over your %@ target.</source>
+        <target state="translated">%2$@ hedefini %1$@ aştın.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ slower than your usual %@." xml:space="preserve">
+        <source>%@ slower than your usual %@.</source>
+        <target state="translated">Her zamanki %2$@ sürenden %1$@ daha yavaş.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ · %@" xml:space="preserve">
+        <source>%1$@ · %2$@</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ · %@ · wake check" xml:space="preserve">
+        <source>%@ · %@ · wake check</source>
+        <target state="translated">%@ · %@ · uyanıklık kontrolü</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@, %@" xml:space="preserve">
+        <source>%1$@, %2$@</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@, %@ a month" xml:space="preserve">
+        <source>%@, %@ a month</source>
+        <target state="translated">%1$@, aylık %2$@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@, unless you cancelled." xml:space="preserve">
+        <source>%@, unless you cancelled.</source>
+        <target state="translated">İptal etmediysen %@.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@, yours to keep" xml:space="preserve">
+        <source>%@, yours to keep</source>
+        <target state="translated">%@, sonsuza dek senin</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@. Renews automatically until cancelled." xml:space="preserve">
+        <source>%@. Renews automatically until cancelled.</source>
+        <target state="translated">%@. İptal edilene kadar otomatik yenilenir.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld" xml:space="preserve">
+        <source>%lld</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld + %lld" xml:space="preserve">
+        <source>%1$lld + %2$lld</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld / %lld" xml:space="preserve">
+        <source>%1$lld / %2$lld</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld day streak" xml:space="preserve">
+        <source>%lld day streak</source>
+        <target state="translated">%lld günlük seri</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld days" xml:space="preserve">
+        <source>%lld days</source>
+        <target state="translated">%lld gün</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld h" xml:space="preserve">
+        <source>%lld h</source>
+        <target state="translated">%lld sa</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld h %lld min" xml:space="preserve">
+        <source>%lld h %lld min</source>
+        <target state="translated">%lld sa %lld dk</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld hours" xml:space="preserve">
+        <source>%lld hours</source>
+        <target state="translated">%lld saat</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld min" xml:space="preserve">
+        <source>%lld min</source>
+        <target state="translated">%lld dk</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld minutes" xml:space="preserve">
+        <source>%lld minutes</source>
+        <target state="translated">%lld dakika</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld minutes %lld seconds remaining" xml:space="preserve">
+        <source>%lld minutes %lld seconds remaining</source>
+        <target state="translated">%lld dakika %lld saniye kaldı</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld months" xml:space="preserve">
+        <source>%lld months</source>
+        <target state="translated">%lld ay</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld mornings" xml:space="preserve">
+        <source>%lld mornings</source>
+        <target state="translated">%lld sabah</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld of %lld" xml:space="preserve">
+        <source>%lld of %lld</source>
+        <target state="translated">%lld / %lld</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld of %lld solved" xml:space="preserve">
+        <source>%lld of %lld solved</source>
+        <target state="translated">%lld / %lld çözüldü</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld of %lld steps" xml:space="preserve">
+        <source>%lld of %lld steps</source>
+        <target state="translated">%lld / %lld adım</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld percent of the light needed" xml:space="preserve">
+        <source>%lld percent of the light needed</source>
+        <target state="translated">Gereken ışığın yüzde %lld'i</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld plus %lld" xml:space="preserve">
+        <source>%lld plus %lld</source>
+        <target state="translated">%lld artı %lld</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld seconds" xml:space="preserve">
+        <source>%lld seconds</source>
+        <target state="translated">%lld saniye</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld weeks" xml:space="preserve">
+        <source>%lld weeks</source>
+        <target state="translated">%lld hafta</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld years" xml:space="preserve">
+        <source>%lld years</source>
+        <target state="translated">%lld yıl</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="--:--" xml:space="preserve">
+        <source>--:--</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="1 day" xml:space="preserve">
+        <source>1 day</source>
+        <target state="translated">1 gün</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="1 day streak" xml:space="preserve">
+        <source>1 day streak</source>
+        <target state="translated">1 günlük seri</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="1 minute" xml:space="preserve">
+        <source>1 minute</source>
+        <target state="translated">1 dakika</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="1 month" xml:space="preserve">
+        <source>1 month</source>
+        <target state="translated">1 ay</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="1 morning" xml:space="preserve">
+        <source>1 morning</source>
+        <target state="translated">1 sabah</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="1 second" xml:space="preserve">
+        <source>1 second</source>
+        <target state="translated">1 saniye</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="1 week" xml:space="preserve">
+        <source>1 week</source>
+        <target state="translated">1 hafta</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="1 year" xml:space="preserve">
+        <source>1 year</source>
+        <target state="translated">1 yıl</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="5 minutes after" xml:space="preserve">
+        <source>5 minutes after</source>
+        <target state="translated">5 dakika sonra</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="5–15 minutes" xml:space="preserve">
+        <source>5–15 minutes</source>
+        <target state="translated">5–15 dakika</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="15–30 minutes" xml:space="preserve">
+        <source>15–30 minutes</source>
+        <target state="translated">15–30 dakika</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="38 seconds faster than your usual 2:48." xml:space="preserve">
+        <source>38 seconds faster than your usual 2:48.</source>
+        <target state="translated">Her zamanki 2:48 sürenden 38 saniye daha hızlı.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="A calm start, not a rush" xml:space="preserve">
+        <source>A calm start, not a rush</source>
+        <target state="translated">Koşturmasız, sakin bir başlangıç</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="A day before it ends" xml:space="preserve">
+        <source>A day before it ends</source>
+        <target state="translated">Bitmeden bir gün önce</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="A low beat that carries through sleep" xml:space="preserve">
+        <source>A low beat that carries through sleep</source>
+        <target state="translated">Uykuyu delen pes bir ritim</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="A reminder that the trial is ending." xml:space="preserve">
+        <source>A reminder that the trial is ending.</source>
+        <target state="translated">Denemenin bittiğini hatırlatan bir bildirim.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="A second step counter, more accurate on long walks. Steps stay on this phone." xml:space="preserve">
+        <source>A second step counter, more accurate on long walks. Steps stay on this phone.</source>
+        <target state="translated">İkinci bir adım sayacı, uzun yürüyüşte daha doğru. Adımlar bu telefonda kalır.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="A soft melody that speeds up. Recommended: melodic alarms are linked to less grogginess" xml:space="preserve">
+        <source>A soft melody that speeds up. Recommended: melodic alarms are linked to less grogginess</source>
+        <target state="translated">Hızlanan yumuşak bir melodi. Önerilen: melodik alarmlar daha az sersemlikle ilişkili</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="ANCHOR TAG" xml:space="preserve">
+        <source>ANCHOR TAG</source>
+        <target state="translated">ÇAPA ETİKETİ</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="About %lld hours a year back, estimated from your answer." xml:space="preserve">
+        <source>About %lld hours a year back, estimated from your answer.</source>
+        <target state="translated">Cevabına göre yılda yaklaşık %lld saat geri kazanırsın.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add alarm" xml:space="preserve">
+        <source>Add alarm</source>
+        <target state="translated">Alarm ekle</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add alarm · Pro" xml:space="preserve">
+        <source>Add alarm · Pro</source>
+        <target state="translated">Alarm ekle · Pro</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="After %@" xml:space="preserve">
+        <source>After %@</source>
+        <target state="translated">%@ sonra</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="After %lld alarm mornings this shows how steady your wake-up time is." xml:space="preserve">
+        <source>After %lld alarm mornings this shows how steady your wake-up time is.</source>
+        <target state="translated">%lld alarm sabahından sonra burada kalkış saatinin ne kadar düzenli olduğu görünür.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="After 7 h or more" xml:space="preserve">
+        <source>After 7 h or more</source>
+        <target state="translated">7 sa ve üstü sonrası</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="After nights under 7 hours you take %@ longer to get up." xml:space="preserve">
+        <source>After nights under 7 hours you take %@ longer to get up.</source>
+        <target state="translated">7 saatin altındaki gecelerden sonra kalkman %@ daha uzun sürüyor.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="After under 7 h" xml:space="preserve">
+        <source>After under 7 h</source>
+        <target state="translated">7 sa altı sonrası</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Alarm" xml:space="preserve">
+        <source>Alarm</source>
+        <target state="translated">Alarm</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Alarm ID" xml:space="preserve">
+        <source>Alarm ID</source>
+        <target state="translated">Alarm kimliği</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Alarm on" xml:space="preserve">
+        <source>Alarm on</source>
+        <target state="translated">Alarm açık</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Alarm permission is off. Enable it in Settings." xml:space="preserve">
+        <source>Alarm permission is off. Enable it in Settings.</source>
+        <target state="translated">Alarm izni kapalı. Ayarlar'dan aç.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Alarm permission is off. Turn it on for Footfall in Settings, then come back." xml:space="preserve">
+        <source>Alarm permission is off. Turn it on for Footfall in Settings, then come back.</source>
+        <target state="translated">Alarm izni kapalı. Ayarlar'dan Footfall için aç, sonra geri dön.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Alarm permission is off. Turn it on for Footfall in Settings, then hold again." xml:space="preserve">
+        <source>Alarm permission is off. Turn it on for Footfall in Settings, then hold again.</source>
+        <target state="translated">Alarm izni kapalı. Ayarlar'dan Footfall için aç, sonra yeniden basılı tut.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Alarms" xml:space="preserve">
+        <source>Alarms</source>
+        <target state="translated">Alarmlar</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Allow" xml:space="preserve">
+        <source>Allow</source>
+        <target state="translated">İzin ver</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Allowed" xml:space="preserve">
+        <source>Allowed</source>
+        <target state="translated">İzin verildi</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="An example of a morning in Footfall." xml:space="preserve">
+        <source>An example of a morning in Footfall.</source>
+        <target state="translated">Footfall'da örnek bir sabah.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Anchor gone? Solve sums instead" xml:space="preserve">
+        <source>Anchor gone? Solve sums instead</source>
+        <target state="translated">Çapa kayıp mı? Bunun yerine toplama çöz</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Anchor scan" xml:space="preserve">
+        <source>Anchor scan</source>
+        <target state="translated">Çapa tarama</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Answer" xml:space="preserve">
+        <source>Answer</source>
+        <target state="translated">Cevap</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Any NFC sticker. Faster than a barcode and works in the dark." xml:space="preserve">
+        <source>Any NFC sticker. Faster than a barcode and works in the dark.</source>
+        <target state="translated">Herhangi bir NFC etiketi. Barkoddan hızlıdır, karanlıkta da çalışır.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Back" xml:space="preserve">
+        <source>Back</source>
+        <target state="translated">Geri</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Backups heard: %lld" xml:space="preserve">
+        <source>Backups heard: %lld</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Barcode saved" xml:space="preserve">
+        <source>Barcode saved</source>
+        <target state="translated">Barkod kaydedildi</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Bells with a gentle start" xml:space="preserve">
+        <source>Bells with a gentle start</source>
+        <target state="translated">Yumuşak başlayan çanlar</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Best" xml:space="preserve">
+        <source>Best</source>
+        <target state="translated">En iyi</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Brighter. Keep going." xml:space="preserve">
+        <source>Brighter. Keep going.</source>
+        <target state="translated">Daha aydınlık. Devam et.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Camera" xml:space="preserve">
+        <source>Camera</source>
+        <target state="translated">Kamera</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Camera access is off. Allow it in Settings to save a spot." xml:space="preserve">
+        <source>Camera access is off. Allow it in Settings to save a spot.</source>
+        <target state="translated">Kamera erişimi kapalı. Nokta kaydetmek için Ayarlar'dan izin ver.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Camera unavailable. Allow camera access in Settings." xml:space="preserve">
+        <source>Camera unavailable. Allow camera access in Settings.</source>
+        <target state="translated">Kamera kullanılamıyor. Ayarlar'dan kamera erişimine izin ver.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Cancel" xml:space="preserve">
+        <source>Cancel</source>
+        <target state="translated">Vazgeç</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Cancel any time in Settings and you pay nothing." xml:space="preserve">
+        <source>Cancel any time in Settings and you pay nothing.</source>
+        <target state="translated">Ayarlar'dan istediğin zaman iptal edersen hiçbir şey ödemezsin.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Check" xml:space="preserve">
+        <source>Check</source>
+        <target state="translated">Kontrol et</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Checks that the room is lit. Nothing is recorded." xml:space="preserve">
+        <source>Checks that the room is lit. Nothing is recorded.</source>
+        <target state="translated">Odanın aydınlık olduğunu kontrol eder. Hiçbir şey kaydedilmez.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Chime" xml:space="preserve">
+        <source>Chime</source>
+        <target state="translated">Çan</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Close" xml:space="preserve">
+        <source>Close</source>
+        <target state="translated">Kapat</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Come back in the last 2 minutes to prove you're still up." xml:space="preserve">
+        <source>Come back in the last 2 minutes to prove you're still up.</source>
+        <target state="translated">Hâlâ ayakta olduğunu kanıtlamak için son 2 dakikada geri gel.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Computed on this iPhone. Sleep from Health is read for this screen and not stored. Nothing leaves the phone." xml:space="preserve">
+        <source>Computed on this iPhone. Sleep from Health is read for this screen and not stored. Nothing leaves the phone.</source>
+        <target state="translated">Bu iPhone'da hesaplanır. Sağlık'taki uyku yalnızca bu ekran için okunur, saklanmaz. Hiçbir şey telefondan çıkmaz.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Connect Health" xml:space="preserve">
+        <source>Connect Health</source>
+        <target state="translated">Sağlık'a bağlan</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Continue" xml:space="preserve">
+        <source>Continue</source>
+        <target state="translated">Devam</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Could not restore purchases." xml:space="preserve">
+        <source>Could not restore purchases.</source>
+        <target state="translated">Satın alımlar geri yüklenemedi.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Day" xml:space="preserve">
+        <source>Day</source>
+        <target state="translated">Gün</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Day %lld" xml:space="preserve">
+        <source>Day %lld</source>
+        <target state="translated">%lld. gün</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Day 1" xml:space="preserve">
+        <source>Day 1</source>
+        <target state="translated">1. gün</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Days" xml:space="preserve">
+        <source>Days</source>
+        <target state="translated">Günler</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Delete alarm" xml:space="preserve">
+        <source>Delete alarm</source>
+        <target state="translated">Alarmı sil</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Delete this alarm?" xml:space="preserve">
+        <source>Delete this alarm?</source>
+        <target state="translated">Bu alarm silinsin mi?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Did it ring?" xml:space="preserve">
+        <source>Did it ring?</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Done" xml:space="preserve">
+        <source>Done</source>
+        <target state="translated">Bitti</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Drink a glass of water" xml:space="preserve">
+        <source>Drink a glass of water</source>
+        <target state="translated">Bir bardak su iç</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Drum" xml:space="preserve">
+        <source>Drum</source>
+        <target state="translated">Davul</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Edit alarm" xml:space="preserve">
+        <source>Edit alarm</source>
+        <target state="translated">Alarmı düzenle</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Edits this alarm." xml:space="preserve">
+        <source>Edits this alarm.</source>
+        <target state="translated">Bu alarmı düzenler.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Estimated from your answer: %@ a morning." xml:space="preserve">
+        <source>Estimated from your answer: %@ a morning.</source>
+        <target state="translated">Cevabına göre tahmin: sabah başına %@.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Every alarm you need" xml:space="preserve">
+        <source>Every alarm you need</source>
+        <target state="translated">İhtiyacın olan her alarm</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Every day" xml:space="preserve">
+        <source>Every day</source>
+        <target state="translated">Her gün</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Every sound" xml:space="preserve">
+        <source>Every sound</source>
+        <target state="translated">Tüm sesler</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Export report" xml:space="preserve">
+        <source>Export report</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="FEET ON THE FLOOR IN" xml:space="preserve">
+        <source>FEET ON THE FLOOR IN</source>
+        <target state="translated">AYAĞA KALKMA SÜRESİ</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="FIRST MINUTES" xml:space="preserve">
+        <source>FIRST MINUTES</source>
+        <target state="translated">İLK DAKİKALAR</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="FOOTFALL PRO" xml:space="preserve">
+        <source>FOOTFALL PRO</source>
+        <target state="translated">FOOTFALL PRO</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Feeling in control of my day" xml:space="preserve">
+        <source>Feeling in control of my day</source>
+        <target state="translated">Günümün kontrolünün bende olması</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Feet on the floor in %@" xml:space="preserve">
+        <source>Feet on the floor in %@</source>
+        <target state="translated">%@ içinde ayaktaydım</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Footfall" xml:space="preserve">
+        <source>Footfall</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Footfall Pro" xml:space="preserve">
+        <source>Footfall Pro</source>
+        <target state="translated">Footfall Pro</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Footfall rings %@, but the backups are not armed. Open Footfall to fix it." xml:space="preserve">
+        <source>Footfall rings %@, but the backups are not armed. Open Footfall to fix it.</source>
+        <target state="translated">Footfall %@ çalacak, ama yedekler kurulu değil. Düzeltmek için Footfall'u aç.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Footfall times every morning, from the first ring to your feet on the floor, and helps you bring that number down." xml:space="preserve">
+        <source>Footfall times every morning, from the first ring to your feet on the floor, and helps you bring that number down.</source>
+        <target state="translated">Footfall her sabahı, ilk çalıştan ayakların yere basana kadar ölçer ve bu süreyi kısaltmana yardım eder.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Footfall tones start quieter and get louder over the first 20 seconds." xml:space="preserve">
+        <source>Footfall tones start quieter and get louder over the first 20 seconds.</source>
+        <target state="translated">Footfall sesleri kısık başlar ve ilk 20 saniyede yükselir.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Free: one alarm, with its mission, backups and wake check." xml:space="preserve">
+        <source>Free: one alarm, with its mission, backups and wake check.</source>
+        <target state="translated">Ücretsiz: görevi, yedekleri ve uyanıklık kontrolüyle tek alarm.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="From %@&#10;to %@." xml:space="preserve">
+        <source>From %@
+to %@.</source>
+        <target state="translated">%1$@ yerine
+%2$@.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="From the first ring to your feet on the floor." xml:space="preserve">
+        <source>From the first ring to your feet on the floor.</source>
+        <target state="translated">İlk çalıştan ayakların yere basana kadar.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="From the first ring to your feet on the floor. You can change it later in Settings." xml:space="preserve">
+        <source>From the first ring to your feet on the floor. You can change it later in Settings.</source>
+        <target state="translated">İlk çalıştan ayakların yere basana kadar. Daha sonra Ayarlar'dan değiştirebilirsin.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Full access. Your alarm is armed." xml:space="preserve">
+        <source>Full access. Your alarm is armed.</source>
+        <target state="translated">Tam erişim. Alarmın kurulu.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="GATE G0" xml:space="preserve">
+        <source>GATE G0</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Get out of bed and walk. Phone in your hand or your pocket. Every step counts the moment you take it." xml:space="preserve">
+        <source>Get out of bed and walk. Phone in your hand or your pocket. Every step counts the moment you take it.</source>
+        <target state="translated">Yataktan çık ve yürü. Telefon elinde ya da cebinde olsun. Her adım attığın anda sayılır.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Get out of bed faster.&#10;Starting tomorrow." xml:space="preserve">
+        <source>Get out of bed faster.
+Starting tomorrow.</source>
+        <target state="translated">Yataktan daha hızlı çık.
+Yarından itibaren.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Get up and scan your anchor" xml:space="preserve">
+        <source>Get up and scan your anchor</source>
+        <target state="translated">Kalk ve çapanı tara</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Gives back about %lld hours a year" xml:space="preserve">
+        <source>Gives back about %lld hours a year</source>
+        <target state="translated">Yılda yaklaşık %lld saat kazandırır</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Gives back about %lld hours a year · Recommended" xml:space="preserve">
+        <source>Gives back about %lld hours a year · Recommended</source>
+        <target state="translated">Yılda yaklaşık %lld saat kazandırır · Önerilen</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Goal" xml:space="preserve">
+        <source>Goal</source>
+        <target state="translated">Amaç</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Got it." xml:space="preserve">
+        <source>Got it.</source>
+        <target state="translated">Tamam.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="HELP" xml:space="preserve">
+        <source>HELP</source>
+        <target state="translated">YARDIM</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="HOW A MORNING GOES" xml:space="preserve">
+        <source>HOW A MORNING GOES</source>
+        <target state="translated">BİR SABAH NASIL GEÇER</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Hold the button to commit. Footfall keeps the time every morning and shows it to you." xml:space="preserve">
+        <source>Hold the button to commit. Footfall keeps the time every morning and shows it to you.</source>
+        <target state="translated">Söz vermek için düğmeyi basılı tut. Footfall her sabah süreni tutar ve sana gösterir.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Hold the top of your iPhone near the tag you want as your anchor." xml:space="preserve">
+        <source>Hold the top of your iPhone near the tag you want as your anchor.</source>
+        <target state="translated">iPhone'unun üst kısmını çapa yapmak istediğin etikete yaklaştır.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Hold the top of your iPhone near your anchor tag." xml:space="preserve">
+        <source>Hold the top of your iPhone near your anchor tag.</source>
+        <target state="translated">iPhone'unun üst kısmını çapa etiketine yaklaştır.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Hold to commit" xml:space="preserve">
+        <source>Hold to commit</source>
+        <target state="translated">Söz vermek için basılı tut</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Hold to raise the sun" xml:space="preserve">
+        <source>Hold to raise the sun</source>
+        <target state="translated">Güneşi doğurmak için basılı tut</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Holding arms this alarm. Then the plans; one alarm is always free." xml:space="preserve">
+        <source>Holding arms this alarm. Then the plans; one alarm is always free.</source>
+        <target state="translated">Basılı tutunca bu alarm kurulur. Sonra planlar gelir; bir alarm her zaman ücretsiz.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="How long does getting up take now?" xml:space="preserve">
+        <source>How long does getting up take now?</source>
+        <target state="translated">Şu an kalkman ne kadar sürüyor?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="How long does it take you to get out of bed?" xml:space="preserve">
+        <source>How long does it take you to get out of bed?</source>
+        <target state="translated">Yataktan çıkman ne kadar sürüyor?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="I sleep straight through it" xml:space="preserve">
+        <source>I sleep straight through it</source>
+        <target state="translated">Hiç duymadan uyumaya devam ediyorum</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="I snooze until it's too late" xml:space="preserve">
+        <source>I snooze until it's too late</source>
+        <target state="translated">Geç olana kadar erteliyorum</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="I stay in bed on my phone" xml:space="preserve">
+        <source>I stay in bed on my phone</source>
+        <target state="translated">Yatakta telefonla oyalanıyorum</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="I turn it off and fall back asleep" xml:space="preserve">
+        <source>I turn it off and fall back asleep</source>
+        <target state="translated">Kapatıp yeniden uyuyorum</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="I'm still up" xml:space="preserve">
+        <source>I'm still up</source>
+        <target state="translated">Hâlâ ayaktayım</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Insights" xml:space="preserve">
+        <source>Insights</source>
+        <target state="translated">İçgörüler</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Insights come with Footfall Pro." xml:space="preserve">
+        <source>Insights come with Footfall Pro.</source>
+        <target state="translated">İçgörüler Footfall Pro ile gelir.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Is my alarm ready?" xml:space="preserve">
+        <source>Is my alarm ready?</source>
+        <target state="translated">Alarmım hazır mı?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="It rings through Silent and Focus, like the Clock app." xml:space="preserve">
+        <source>It rings through Silent and Focus, like the Clock app.</source>
+        <target state="translated">Saat uygulaması gibi Sessiz ve Odak modunda da çalar.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="It was the sound I picked" xml:space="preserve">
+        <source>It was the sound I picked</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="LIGHTS ON" xml:space="preserve">
+        <source>LIGHTS ON</source>
+        <target state="translated">IŞIKLARI AÇ</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Label" xml:space="preserve">
+        <source>Label</source>
+        <target state="translated">Ad</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Last 7 days: %@, %lld under target, average %@." xml:space="preserve">
+        <source>Last 7 days: %@, %lld under target, average %@.</source>
+        <target state="translated">Son 7 gün: %1$@, %2$lld kez hedefin altında, ortalama %3$@.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Last 7 days: %@, average %@." xml:space="preserve">
+        <source>Last 7 days: %@, average %@.</source>
+        <target state="translated">Son 7 gün: %1$@, ortalama %2$@.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Let it ring" xml:space="preserve">
+        <source>Let it ring</source>
+        <target state="translated">Çalmasına izin ver</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Lights on" xml:space="preserve">
+        <source>Lights on</source>
+        <target state="translated">Işıkları aç</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Lights on." xml:space="preserve">
+        <source>Lights on.</source>
+        <target state="translated">Işıklar açık.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Looks right" xml:space="preserve">
+        <source>Looks right</source>
+        <target state="translated">Doğru görünüyor</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="MORNING" xml:space="preserve">
+        <source>MORNING</source>
+        <target state="translated">SABAH</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Manage subscription" xml:space="preserve">
+        <source>Manage subscription</source>
+        <target state="translated">Aboneliği yönet</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Matches the photo of your spot. Nothing is uploaded." xml:space="preserve">
+        <source>Matches the photo of your spot. Nothing is uploaded.</source>
+        <target state="translated">Noktanın fotoğrafını eşleştirir. Hiçbir şey yüklenmez.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Matching" xml:space="preserve">
+        <source>Matching</source>
+        <target state="translated">Karşılaştırılıyor</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Math" xml:space="preserve">
+        <source>Math</source>
+        <target state="translated">Matematik</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Mission" xml:space="preserve">
+        <source>Mission</source>
+        <target state="translated">Görev</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Mission done: you see your time against your target." xml:space="preserve">
+        <source>Mission done: you see your time against your target.</source>
+        <target state="translated">Görev bitti: süreni hedefinle karşılaştırırsın.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="More alarms, your record,&#10;every sound." xml:space="preserve">
+        <source>More alarms, your record,
+every sound.</source>
+        <target state="translated">Daha çok alarm, kayıtların,
+tüm sesler.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Motion" xml:space="preserve">
+        <source>Motion</source>
+        <target state="translated">Hareket</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Move for one minute" xml:space="preserve">
+        <source>Move for one minute</source>
+        <target state="translated">Bir dakika hareket et</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Moving a lot. One wake time every day, weekends included, is the habit research supports most." xml:space="preserve">
+        <source>Moving a lot. One wake time every day, weekends included, is the habit research supports most.</source>
+        <target state="translated">Çok oynuyor. Hafta sonu dahil her gün tek bir kalkış saati, araştırmaların en çok desteklediği alışkanlık.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="NIGHT TEST" xml:space="preserve">
+        <source>NIGHT TEST</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="NIGHTS" xml:space="preserve">
+        <source>NIGHTS</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Needs %lld mornings on each side of 7 hours to compare." xml:space="preserve">
+        <source>Needs %lld mornings on each side of 7 hours to compare.</source>
+        <target state="translated">Karşılaştırmak için 7 saatin iki yanında da en az %lld sabah gerekiyor.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Needs setup" xml:space="preserve">
+        <source>Needs setup</source>
+        <target state="translated">Kurulum gerekli</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Never being late again" xml:space="preserve">
+        <source>Never being late again</source>
+        <target state="translated">Bir daha asla geç kalmamak</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="New alarm" xml:space="preserve">
+        <source>New alarm</source>
+        <target state="translated">Yeni alarm</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Next alarm %@" xml:space="preserve">
+        <source>Next alarm %@</source>
+        <target state="translated">Sonraki alarm %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Next alarm in %@ unless you finish" xml:space="preserve">
+        <source>Next alarm in %@ unless you finish</source>
+        <target state="translated">Bitirmezsen sonraki alarm %@ sonra</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Next alarm is ringing" xml:space="preserve">
+        <source>Next alarm is ringing</source>
+        <target state="translated">Sonraki alarm çalıyor</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Next alarm: %@" xml:space="preserve">
+        <source>Next alarm: %@</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Next, iOS asks to let Footfall ring as an alarm." xml:space="preserve">
+        <source>Next, iOS asks to let Footfall ring as an alarm.</source>
+        <target state="translated">Ardından iOS, Footfall'un alarm olarak çalmasına izin isteyecek.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Night test" xml:space="preserve">
+        <source>Night test</source>
+        <target state="translated">Gece testi</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No active Footfall plan was found for this Apple Account." xml:space="preserve">
+        <source>No active Footfall plan was found for this Apple Account.</source>
+        <target state="translated">Bu Apple Hesabı'nda etkin bir Footfall planı bulunamadı.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No alarm is set in Footfall." xml:space="preserve">
+        <source>No alarm is set in Footfall.</source>
+        <target state="translated">Footfall'da kurulu alarm yok.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No alarm is set. Add one for tomorrow morning first." xml:space="preserve">
+        <source>No alarm is set. Add one for tomorrow morning first.</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No alarm set" xml:space="preserve">
+        <source>No alarm set</source>
+        <target state="translated">Kurulu alarm yok</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No backups. Open Footfall." xml:space="preserve">
+        <source>No backups. Open Footfall.</source>
+        <target state="translated">Yedek yok. Footfall'u aç.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No day picked: it rings once." xml:space="preserve">
+        <source>No day picked: it rings once.</source>
+        <target state="translated">Gün seçilmedi: bir kez çalar.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No light to turn on? Solve sums instead" xml:space="preserve">
+        <source>No light to turn on? Solve sums instead</source>
+        <target state="translated">Açacak ışık yok mu? Bunun yerine toplama çöz</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No sleep from Health for these mornings. Sleep is recorded by Apple Watch or a sleep app. Access can be changed in the Health app." xml:space="preserve">
+        <source>No sleep from Health for these mornings. Sleep is recorded by Apple Watch or a sleep app. Access can be changed in the Health app.</source>
+        <target state="translated">Bu sabahlar için Sağlık'ta uyku verisi yok. Uykuyu Apple Watch ya da bir uyku uygulaması kaydeder. Erişimi Sağlık uygulamasından değiştirebilirsin.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No tag was read. Try again." xml:space="preserve">
+        <source>No tag was read. Try again.</source>
+        <target state="translated">Etiket okunmadı. Tekrar dene.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No time yet" xml:space="preserve">
+        <source>No time yet</source>
+        <target state="translated">Henüz süre yok</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Not allowed" xml:space="preserve">
+        <source>Not allowed</source>
+        <target state="translated">İzin yok</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Not asked yet" xml:space="preserve">
+        <source>Not asked yet</source>
+        <target state="translated">Henüz sorulmadı</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Not matching? Solve sums instead" xml:space="preserve">
+        <source>Not matching? Solve sums instead</source>
+        <target state="translated">Eşleşmiyor mu? Bunun yerine toplama çöz</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Not read yet. Walk to your tag and tap the button." xml:space="preserve">
+        <source>Not read yet. Walk to your tag and tap the button.</source>
+        <target state="translated">Henüz okunmadı. Etiketine yürü ve düğmeye dokun.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Not ready: %@" xml:space="preserve">
+        <source>Not ready: %@</source>
+        <target state="translated">Hazır değil: %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Not scheduled. Open Footfall." xml:space="preserve">
+        <source>Not scheduled. Open Footfall.</source>
+        <target state="translated">Kurulmadı. Footfall'u aç.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Notes, e.g. banner swiped away, no lock screen alert" xml:space="preserve">
+        <source>Notes, e.g. banner swiped away, no lock screen alert</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Nothing to pay today. Free for %@, then %@. Renews automatically until cancelled." xml:space="preserve">
+        <source>Nothing to pay today. Free for %@, then %@. Renews automatically until cancelled.</source>
+        <target state="translated">Bugün ödeme yok. %1$@ ücretsiz, sonra %2$@. İptal edilene kadar otomatik yenilenir.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="ON YOUR FEET AT · 14 DAYS" xml:space="preserve">
+        <source>ON YOUR FEET AT · 14 DAYS</source>
+        <target state="translated">AYAĞA KALKTIĞIN SAAT · 14 GÜN</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="ONE PROMISE" xml:space="preserve">
+        <source>ONE PROMISE</source>
+        <target state="translated">TEK BİR SÖZ</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Off" xml:space="preserve">
+        <source>Off</source>
+        <target state="translated">Kapalı</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="On my feet within %@ of the first ring." xml:space="preserve">
+        <source>On my feet within %@ of the first ring.</source>
+        <target state="translated">İlk çalıştan sonra %@ içinde ayaktayım.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Once" xml:space="preserve">
+        <source>Once</source>
+        <target state="translated">Bir kez</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="One payment. It does not renew. Restore it on any iPhone with the same Apple Account." xml:space="preserve">
+        <source>One payment. It does not renew. Restore it on any iPhone with the same Apple Account.</source>
+        <target state="translated">Tek ödeme, yenilenmez. Aynı Apple Hesabı'yla her iPhone'da geri yükleyebilirsin.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Open Footfall" xml:space="preserve">
+        <source>Open Footfall</source>
+        <target state="translated">Footfall'u aç</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Open Footfall to finish your mission." xml:space="preserve">
+        <source>Open Footfall to finish your mission.</source>
+        <target state="translated">Görevini bitirmek için Footfall'u aç.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Open Settings" xml:space="preserve">
+        <source>Open Settings</source>
+        <target state="translated">Ayarlar'ı aç</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Open the curtains or step outside" xml:space="preserve">
+        <source>Open the curtains or step outside</source>
+        <target state="translated">Perdeleri aç ya da dışarı çık</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Opened %@ after the scheduled time." xml:space="preserve">
+        <source>Opened %@ after the scheduled time.</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Opens Footfall on the morning mission." xml:space="preserve">
+        <source>Opens Footfall on the morning mission.</source>
+        <target state="translated">Footfall'u sabah görevinde açar.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Opens Settings, where the night test is." xml:space="preserve">
+        <source>Opens Settings, where the night test is.</source>
+        <target state="translated">Gece testinin bulunduğu Ayarlar'ı açar.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Opens a short proof that you are still up." xml:space="preserve">
+        <source>Opens a short proof that you are still up.</source>
+        <target state="translated">Hâlâ ayakta olduğunu gösteren kısa bir kanıt açar.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Opens insights: 30 days and how steady your wake-up time is." xml:space="preserve">
+        <source>Opens insights: 30 days and how steady your wake-up time is.</source>
+        <target state="translated">İçgörüleri açar: son 30 gün ve kalkış saatinin ne kadar düzenli olduğu.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Over 30 minutes" xml:space="preserve">
+        <source>Over 30 minutes</source>
+        <target state="translated">30 dakikadan fazla</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="PLAN" xml:space="preserve">
+        <source>PLAN</source>
+        <target state="translated">PLAN</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="PRACTICE RUN" xml:space="preserve">
+        <source>PRACTICE RUN</source>
+        <target state="translated">PROVA</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Photograph the same spot you saved, such as the bathroom sink." xml:space="preserve">
+        <source>Photograph the same spot you saved, such as the bathroom sink.</source>
+        <target state="translated">Kaydettiğin noktanın aynısını fotoğrafla, örneğin banyo lavabosu.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Photograph the same spot." xml:space="preserve">
+        <source>Photograph the same spot.</source>
+        <target state="translated">Aynı noktayı fotoğrafla.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Photograph the spot" xml:space="preserve">
+        <source>Photograph the spot</source>
+        <target state="translated">Noktayı fotoğrafla</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Photograph your spot first. The alarm ends when you photograph it again." xml:space="preserve">
+        <source>Photograph your spot first. The alarm ends when you photograph it again.</source>
+        <target state="translated">Önce noktanın fotoğrafını çek. Alarm, aynı yeri yeniden fotoğrafladığında susar.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pick your mission" xml:space="preserve">
+        <source>Pick your mission</source>
+        <target state="translated">Görevini seç</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Plays a preview." xml:space="preserve">
+        <source>Plays a preview.</source>
+        <target state="translated">Önizleme çalar.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Plays a preview. Comes with Footfall Pro." xml:space="preserve">
+        <source>Plays a preview. Comes with Footfall Pro.</source>
+        <target state="translated">Önizleme çalar. Footfall Pro ile gelir.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Point the camera at a light that is on." xml:space="preserve">
+        <source>Point the camera at a light that is on.</source>
+        <target state="translated">Kamerayı açık bir ışığa tut.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Press and hold." xml:space="preserve">
+        <source>Press and hold.</source>
+        <target state="translated">Basılı tut.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Privacy" xml:space="preserve">
+        <source>Privacy</source>
+        <target state="translated">Gizlilik</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Privacy Policy" xml:space="preserve">
+        <source>Privacy Policy</source>
+        <target state="translated">Gizlilik Politikası</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Prove it now or the alarm rings again." xml:space="preserve">
+        <source>Prove it now or the alarm rings again.</source>
+        <target state="translated">Şimdi kanıtla, yoksa alarm yeniden çalar.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pulse" xml:space="preserve">
+        <source>Pulse</source>
+        <target state="translated">Nabız</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pulse, Chime, Siren and Drum, besides Sunrise." xml:space="preserve">
+        <source>Pulse, Chime, Siren and Drum, besides Sunrise.</source>
+        <target state="translated">Gün doğumunun yanında Nabız, Çan, Siren ve Davul.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Purchase failed. Try again." xml:space="preserve">
+        <source>Purchase failed. Try again.</source>
+        <target state="translated">Satın alma başarısız. Tekrar dene.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Reaching %@ gives back about %lld hours a year, estimated from your answer." xml:space="preserve">
+        <source>Reaching %@ gives back about %lld hours a year, estimated from your answer.</source>
+        <target state="translated">Cevabına göre, %1$@ hedefine ulaşmak yılda yaklaşık %2$lld saat kazandırır.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Reading" xml:space="preserve">
+        <source>Reading</source>
+        <target state="translated">Okunuyor</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Ready, backups armed" xml:space="preserve">
+        <source>Ready, backups armed</source>
+        <target state="translated">Hazır, yedekler kurulu</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Ready. Footfall rings %@, then every 3 minutes until you are up." xml:space="preserve">
+        <source>Ready. Footfall rings %@, then every 3 minutes until you are up.</source>
+        <target state="translated">Hazır. Footfall %@ çalar, sonra sen kalkana kadar 3 dakikada bir tekrar eder.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Ready. It rings through Silent and Focus, then every 3 minutes until you are up." xml:space="preserve">
+        <source>Ready. It rings through Silent and Focus, then every 3 minutes until you are up.</source>
+        <target state="translated">Hazır. Sessiz ve Odak modunda da çalar, sen kalkana kadar 3 dakikada bir tekrar eder.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Remind me a day before it ends" xml:space="preserve">
+        <source>Remind me a day before it ends</source>
+        <target state="translated">Bitmeden bir gün önce hatırlat</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Research favours the same wake time every day, weekends included. It makes mornings easier to keep." xml:space="preserve">
+        <source>Research favours the same wake time every day, weekends included. It makes mornings easier to keep.</source>
+        <target state="translated">Araştırmalar her gün, hafta sonu dahil, aynı saatte kalkmayı destekliyor. Sabahları sürdürmeyi kolaylaştırır.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Research links a steady wake time to better sleep, more than sleep length (Windred et al., SLEEP 2024)." xml:space="preserve">
+        <source>Research links a steady wake time to better sleep, more than sleep length (Windred et al., SLEEP 2024).</source>
+        <target state="translated">Araştırmalar düzenli kalkış saatini, uyku süresinden de çok, daha iyi uykuyla ilişkilendiriyor (Windred ve ark., SLEEP 2024).</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Restore" xml:space="preserve">
+        <source>Restore</source>
+        <target state="translated">Geri yükle</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Restore purchases" xml:space="preserve">
+        <source>Restore purchases</source>
+        <target state="translated">Satın alımları geri yükle</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Right on your usual %@." xml:space="preserve">
+        <source>Right on your usual %@.</source>
+        <target state="translated">Tam her zamanki %@ süren.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Ringing in 10 seconds." xml:space="preserve">
+        <source>Ringing in 10 seconds.</source>
+        <target state="translated">10 saniye sonra çalıyor.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Rings %@" xml:space="preserve">
+        <source>Rings %@</source>
+        <target state="translated">%@ çalar</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Rings again 5 minutes later unless you confirm you're still up." xml:space="preserve">
+        <source>Rings again 5 minutes later unless you confirm you're still up.</source>
+        <target state="translated">Hâlâ ayakta olduğunu onaylamazsan 5 dakika sonra yeniden çalar.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Rings in %@" xml:space="preserve">
+        <source>Rings in %@</source>
+        <target state="translated">%@ sonra çalar</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Rings in 10 seconds with this sound, through Silent and Focus. Lock your phone to hear it as you will in the morning." xml:space="preserve">
+        <source>Rings in 10 seconds with this sound, through Silent and Focus. Lock your phone to hear it as you will in the morning.</source>
+        <target state="translated">Bu sesle 10 saniye sonra, sessiz modda ve odak modlarında da çalar. Sabah duyacağın gibi duymak için telefonu kilitle.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Rings through Silent and Focus, like the Clock app." xml:space="preserve">
+        <source>Rings through Silent and Focus, like the Clock app.</source>
+        <target state="translated">Saat uygulaması gibi Sessiz ve Odak modunda da çalar.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Run it again" xml:space="preserve">
+        <source>Run it again</source>
+        <target state="translated">Tekrar dene</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="SINCE THE ALARM" xml:space="preserve">
+        <source>SINCE THE ALARM</source>
+        <target state="translated">ALARMDAN BERİ</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="SLEEP AND GETTING UP · 30 DAYS" xml:space="preserve">
+        <source>SLEEP AND GETTING UP · 30 DAYS</source>
+        <target state="translated">UYKU VE KALKIŞ · 30 GÜN</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="SPOT PHOTO" xml:space="preserve">
+        <source>SPOT PHOTO</source>
+        <target state="translated">NOKTA FOTOĞRAFI</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Save" xml:space="preserve">
+        <source>Save</source>
+        <target state="translated">Kaydet</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Save %lld%%" xml:space="preserve">
+        <source>Save %lld%%</source>
+        <target state="translated">%%%lld tasarruf</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Save this night" xml:space="preserve">
+        <source>Save this night</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Saved" xml:space="preserve">
+        <source>Saved</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Says when Footfall rings next and whether its backups are armed." xml:space="preserve">
+        <source>Says when Footfall rings next and whether its backups are armed.</source>
+        <target state="translated">Footfall'un ne zaman çalacağını ve yedeklerin kurulu olup olmadığını söyler.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Scan a barcode" xml:space="preserve">
+        <source>Scan a barcode</source>
+        <target state="translated">Barkod tara</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Scan the barcode of your anchor" xml:space="preserve">
+        <source>Scan the barcode of your anchor</source>
+        <target state="translated">Çapanın barkodunu tara</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Scan your anchor once more." xml:space="preserve">
+        <source>Scan your anchor once more.</source>
+        <target state="translated">Çapanı bir kez daha tara.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Seconds" xml:space="preserve">
+        <source>Seconds</source>
+        <target state="translated">Saniye</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="See whether short nights make your mornings slower. Footfall reads your sleep from Health on this iPhone, only to show it here." xml:space="preserve">
+        <source>See whether short nights make your mornings slower. Footfall reads your sleep from Health on this iPhone, only to show it here.</source>
+        <target state="translated">Kısa gecelerin sabahlarını yavaşlatıp yavaşlatmadığını gör. Footfall uykunu bu iPhone'daki Sağlık'tan okur, yalnızca burada göstermek için.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Selected days" xml:space="preserve">
+        <source>Selected days</source>
+        <target state="translated">Seçili günler</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Set a target" xml:space="preserve">
+        <source>Set a target</source>
+        <target state="translated">Hedef belirle</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Set your anchor" xml:space="preserve">
+        <source>Set your anchor</source>
+        <target state="translated">Çapanı belirle</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Set your target" xml:space="preserve">
+        <source>Set your target</source>
+        <target state="translated">Hedefini belirle</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Settings" xml:space="preserve">
+        <source>Settings</source>
+        <target state="translated">Ayarlar</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Seven nights, one condition each, on two iPhones. A late or missing alarm is a miss." xml:space="preserve">
+        <source>Seven nights, one condition each, on two iPhones. A late or missing alarm is a miss.</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Share this morning" xml:space="preserve">
+        <source>Share this morning</source>
+        <target state="translated">Bu sabahı paylaş</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Shifting a little. Keeping one time every day makes mornings easier." xml:space="preserve">
+        <source>Shifting a little. Keeping one time every day makes mornings easier.</source>
+        <target state="translated">Biraz oynuyor. Her gün tek bir saat tutmak sabahları kolaylaştırır.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Short beeps in fours" xml:space="preserve">
+        <source>Short beeps in fours</source>
+        <target state="translated">Dörtlü kısa bipler</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Short sleep deepens morning grogginess (Hilditch &amp; McHill, 2019). Adults need 7 hours or more (Watson et al., 2015)." xml:space="preserve">
+        <source>Short sleep deepens morning grogginess (Hilditch &amp; McHill, 2019). Adults need 7 hours or more (Watson et al., 2015).</source>
+        <target state="translated">Kısa uyku sabah sersemliğini derinleştirir (Hilditch ve McHill, 2019). Yetişkinlerin 7 saat ve üstü uykuya ihtiyacı var (Watson ve ark., 2015).</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Show after the mission" xml:space="preserve">
+        <source>Show after the mission</source>
+        <target state="translated">Görevden sonra göster</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Silences Footfall until the next ring." xml:space="preserve">
+        <source>Silences Footfall until the next ring.</source>
+        <target state="translated">Footfall'u bir sonraki çalışa kadar susturur.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Silent without Pro. Only your first alarm rings." xml:space="preserve">
+        <source>Silent without Pro. Only your first alarm rings.</source>
+        <target state="translated">Pro olmadan sessiz. Yalnızca ilk alarmın çalar.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Siren" xml:space="preserve">
+        <source>Siren</source>
+        <target state="translated">Siren</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Skip %@" xml:space="preserve">
+        <source>Skip %@</source>
+        <target state="translated">%@ sabahını atla</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Skip for now" xml:space="preserve">
+        <source>Skip for now</source>
+        <target state="translated">Şimdilik atla</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Skip the try-out" xml:space="preserve">
+        <source>Skip the try-out</source>
+        <target state="translated">Denemeyi atla</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Skipping %@." xml:space="preserve">
+        <source>Skipping %@.</source>
+        <target state="translated">%@ atlanıyor.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Skipping %@. Rings again %@." xml:space="preserve">
+        <source>Skipping %@. Rings again %@.</source>
+        <target state="translated">%1$@ atlanıyor. %2$@ yine çalar.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Skipping this close to the alarm takes your mission. It is the same proof as in the morning." xml:space="preserve">
+        <source>Skipping this close to the alarm takes your mission. It is the same proof as in the morning.</source>
+        <target state="translated">Alarma bu kadar yakınken atlamak için görevini yapman gerekir. Sabahki kanıtın aynısı.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Snooze" xml:space="preserve">
+        <source>Snooze</source>
+        <target state="translated">Ertele</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Snooze limit" xml:space="preserve">
+        <source>Snooze limit</source>
+        <target state="translated">Erteleme hakkı</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Snooze waits for the next ring, about 3 minutes. Your time to floor keeps counting from the first ring." xml:space="preserve">
+        <source>Snooze waits for the next ring, about 3 minutes. Your time to floor keeps counting from the first ring.</source>
+        <target state="translated">Erteleme bir sonraki çalışa kadar sürer, yaklaşık 3 dakika. Ayağa kalkma süren ilk çalıştan itibaren saymaya devam eder.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Snoozed once. The clock kept counting." xml:space="preserve">
+        <source>Snoozed once. The clock kept counting.</source>
+        <target state="translated">Bir kez erteledin. Saat saymaya devam etti.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Snoozed twice. The clock kept counting." xml:space="preserve">
+        <source>Snoozed twice. The clock kept counting.</source>
+        <target state="translated">İki kez erteledin. Saat saymaya devam etti.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="So far, how long you sleep does not change how fast you get up." xml:space="preserve">
+        <source>So far, how long you sleep does not change how fast you get up.</source>
+        <target state="translated">Şimdilik uyku süren, ne kadar hızlı kalktığını değiştirmiyor.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Soft notes that speed up" xml:space="preserve">
+        <source>Soft notes that speed up</source>
+        <target state="translated">Hızlanan yumuşak notalar</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Solve one sum." xml:space="preserve">
+        <source>Solve one sum.</source>
+        <target state="translated">Bir toplama çöz.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Solve three sums. Works anywhere, weaker than the others." xml:space="preserve">
+        <source>Solve three sums. Works anywhere, weaker than the others.</source>
+        <target state="translated">Üç toplama çöz. Her yerde çalışır, diğerlerinden zayıftır.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Something that lives far from your bed. Tomorrow you scan it again to end the alarm." xml:space="preserve">
+        <source>Something that lives far from your bed. Tomorrow you scan it again to end the alarm.</source>
+        <target state="translated">Yatağından uzakta duran bir şey. Yarın alarmı kapatmak için onu yeniden tarayacaksın.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Somewhere you have to walk to, such as the bathroom sink." xml:space="preserve">
+        <source>Somewhere you have to walk to, such as the bathroom sink.</source>
+        <target state="translated">Yürüyerek gitmen gereken bir yer, örneğin banyo lavabosu.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Sound" xml:space="preserve">
+        <source>Sound</source>
+        <target state="translated">Ses</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Spot photo" xml:space="preserve">
+        <source>Spot photo</source>
+        <target state="translated">Nokta fotoğrafı</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Spot saved. Retake it." xml:space="preserve">
+        <source>Spot saved. Retake it.</source>
+        <target state="translated">Nokta kaydedildi. Yeniden çek.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Stand up and walk. Phone in your hand." xml:space="preserve">
+        <source>Stand up and walk. Phone in your hand.</source>
+        <target state="translated">Kalk ve yürü. Telefon elinde olsun.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Start" xml:space="preserve">
+        <source>Start</source>
+        <target state="translated">Başla</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Start Footfall" xml:space="preserve">
+        <source>Start Footfall</source>
+        <target state="translated">Footfall'u başlat</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Start mission" xml:space="preserve">
+        <source>Start mission</source>
+        <target state="translated">Görevi başlat</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Start my free %@" xml:space="preserve">
+        <source>Start my free %@</source>
+        <target state="translated">%@ ücretsiz dene</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Start the day" xml:space="preserve">
+        <source>Start the day</source>
+        <target state="translated">Güne başla</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Start the practice run" xml:space="preserve">
+        <source>Start the practice run</source>
+        <target state="translated">Provayı başlat</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Start with one free alarm" xml:space="preserve">
+        <source>Start with one free alarm</source>
+        <target state="translated">Tek ücretsiz alarmla başla</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Starting the camera" xml:space="preserve">
+        <source>Starting the camera</source>
+        <target state="translated">Kamera açılıyor</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Steady. You are up at about the same time every morning." xml:space="preserve">
+        <source>Steady. You are up at about the same time every morning.</source>
+        <target state="translated">Düzenli. Her sabah aşağı yukarı aynı saatte kalkıyorsun.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Step %lld of %lld" xml:space="preserve">
+        <source>Step %lld of %lld</source>
+        <target state="translated">Adım %lld / %lld</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Steps not counting? Solve sums instead" xml:space="preserve">
+        <source>Steps not counting? Solve sums instead</source>
+        <target state="translated">Adımlar sayılmıyor mu? Bunun yerine toplama çöz</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Still dark." xml:space="preserve">
+        <source>Still dark.</source>
+        <target state="translated">Hâlâ karanlık.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Still in bed. Finish your mission." xml:space="preserve">
+        <source>Still in bed. Finish your mission.</source>
+        <target state="translated">Hâlâ yataktasın. Görevini bitir.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Stop" xml:space="preserve">
+        <source>Stop</source>
+        <target state="translated">Durdur</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Stop opens your mission. The clock has been running since the first ring." xml:space="preserve">
+        <source>Stop opens your mission. The clock has been running since the first ring.</source>
+        <target state="translated">Durdur görevini açar. Saat ilk çalıştan beri işliyor.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Streak" xml:space="preserve">
+        <source>Streak</source>
+        <target state="translated">Seri</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Sunrise" xml:space="preserve">
+        <source>Sunrise</source>
+        <target state="translated">Gün doğumu</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Support" xml:space="preserve">
+        <source>Support</source>
+        <target state="translated">Destek</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="TESTING" xml:space="preserve">
+        <source>TESTING</source>
+        <target state="translated">TEST</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="THIS MORNING · %@" xml:space="preserve">
+        <source>THIS MORNING · %@</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="TIME TO FLOOR" xml:space="preserve">
+        <source>TIME TO FLOOR</source>
+        <target state="translated">AYAĞA KALKMA SÜRESİ</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="TIME TO FLOOR · 30 DAYS" xml:space="preserve">
+        <source>TIME TO FLOOR · 30 DAYS</source>
+        <target state="translated">AYAĞA KALKMA SÜRESİ · 30 GÜN</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="TONIGHT" xml:space="preserve">
+        <source>TONIGHT</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tag gone? Solve sums instead" xml:space="preserve">
+        <source>Tag gone? Solve sums instead</source>
+        <target state="translated">Etiket kayıp mı? Bunun yerine toplama çöz</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tag saved" xml:space="preserve">
+        <source>Tag saved</source>
+        <target state="translated">Etiket kaydedildi</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tag saved. Leave it far from your bed." xml:space="preserve">
+        <source>Tag saved. Leave it far from your bed.</source>
+        <target state="translated">Etiket kaydedildi. Yatağından uzağa koy.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Take the photo" xml:space="preserve">
+        <source>Take the photo</source>
+        <target state="translated">Fotoğrafı çek</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tap a sound to hear it." xml:space="preserve">
+        <source>Tap a sound to hear it.</source>
+        <target state="translated">Dinlemek için bir sese dokun.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tap an NFC tag" xml:space="preserve">
+        <source>Tap an NFC tag</source>
+        <target state="translated">NFC etiketine dokundur</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tap your tag" xml:space="preserve">
+        <source>Tap your tag</source>
+        <target state="translated">Etiketine dokundur</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Target" xml:space="preserve">
+        <source>Target</source>
+        <target state="translated">Hedef</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Terms" xml:space="preserve">
+        <source>Terms</source>
+        <target state="translated">Koşullar</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Terms of Use" xml:space="preserve">
+        <source>Terms of Use</source>
+        <target state="translated">Kullanım Koşulları</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Test alarm. This is how Footfall sounds in the morning." xml:space="preserve">
+        <source>Test alarm. This is how Footfall sounds in the morning.</source>
+        <target state="translated">Deneme alarmı. Footfall sabah böyle çalar.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Test the alarm" xml:space="preserve">
+        <source>Test the alarm</source>
+        <target state="translated">Alarmı dene</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That answer is wrong." xml:space="preserve">
+        <source>That answer is wrong.</source>
+        <target state="translated">Bu cevap yanlış.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That did not schedule." xml:space="preserve">
+        <source>That did not schedule.</source>
+        <target state="translated">Kurulamadı.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That did not schedule. Your previous alarm is still set." xml:space="preserve">
+        <source>That did not schedule. Your previous alarm is still set.</source>
+        <target state="translated">Kurulamadı. Önceki alarmın hâlâ kurulu.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That is a different tag." xml:space="preserve">
+        <source>That is a different tag.</source>
+        <target state="translated">Bu başka bir etiket.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That is a different tag. Find your anchor tag." xml:space="preserve">
+        <source>That is a different tag. Find your anchor tag.</source>
+        <target state="translated">Bu başka bir etiket. Çapa etiketini bul.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That is more than %lld full days." xml:space="preserve">
+        <source>That is more than %lld full days.</source>
+        <target state="translated">Bu, %lld tam günden fazla.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That is not the spot. Try again from the same place." xml:space="preserve">
+        <source>That is not the spot. Try again from the same place.</source>
+        <target state="translated">Bu o nokta değil. Aynı yerden tekrar dene.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That is your time to floor. Footfall measures it every morning, from the first ring." xml:space="preserve">
+        <source>That is your time to floor. Footfall measures it every morning, from the first ring.</source>
+        <target state="translated">Bu, ayağa kalkma süren. Footfall bunu her sabah, ilk çalıştan itibaren ölçer.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That morning stays quiet. The alarm rings as usual after it." xml:space="preserve">
+        <source>That morning stays quiet. The alarm rings as usual after it.</source>
+        <target state="translated">O sabah alarm çalmaz. Sonrasında her zamanki gibi çalar.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That tag could not be read. Try again." xml:space="preserve">
+        <source>That tag could not be read. Try again.</source>
+        <target state="translated">Etiket okunamadı. Tekrar dene.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That was awake. Tomorrow the clock starts at the first ring, half asleep. That is what your %@ target is for." xml:space="preserve">
+        <source>That was awake. Tomorrow the clock starts at the first ring, half asleep. That is what your %@ target is for.</source>
+        <target state="translated">Bu uyanıkkendi. Yarın saat ilk çalışta, yarı uykuluyken başlayacak. %@ hedefin bunun için.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That's it. Hold it there." xml:space="preserve">
+        <source>That's it. Hold it there.</source>
+        <target state="translated">Tamam. Öyle tut.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That's not your anchor." xml:space="preserve">
+        <source>That's not your anchor.</source>
+        <target state="translated">Bu senin çapan değil.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The alarm ends when this is done. Walking needs no setup. The anchor is the strictest." xml:space="preserve">
+        <source>The alarm ends when this is done. Walking needs no setup. The anchor is the strictest.</source>
+        <target state="translated">Alarm bu bitince susar. Yürümek kurulum gerektirmez. En katısı çapadır.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The alarm only stops when your mission is done, away from the bed." xml:space="preserve">
+        <source>The alarm only stops when your mission is done, away from the bed.</source>
+        <target state="translated">Alarm sadece görevini yataktan uzakta bitirince susar.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The alarm rings that morning after all." xml:space="preserve">
+        <source>The alarm rings that morning after all.</source>
+        <target state="translated">Alarm o sabah da çalar.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The alarm stops when you are on your feet." xml:space="preserve">
+        <source>The alarm stops when you are on your feet.</source>
+        <target state="translated">Alarm, sen ayağa kalkınca susar.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The clock keeps running until your feet are on the floor, and you see the time." xml:space="preserve">
+        <source>The clock keeps running until your feet are on the floor, and you see the time.</source>
+        <target state="translated">Ayakların yere basana kadar saat işler ve süreni görürsün.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The morning is counted." xml:space="preserve">
+        <source>The morning is counted.</source>
+        <target state="translated">Bu sabah kaydedildi.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The plans did not load. Check your connection and try again." xml:space="preserve">
+        <source>The plans did not load. Check your connection and try again.</source>
+        <target state="translated">Planlar yüklenemedi. Bağlantını kontrol edip tekrar dene.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The plans did not load. Try again in a moment." xml:space="preserve">
+        <source>The plans did not load. Try again in a moment.</source>
+        <target state="translated">Planlar yüklenemedi. Birazdan tekrar dene.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The spot you saved" xml:space="preserve">
+        <source>The spot you saved</source>
+        <target state="translated">Kaydettiğin nokta</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The standard alarm sound" xml:space="preserve">
+        <source>The standard alarm sound</source>
+        <target state="translated">Standart alarm sesi</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The test did not schedule. Check that alarms are allowed for Footfall in Settings." xml:space="preserve">
+        <source>The test did not schedule. Check that alarms are allowed for Footfall in Settings.</source>
+        <target state="translated">Deneme kurulamadı. Ayarlar'da Footfall için alarm izninin açık olduğuna bak.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Then it is %@. Cancel in Settings before then and you pay nothing." xml:space="preserve">
+        <source>Then it is %@. Cancel in Settings before then and you pay nothing.</source>
+        <target state="translated">Sonrasında ücret %@. O zamana kadar Ayarlar'dan iptal edersen hiçbir şey ödemezsin.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="There is no close button. The alarm ends when the mission is finished." xml:space="preserve">
+        <source>There is no close button. The alarm ends when the mission is finished.</source>
+        <target state="translated">Kapatma düğmesi yok. Alarm görev bitince susar.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="There is no snooze button. Stop opens the mission." xml:space="preserve">
+        <source>There is no snooze button. Stop opens the mission.</source>
+        <target state="translated">Erteleme düğmesi yok. Durdur, görevi açar.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="This is %@ later than your weekday alarm. Under an hour makes Monday easier." xml:space="preserve">
+        <source>This is %@ later than your weekday alarm. Under an hour makes Monday easier.</source>
+        <target state="translated">Bu, hafta içi alarmından %@ geç. Farkı bir saatin altında tutmak pazartesiyi kolaylaştırır.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="This is tomorrow morning, awake. The clock runs until your mission is done." xml:space="preserve">
+        <source>This is tomorrow morning, awake. The clock runs until your mission is done.</source>
+        <target state="translated">Bu yarın sabahın provası, şimdi uyanıkken. Saat görevin bitene kadar işler.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="This is what stands between you and silence. Walking needs no setup." xml:space="preserve">
+        <source>This is what stands between you and silence. Walking needs no setup.</source>
+        <target state="translated">Sessizliğe ulaşmanın tek yolu bu. Yürümek kurulum gerektirmez.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Three small steps after the alarm. Tap one to write your own; clear it to get the suggestion back." xml:space="preserve">
+        <source>Three small steps after the alarm. Tap one to write your own; clear it to get the suggestion back.</source>
+        <target state="translated">Alarmdan sonra üç küçük adım. Kendi adımını yazmak için birine dokun; silersen öneri geri gelir.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Time from the first ring to your feet on the floor." xml:space="preserve">
+        <source>Time from the first ring to your feet on the floor.</source>
+        <target state="translated">İlk çalıştan ayaklarının yere basmasına kadar geçen süre.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Time to floor for the last 30 days" xml:space="preserve">
+        <source>Time to floor for the last 30 days</source>
+        <target state="translated">Son 30 günün ayağa kalkma süreleri</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Time to floor, how steady your wake-up is, and sleep from Health." xml:space="preserve">
+        <source>Time to floor, how steady your wake-up is, and sleep from Health.</source>
+        <target state="translated">Kalkış süren, uyanış saatinin ne kadar düzenli olduğu ve Sağlık'tan uykun.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Time to get up" xml:space="preserve">
+        <source>Time to get up</source>
+        <target state="translated">Kalkma vakti</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Time to move before work" xml:space="preserve">
+        <source>Time to move before work</source>
+        <target state="translated">İşten önce hareket edecek zaman</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Today" xml:space="preserve">
+        <source>Today</source>
+        <target state="translated">Bugün</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tomorrow" xml:space="preserve">
+        <source>Tomorrow</source>
+        <target state="translated">Yarın</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tonight: %@" xml:space="preserve">
+        <source>Tonight: %@</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Toothpaste, a coffee jar. Anything with a barcode." xml:space="preserve">
+        <source>Toothpaste, a coffee jar. Anything with a barcode.</source>
+        <target state="translated">Diş macunu, kahve kavanozu. Barkodu olan her şey.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Try again" xml:space="preserve">
+        <source>Try again</source>
+        <target state="translated">Tekrar dene</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Try it now: walk ten steps and the sun comes up. Tomorrow it is the only way to end the alarm." xml:space="preserve">
+        <source>Try it now: walk ten steps and the sun comes up. Tomorrow it is the only way to end the alarm.</source>
+        <target state="translated">Şimdi dene: on adım at, güneş doğsun. Yarın sabah alarmı kapatmanın tek yolu bu.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Try it once" xml:space="preserve">
+        <source>Try it once</source>
+        <target state="translated">Bir kez dene</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Turn on the main light or open the curtains and show the camera. Nothing to set up." xml:space="preserve">
+        <source>Turn on the main light or open the curtains and show the camera. Nothing to set up.</source>
+        <target state="translated">Ana ışığı aç ya da perdeleri aç, kameraya göster. Kurulum gerekmez.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Turn on the main light or open the curtains, then point the camera at it." xml:space="preserve">
+        <source>Turn on the main light or open the curtains, then point the camera at it.</source>
+        <target state="translated">Ana ışığı aç ya da perdeleri aç, sonra kamerayı ona doğru tut.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Turn on the main light or open the curtains. Light is one of the best-studied ways to shake off grogginess. Nothing to set up." xml:space="preserve">
+        <source>Turn on the main light or open the curtains. Light is one of the best-studied ways to shake off grogginess. Nothing to set up.</source>
+        <target state="translated">Ana ışığı ya da perdeleri aç. Işık, sabah sersemliğini atmanın en çok araştırılmış yollarından. Kurulum gerekmez.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Twice" xml:space="preserve">
+        <source>Twice</source>
+        <target state="translated">İki kez</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Two tones, loud early. For sleeping through alarms" xml:space="preserve">
+        <source>Two tones, loud early. For sleeping through alarms</source>
+        <target state="translated">İki ton, erkenden yüksek. Alarmı duymadan uyuyanlar için</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Type the sum." xml:space="preserve">
+        <source>Type the sum.</source>
+        <target state="translated">Toplamı yaz.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Unavailable until the last two minutes." xml:space="preserve">
+        <source>Unavailable until the last two minutes.</source>
+        <target state="translated">Son iki dakikaya kadar kullanılamaz.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Under 5 minutes" xml:space="preserve">
+        <source>Under 5 minutes</source>
+        <target state="translated">5 dakikadan az</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Under my %@ target" xml:space="preserve">
+        <source>Under my %@ target</source>
+        <target state="translated">%@ hedefimin altında</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Under target" xml:space="preserve">
+        <source>Under target</source>
+        <target state="translated">Hedef altı</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Under your %@ target." xml:space="preserve">
+        <source>Under your %@ target.</source>
+        <target state="translated">%@ hedefinin altında.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Undo" xml:space="preserve">
+        <source>Undo</source>
+        <target state="translated">Geri al</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Until the mission is done, it rings again every 3 minutes for half an hour." xml:space="preserve">
+        <source>Until the mission is done, it rings again every 3 minutes for half an hour.</source>
+        <target state="translated">Görev bitene kadar yarım saat boyunca her 3 dakikada bir yeniden çalar.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Up" xml:space="preserve">
+        <source>Up</source>
+        <target state="translated">Kalk</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Usual" xml:space="preserve">
+        <source>Usual</source>
+        <target state="translated">Her zamanki</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="WAKE CHECK" xml:space="preserve">
+        <source>WAKE CHECK</source>
+        <target state="translated">UYANIKLIK KONTROLÜ</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="WALK IT OFF" xml:space="preserve">
+        <source>WALK IT OFF</source>
+        <target state="translated">YÜRÜ VE UYAN</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="WHAT IT ADDS UP TO" xml:space="preserve">
+        <source>WHAT IT ADDS UP TO</source>
+        <target state="translated">TOPLAMDA NE EDİYOR</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Wake check" xml:space="preserve">
+        <source>Wake check</source>
+        <target state="translated">Uyanıklık kontrolü</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Wake check in 5 minutes. Stay on your feet." xml:space="preserve">
+        <source>Wake check in 5 minutes. Stay on your feet.</source>
+        <target state="translated">5 dakika sonra uyanıklık kontrolü var. Ayakta kal.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Wake check: are you still up?" xml:space="preserve">
+        <source>Wake check: are you still up?</source>
+        <target state="translated">Uyanıklık kontrolü: hâlâ ayakta mısın?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Walk %lld steps. Nothing to set up." xml:space="preserve">
+        <source>Walk %lld steps. Nothing to set up.</source>
+        <target state="translated">%lld adım yürü. Kurulum gerekmez.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Walk %lld steps. Takes about ten seconds." xml:space="preserve">
+        <source>Walk %lld steps. Takes about ten seconds.</source>
+        <target state="translated">%lld adım yürü. Yaklaşık on saniye sürer.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Walk it off" xml:space="preserve">
+        <source>Walk it off</source>
+        <target state="translated">Yürü ve uyan</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Walk to your anchor, a barcode (toothpaste, coffee jar) or an NFC sticker, and scan it." xml:space="preserve">
+        <source>Walk to your anchor, a barcode (toothpaste, coffee jar) or an NFC sticker, and scan it.</source>
+        <target state="translated">Çapana yürü ve tara: bir barkod (diş macunu, kahve kavanozu) ya da bir NFC etiketi.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Walk to your tag and hold the top of your iPhone near it." xml:space="preserve">
+        <source>Walk to your tag and hold the top of your iPhone near it.</source>
+        <target state="translated">Etiketine yürü ve iPhone'unun üst kısmını ona yaklaştır.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Weekdays" xml:space="preserve">
+        <source>Weekdays</source>
+        <target state="translated">Hafta içi</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Weekdays, weekends and naps, each with its own mission and backups." xml:space="preserve">
+        <source>Weekdays, weekends and naps, each with its own mission and backups.</source>
+        <target state="translated">Hafta içi, hafta sonu ve şekerlemeler; her birinin kendi görevi ve yedekleri.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Weekends" xml:space="preserve">
+        <source>Weekends</source>
+        <target state="translated">Hafta sonu</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Weekends you are up %lld minutes earlier than on weekdays." xml:space="preserve">
+        <source>Weekends you are up %lld minutes earlier than on weekdays.</source>
+        <target state="translated">Hafta sonu hafta içine göre %lld dakika erken kalkıyorsun.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Weekends you are up %lld minutes later than on weekdays. Under an hour makes Monday easier." xml:space="preserve">
+        <source>Weekends you are up %lld minutes later than on weekdays. Under an hour makes Monday easier.</source>
+        <target state="translated">Hafta sonu hafta içine göre %lld dakika geç kalkıyorsun. Farkı bir saatin altında tutmak pazartesiyi kolaylaştırır.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="What gets you up?" xml:space="preserve">
+        <source>What gets you up?</source>
+        <target state="translated">Seni ne kaldıracak?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="What usually happens?" xml:space="preserve">
+        <source>What usually happens?</source>
+        <target state="translated">Genelde ne oluyor?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="What would a faster start give you?" xml:space="preserve">
+        <source>What would a faster start give you?</source>
+        <target state="translated">Daha hızlı bir başlangıç sana ne kazandırır?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="When do you need to be up?" xml:space="preserve">
+        <source>When do you need to be up?</source>
+        <target state="translated">Kaçta kalkman gerekiyor?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="When your alarm rings, how long until you're out of bed?" xml:space="preserve">
+        <source>When your alarm rings, how long until you're out of bed?</source>
+        <target state="translated">Alarmın çaldığında yataktan çıkman ne kadar sürüyor?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Wrong answer." xml:space="preserve">
+        <source>Wrong answer.</source>
+        <target state="translated">Yanlış cevap.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="YOU SAID" xml:space="preserve">
+        <source>YOU SAID</source>
+        <target state="translated">SÖYLEDİĞİN</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="YOUR ANCHOR" xml:space="preserve">
+        <source>YOUR ANCHOR</source>
+        <target state="translated">ÇAPAN</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="YOUR PLAN" xml:space="preserve">
+        <source>YOUR PLAN</source>
+        <target state="translated">PLANIN</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="YOUR SPOT" xml:space="preserve">
+        <source>YOUR SPOT</source>
+        <target state="translated">NOKTAN</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="You can add more alarms later." xml:space="preserve">
+        <source>You can add more alarms later.</source>
+        <target state="translated">Daha sonra başka alarmlar da ekleyebilirsin.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="You said you stay in bed after the alarm. Walking gets you out of it with no setup. The anchor is the strictest." xml:space="preserve">
+        <source>You said you stay in bed after the alarm. Walking gets you out of it with no setup. The anchor is the strictest.</source>
+        <target state="translated">Alarmdan sonra yatakta kaldığını söyledin. Yürümek seni kurulum gerektirmeden yataktan çıkarır. En katısı çapadır.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="You're up." xml:space="preserve">
+        <source>You're up.</source>
+        <target state="translated">Kalktın.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your %@ alarm is armed. It stays free; Pro adds the rest." xml:space="preserve">
+        <source>Your %@ alarm is armed. It stays free; Pro adds the rest.</source>
+        <target state="translated">%@ alarmın kuruldu. O ücretsiz kalır; gerisini Pro ekler.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your 30-day record" xml:space="preserve">
+        <source>Your 30-day record</source>
+        <target state="translated">30 günlük kaydın</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your Footfall trial ends tomorrow" xml:space="preserve">
+        <source>Your Footfall trial ends tomorrow</source>
+        <target state="translated">Footfall denemen yarın bitiyor</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your anchor is not set up yet. Scan a barcode or tap an NFC tag." xml:space="preserve">
+        <source>Your anchor is not set up yet. Scan a barcode or tap an NFC tag.</source>
+        <target state="translated">Çapan henüz kurulmadı. Bir barkod tara ya da NFC etiketine dokun.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your backups are not covering the next morning." xml:space="preserve">
+        <source>Your backups are not covering the next morning.</source>
+        <target state="translated">Yedek alarmların sonraki sabahı kapsamıyor.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your first alarm morning starts this record." xml:space="preserve">
+        <source>Your first alarm morning starts this record.</source>
+        <target state="translated">Bu kayıt ilk alarm sabahınla başlar.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your first timed morning. Tomorrow you race it." xml:space="preserve">
+        <source>Your first timed morning. Tomorrow you race it.</source>
+        <target state="translated">İlk ölçülen sabahın. Yarın onunla yarışacaksın.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your next alarm starts the clock. It stops when your mission is done." xml:space="preserve">
+        <source>Your next alarm starts the clock. It stops when your mission is done.</source>
+        <target state="translated">Sonraki alarmın saati başlatır. Görevin bitince durur.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your next alarm starts the clock. Your target is %@." xml:space="preserve">
+        <source>Your next alarm starts the clock. Your target is %@.</source>
+        <target state="translated">Sonraki alarmın saati başlatır. Hedefin %@.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your plan is active." xml:space="preserve">
+        <source>Your plan is active.</source>
+        <target state="translated">Planın etkin.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your try-out took %@, awake. Tomorrow the clock starts at the first ring." xml:space="preserve">
+        <source>Your try-out took %@, awake. Tomorrow the clock starts at the first ring.</source>
+        <target state="translated">Denemen uyanıkken %@ sürdü. Yarın saat ilk çalışta başlayacak.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your weekend alarm is %@ later than this one. Under an hour makes Monday easier." xml:space="preserve">
+        <source>Your weekend alarm is %@ later than this one. Under an hour makes Monday easier.</source>
+        <target state="translated">Hafta sonu alarmın bundan %@ geç. Farkı bir saatin altında tutmak pazartesiyi kolaylaştırır.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="a year between the alarm and your feet on the floor." xml:space="preserve">
+        <source>a year between the alarm and your feet on the floor.</source>
+        <target state="translated">yılda, alarm ile ayaklarının yere basması arasında geçiyor.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="average sleep, %lld nights" xml:space="preserve">
+        <source>average sleep, %lld nights</source>
+        <target state="translated">ortalama uyku, %lld gece</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="footfall" xml:space="preserve">
+        <source>footfall</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="iOS asks once. Without the alarm permission Footfall cannot wake you." xml:space="preserve">
+        <source>iOS asks once. Without the alarm permission Footfall cannot wake you.</source>
+        <target state="translated">iOS bir kez soracak. Alarm izni olmadan Footfall seni uyandıramaz.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="iPhone default" xml:space="preserve">
+        <source>iPhone default</source>
+        <target state="translated">iPhone varsayılanı</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="step to go" xml:space="preserve">
+        <source>step to go</source>
+        <target state="translated">adım kaldı</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="steps to go" xml:space="preserve">
+        <source>steps to go</source>
+        <target state="translated">adım kaldı</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="this morning" xml:space="preserve">
+        <source>this morning</source>
+        <target state="translated">bu sabah</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="your usual" xml:space="preserve">
+        <source>your usual</source>
+        <target state="translated">her zamanki</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="± %lld min" xml:space="preserve">
+        <source>± %lld min</source>
+        <target state="translated">± %lld dk</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="…" xml:space="preserve">
+        <source>…</source>
+        <note/>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="Widgets/en.lproj/InfoPlist.strings" datatype="plaintext" source-language="en" target-language="tr">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="27.2" build-num="27B52"/>
+    </header>
+    <body>
+      <trans-unit id="CFBundleDisplayName" xml:space="preserve">
+        <source>Footfall</source>
+        <note>Bundle display name</note>
+      </trans-unit>
+      <trans-unit id="CFBundleName" xml:space="preserve">
+        <source>UprightWidgets</source>
+        <note>Bundle name</note>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="Widgets/Localizable.xcstrings" source-language="en" target-language="tr" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="27.2" build-num="27B52"/>
+    </header>
+    <body>
+      <trans-unit id="Next alarm" xml:space="preserve">
+        <source>Next alarm</source>
+        <target state="translated">Sıradaki alarm</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No alarm set" xml:space="preserve">
+        <source>No alarm set</source>
+        <target state="translated">Kurulu alarm yok</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No backups. Open Footfall." xml:space="preserve">
+        <source>No backups. Open Footfall.</source>
+        <target state="translated">Yedek yok. Footfall'u aç.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Not scheduled. Open Footfall." xml:space="preserve">
+        <source>Not scheduled. Open Footfall.</source>
+        <target state="translated">Kurulmadı. Footfall'u aç.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Open Footfall" xml:space="preserve">
+        <source>Open Footfall</source>
+        <target state="translated">Footfall'u aç</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Open Footfall to finish your mission." xml:space="preserve">
+        <source>Open Footfall to finish your mission.</source>
+        <target state="translated">Görevini bitirmek için Footfall'u aç.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Ready, backups armed" xml:space="preserve">
+        <source>Ready, backups armed</source>
+        <target state="translated">Hazır, yedekler kurulu</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Still in bed. Finish your mission." xml:space="preserve">
+        <source>Still in bed. Finish your mission.</source>
+        <target state="translated">Hâlâ yataktasın. Görevini bitir.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Time to get up" xml:space="preserve">
+        <source>Time to get up</source>
+        <target state="translated">Kalkma vakti</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Today" xml:space="preserve">
+        <source>Today</source>
+        <target state="translated">Bugün</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tomorrow" xml:space="preserve">
+        <source>Tomorrow</source>
+        <target state="translated">Yarın</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Up" xml:space="preserve">
+        <source>Up</source>
+        <target state="translated">Kalk</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Wake check: are you still up?" xml:space="preserve">
+        <source>Wake check: are you still up?</source>
+        <target state="translated">Uyanıklık kontrolü: hâlâ ayakta mısın?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="When Footfall rings next, and whether that morning is covered." xml:space="preserve">
+        <source>When Footfall rings next, and whether that morning is covered.</source>
+        <target state="translated">Footfall'un ne zaman çalacağı ve o sabahın yedeklerle korunup korunmadığı.</target>
+        <note/>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

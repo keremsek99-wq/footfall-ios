@@ -1,0 +1,2427 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.2" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 http://docs.oasis-open.org/xliff/v1.2/os/xliff-core-1.2-strict.xsd">
+  <file original="Upright/AppShortcuts.xcstrings" source-language="en" target-language="es" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="27.2" build-num="27B52"/>
+    </header>
+    <body>
+      <trans-unit id="Check ${applicationName}" xml:space="preserve">
+        <source>Check ${applicationName}</source>
+        <target state="translated">Comprobar ${applicationName}</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Is ${applicationName} ready" xml:space="preserve">
+        <source>
+          <mrk mtype="x-set" mid="0">Is ${applicationName} ready</mrk>
+          <mrk mtype="x-set" mid="1">When does ${applicationName} ring</mrk>
+          <mrk mtype="x-set" mid="2">Check ${applicationName}</mrk>
+        </source>
+        <target state="needs-review-l10n">Está listo ${applicationName}</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="When does ${applicationName} ring" xml:space="preserve">
+        <source>When does ${applicationName} ring</source>
+        <target state="translated">Cuándo suena ${applicationName}</target>
+        <note/>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="Upright/InfoPlist.xcstrings" source-language="en" target-language="es" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="27.2" build-num="27B52"/>
+    </header>
+    <body>
+      <trans-unit id="CFBundleDisplayName" xml:space="preserve">
+        <source>Footfall</source>
+        <target state="needs-review-l10n">Footfall</target>
+        <note>Bundle display name</note>
+      </trans-unit>
+      <trans-unit id="CFBundleName" xml:space="preserve">
+        <source>Upright</source>
+        <note>Bundle name</note>
+      </trans-unit>
+      <trans-unit id="NFCReaderUsageDescription" xml:space="preserve">
+        <source>Footfall reads the identifier of your anchor tag to end the alarm. Nothing is written to the tag.</source>
+        <target state="needs-review-l10n">Footfall lee el identificador de tu etiqueta ancla para apagar la alarma. No se escribe nada en la etiqueta.</target>
+        <note>Privacy - NFC Scan Usage Description</note>
+      </trans-unit>
+      <trans-unit id="NSAlarmKitUsageDescription" xml:space="preserve">
+        <source>Footfall schedules the alarms you create and keeps ringing until you prove you are out of bed.</source>
+        <target state="needs-review-l10n">Footfall programa las alarmas que creas y sigue sonando hasta que demuestres que has salido de la cama.</target>
+        <note>Privacy - Alarm Kit Usage Description</note>
+      </trans-unit>
+      <trans-unit id="NSCameraUsageDescription" xml:space="preserve">
+        <source>Footfall uses the camera to scan your anchor barcode, to check that the room is lit, and to match a photo of a spot away from your bed. Nothing is recorded or uploaded.</source>
+        <target state="needs-review-l10n">Footfall usa la cámara para escanear el código de barras de tu ancla, comprobar que la habitación está iluminada y comparar una foto de un lugar lejos de tu cama. No se graba ni se sube nada.</target>
+        <note>Privacy - Camera Usage Description</note>
+      </trans-unit>
+      <trans-unit id="NSHealthShareUsageDescription" xml:space="preserve">
+        <source>Footfall reads your sleep from Health to show how it affects your mornings. Sleep data stays on this iPhone and is not stored by Footfall.</source>
+        <target state="needs-review-l10n">Footfall lee tu sueño en Salud para mostrar cómo afecta a tus mañanas. Los datos de sueño se quedan en este iPhone y Footfall no los guarda.</target>
+        <note>Privacy - Health Share Usage Description</note>
+      </trans-unit>
+      <trans-unit id="NSHealthUpdateUsageDescription" xml:space="preserve">
+        <source>Footfall does not write to Health. It only reads your sleep to show how it affects your mornings.</source>
+        <target state="needs-review-l10n">Footfall no escribe nada en Salud. Solo lee tu sueño para mostrar cómo afecta a tus mañanas.</target>
+        <note>Privacy - Health Update Usage Description</note>
+      </trans-unit>
+      <trans-unit id="NSMotionUsageDescription" xml:space="preserve">
+        <source>Footfall counts your steps to end the alarm. Step counts stay on this phone.</source>
+        <target state="needs-review-l10n">Footfall cuenta tus pasos para apagar la alarma. Los pasos se quedan en este teléfono.</target>
+        <note>Privacy - Motion Usage Description</note>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="Upright/Localizable.xcstrings" source-language="en" target-language="es" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="27.2" build-num="27B52"/>
+    </header>
+    <body>
+      <trans-unit id="" xml:space="preserve">
+        <source/>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ %@" xml:space="preserve">
+        <source>%1$@ %2$@</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ a day" xml:space="preserve">
+        <source>%@ a day</source>
+        <target state="translated">%@ al día</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ a month" xml:space="preserve">
+        <source>%@ a month</source>
+        <target state="translated">%@ al mes</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ a week" xml:space="preserve">
+        <source>%@ a week</source>
+        <target state="translated">%@ a la semana</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ a year" xml:space="preserve">
+        <source>%@ a year</source>
+        <target state="translated">%@ al año</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ every %@" xml:space="preserve">
+        <source>%@ every %@</source>
+        <target state="translated">%@ cada %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ faster than your usual %@." xml:space="preserve">
+        <source>%@ faster than your usual %@.</source>
+        <target state="translated">%@ más rápido que tus %@ habituales.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ free" xml:space="preserve">
+        <source>%@ free</source>
+        <target state="translated">%@ gratis</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ once" xml:space="preserve">
+        <source>%@ once</source>
+        <target state="translated">%@ una sola vez</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ over your %@ target." xml:space="preserve">
+        <source>%@ over your %@ target.</source>
+        <target state="translated">%@ por encima de tu objetivo de %@.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ slower than your usual %@." xml:space="preserve">
+        <source>%@ slower than your usual %@.</source>
+        <target state="translated">%@ más lento que tus %@ habituales.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ · %@" xml:space="preserve">
+        <source>%1$@ · %2$@</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ · %@ · wake check" xml:space="preserve">
+        <source>%@ · %@ · wake check</source>
+        <target state="translated">%@ · %@ · control de despertar</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@, %@" xml:space="preserve">
+        <source>%1$@, %2$@</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@, %@ a month" xml:space="preserve">
+        <source>%@, %@ a month</source>
+        <target state="translated">%@, %@ al mes</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@, unless you cancelled." xml:space="preserve">
+        <source>%@, unless you cancelled.</source>
+        <target state="translated">%@, salvo que hayas cancelado.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@, yours to keep" xml:space="preserve">
+        <source>%@, yours to keep</source>
+        <target state="translated">%@, tuyo para siempre</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@. Renews automatically until cancelled." xml:space="preserve">
+        <source>%@. Renews automatically until cancelled.</source>
+        <target state="translated">%@. Se renueva automáticamente hasta que canceles.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld" xml:space="preserve">
+        <source>%lld</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld + %lld" xml:space="preserve">
+        <source>%1$lld + %2$lld</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld / %lld" xml:space="preserve">
+        <source>%1$lld / %2$lld</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld day streak" xml:space="preserve">
+        <source>%lld day streak</source>
+        <target state="translated">Racha de %lld días</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld days" xml:space="preserve">
+        <source>%lld days</source>
+        <target state="translated">%lld días</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld h" xml:space="preserve">
+        <source>%lld h</source>
+        <target state="translated">%lld h</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld h %lld min" xml:space="preserve">
+        <source>%lld h %lld min</source>
+        <target state="translated">%lld h %lld min</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld hours" xml:space="preserve">
+        <source>%lld hours</source>
+        <target state="translated">%lld horas</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld min" xml:space="preserve">
+        <source>%lld min</source>
+        <target state="translated">%lld min</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld minutes" xml:space="preserve">
+        <source>%lld minutes</source>
+        <target state="translated">%lld minutos</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld minutes %lld seconds remaining" xml:space="preserve">
+        <source>%lld minutes %lld seconds remaining</source>
+        <target state="translated">Quedan %lld minutos %lld segundos</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld months" xml:space="preserve">
+        <source>%lld months</source>
+        <target state="translated">%lld meses</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld mornings" xml:space="preserve">
+        <source>%lld mornings</source>
+        <target state="translated">%lld mañanas</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld of %lld" xml:space="preserve">
+        <source>%lld of %lld</source>
+        <target state="translated">%lld de %lld</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld of %lld solved" xml:space="preserve">
+        <source>%lld of %lld solved</source>
+        <target state="translated">%lld de %lld resueltas</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld of %lld steps" xml:space="preserve">
+        <source>%lld of %lld steps</source>
+        <target state="translated">%lld de %lld pasos</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld percent of the light needed" xml:space="preserve">
+        <source>%lld percent of the light needed</source>
+        <target state="translated">%lld por ciento de la luz necesaria</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld plus %lld" xml:space="preserve">
+        <source>%lld plus %lld</source>
+        <target state="translated">%lld más %lld</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld seconds" xml:space="preserve">
+        <source>%lld seconds</source>
+        <target state="translated">%lld segundos</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld weeks" xml:space="preserve">
+        <source>%lld weeks</source>
+        <target state="translated">%lld semanas</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld years" xml:space="preserve">
+        <source>%lld years</source>
+        <target state="translated">%lld años</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="--:--" xml:space="preserve">
+        <source>--:--</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="1 day" xml:space="preserve">
+        <source>1 day</source>
+        <target state="translated">1 día</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="1 day streak" xml:space="preserve">
+        <source>1 day streak</source>
+        <target state="translated">Racha de 1 día</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="1 minute" xml:space="preserve">
+        <source>1 minute</source>
+        <target state="translated">1 minuto</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="1 month" xml:space="preserve">
+        <source>1 month</source>
+        <target state="translated">1 mes</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="1 morning" xml:space="preserve">
+        <source>1 morning</source>
+        <target state="translated">1 mañana</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="1 second" xml:space="preserve">
+        <source>1 second</source>
+        <target state="translated">1 segundo</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="1 week" xml:space="preserve">
+        <source>1 week</source>
+        <target state="translated">1 semana</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="1 year" xml:space="preserve">
+        <source>1 year</source>
+        <target state="translated">1 año</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="5 minutes after" xml:space="preserve">
+        <source>5 minutes after</source>
+        <target state="translated">5 minutos después</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="5–15 minutes" xml:space="preserve">
+        <source>5–15 minutes</source>
+        <target state="translated">5–15 minutos</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="15–30 minutes" xml:space="preserve">
+        <source>15–30 minutes</source>
+        <target state="translated">15–30 minutos</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="38 seconds faster than your usual 2:48." xml:space="preserve">
+        <source>38 seconds faster than your usual 2:48.</source>
+        <target state="translated">38 segundos más rápido que tus 2:48 habituales.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="A calm start, not a rush" xml:space="preserve">
+        <source>A calm start, not a rush</source>
+        <target state="translated">Un comienzo tranquilo, sin prisas</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="A day before it ends" xml:space="preserve">
+        <source>A day before it ends</source>
+        <target state="translated">Un día antes de que termine</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="A low beat that carries through sleep" xml:space="preserve">
+        <source>A low beat that carries through sleep</source>
+        <target state="translated">Un ritmo grave que atraviesa el sueño</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="A reminder that the trial is ending." xml:space="preserve">
+        <source>A reminder that the trial is ending.</source>
+        <target state="translated">Un recordatorio de que la prueba termina.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="A second step counter, more accurate on long walks. Steps stay on this phone." xml:space="preserve">
+        <source>A second step counter, more accurate on long walks. Steps stay on this phone.</source>
+        <target state="translated">Un segundo contador de pasos, más preciso en caminatas largas. Los pasos se quedan en este teléfono.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="A soft melody that speeds up. Recommended: melodic alarms are linked to less grogginess" xml:space="preserve">
+        <source>A soft melody that speeds up. Recommended: melodic alarms are linked to less grogginess</source>
+        <target state="translated">Una melodía suave que se acelera. Recomendado: las alarmas melódicas se asocian con menos aturdimiento al despertar</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="ANCHOR TAG" xml:space="preserve">
+        <source>ANCHOR TAG</source>
+        <target state="translated">ETIQUETA ANCLA</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="About %lld hours a year back, estimated from your answer." xml:space="preserve">
+        <source>About %lld hours a year back, estimated from your answer.</source>
+        <target state="translated">Unas %lld horas al año recuperadas, estimadas a partir de tu respuesta.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add alarm" xml:space="preserve">
+        <source>Add alarm</source>
+        <target state="translated">Añadir alarma</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add alarm · Pro" xml:space="preserve">
+        <source>Add alarm · Pro</source>
+        <target state="translated">Añadir alarma · Pro</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="After %@" xml:space="preserve">
+        <source>After %@</source>
+        <target state="translated">Después de %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="After %lld alarm mornings this shows how steady your wake-up time is." xml:space="preserve">
+        <source>After %lld alarm mornings this shows how steady your wake-up time is.</source>
+        <target state="translated">Tras %lld mañanas con alarma, aquí verás lo regular que es tu hora de despertar.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="After 7 h or more" xml:space="preserve">
+        <source>After 7 h or more</source>
+        <target state="translated">Tras 7 h o más</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="After nights under 7 hours you take %@ longer to get up." xml:space="preserve">
+        <source>After nights under 7 hours you take %@ longer to get up.</source>
+        <target state="translated">Después de noches de menos de 7 horas tardas %@ más en levantarte.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="After under 7 h" xml:space="preserve">
+        <source>After under 7 h</source>
+        <target state="translated">Tras menos de 7 h</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Alarm" xml:space="preserve">
+        <source>Alarm</source>
+        <target state="translated">Alarma</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Alarm ID" xml:space="preserve">
+        <source>Alarm ID</source>
+        <target state="translated">ID de la alarma</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Alarm on" xml:space="preserve">
+        <source>Alarm on</source>
+        <target state="translated">Alarma activada</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Alarm permission is off. Enable it in Settings." xml:space="preserve">
+        <source>Alarm permission is off. Enable it in Settings.</source>
+        <target state="translated">El permiso de alarmas está desactivado. Actívalo en Ajustes.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Alarm permission is off. Turn it on for Footfall in Settings, then come back." xml:space="preserve">
+        <source>Alarm permission is off. Turn it on for Footfall in Settings, then come back.</source>
+        <target state="translated">El permiso de alarmas está desactivado. Actívalo para Footfall en Ajustes y vuelve.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Alarm permission is off. Turn it on for Footfall in Settings, then hold again." xml:space="preserve">
+        <source>Alarm permission is off. Turn it on for Footfall in Settings, then hold again.</source>
+        <target state="translated">El permiso de alarmas está desactivado. Actívalo para Footfall en Ajustes y vuelve a mantener pulsado.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Alarms" xml:space="preserve">
+        <source>Alarms</source>
+        <target state="translated">Alarmas</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Allow" xml:space="preserve">
+        <source>Allow</source>
+        <target state="translated">Permitir</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Allowed" xml:space="preserve">
+        <source>Allowed</source>
+        <target state="translated">Permitido</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="An example of a morning in Footfall." xml:space="preserve">
+        <source>An example of a morning in Footfall.</source>
+        <target state="translated">Un ejemplo de una mañana con Footfall.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Anchor gone? Solve sums instead" xml:space="preserve">
+        <source>Anchor gone? Solve sums instead</source>
+        <target state="translated">¿No está el ancla? Resuelve sumas</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Anchor scan" xml:space="preserve">
+        <source>Anchor scan</source>
+        <target state="translated">Escaneo del ancla</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Answer" xml:space="preserve">
+        <source>Answer</source>
+        <target state="translated">Respuesta</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Any NFC sticker. Faster than a barcode and works in the dark." xml:space="preserve">
+        <source>Any NFC sticker. Faster than a barcode and works in the dark.</source>
+        <target state="translated">Cualquier pegatina NFC. Más rápida que un código de barras y funciona a oscuras.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Back" xml:space="preserve">
+        <source>Back</source>
+        <target state="translated">Atrás</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Backups heard: %lld" xml:space="preserve">
+        <source>Backups heard: %lld</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Barcode saved" xml:space="preserve">
+        <source>Barcode saved</source>
+        <target state="translated">Código de barras guardado</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Bells with a gentle start" xml:space="preserve">
+        <source>Bells with a gentle start</source>
+        <target state="translated">Campanas que empiezan suaves</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Best" xml:space="preserve">
+        <source>Best</source>
+        <target state="translated">Mejor</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Brighter. Keep going." xml:space="preserve">
+        <source>Brighter. Keep going.</source>
+        <target state="translated">Más luz. Sigue así.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Camera" xml:space="preserve">
+        <source>Camera</source>
+        <target state="translated">Cámara</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Camera access is off. Allow it in Settings to save a spot." xml:space="preserve">
+        <source>Camera access is off. Allow it in Settings to save a spot.</source>
+        <target state="translated">El acceso a la cámara está desactivado. Permítelo en Ajustes para guardar un lugar.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Camera unavailable. Allow camera access in Settings." xml:space="preserve">
+        <source>Camera unavailable. Allow camera access in Settings.</source>
+        <target state="translated">Cámara no disponible. Permite el acceso a la cámara en Ajustes.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Cancel" xml:space="preserve">
+        <source>Cancel</source>
+        <target state="translated">Cancelar</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Cancel any time in Settings and you pay nothing." xml:space="preserve">
+        <source>Cancel any time in Settings and you pay nothing.</source>
+        <target state="translated">Cancela cuando quieras en Ajustes y no pagas nada.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Check" xml:space="preserve">
+        <source>Check</source>
+        <target state="translated">Comprobar</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Checks that the room is lit. Nothing is recorded." xml:space="preserve">
+        <source>Checks that the room is lit. Nothing is recorded.</source>
+        <target state="translated">Comprueba que la habitación está iluminada. No se graba nada.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Chime" xml:space="preserve">
+        <source>Chime</source>
+        <target state="translated">Campanilla</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Close" xml:space="preserve">
+        <source>Close</source>
+        <target state="translated">Cerrar</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Come back in the last 2 minutes to prove you're still up." xml:space="preserve">
+        <source>Come back in the last 2 minutes to prove you're still up.</source>
+        <target state="translated">Vuelve en los últimos 2 minutos para demostrar que sigues en pie.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Computed on this iPhone. Sleep from Health is read for this screen and not stored. Nothing leaves the phone." xml:space="preserve">
+        <source>Computed on this iPhone. Sleep from Health is read for this screen and not stored. Nothing leaves the phone.</source>
+        <target state="translated">Calculado en este iPhone. El sueño de Salud se lee para esta pantalla y no se guarda. Nada sale del teléfono.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Connect Health" xml:space="preserve">
+        <source>Connect Health</source>
+        <target state="translated">Conectar Salud</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Continue" xml:space="preserve">
+        <source>Continue</source>
+        <target state="translated">Continuar</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Could not restore purchases." xml:space="preserve">
+        <source>Could not restore purchases.</source>
+        <target state="translated">No se pudieron restaurar las compras.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Day" xml:space="preserve">
+        <source>Day</source>
+        <target state="translated">Día</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Day %lld" xml:space="preserve">
+        <source>Day %lld</source>
+        <target state="translated">Día %lld</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Day 1" xml:space="preserve">
+        <source>Day 1</source>
+        <target state="translated">Día 1</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Days" xml:space="preserve">
+        <source>Days</source>
+        <target state="translated">Días</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Delete alarm" xml:space="preserve">
+        <source>Delete alarm</source>
+        <target state="translated">Eliminar alarma</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Delete this alarm?" xml:space="preserve">
+        <source>Delete this alarm?</source>
+        <target state="translated">¿Eliminar esta alarma?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Did it ring?" xml:space="preserve">
+        <source>Did it ring?</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Done" xml:space="preserve">
+        <source>Done</source>
+        <target state="translated">OK</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Drink a glass of water" xml:space="preserve">
+        <source>Drink a glass of water</source>
+        <target state="translated">Bebe un vaso de agua</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Drum" xml:space="preserve">
+        <source>Drum</source>
+        <target state="translated">Tambor</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Edit alarm" xml:space="preserve">
+        <source>Edit alarm</source>
+        <target state="translated">Editar alarma</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Edits this alarm." xml:space="preserve">
+        <source>Edits this alarm.</source>
+        <target state="translated">Edita esta alarma.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Estimated from your answer: %@ a morning." xml:space="preserve">
+        <source>Estimated from your answer: %@ a morning.</source>
+        <target state="translated">Estimado a partir de tu respuesta: %@ cada mañana.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Every alarm you need" xml:space="preserve">
+        <source>Every alarm you need</source>
+        <target state="translated">Todas las alarmas que necesites</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Every day" xml:space="preserve">
+        <source>Every day</source>
+        <target state="translated">Todos los días</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Every sound" xml:space="preserve">
+        <source>Every sound</source>
+        <target state="translated">Todos los sonidos</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Export report" xml:space="preserve">
+        <source>Export report</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="FEET ON THE FLOOR IN" xml:space="preserve">
+        <source>FEET ON THE FLOOR IN</source>
+        <target state="translated">PIES EN EL SUELO EN</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="FIRST MINUTES" xml:space="preserve">
+        <source>FIRST MINUTES</source>
+        <target state="translated">PRIMEROS MINUTOS</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="FOOTFALL PRO" xml:space="preserve">
+        <source>FOOTFALL PRO</source>
+        <target state="translated">FOOTFALL PRO</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Feeling in control of my day" xml:space="preserve">
+        <source>Feeling in control of my day</source>
+        <target state="translated">Sentir que controlo mi día</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Feet on the floor in %@" xml:space="preserve">
+        <source>Feet on the floor in %@</source>
+        <target state="translated">Pies en el suelo en %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Footfall" xml:space="preserve">
+        <source>Footfall</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Footfall Pro" xml:space="preserve">
+        <source>Footfall Pro</source>
+        <target state="translated">Footfall Pro</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Footfall rings %@, but the backups are not armed. Open Footfall to fix it." xml:space="preserve">
+        <source>Footfall rings %@, but the backups are not armed. Open Footfall to fix it.</source>
+        <target state="translated">Footfall suena %@, pero las alarmas de respaldo no están activadas. Abre Footfall para arreglarlo.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Footfall times every morning, from the first ring to your feet on the floor, and helps you bring that number down." xml:space="preserve">
+        <source>Footfall times every morning, from the first ring to your feet on the floor, and helps you bring that number down.</source>
+        <target state="translated">Footfall cronometra cada mañana, desde el primer timbre hasta que tus pies tocan el suelo, y te ayuda a bajar ese número.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Footfall tones start quieter and get louder over the first 20 seconds." xml:space="preserve">
+        <source>Footfall tones start quieter and get louder over the first 20 seconds.</source>
+        <target state="translated">Los sonidos de Footfall empiezan bajos y suben durante los primeros 20 segundos.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Free: one alarm, with its mission, backups and wake check." xml:space="preserve">
+        <source>Free: one alarm, with its mission, backups and wake check.</source>
+        <target state="translated">Gratis: una alarma, con su misión, respaldo y control de despertar.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="From %@&#10;to %@." xml:space="preserve">
+        <source>From %@
+to %@.</source>
+        <target state="translated">De %@
+a %@.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="From the first ring to your feet on the floor." xml:space="preserve">
+        <source>From the first ring to your feet on the floor.</source>
+        <target state="translated">Desde el primer aviso hasta que pisas el suelo.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="From the first ring to your feet on the floor. You can change it later in Settings." xml:space="preserve">
+        <source>From the first ring to your feet on the floor. You can change it later in Settings.</source>
+        <target state="translated">Desde el primer timbre hasta que tus pies tocan el suelo. Puedes cambiarlo luego en Ajustes.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Full access. Your alarm is armed." xml:space="preserve">
+        <source>Full access. Your alarm is armed.</source>
+        <target state="translated">Acceso completo. Tu alarma está activada.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="GATE G0" xml:space="preserve">
+        <source>GATE G0</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Get out of bed and walk. Phone in your hand or your pocket. Every step counts the moment you take it." xml:space="preserve">
+        <source>Get out of bed and walk. Phone in your hand or your pocket. Every step counts the moment you take it.</source>
+        <target state="translated">Sal de la cama y camina. Teléfono en la mano o en el bolsillo. Cada paso cuenta al momento.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Get out of bed faster.&#10;Starting tomorrow." xml:space="preserve">
+        <source>Get out of bed faster.
+Starting tomorrow.</source>
+        <target state="translated">Sal de la cama más rápido.
+A partir de mañana.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Get up and scan your anchor" xml:space="preserve">
+        <source>Get up and scan your anchor</source>
+        <target state="translated">Levántate y escanea tu ancla</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Gives back about %lld hours a year" xml:space="preserve">
+        <source>Gives back about %lld hours a year</source>
+        <target state="translated">Te devuelve unas %lld horas al año</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Gives back about %lld hours a year · Recommended" xml:space="preserve">
+        <source>Gives back about %lld hours a year · Recommended</source>
+        <target state="translated">Te devuelve unas %lld horas al año · Recomendado</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Goal" xml:space="preserve">
+        <source>Goal</source>
+        <target state="translated">Objetivo</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Got it." xml:space="preserve">
+        <source>Got it.</source>
+        <target state="translated">Entendido.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="HELP" xml:space="preserve">
+        <source>HELP</source>
+        <target state="translated">AYUDA</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="HOW A MORNING GOES" xml:space="preserve">
+        <source>HOW A MORNING GOES</source>
+        <target state="translated">CÓMO ES UNA MAÑANA</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Hold the button to commit. Footfall keeps the time every morning and shows it to you." xml:space="preserve">
+        <source>Hold the button to commit. Footfall keeps the time every morning and shows it to you.</source>
+        <target state="translated">Mantén pulsado el botón para comprometerte. Footfall mide el tiempo cada mañana y te lo muestra.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Hold the top of your iPhone near the tag you want as your anchor." xml:space="preserve">
+        <source>Hold the top of your iPhone near the tag you want as your anchor.</source>
+        <target state="translated">Acerca la parte superior de tu iPhone a la etiqueta que quieres como ancla.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Hold the top of your iPhone near your anchor tag." xml:space="preserve">
+        <source>Hold the top of your iPhone near your anchor tag.</source>
+        <target state="translated">Acerca la parte superior de tu iPhone a tu etiqueta ancla.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Hold to commit" xml:space="preserve">
+        <source>Hold to commit</source>
+        <target state="translated">Mantén pulsado para comprometerte</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Hold to raise the sun" xml:space="preserve">
+        <source>Hold to raise the sun</source>
+        <target state="translated">Mantén pulsado para que salga el sol</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Holding arms this alarm. Then the plans; one alarm is always free." xml:space="preserve">
+        <source>Holding arms this alarm. Then the plans; one alarm is always free.</source>
+        <target state="translated">Al mantener pulsado se activa esta alarma. Después, los planes; una alarma es siempre gratis.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="How long does getting up take now?" xml:space="preserve">
+        <source>How long does getting up take now?</source>
+        <target state="translated">¿Cuánto tardas ahora en levantarte?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="How long does it take you to get out of bed?" xml:space="preserve">
+        <source>How long does it take you to get out of bed?</source>
+        <target state="translated">¿Cuánto tardas en salir de la cama?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="I sleep straight through it" xml:space="preserve">
+        <source>I sleep straight through it</source>
+        <target state="translated">Duermo sin oírla</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="I snooze until it's too late" xml:space="preserve">
+        <source>I snooze until it's too late</source>
+        <target state="translated">Pospongo hasta que es tarde</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="I stay in bed on my phone" xml:space="preserve">
+        <source>I stay in bed on my phone</source>
+        <target state="translated">Me quedo en la cama con el móvil</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="I turn it off and fall back asleep" xml:space="preserve">
+        <source>I turn it off and fall back asleep</source>
+        <target state="translated">La apago y me vuelvo a dormir</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="I'm still up" xml:space="preserve">
+        <source>I'm still up</source>
+        <target state="translated">Sigo en pie</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Insights" xml:space="preserve">
+        <source>Insights</source>
+        <target state="translated">Estadísticas</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Insights come with Footfall Pro." xml:space="preserve">
+        <source>Insights come with Footfall Pro.</source>
+        <target state="translated">Las estadísticas vienen con Footfall Pro.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Is my alarm ready?" xml:space="preserve">
+        <source>Is my alarm ready?</source>
+        <target state="translated">¿Está lista mi alarma?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="It rings through Silent and Focus, like the Clock app." xml:space="preserve">
+        <source>It rings through Silent and Focus, like the Clock app.</source>
+        <target state="translated">Suena aunque esté en Silencio o en un modo de concentración, como la app Reloj.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="It was the sound I picked" xml:space="preserve">
+        <source>It was the sound I picked</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="LIGHTS ON" xml:space="preserve">
+        <source>LIGHTS ON</source>
+        <target state="translated">LUZ ENCENDIDA</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Label" xml:space="preserve">
+        <source>Label</source>
+        <target state="translated">Etiqueta</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Last 7 days: %@, %lld under target, average %@." xml:space="preserve">
+        <source>Last 7 days: %@, %lld under target, average %@.</source>
+        <target state="translated">Últimos 7 días: %@, %lld bajo el objetivo, media %@.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Last 7 days: %@, average %@." xml:space="preserve">
+        <source>Last 7 days: %@, average %@.</source>
+        <target state="translated">Últimos 7 días: %@, media %@.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Let it ring" xml:space="preserve">
+        <source>Let it ring</source>
+        <target state="translated">Dejar que suene</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Lights on" xml:space="preserve">
+        <source>Lights on</source>
+        <target state="translated">Luz encendida</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Lights on." xml:space="preserve">
+        <source>Lights on.</source>
+        <target state="translated">Luz encendida.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Looks right" xml:space="preserve">
+        <source>Looks right</source>
+        <target state="translated">Se ve bien</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="MORNING" xml:space="preserve">
+        <source>MORNING</source>
+        <target state="translated">MAÑANA</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Manage subscription" xml:space="preserve">
+        <source>Manage subscription</source>
+        <target state="translated">Gestionar suscripción</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Matches the photo of your spot. Nothing is uploaded." xml:space="preserve">
+        <source>Matches the photo of your spot. Nothing is uploaded.</source>
+        <target state="translated">Lo compara con la foto de tu lugar. No se sube nada.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Matching" xml:space="preserve">
+        <source>Matching</source>
+        <target state="translated">Comparando</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Math" xml:space="preserve">
+        <source>Math</source>
+        <target state="translated">Sumas</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Mission" xml:space="preserve">
+        <source>Mission</source>
+        <target state="translated">Misión</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Mission done: you see your time against your target." xml:space="preserve">
+        <source>Mission done: you see your time against your target.</source>
+        <target state="translated">Misión cumplida: ves tu tiempo frente a tu objetivo.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="More alarms, your record,&#10;every sound." xml:space="preserve">
+        <source>More alarms, your record,
+every sound.</source>
+        <target state="translated">Más alarmas, tu registro,
+todos los sonidos.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Motion" xml:space="preserve">
+        <source>Motion</source>
+        <target state="translated">Movimiento</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Move for one minute" xml:space="preserve">
+        <source>Move for one minute</source>
+        <target state="translated">Muévete durante un minuto</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Moving a lot. One wake time every day, weekends included, is the habit research supports most." xml:space="preserve">
+        <source>Moving a lot. One wake time every day, weekends included, is the habit research supports most.</source>
+        <target state="translated">Cambia mucho. Una misma hora de despertar cada día, incluido el fin de semana, es el hábito que más respalda la investigación.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="NIGHT TEST" xml:space="preserve">
+        <source>NIGHT TEST</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="NIGHTS" xml:space="preserve">
+        <source>NIGHTS</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Needs %lld mornings on each side of 7 hours to compare." xml:space="preserve">
+        <source>Needs %lld mornings on each side of 7 hours to compare.</source>
+        <target state="translated">Hacen falta %lld mañanas a cada lado de las 7 horas para comparar.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Needs setup" xml:space="preserve">
+        <source>Needs setup</source>
+        <target state="translated">Falta configurar</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Never being late again" xml:space="preserve">
+        <source>Never being late again</source>
+        <target state="translated">No volver a llegar tarde</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="New alarm" xml:space="preserve">
+        <source>New alarm</source>
+        <target state="translated">Nueva alarma</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Next alarm %@" xml:space="preserve">
+        <source>Next alarm %@</source>
+        <target state="translated">Próxima alarma %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Next alarm in %@ unless you finish" xml:space="preserve">
+        <source>Next alarm in %@ unless you finish</source>
+        <target state="translated">Próxima alarma en %@ si no terminas</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Next alarm is ringing" xml:space="preserve">
+        <source>Next alarm is ringing</source>
+        <target state="translated">Está sonando la siguiente alarma</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Next alarm: %@" xml:space="preserve">
+        <source>Next alarm: %@</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Next, iOS asks to let Footfall ring as an alarm." xml:space="preserve">
+        <source>Next, iOS asks to let Footfall ring as an alarm.</source>
+        <target state="translated">A continuación, iOS pedirá permiso para que Footfall suene como alarma.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Night test" xml:space="preserve">
+        <source>Night test</source>
+        <target state="translated">Prueba nocturna</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No active Footfall plan was found for this Apple Account." xml:space="preserve">
+        <source>No active Footfall plan was found for this Apple Account.</source>
+        <target state="translated">No se encontró ningún plan activo de Footfall para esta cuenta de Apple.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No alarm is set in Footfall." xml:space="preserve">
+        <source>No alarm is set in Footfall.</source>
+        <target state="translated">No hay ninguna alarma en Footfall.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No alarm is set. Add one for tomorrow morning first." xml:space="preserve">
+        <source>No alarm is set. Add one for tomorrow morning first.</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No alarm set" xml:space="preserve">
+        <source>No alarm set</source>
+        <target state="translated">Sin alarma</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No backups. Open Footfall." xml:space="preserve">
+        <source>No backups. Open Footfall.</source>
+        <target state="translated">Sin respaldo. Abre Footfall.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No day picked: it rings once." xml:space="preserve">
+        <source>No day picked: it rings once.</source>
+        <target state="translated">Ningún día elegido: suena una vez.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No light to turn on? Solve sums instead" xml:space="preserve">
+        <source>No light to turn on? Solve sums instead</source>
+        <target state="translated">¿No hay luz que encender? Resuelve sumas</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No sleep from Health for these mornings. Sleep is recorded by Apple Watch or a sleep app. Access can be changed in the Health app." xml:space="preserve">
+        <source>No sleep from Health for these mornings. Sleep is recorded by Apple Watch or a sleep app. Access can be changed in the Health app.</source>
+        <target state="translated">No hay sueño en Salud para estas mañanas. El sueño lo registra el Apple Watch o una app de sueño. Puedes cambiar el acceso en la app Salud.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No tag was read. Try again." xml:space="preserve">
+        <source>No tag was read. Try again.</source>
+        <target state="translated">No se leyó ninguna etiqueta. Inténtalo de nuevo.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No time yet" xml:space="preserve">
+        <source>No time yet</source>
+        <target state="translated">Todavía no hay tiempo</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Not allowed" xml:space="preserve">
+        <source>Not allowed</source>
+        <target state="translated">No permitido</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Not asked yet" xml:space="preserve">
+        <source>Not asked yet</source>
+        <target state="translated">Aún no solicitado</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Not matching? Solve sums instead" xml:space="preserve">
+        <source>Not matching? Solve sums instead</source>
+        <target state="translated">¿No coincide? Resuelve sumas</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Not read yet. Walk to your tag and tap the button." xml:space="preserve">
+        <source>Not read yet. Walk to your tag and tap the button.</source>
+        <target state="translated">Aún no leída. Ve hasta tu etiqueta y toca el botón.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Not ready: %@" xml:space="preserve">
+        <source>Not ready: %@</source>
+        <target state="translated">No está lista: %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Not scheduled. Open Footfall." xml:space="preserve">
+        <source>Not scheduled. Open Footfall.</source>
+        <target state="translated">No programada. Abre Footfall.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Notes, e.g. banner swiped away, no lock screen alert" xml:space="preserve">
+        <source>Notes, e.g. banner swiped away, no lock screen alert</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Nothing to pay today. Free for %@, then %@. Renews automatically until cancelled." xml:space="preserve">
+        <source>Nothing to pay today. Free for %@, then %@. Renews automatically until cancelled.</source>
+        <target state="translated">Hoy no pagas nada. Gratis durante %@, después %@. Se renueva automáticamente hasta que canceles.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="ON YOUR FEET AT · 14 DAYS" xml:space="preserve">
+        <source>ON YOUR FEET AT · 14 DAYS</source>
+        <target state="translated">EN PIE A LAS · 14 DÍAS</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="ONE PROMISE" xml:space="preserve">
+        <source>ONE PROMISE</source>
+        <target state="translated">UNA PROMESA</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Off" xml:space="preserve">
+        <source>Off</source>
+        <target state="translated">No</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="On my feet within %@ of the first ring." xml:space="preserve">
+        <source>On my feet within %@ of the first ring.</source>
+        <target state="translated">En pie en menos de %@ desde el primer timbre.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Once" xml:space="preserve">
+        <source>Once</source>
+        <target state="translated">Una vez</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="One payment. It does not renew. Restore it on any iPhone with the same Apple Account." xml:space="preserve">
+        <source>One payment. It does not renew. Restore it on any iPhone with the same Apple Account.</source>
+        <target state="translated">Un solo pago. No se renueva. Restáuralo en cualquier iPhone con la misma cuenta de Apple.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Open Footfall" xml:space="preserve">
+        <source>Open Footfall</source>
+        <target state="translated">Abrir Footfall</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Open Footfall to finish your mission." xml:space="preserve">
+        <source>Open Footfall to finish your mission.</source>
+        <target state="translated">Abre Footfall para terminar tu misión.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Open Settings" xml:space="preserve">
+        <source>Open Settings</source>
+        <target state="translated">Abrir Ajustes</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Open the curtains or step outside" xml:space="preserve">
+        <source>Open the curtains or step outside</source>
+        <target state="translated">Abre las cortinas o sal fuera</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Opened %@ after the scheduled time." xml:space="preserve">
+        <source>Opened %@ after the scheduled time.</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Opens Footfall on the morning mission." xml:space="preserve">
+        <source>Opens Footfall on the morning mission.</source>
+        <target state="translated">Abre Footfall en la misión de la mañana.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Opens Settings, where the night test is." xml:space="preserve">
+        <source>Opens Settings, where the night test is.</source>
+        <target state="translated">Abre Ajustes, donde está la prueba nocturna.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Opens a short proof that you are still up." xml:space="preserve">
+        <source>Opens a short proof that you are still up.</source>
+        <target state="translated">Abre una breve prueba de que sigues en pie.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Opens insights: 30 days and how steady your wake-up time is." xml:space="preserve">
+        <source>Opens insights: 30 days and how steady your wake-up time is.</source>
+        <target state="translated">Abre las estadísticas: 30 días y lo regular que es tu hora de despertar.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Over 30 minutes" xml:space="preserve">
+        <source>Over 30 minutes</source>
+        <target state="translated">Más de 30 minutos</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="PLAN" xml:space="preserve">
+        <source>PLAN</source>
+        <target state="translated">PLAN</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="PRACTICE RUN" xml:space="preserve">
+        <source>PRACTICE RUN</source>
+        <target state="translated">ENSAYO</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Photograph the same spot you saved, such as the bathroom sink." xml:space="preserve">
+        <source>Photograph the same spot you saved, such as the bathroom sink.</source>
+        <target state="translated">Fotografía el mismo lugar que guardaste, como el lavabo.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Photograph the same spot." xml:space="preserve">
+        <source>Photograph the same spot.</source>
+        <target state="translated">Fotografía el mismo lugar.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Photograph the spot" xml:space="preserve">
+        <source>Photograph the spot</source>
+        <target state="translated">Fotografiar el lugar</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Photograph your spot first. The alarm ends when you photograph it again." xml:space="preserve">
+        <source>Photograph your spot first. The alarm ends when you photograph it again.</source>
+        <target state="translated">Primero fotografía tu lugar. La alarma termina cuando lo vuelvas a fotografiar.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pick your mission" xml:space="preserve">
+        <source>Pick your mission</source>
+        <target state="translated">Elige tu misión</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Plays a preview." xml:space="preserve">
+        <source>Plays a preview.</source>
+        <target state="translated">Reproduce una muestra.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Plays a preview. Comes with Footfall Pro." xml:space="preserve">
+        <source>Plays a preview. Comes with Footfall Pro.</source>
+        <target state="translated">Reproduce una muestra. Viene con Footfall Pro.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Point the camera at a light that is on." xml:space="preserve">
+        <source>Point the camera at a light that is on.</source>
+        <target state="translated">Apunta la cámara a una luz encendida.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Press and hold." xml:space="preserve">
+        <source>Press and hold.</source>
+        <target state="translated">Mantén pulsado.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Privacy" xml:space="preserve">
+        <source>Privacy</source>
+        <target state="translated">Privacidad</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Privacy Policy" xml:space="preserve">
+        <source>Privacy Policy</source>
+        <target state="translated">Política de privacidad</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Prove it now or the alarm rings again." xml:space="preserve">
+        <source>Prove it now or the alarm rings again.</source>
+        <target state="translated">Demuéstralo ahora o la alarma volverá a sonar.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pulse" xml:space="preserve">
+        <source>Pulse</source>
+        <target state="translated">Pulso</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pulse, Chime, Siren and Drum, besides Sunrise." xml:space="preserve">
+        <source>Pulse, Chime, Siren and Drum, besides Sunrise.</source>
+        <target state="translated">Pulso, Campanilla, Sirena y Tambor, además de Amanecer.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Purchase failed. Try again." xml:space="preserve">
+        <source>Purchase failed. Try again.</source>
+        <target state="translated">La compra falló. Inténtalo de nuevo.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Reaching %@ gives back about %lld hours a year, estimated from your answer." xml:space="preserve">
+        <source>Reaching %@ gives back about %lld hours a year, estimated from your answer.</source>
+        <target state="translated">Llegar a %@ te devuelve unas %lld horas al año, estimadas a partir de tu respuesta.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Reading" xml:space="preserve">
+        <source>Reading</source>
+        <target state="translated">Leyendo</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Ready, backups armed" xml:space="preserve">
+        <source>Ready, backups armed</source>
+        <target state="translated">Lista, respaldo activado</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Ready. Footfall rings %@, then every 3 minutes until you are up." xml:space="preserve">
+        <source>Ready. Footfall rings %@, then every 3 minutes until you are up.</source>
+        <target state="translated">Lista. Footfall suena %@ y luego cada 3 minutos hasta que estés en pie.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Ready. It rings through Silent and Focus, then every 3 minutes until you are up." xml:space="preserve">
+        <source>Ready. It rings through Silent and Focus, then every 3 minutes until you are up.</source>
+        <target state="translated">Lista. Suena aunque esté en Silencio o en un modo de concentración, y luego cada 3 minutos hasta que estés en pie.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Remind me a day before it ends" xml:space="preserve">
+        <source>Remind me a day before it ends</source>
+        <target state="translated">Recordármelo un día antes de que termine</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Research favours the same wake time every day, weekends included. It makes mornings easier to keep." xml:space="preserve">
+        <source>Research favours the same wake time every day, weekends included. It makes mornings easier to keep.</source>
+        <target state="translated">La investigación recomienda la misma hora de despertar cada día, incluido el fin de semana. Así las mañanas cuestan menos.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Research links a steady wake time to better sleep, more than sleep length (Windred et al., SLEEP 2024)." xml:space="preserve">
+        <source>Research links a steady wake time to better sleep, more than sleep length (Windred et al., SLEEP 2024).</source>
+        <target state="translated">La investigación vincula una hora de despertar regular con dormir mejor, más que la duración del sueño (Windred et al., SLEEP 2024).</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Restore" xml:space="preserve">
+        <source>Restore</source>
+        <target state="translated">Restaurar</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Restore purchases" xml:space="preserve">
+        <source>Restore purchases</source>
+        <target state="translated">Restaurar compras</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Right on your usual %@." xml:space="preserve">
+        <source>Right on your usual %@.</source>
+        <target state="translated">Justo en tus %@ habituales.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Ringing in 10 seconds." xml:space="preserve">
+        <source>Ringing in 10 seconds.</source>
+        <target state="translated">Sonará en 10 segundos.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Rings %@" xml:space="preserve">
+        <source>Rings %@</source>
+        <target state="translated">Suena %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Rings again 5 minutes later unless you confirm you're still up." xml:space="preserve">
+        <source>Rings again 5 minutes later unless you confirm you're still up.</source>
+        <target state="translated">Vuelve a sonar 5 minutos después salvo que confirmes que sigues en pie.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Rings in %@" xml:space="preserve">
+        <source>Rings in %@</source>
+        <target state="translated">Suena en %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Rings in 10 seconds with this sound, through Silent and Focus. Lock your phone to hear it as you will in the morning." xml:space="preserve">
+        <source>Rings in 10 seconds with this sound, through Silent and Focus. Lock your phone to hear it as you will in the morning.</source>
+        <target state="translated">Suena en 10 segundos con este sonido, también en silencio y con Concentración. Bloquea el iPhone para oírla como por la mañana.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Rings through Silent and Focus, like the Clock app." xml:space="preserve">
+        <source>Rings through Silent and Focus, like the Clock app.</source>
+        <target state="translated">Suena aunque esté en Silencio o en un modo de concentración, como la app Reloj.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Run it again" xml:space="preserve">
+        <source>Run it again</source>
+        <target state="translated">Repetir</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="SINCE THE ALARM" xml:space="preserve">
+        <source>SINCE THE ALARM</source>
+        <target state="translated">DESDE LA ALARMA</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="SLEEP AND GETTING UP · 30 DAYS" xml:space="preserve">
+        <source>SLEEP AND GETTING UP · 30 DAYS</source>
+        <target state="translated">SUEÑO Y LEVANTARSE · 30 DÍAS</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="SPOT PHOTO" xml:space="preserve">
+        <source>SPOT PHOTO</source>
+        <target state="translated">FOTO DEL LUGAR</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Save" xml:space="preserve">
+        <source>Save</source>
+        <target state="translated">Guardar</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Save %lld%%" xml:space="preserve">
+        <source>Save %lld%%</source>
+        <target state="translated">Ahorra un %lld %%</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Save this night" xml:space="preserve">
+        <source>Save this night</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Saved" xml:space="preserve">
+        <source>Saved</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Says when Footfall rings next and whether its backups are armed." xml:space="preserve">
+        <source>Says when Footfall rings next and whether its backups are armed.</source>
+        <target state="translated">Dice cuándo suena Footfall la próxima vez y si su respaldo está activado.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Scan a barcode" xml:space="preserve">
+        <source>Scan a barcode</source>
+        <target state="translated">Escanear un código de barras</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Scan the barcode of your anchor" xml:space="preserve">
+        <source>Scan the barcode of your anchor</source>
+        <target state="translated">Escanea el código de barras de tu ancla</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Scan your anchor once more." xml:space="preserve">
+        <source>Scan your anchor once more.</source>
+        <target state="translated">Escanea tu ancla una vez más.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Seconds" xml:space="preserve">
+        <source>Seconds</source>
+        <target state="translated">Segundos</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="See whether short nights make your mornings slower. Footfall reads your sleep from Health on this iPhone, only to show it here." xml:space="preserve">
+        <source>See whether short nights make your mornings slower. Footfall reads your sleep from Health on this iPhone, only to show it here.</source>
+        <target state="translated">Comprueba si las noches cortas hacen más lentas tus mañanas. Footfall lee tu sueño en Salud en este iPhone, solo para mostrarlo aquí.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Selected days" xml:space="preserve">
+        <source>Selected days</source>
+        <target state="translated">Días elegidos</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Set a target" xml:space="preserve">
+        <source>Set a target</source>
+        <target state="translated">Fijar un objetivo</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Set your anchor" xml:space="preserve">
+        <source>Set your anchor</source>
+        <target state="translated">Elegir tu ancla</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Set your target" xml:space="preserve">
+        <source>Set your target</source>
+        <target state="translated">Fija tu objetivo</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Settings" xml:space="preserve">
+        <source>Settings</source>
+        <target state="translated">Ajustes</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Seven nights, one condition each, on two iPhones. A late or missing alarm is a miss." xml:space="preserve">
+        <source>Seven nights, one condition each, on two iPhones. A late or missing alarm is a miss.</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Share this morning" xml:space="preserve">
+        <source>Share this morning</source>
+        <target state="translated">Compartir esta mañana</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Shifting a little. Keeping one time every day makes mornings easier." xml:space="preserve">
+        <source>Shifting a little. Keeping one time every day makes mornings easier.</source>
+        <target state="translated">Cambia un poco. Mantener la misma hora cada día hace las mañanas más fáciles.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Short beeps in fours" xml:space="preserve">
+        <source>Short beeps in fours</source>
+        <target state="translated">Pitidos cortos de cuatro en cuatro</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Short sleep deepens morning grogginess (Hilditch &amp; McHill, 2019). Adults need 7 hours or more (Watson et al., 2015)." xml:space="preserve">
+        <source>Short sleep deepens morning grogginess (Hilditch &amp; McHill, 2019). Adults need 7 hours or more (Watson et al., 2015).</source>
+        <target state="translated">Dormir poco aumenta el aturdimiento al despertar (Hilditch y McHill, 2019). Los adultos necesitan 7 horas o más (Watson et al., 2015).</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Show after the mission" xml:space="preserve">
+        <source>Show after the mission</source>
+        <target state="translated">Mostrar después de la misión</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Silences Footfall until the next ring." xml:space="preserve">
+        <source>Silences Footfall until the next ring.</source>
+        <target state="translated">Silencia Footfall hasta el siguiente aviso.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Silent without Pro. Only your first alarm rings." xml:space="preserve">
+        <source>Silent without Pro. Only your first alarm rings.</source>
+        <target state="translated">Silenciada sin Pro. Solo suena tu primera alarma.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Siren" xml:space="preserve">
+        <source>Siren</source>
+        <target state="translated">Sirena</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Skip %@" xml:space="preserve">
+        <source>Skip %@</source>
+        <target state="translated">Saltar el %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Skip for now" xml:space="preserve">
+        <source>Skip for now</source>
+        <target state="translated">Ahora no</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Skip the try-out" xml:space="preserve">
+        <source>Skip the try-out</source>
+        <target state="translated">Saltar el ensayo</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Skipping %@." xml:space="preserve">
+        <source>Skipping %@.</source>
+        <target state="translated">Sin alarma el %@.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Skipping %@. Rings again %@." xml:space="preserve">
+        <source>Skipping %@. Rings again %@.</source>
+        <target state="translated">Sin alarma el %@. Vuelve a sonar el %@.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Skipping this close to the alarm takes your mission. It is the same proof as in the morning." xml:space="preserve">
+        <source>Skipping this close to the alarm takes your mission. It is the same proof as in the morning.</source>
+        <target state="translated">Tan cerca de la alarma, saltarla requiere tu misión. La misma prueba que por la mañana.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Snooze" xml:space="preserve">
+        <source>Snooze</source>
+        <target state="translated">Posponer</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Snooze limit" xml:space="preserve">
+        <source>Snooze limit</source>
+        <target state="translated">Posponer</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Snooze waits for the next ring, about 3 minutes. Your time to floor keeps counting from the first ring." xml:space="preserve">
+        <source>Snooze waits for the next ring, about 3 minutes. Your time to floor keeps counting from the first ring.</source>
+        <target state="translated">Posponer dura hasta el siguiente aviso, unos 3 minutos. Tu tiempo hasta el suelo sigue contando desde el primer aviso.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Snoozed once. The clock kept counting." xml:space="preserve">
+        <source>Snoozed once. The clock kept counting.</source>
+        <target state="translated">Pospusiste una vez. El reloj siguió contando.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Snoozed twice. The clock kept counting." xml:space="preserve">
+        <source>Snoozed twice. The clock kept counting.</source>
+        <target state="translated">Pospusiste dos veces. El reloj siguió contando.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="So far, how long you sleep does not change how fast you get up." xml:space="preserve">
+        <source>So far, how long you sleep does not change how fast you get up.</source>
+        <target state="translated">De momento, lo que duermes no cambia lo rápido que te levantas.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Soft notes that speed up" xml:space="preserve">
+        <source>Soft notes that speed up</source>
+        <target state="translated">Notas suaves que se aceleran</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Solve one sum." xml:space="preserve">
+        <source>Solve one sum.</source>
+        <target state="translated">Resuelve una suma.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Solve three sums. Works anywhere, weaker than the others." xml:space="preserve">
+        <source>Solve three sums. Works anywhere, weaker than the others.</source>
+        <target state="translated">Resuelve tres sumas. Funciona en cualquier sitio, pero es más débil que las demás.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Something that lives far from your bed. Tomorrow you scan it again to end the alarm." xml:space="preserve">
+        <source>Something that lives far from your bed. Tomorrow you scan it again to end the alarm.</source>
+        <target state="translated">Algo que esté lejos de tu cama. Mañana lo volverás a escanear para apagar la alarma.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Somewhere you have to walk to, such as the bathroom sink." xml:space="preserve">
+        <source>Somewhere you have to walk to, such as the bathroom sink.</source>
+        <target state="translated">Un lugar al que tengas que caminar, como el lavabo del baño.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Sound" xml:space="preserve">
+        <source>Sound</source>
+        <target state="translated">Sonido</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Spot photo" xml:space="preserve">
+        <source>Spot photo</source>
+        <target state="translated">Foto del lugar</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Spot saved. Retake it." xml:space="preserve">
+        <source>Spot saved. Retake it.</source>
+        <target state="translated">Lugar guardado. Repetir la foto.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Stand up and walk. Phone in your hand." xml:space="preserve">
+        <source>Stand up and walk. Phone in your hand.</source>
+        <target state="translated">Levántate y camina. Teléfono en la mano.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Start" xml:space="preserve">
+        <source>Start</source>
+        <target state="translated">Empezar</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Start Footfall" xml:space="preserve">
+        <source>Start Footfall</source>
+        <target state="translated">Empezar con Footfall</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Start mission" xml:space="preserve">
+        <source>Start mission</source>
+        <target state="translated">Empezar misión</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Start my free %@" xml:space="preserve">
+        <source>Start my free %@</source>
+        <target state="translated">Empezar mis %@ gratis</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Start the day" xml:space="preserve">
+        <source>Start the day</source>
+        <target state="translated">Empezar el día</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Start the practice run" xml:space="preserve">
+        <source>Start the practice run</source>
+        <target state="translated">Empezar el ensayo</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Start with one free alarm" xml:space="preserve">
+        <source>Start with one free alarm</source>
+        <target state="translated">Empezar con una alarma gratis</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Starting the camera" xml:space="preserve">
+        <source>Starting the camera</source>
+        <target state="translated">Iniciando la cámara</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Steady. You are up at about the same time every morning." xml:space="preserve">
+        <source>Steady. You are up at about the same time every morning.</source>
+        <target state="translated">Regular. Te levantas a la misma hora más o menos cada mañana.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Step %lld of %lld" xml:space="preserve">
+        <source>Step %lld of %lld</source>
+        <target state="translated">Paso %lld de %lld</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Steps not counting? Solve sums instead" xml:space="preserve">
+        <source>Steps not counting? Solve sums instead</source>
+        <target state="translated">¿No cuenta los pasos? Resuelve sumas</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Still dark." xml:space="preserve">
+        <source>Still dark.</source>
+        <target state="translated">Todavía está oscuro.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Still in bed. Finish your mission." xml:space="preserve">
+        <source>Still in bed. Finish your mission.</source>
+        <target state="translated">Sigues en la cama. Termina tu misión.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Stop" xml:space="preserve">
+        <source>Stop</source>
+        <target state="translated">Detener</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Stop opens your mission. The clock has been running since the first ring." xml:space="preserve">
+        <source>Stop opens your mission. The clock has been running since the first ring.</source>
+        <target state="translated">Detener abre tu misión. El reloj corre desde el primer timbre.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Streak" xml:space="preserve">
+        <source>Streak</source>
+        <target state="translated">Racha</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Sunrise" xml:space="preserve">
+        <source>Sunrise</source>
+        <target state="translated">Amanecer</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Support" xml:space="preserve">
+        <source>Support</source>
+        <target state="translated">Soporte</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="TESTING" xml:space="preserve">
+        <source>TESTING</source>
+        <target state="translated">PRUEBAS</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="THIS MORNING · %@" xml:space="preserve">
+        <source>THIS MORNING · %@</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="TIME TO FLOOR" xml:space="preserve">
+        <source>TIME TO FLOOR</source>
+        <target state="translated">TIEMPO HASTA EL SUELO</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="TIME TO FLOOR · 30 DAYS" xml:space="preserve">
+        <source>TIME TO FLOOR · 30 DAYS</source>
+        <target state="translated">TIEMPO HASTA EL SUELO · 30 DÍAS</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="TONIGHT" xml:space="preserve">
+        <source>TONIGHT</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tag gone? Solve sums instead" xml:space="preserve">
+        <source>Tag gone? Solve sums instead</source>
+        <target state="translated">¿No está la etiqueta? Resuelve sumas</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tag saved" xml:space="preserve">
+        <source>Tag saved</source>
+        <target state="translated">Etiqueta guardada</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tag saved. Leave it far from your bed." xml:space="preserve">
+        <source>Tag saved. Leave it far from your bed.</source>
+        <target state="translated">Etiqueta guardada. Déjala lejos de tu cama.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Take the photo" xml:space="preserve">
+        <source>Take the photo</source>
+        <target state="translated">Hacer la foto</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tap a sound to hear it." xml:space="preserve">
+        <source>Tap a sound to hear it.</source>
+        <target state="translated">Toca un sonido para escucharlo.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tap an NFC tag" xml:space="preserve">
+        <source>Tap an NFC tag</source>
+        <target state="translated">Toca una etiqueta NFC</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tap your tag" xml:space="preserve">
+        <source>Tap your tag</source>
+        <target state="translated">Toca tu etiqueta</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Target" xml:space="preserve">
+        <source>Target</source>
+        <target state="translated">Objetivo</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Terms" xml:space="preserve">
+        <source>Terms</source>
+        <target state="translated">Condiciones</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Terms of Use" xml:space="preserve">
+        <source>Terms of Use</source>
+        <target state="translated">Condiciones de uso</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Test alarm. This is how Footfall sounds in the morning." xml:space="preserve">
+        <source>Test alarm. This is how Footfall sounds in the morning.</source>
+        <target state="translated">Alarma de prueba. Así suena Footfall por la mañana.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Test the alarm" xml:space="preserve">
+        <source>Test the alarm</source>
+        <target state="translated">Probar la alarma</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That answer is wrong." xml:space="preserve">
+        <source>That answer is wrong.</source>
+        <target state="translated">Esa respuesta es incorrecta.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That did not schedule." xml:space="preserve">
+        <source>That did not schedule.</source>
+        <target state="translated">No se programó.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That did not schedule. Your previous alarm is still set." xml:space="preserve">
+        <source>That did not schedule. Your previous alarm is still set.</source>
+        <target state="translated">No se programó. Tu alarma anterior sigue activa.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That is a different tag." xml:space="preserve">
+        <source>That is a different tag.</source>
+        <target state="translated">Es otra etiqueta.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That is a different tag. Find your anchor tag." xml:space="preserve">
+        <source>That is a different tag. Find your anchor tag.</source>
+        <target state="translated">Es otra etiqueta. Busca tu etiqueta ancla.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That is more than %lld full days." xml:space="preserve">
+        <source>That is more than %lld full days.</source>
+        <target state="translated">Son más de %lld días completos.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That is not the spot. Try again from the same place." xml:space="preserve">
+        <source>That is not the spot. Try again from the same place.</source>
+        <target state="translated">Ese no es el lugar. Inténtalo de nuevo desde el mismo sitio.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That is your time to floor. Footfall measures it every morning, from the first ring." xml:space="preserve">
+        <source>That is your time to floor. Footfall measures it every morning, from the first ring.</source>
+        <target state="translated">Ese es tu tiempo hasta el suelo. Footfall lo mide cada mañana desde el primer timbre.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That morning stays quiet. The alarm rings as usual after it." xml:space="preserve">
+        <source>That morning stays quiet. The alarm rings as usual after it.</source>
+        <target state="translated">Esa mañana no suena. Después, la alarma suena como siempre.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That tag could not be read. Try again." xml:space="preserve">
+        <source>That tag could not be read. Try again.</source>
+        <target state="translated">No se pudo leer esa etiqueta. Inténtalo de nuevo.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That was awake. Tomorrow the clock starts at the first ring, half asleep. That is what your %@ target is for." xml:space="preserve">
+        <source>That was awake. Tomorrow the clock starts at the first ring, half asleep. That is what your %@ target is for.</source>
+        <target state="translated">Eso fue despierto. Mañana el reloj empieza con el primer timbre, medio dormido. Para eso es tu objetivo de %@.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That's it. Hold it there." xml:space="preserve">
+        <source>That's it. Hold it there.</source>
+        <target state="translated">Eso es. Mantenlo ahí.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That's not your anchor." xml:space="preserve">
+        <source>That's not your anchor.</source>
+        <target state="translated">Esa no es tu ancla.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The alarm ends when this is done. Walking needs no setup. The anchor is the strictest." xml:space="preserve">
+        <source>The alarm ends when this is done. Walking needs no setup. The anchor is the strictest.</source>
+        <target state="translated">La alarma termina cuando esto está hecho. Caminar no necesita preparación. El ancla es lo más estricto.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The alarm only stops when your mission is done, away from the bed." xml:space="preserve">
+        <source>The alarm only stops when your mission is done, away from the bed.</source>
+        <target state="translated">La alarma solo se detiene cuando tu misión está hecha, lejos de la cama.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The alarm rings that morning after all." xml:space="preserve">
+        <source>The alarm rings that morning after all.</source>
+        <target state="translated">La alarma sonará esa mañana de todos modos.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The alarm stops when you are on your feet." xml:space="preserve">
+        <source>The alarm stops when you are on your feet.</source>
+        <target state="translated">La alarma se detiene cuando estás en pie.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The clock keeps running until your feet are on the floor, and you see the time." xml:space="preserve">
+        <source>The clock keeps running until your feet are on the floor, and you see the time.</source>
+        <target state="translated">El reloj sigue hasta que tus pies tocan el suelo, y ves el tiempo.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The morning is counted." xml:space="preserve">
+        <source>The morning is counted.</source>
+        <target state="translated">La mañana cuenta.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The plans did not load. Check your connection and try again." xml:space="preserve">
+        <source>The plans did not load. Check your connection and try again.</source>
+        <target state="translated">Los planes no se cargaron. Revisa tu conexión e inténtalo de nuevo.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The plans did not load. Try again in a moment." xml:space="preserve">
+        <source>The plans did not load. Try again in a moment.</source>
+        <target state="translated">Los planes no se cargaron. Inténtalo de nuevo en un momento.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The spot you saved" xml:space="preserve">
+        <source>The spot you saved</source>
+        <target state="translated">El lugar que guardaste</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The standard alarm sound" xml:space="preserve">
+        <source>The standard alarm sound</source>
+        <target state="translated">El sonido de alarma estándar</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The test did not schedule. Check that alarms are allowed for Footfall in Settings." xml:space="preserve">
+        <source>The test did not schedule. Check that alarms are allowed for Footfall in Settings.</source>
+        <target state="translated">La prueba no se programó. Comprueba en Ajustes que Footfall puede programar alarmas.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Then it is %@. Cancel in Settings before then and you pay nothing." xml:space="preserve">
+        <source>Then it is %@. Cancel in Settings before then and you pay nothing.</source>
+        <target state="translated">Después son %@. Cancela en Ajustes antes y no pagas nada.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="There is no close button. The alarm ends when the mission is finished." xml:space="preserve">
+        <source>There is no close button. The alarm ends when the mission is finished.</source>
+        <target state="translated">No hay botón de cerrar. La alarma termina cuando acabas la misión.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="There is no snooze button. Stop opens the mission." xml:space="preserve">
+        <source>There is no snooze button. Stop opens the mission.</source>
+        <target state="translated">No hay botón de posponer. Detener abre la misión.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="This is %@ later than your weekday alarm. Under an hour makes Monday easier." xml:space="preserve">
+        <source>This is %@ later than your weekday alarm. Under an hour makes Monday easier.</source>
+        <target state="translated">Es %@ más tarde que tu alarma de entre semana. Menos de una hora hace el lunes más fácil.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="This is tomorrow morning, awake. The clock runs until your mission is done." xml:space="preserve">
+        <source>This is tomorrow morning, awake. The clock runs until your mission is done.</source>
+        <target state="translated">Esto es mañana por la mañana, pero despierto. El reloj corre hasta que terminas tu misión.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="This is what stands between you and silence. Walking needs no setup." xml:space="preserve">
+        <source>This is what stands between you and silence. Walking needs no setup.</source>
+        <target state="translated">Esto es lo que hay entre tú y el silencio. Caminar no necesita preparación.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Three small steps after the alarm. Tap one to write your own; clear it to get the suggestion back." xml:space="preserve">
+        <source>Three small steps after the alarm. Tap one to write your own; clear it to get the suggestion back.</source>
+        <target state="translated">Tres pequeños pasos tras la alarma. Toca uno para escribir el tuyo; si lo borras, vuelve la sugerencia.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Time from the first ring to your feet on the floor." xml:space="preserve">
+        <source>Time from the first ring to your feet on the floor.</source>
+        <target state="translated">Tiempo desde el primer timbre hasta que tus pies tocan el suelo.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Time to floor for the last 30 days" xml:space="preserve">
+        <source>Time to floor for the last 30 days</source>
+        <target state="translated">Tiempo hasta el suelo de los últimos 30 días</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Time to floor, how steady your wake-up is, and sleep from Health." xml:space="preserve">
+        <source>Time to floor, how steady your wake-up is, and sleep from Health.</source>
+        <target state="translated">Tiempo hasta el suelo, lo regular que es tu despertar y el sueño de Salud.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Time to get up" xml:space="preserve">
+        <source>Time to get up</source>
+        <target state="translated">Hora de levantarse</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Time to move before work" xml:space="preserve">
+        <source>Time to move before work</source>
+        <target state="translated">Tiempo para moverme antes del trabajo</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Today" xml:space="preserve">
+        <source>Today</source>
+        <target state="translated">Hoy</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tomorrow" xml:space="preserve">
+        <source>Tomorrow</source>
+        <target state="translated">Mañana</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tonight: %@" xml:space="preserve">
+        <source>Tonight: %@</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Toothpaste, a coffee jar. Anything with a barcode." xml:space="preserve">
+        <source>Toothpaste, a coffee jar. Anything with a barcode.</source>
+        <target state="translated">Pasta de dientes, un bote de café. Cualquier cosa con código de barras.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Try again" xml:space="preserve">
+        <source>Try again</source>
+        <target state="translated">Reintentar</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Try it now: walk ten steps and the sun comes up. Tomorrow it is the only way to end the alarm." xml:space="preserve">
+        <source>Try it now: walk ten steps and the sun comes up. Tomorrow it is the only way to end the alarm.</source>
+        <target state="translated">Pruébalo ahora: camina diez pasos y sale el sol. Mañana será la única forma de apagar la alarma.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Try it once" xml:space="preserve">
+        <source>Try it once</source>
+        <target state="translated">Probar una vez</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Turn on the main light or open the curtains and show the camera. Nothing to set up." xml:space="preserve">
+        <source>Turn on the main light or open the curtains and show the camera. Nothing to set up.</source>
+        <target state="translated">Enciende la luz principal o abre las cortinas y enséñaselo a la cámara. Sin preparación.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Turn on the main light or open the curtains, then point the camera at it." xml:space="preserve">
+        <source>Turn on the main light or open the curtains, then point the camera at it.</source>
+        <target state="translated">Enciende la luz principal o abre las cortinas y apunta la cámara hacia ella.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Turn on the main light or open the curtains. Light is one of the best-studied ways to shake off grogginess. Nothing to set up." xml:space="preserve">
+        <source>Turn on the main light or open the curtains. Light is one of the best-studied ways to shake off grogginess. Nothing to set up.</source>
+        <target state="translated">Enciende la luz principal o abre las cortinas. La luz es una de las formas mejor estudiadas de quitarse el aturdimiento. Sin preparación.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Twice" xml:space="preserve">
+        <source>Twice</source>
+        <target state="translated">Dos veces</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Two tones, loud early. For sleeping through alarms" xml:space="preserve">
+        <source>Two tones, loud early. For sleeping through alarms</source>
+        <target state="translated">Dos tonos, fuertes desde el principio. Para quien no oye las alarmas</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Type the sum." xml:space="preserve">
+        <source>Type the sum.</source>
+        <target state="translated">Escribe el resultado.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Unavailable until the last two minutes." xml:space="preserve">
+        <source>Unavailable until the last two minutes.</source>
+        <target state="translated">No disponible hasta los dos últimos minutos.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Under 5 minutes" xml:space="preserve">
+        <source>Under 5 minutes</source>
+        <target state="translated">Menos de 5 minutos</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Under my %@ target" xml:space="preserve">
+        <source>Under my %@ target</source>
+        <target state="translated">Por debajo de mi objetivo de %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Under target" xml:space="preserve">
+        <source>Under target</source>
+        <target state="translated">Bajo el objetivo</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Under your %@ target." xml:space="preserve">
+        <source>Under your %@ target.</source>
+        <target state="translated">Por debajo de tu objetivo de %@.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Undo" xml:space="preserve">
+        <source>Undo</source>
+        <target state="translated">Deshacer</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Until the mission is done, it rings again every 3 minutes for half an hour." xml:space="preserve">
+        <source>Until the mission is done, it rings again every 3 minutes for half an hour.</source>
+        <target state="translated">Hasta que termines la misión, vuelve a sonar cada 3 minutos durante media hora.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Up" xml:space="preserve">
+        <source>Up</source>
+        <target state="translated">En pie</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Usual" xml:space="preserve">
+        <source>Usual</source>
+        <target state="translated">Habitual</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="WAKE CHECK" xml:space="preserve">
+        <source>WAKE CHECK</source>
+        <target state="translated">CONTROL DE DESPERTAR</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="WALK IT OFF" xml:space="preserve">
+        <source>WALK IT OFF</source>
+        <target state="translated">A CAMINAR</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="WHAT IT ADDS UP TO" xml:space="preserve">
+        <source>WHAT IT ADDS UP TO</source>
+        <target state="translated">LO QUE SUMA</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Wake check" xml:space="preserve">
+        <source>Wake check</source>
+        <target state="translated">Control de despertar</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Wake check in 5 minutes. Stay on your feet." xml:space="preserve">
+        <source>Wake check in 5 minutes. Stay on your feet.</source>
+        <target state="translated">Control de despertar en 5 minutos. Sigue en pie.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Wake check: are you still up?" xml:space="preserve">
+        <source>Wake check: are you still up?</source>
+        <target state="translated">Control de despertar: ¿sigues en pie?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Walk %lld steps. Nothing to set up." xml:space="preserve">
+        <source>Walk %lld steps. Nothing to set up.</source>
+        <target state="translated">Camina %lld pasos. Sin preparación.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Walk %lld steps. Takes about ten seconds." xml:space="preserve">
+        <source>Walk %lld steps. Takes about ten seconds.</source>
+        <target state="translated">Camina %lld pasos. Son unos diez segundos.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Walk it off" xml:space="preserve">
+        <source>Walk it off</source>
+        <target state="translated">A caminar</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Walk to your anchor, a barcode (toothpaste, coffee jar) or an NFC sticker, and scan it." xml:space="preserve">
+        <source>Walk to your anchor, a barcode (toothpaste, coffee jar) or an NFC sticker, and scan it.</source>
+        <target state="translated">Ve hasta tu ancla, un código de barras (pasta de dientes, bote de café) o una pegatina NFC, y escanéala.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Walk to your tag and hold the top of your iPhone near it." xml:space="preserve">
+        <source>Walk to your tag and hold the top of your iPhone near it.</source>
+        <target state="translated">Ve hasta tu etiqueta y acerca la parte superior de tu iPhone.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Weekdays" xml:space="preserve">
+        <source>Weekdays</source>
+        <target state="translated">Entre semana</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Weekdays, weekends and naps, each with its own mission and backups." xml:space="preserve">
+        <source>Weekdays, weekends and naps, each with its own mission and backups.</source>
+        <target state="translated">Entre semana, fines de semana y siestas, cada una con su misión y su respaldo.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Weekends" xml:space="preserve">
+        <source>Weekends</source>
+        <target state="translated">Fines de semana</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Weekends you are up %lld minutes earlier than on weekdays." xml:space="preserve">
+        <source>Weekends you are up %lld minutes earlier than on weekdays.</source>
+        <target state="translated">Los fines de semana te levantas %lld minutos antes que entre semana.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Weekends you are up %lld minutes later than on weekdays. Under an hour makes Monday easier." xml:space="preserve">
+        <source>Weekends you are up %lld minutes later than on weekdays. Under an hour makes Monday easier.</source>
+        <target state="translated">Los fines de semana te levantas %lld minutos más tarde que entre semana. Menos de una hora hace el lunes más fácil.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="What gets you up?" xml:space="preserve">
+        <source>What gets you up?</source>
+        <target state="translated">¿Qué te hace levantarte?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="What usually happens?" xml:space="preserve">
+        <source>What usually happens?</source>
+        <target state="translated">¿Qué suele pasar?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="What would a faster start give you?" xml:space="preserve">
+        <source>What would a faster start give you?</source>
+        <target state="translated">¿Qué te daría empezar más rápido?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="When do you need to be up?" xml:space="preserve">
+        <source>When do you need to be up?</source>
+        <target state="translated">¿A qué hora tienes que estar en pie?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="When your alarm rings, how long until you're out of bed?" xml:space="preserve">
+        <source>When your alarm rings, how long until you're out of bed?</source>
+        <target state="translated">Cuando suena tu alarma, ¿cuánto tardas en salir de la cama?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Wrong answer." xml:space="preserve">
+        <source>Wrong answer.</source>
+        <target state="translated">Respuesta incorrecta.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="YOU SAID" xml:space="preserve">
+        <source>YOU SAID</source>
+        <target state="translated">DIJISTE</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="YOUR ANCHOR" xml:space="preserve">
+        <source>YOUR ANCHOR</source>
+        <target state="translated">TU ANCLA</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="YOUR PLAN" xml:space="preserve">
+        <source>YOUR PLAN</source>
+        <target state="translated">TU PLAN</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="YOUR SPOT" xml:space="preserve">
+        <source>YOUR SPOT</source>
+        <target state="translated">TU LUGAR</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="You can add more alarms later." xml:space="preserve">
+        <source>You can add more alarms later.</source>
+        <target state="translated">Podrás añadir más alarmas después.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="You said you stay in bed after the alarm. Walking gets you out of it with no setup. The anchor is the strictest." xml:space="preserve">
+        <source>You said you stay in bed after the alarm. Walking gets you out of it with no setup. The anchor is the strictest.</source>
+        <target state="translated">Dijiste que te quedas en la cama tras la alarma. Caminar te saca de ella sin preparación. El ancla es lo más estricto.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="You're up." xml:space="preserve">
+        <source>You're up.</source>
+        <target state="translated">Estás en pie.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your %@ alarm is armed. It stays free; Pro adds the rest." xml:space="preserve">
+        <source>Your %@ alarm is armed. It stays free; Pro adds the rest.</source>
+        <target state="translated">Tu alarma de las %@ está activada. Sigue gratis; Pro añade el resto.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your 30-day record" xml:space="preserve">
+        <source>Your 30-day record</source>
+        <target state="translated">Tu registro de 30 días</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your Footfall trial ends tomorrow" xml:space="preserve">
+        <source>Your Footfall trial ends tomorrow</source>
+        <target state="translated">Tu prueba de Footfall termina mañana</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your anchor is not set up yet. Scan a barcode or tap an NFC tag." xml:space="preserve">
+        <source>Your anchor is not set up yet. Scan a barcode or tap an NFC tag.</source>
+        <target state="translated">Tu ancla aún no está configurada. Escanea un código de barras o toca una etiqueta NFC.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your backups are not covering the next morning." xml:space="preserve">
+        <source>Your backups are not covering the next morning.</source>
+        <target state="translated">Tu respaldo no cubre la próxima mañana.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your first alarm morning starts this record." xml:space="preserve">
+        <source>Your first alarm morning starts this record.</source>
+        <target state="translated">Tu primera mañana con alarma inicia este registro.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your first timed morning. Tomorrow you race it." xml:space="preserve">
+        <source>Your first timed morning. Tomorrow you race it.</source>
+        <target state="translated">Tu primera mañana cronometrada. Mañana compites contra ella.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your next alarm starts the clock. It stops when your mission is done." xml:space="preserve">
+        <source>Your next alarm starts the clock. It stops when your mission is done.</source>
+        <target state="translated">Tu próxima alarma pone en marcha el reloj. Se detiene cuando terminas la misión.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your next alarm starts the clock. Your target is %@." xml:space="preserve">
+        <source>Your next alarm starts the clock. Your target is %@.</source>
+        <target state="translated">Tu próxima alarma pone en marcha el reloj. Tu objetivo es %@.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your plan is active." xml:space="preserve">
+        <source>Your plan is active.</source>
+        <target state="translated">Tu plan está activo.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your try-out took %@, awake. Tomorrow the clock starts at the first ring." xml:space="preserve">
+        <source>Your try-out took %@, awake. Tomorrow the clock starts at the first ring.</source>
+        <target state="translated">Tu ensayo tardó %@, despierto. Mañana el reloj empieza con el primer timbre.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your weekend alarm is %@ later than this one. Under an hour makes Monday easier." xml:space="preserve">
+        <source>Your weekend alarm is %@ later than this one. Under an hour makes Monday easier.</source>
+        <target state="translated">Tu alarma de fin de semana es %@ más tarde que esta. Menos de una hora hace el lunes más fácil.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="a year between the alarm and your feet on the floor." xml:space="preserve">
+        <source>a year between the alarm and your feet on the floor.</source>
+        <target state="translated">al año entre la alarma y tus pies en el suelo.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="average sleep, %lld nights" xml:space="preserve">
+        <source>average sleep, %lld nights</source>
+        <target state="translated">sueño medio, %lld noches</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="footfall" xml:space="preserve">
+        <source>footfall</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="iOS asks once. Without the alarm permission Footfall cannot wake you." xml:space="preserve">
+        <source>iOS asks once. Without the alarm permission Footfall cannot wake you.</source>
+        <target state="translated">iOS lo pregunta una vez. Sin el permiso de alarmas, Footfall no puede despertarte.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="iPhone default" xml:space="preserve">
+        <source>iPhone default</source>
+        <target state="translated">Predeterminado del iPhone</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="step to go" xml:space="preserve">
+        <source>step to go</source>
+        <target state="translated">paso restante</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="steps to go" xml:space="preserve">
+        <source>steps to go</source>
+        <target state="translated">pasos restantes</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="this morning" xml:space="preserve">
+        <source>this morning</source>
+        <target state="translated">esta mañana</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="your usual" xml:space="preserve">
+        <source>your usual</source>
+        <target state="translated">lo habitual</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="± %lld min" xml:space="preserve">
+        <source>± %lld min</source>
+        <target state="translated">± %lld min</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="…" xml:space="preserve">
+        <source>…</source>
+        <note/>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="Widgets/en.lproj/InfoPlist.strings" datatype="plaintext" source-language="en" target-language="es">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="27.2" build-num="27B52"/>
+    </header>
+    <body>
+      <trans-unit id="CFBundleDisplayName" xml:space="preserve">
+        <source>Footfall</source>
+        <note>Bundle display name</note>
+      </trans-unit>
+      <trans-unit id="CFBundleName" xml:space="preserve">
+        <source>UprightWidgets</source>
+        <note>Bundle name</note>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="Widgets/Localizable.xcstrings" source-language="en" target-language="es" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="27.2" build-num="27B52"/>
+    </header>
+    <body>
+      <trans-unit id="Next alarm" xml:space="preserve">
+        <source>Next alarm</source>
+        <target state="translated">Próxima alarma</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No alarm set" xml:space="preserve">
+        <source>No alarm set</source>
+        <target state="translated">Sin alarma</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No backups. Open Footfall." xml:space="preserve">
+        <source>No backups. Open Footfall.</source>
+        <target state="translated">Sin respaldo. Abre Footfall.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Not scheduled. Open Footfall." xml:space="preserve">
+        <source>Not scheduled. Open Footfall.</source>
+        <target state="translated">No programada. Abre Footfall.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Open Footfall" xml:space="preserve">
+        <source>Open Footfall</source>
+        <target state="translated">Abrir Footfall</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Open Footfall to finish your mission." xml:space="preserve">
+        <source>Open Footfall to finish your mission.</source>
+        <target state="translated">Abre Footfall para terminar tu misión.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Ready, backups armed" xml:space="preserve">
+        <source>Ready, backups armed</source>
+        <target state="translated">Lista, respaldo activado</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Still in bed. Finish your mission." xml:space="preserve">
+        <source>Still in bed. Finish your mission.</source>
+        <target state="translated">Sigues en la cama. Termina tu misión.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Time to get up" xml:space="preserve">
+        <source>Time to get up</source>
+        <target state="translated">Hora de levantarse</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Today" xml:space="preserve">
+        <source>Today</source>
+        <target state="translated">Hoy</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tomorrow" xml:space="preserve">
+        <source>Tomorrow</source>
+        <target state="translated">Mañana</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Up" xml:space="preserve">
+        <source>Up</source>
+        <target state="translated">En pie</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Wake check: are you still up?" xml:space="preserve">
+        <source>Wake check: are you still up?</source>
+        <target state="translated">Control de despertar: ¿sigues en pie?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="When Footfall rings next, and whether that morning is covered." xml:space="preserve">
+        <source>When Footfall rings next, and whether that morning is covered.</source>
+        <target state="translated">Cuándo suena Footfall la próxima vez y si esa mañana está cubierta.</target>
+        <note/>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
