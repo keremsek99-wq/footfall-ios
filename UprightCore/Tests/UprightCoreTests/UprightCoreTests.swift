@@ -1499,3 +1499,152 @@ final class SnoozeRuleTests: XCTestCase {
         XCTAssertEqual(trimmed.count, 2)
     }
 }
+
+final class SkipPlanTests: XCTestCase {
+    private var calendar: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+        return calendar
+    }
+
+    private func date(_ text: String) -> Date {
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime]
+        return formatter.date(from: text)!
+    }
+
+    private let workdays: Set<Int> = [2, 3, 4, 5, 6]
+    private let id = UUID(uuidString: "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE")!
+
+    func testTheNextRingIsTheOneThatCanBeSkipped() {
+        // Thursday 10 December, 22:00. The next workday ring is Friday 07:00.
+        let slot = SkipPlan.nextSkippable(hour: 7, minute: 0, weekdays: workdays, now: date("2026-12-10T22:00:00Z"), calendar: calendar)
+        XCTAssertEqual(slot?.dayKey, "2026-12-11")
+        XCTAssertEqual(slot?.fireDate, date("2026-12-11T07:00:00Z"))
+    }
+
+    func testAOneOffAlarmIsNotSkippedButTurnedOff() {
+        XCTAssertNil(SkipPlan.nextSkippable(hour: 7, minute: 0, weekdays: [], now: date("2026-12-10T22:00:00Z"), calendar: calendar))
+    }
+
+    func testASkippedFridayLeavesTheMainAlarmWithoutFridayAndRingsNextFridayFixed() {
+        let shape = SkipPlan.shape(hour: 7, minute: 0, weekdays: workdays, skipDayKey: "2026-12-11", now: date("2026-12-10T22:00:00Z"), calendar: calendar)
+        XCTAssertEqual(shape.mainWeekdays, [2, 3, 4, 5])
+        XCTAssertEqual(shape.skipped?.fireDate, date("2026-12-11T07:00:00Z"))
+        XCTAssertEqual(shape.resume?.dayKey, "2026-12-18")
+        XCTAssertEqual(shape.resume?.fireDate, date("2026-12-18T07:00:00Z"))
+    }
+
+    func testOnceTheSkippedTimeHasPassedTheWeekIsWholeAgain() {
+        let shape = SkipPlan.shape(hour: 7, minute: 0, weekdays: workdays, skipDayKey: "2026-12-11", now: date("2026-12-11T07:00:01Z"), calendar: calendar)
+        XCTAssertEqual(shape.mainWeekdays, workdays)
+        XCTAssertNil(shape.resume)
+        XCTAssertNil(shape.skipped)
+    }
+
+    func testASkipOnADayTheAlarmDoesNotRingOrABadKeyIsIgnored() {
+        let now = date("2026-12-10T22:00:00Z")
+        XCTAssertNil(SkipPlan.skippedFire(dayKey: "2026-12-12", hour: 7, minute: 0, weekdays: workdays, now: now, calendar: calendar))
+        XCTAssertNil(SkipPlan.skippedFire(dayKey: "2026-02-31", hour: 7, minute: 0, weekdays: workdays, now: now, calendar: calendar))
+        XCTAssertNil(SkipPlan.skippedFire(dayKey: "soon", hour: 7, minute: 0, weekdays: workdays, now: now, calendar: calendar))
+        XCTAssertNil(SkipPlan.skippedFire(dayKey: nil, hour: 7, minute: 0, weekdays: workdays, now: now, calendar: calendar))
+    }
+
+    func testSkippingCloseToTheRingTakesTheMission() {
+        let fire = date("2026-12-11T07:00:00Z")
+        XCTAssertTrue(SkipPlan.needsProof(skippedFire: fire, now: date("2026-12-11T05:00:00Z")))
+        XCTAssertTrue(SkipPlan.needsProof(skippedFire: fire, now: date("2026-12-11T04:00:00Z")))
+        XCTAssertFalse(SkipPlan.needsProof(skippedFire: fire, now: date("2026-12-10T22:00:00Z")))
+    }
+
+    func testTheArmingPlanDropsTheSkippedMorningAndKeepsTwoChainsAhead() {
+        let plan = ArmingPlan.make(
+            alarmID: id, hour: 7, minute: 0, weekdays: workdays,
+            now: date("2026-12-10T22:00:00Z"), calendar: calendar, skipDayKey: "2026-12-11", lead: 0
+        )
+        let main = plan.filter { $0.kind == .main }
+        XCTAssertEqual(main.count, 1)
+        XCTAssertEqual(main.first?.fingerprint, "main|7:0|2,3,4,5")
+        XCTAssertFalse(plan.contains { $0.dayKey == "2026-12-11" })
+        let chainDays = Set(plan.filter { $0.kind == .backup && $0.ring > 0 }.compactMap(\.dayKey))
+        XCTAssertEqual(chainDays, ["2026-12-14", "2026-12-15"])
+        let resume = plan.filter { $0.kind == .backup && $0.ring == 0 }
+        XCTAssertEqual(resume.count, 1)
+        XCTAssertEqual(resume.first?.fireDate, date("2026-12-18T07:00:00Z"))
+        XCTAssertEqual(resume.first?.id, AlarmIdentity.backup(alarmID: id, dayKey: "2026-12-18", hour: 7, minute: 0, index: 0))
+    }
+
+    func testAOnceAWeekAlarmHasNoRepeatingAlarmWhileSkippedButItsResumeMorningHasAChain() {
+        let plan = ArmingPlan.make(
+            alarmID: id, hour: 7, minute: 0, weekdays: [6],
+            now: date("2026-12-10T22:00:00Z"), calendar: calendar, skipDayKey: "2026-12-11", lead: 0
+        )
+        XCTAssertTrue(plan.filter { $0.kind == .main }.isEmpty)
+        let resumeMorning = plan.filter { $0.dayKey == "2026-12-18" }
+        XCTAssertEqual(resumeMorning.map(\.ring).sorted(), Array(0...10))
+        XCTAssertEqual(resumeMorning.first { $0.ring == 0 }?.fireDate, date("2026-12-18T07:00:00Z"))
+    }
+
+    func testWithoutASkipThePlanIsUnchanged() {
+        let now = date("2026-12-10T22:00:00Z")
+        let plain = ArmingPlan.make(alarmID: id, hour: 7, minute: 0, weekdays: workdays, now: now, calendar: calendar, lead: 0)
+        let expired = ArmingPlan.make(alarmID: id, hour: 7, minute: 0, weekdays: workdays, now: now, calendar: calendar, skipDayKey: "2026-12-10", lead: 0)
+        XCTAssertEqual(plain, expired)
+        XCTAssertEqual(plain.first { $0.kind == .main }?.fingerprint, "main|7:0|2,3,4,5,6")
+    }
+
+    func testTheSkipMatchesWhatAlarmKitHolds() {
+        let plan = ArmingPlan.make(
+            alarmID: id, hour: 7, minute: 0, weekdays: workdays,
+            now: date("2026-12-10T22:00:00Z"), calendar: calendar, skipDayKey: "2026-12-11", lead: 0
+        )
+        let main = plan.first { $0.kind == .main }!
+        XCTAssertTrue(ScheduleMatch.matches(.relative(hour: 7, minute: 0, weekdays: [2, 3, 4, 5]), plan: main))
+        XCTAssertFalse(ScheduleMatch.matches(.relative(hour: 7, minute: 0, weekdays: workdays), plan: main))
+    }
+
+    func testTheNextRingPassesOverTheSkippedMorning() {
+        let now = date("2026-12-10T22:00:00Z")
+        XCTAssertEqual(
+            NextRing.after(now, hour: 7, minute: 0, weekdays: workdays, skipDay: "2026-12-11", calendar: calendar),
+            date("2026-12-14T07:00:00Z")
+        )
+        XCTAssertEqual(
+            NextRing.after(now, hour: 7, minute: 0, weekdays: workdays, skipDay: nil, calendar: calendar),
+            date("2026-12-11T07:00:00Z")
+        )
+        // After the skipped time the stale key changes nothing.
+        XCTAssertEqual(
+            NextRing.after(date("2026-12-11T08:00:00Z"), hour: 7, minute: 0, weekdays: workdays, skipDay: "2026-12-11", calendar: calendar),
+            date("2026-12-14T07:00:00Z")
+        )
+    }
+
+    func testTheWidgetBoardSkipsTheMorningToo() {
+        let board = AlarmBoard(alarms: [
+            AlarmBoard.Alarm(hour: 7, minute: 0, weekdays: workdays, backupUntil: date("2026-12-15T07:30:00Z"), skipDay: "2026-12-11")
+        ])
+        let now = date("2026-12-10T22:00:00Z")
+        XCTAssertEqual(board.status(at: now, calendar: calendar), .ready(date("2026-12-14T07:00:00Z")))
+        XCTAssertFalse(board.changes(after: now, calendar: calendar).contains(date("2026-12-11T07:00:00Z")))
+    }
+
+    func testAnOlderBoardWithoutASkipStillLoads() throws {
+        let json = #"{"alarms":[{"hour":7,"minute":0,"weekdays":[2,3]}],"blocked":false}"#
+        let board = try JSONDecoder().decode(AlarmBoard.self, from: Data(json.utf8))
+        XCTAssertNil(board.alarms.first?.skipDay)
+    }
+
+    func testASkippedMorningDoesNotBreakTheStreak() {
+        let thursday = date("2026-12-10T07:05:00Z")
+        let monday = date("2026-12-14T07:05:00Z")
+        XCTAssertEqual(
+            MorningStreak.next(current: 4, lastSuccess: thursday, now: monday, scheduledWeekdays: workdays, calendar: calendar, skippedDayKeys: ["2026-12-11"]),
+            5
+        )
+        XCTAssertEqual(
+            MorningStreak.next(current: 4, lastSuccess: thursday, now: monday, scheduledWeekdays: workdays, calendar: calendar),
+            1
+        )
+    }
+}

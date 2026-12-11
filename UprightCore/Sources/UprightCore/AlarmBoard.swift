@@ -12,28 +12,20 @@ public struct AlarmBoard: Codable, Equatable, Sendable {
         public var weekdays: Set<Int>
         /// When the last armed backup rings. See `BackupCoverage`.
         public var backupUntil: Date?
+        /// A morning that stays quiet (`SkipPlan`), as a day key. Optional so older boards still load.
+        public var skipDay: String?
 
-        public init(hour: Int, minute: Int, weekdays: Set<Int>, backupUntil: Date?) {
+        public init(hour: Int, minute: Int, weekdays: Set<Int>, backupUntil: Date?, skipDay: String? = nil) {
             self.hour = hour
             self.minute = minute
             self.weekdays = weekdays
             self.backupUntil = backupUntil
+            self.skipDay = skipDay
         }
 
-        /// Next ring strictly after `date`. Same rule as the app's alarm list.
+        /// Next ring strictly after `date`, passing over a skipped morning. Same rule as the app's alarm list.
         public func nextFire(after date: Date, calendar: Calendar) -> Date? {
-            var comps = DateComponents()
-            comps.hour = hour
-            comps.minute = minute
-            comps.second = 0
-            if weekdays.isEmpty {
-                return calendar.nextDate(after: date, matching: comps, matchingPolicy: .nextTime)
-            }
-            return weekdays.compactMap { day -> Date? in
-                var c = comps
-                c.weekday = day
-                return calendar.nextDate(after: date, matching: c, matchingPolicy: .nextTime)
-            }.min()
+            NextRing.after(date, hour: hour, minute: minute, weekdays: weekdays, skipDay: skipDay, calendar: calendar)
         }
     }
 
@@ -115,5 +107,34 @@ public struct AlarmBoard: Codable, Equatable, Sendable {
         if let tomorrow = calendar.date(byAdding: .day, value: 1, to: now),
            calendar.isDate(fire, inSameDayAs: tomorrow) { return .tomorrow }
         return .later
+    }
+}
+
+/// The next ring of an alarm, shared by the app's list and the widgets.
+public enum NextRing {
+    /// Strictly after `date`. A skipped morning is passed over; once its time has gone by,
+    /// the skip no longer changes anything.
+    public static func after(
+        _ date: Date,
+        hour: Int,
+        minute: Int,
+        weekdays: Set<Int>,
+        skipDay: String?,
+        calendar: Calendar
+    ) -> Date? {
+        var comps = DateComponents()
+        comps.hour = hour
+        comps.minute = minute
+        comps.second = 0
+        if weekdays.isEmpty {
+            return calendar.nextDate(after: date, matching: comps, matchingPolicy: .nextTime)
+        }
+        let first = weekdays.compactMap { day -> Date? in
+            var c = comps
+            c.weekday = day
+            return calendar.nextDate(after: date, matching: c, matchingPolicy: .nextTime)
+        }.min()
+        guard let first, let skipDay, DayKey.make(first, calendar: calendar) == skipDay else { return first }
+        return after(first, hour: hour, minute: minute, weekdays: weekdays, skipDay: nil, calendar: calendar)
     }
 }

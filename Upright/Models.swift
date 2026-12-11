@@ -100,26 +100,33 @@ struct AlarmItem: Codable, Identifiable, Equatable {
     var snoozes: Int?
     /// The person's own name for it ("Gym"). Optional so alarms saved before labels still load.
     var label: String?
+    /// One morning that stays quiet, as a day key ("2026-12-25"). See `SkipPlan`. Optional so
+    /// alarms saved before skipping existed still load. Ignored once that morning's time has passed.
+    var skipDay: String?
 
     var timeText: String { String(format: "%02d:%02d", hour, minute) }
     var sound: AlarmTone { tone ?? .standard }
     var snoozeLimit: Int { SnoozeRule.clamped(snoozes) }
 
-    /// Next date this alarm fires, strictly after `date`.
+    /// Next date this alarm fires, strictly after `date`. A skipped morning is passed over.
     func nextFire(after date: Date = .now) -> Date? {
-        let cal = Calendar.current
-        var comps = DateComponents()
-        comps.hour = hour
-        comps.minute = minute
-        comps.second = 0
-        if weekdays.isEmpty {
-            return cal.nextDate(after: date, matching: comps, matchingPolicy: .nextTime)
-        }
-        return weekdays.compactMap { day -> Date? in
-            var c = comps
-            c.weekday = day
-            return cal.nextDate(after: date, matching: c, matchingPolicy: .nextTime)
-        }.min()
+        NextRing.after(date, hour: hour, minute: minute, weekdays: weekdays, skipDay: skipDay, calendar: .current)
+    }
+
+    /// The skipped morning, while it is still ahead.
+    func skipped(at date: Date = .now) -> FireSlot? {
+        SkipPlan.skippedFire(dayKey: skipDay, hour: hour, minute: minute, weekdays: weekdays, now: date, calendar: .current)
+    }
+
+    /// The morning "Skip" would silence now. Nil for a one-off alarm or while a morning is already skipped.
+    func skippable(at date: Date = .now) -> FireSlot? {
+        guard skipped(at: date) == nil else { return nil }
+        return SkipPlan.nextSkippable(hour: hour, minute: minute, weekdays: weekdays, now: date, calendar: .current)
+    }
+
+    /// Same time and days as `other`. A skip only stays with the alarm it was made for.
+    func ringsLike(_ other: AlarmItem) -> Bool {
+        hour == other.hour && minute == other.minute && weekdays == other.weekdays
     }
 }
 
@@ -191,6 +198,8 @@ final class AppStore {
     var missionOpenings: [Date] = [] { didSet { save() } }
     /// Snoozes per morning, keyed by day. Written by the Snooze button.
     var snoozeLog: [String: Int] = [:] { didSet { save() } }
+    /// Day keys of mornings skipped on purpose, so they do not break the streak. The last 30.
+    var skippedMornings: [String] = [] { didSet { save() } }
     /// Not saved: set again by the next schedule attempt. The widgets show it until then.
     var scheduleNotice: ScheduleNotice = .none { didSet { publishBoard() } }
 
@@ -228,6 +237,7 @@ final class AppStore {
         var nightRecords: [NightRecord]?
         var missionOpenings: [Date]?
         var snoozeLog: [String: Int]?
+        var skippedMornings: [String]?
         var activeMissionAlarmID: UUID?
         var activeMissionSince: Date?
     }
@@ -269,6 +279,7 @@ final class AppStore {
         nightRecords = s.nightRecords ?? []
         missionOpenings = s.missionOpenings ?? []
         snoozeLog = s.snoozeLog ?? [:]
+        skippedMornings = s.skippedMornings ?? []
         if MissionHold.isLive(startedAt: s.activeMissionSince, now: .now) {
             activeMissionSince = s.activeMissionSince
             activeMissionAlarmID = s.activeMissionAlarmID
@@ -283,7 +294,7 @@ final class AppStore {
                          profile: profile, reviewRequested: reviewRequested, floorTimes: floorTimes,
                          routineOn: routineOn, routineSteps: routineSteps, routineDays: routineDays,
                          nightRecords: nightRecords, missionOpenings: missionOpenings, snoozeLog: snoozeLog,
-                         activeMissionAlarmID: activeMissionAlarmID, activeMissionSince: activeMissionSince)
+                         skippedMornings: skippedMornings, activeMissionAlarmID: activeMissionAlarmID, activeMissionSince: activeMissionSince)
         if let data = try? JSONEncoder().encode(s) {
             UserDefaults.standard.set(data, forKey: key)
         }
@@ -294,7 +305,7 @@ final class AppStore {
     var widgetBoard: AlarmBoard {
         AlarmBoard(
             alarms: alarms.filter(isArmable).map {
-                AlarmBoard.Alarm(hour: $0.hour, minute: $0.minute, weekdays: $0.weekdays, backupUntil: $0.backupUntil)
+                AlarmBoard.Alarm(hour: $0.hour, minute: $0.minute, weekdays: $0.weekdays, backupUntil: $0.backupUntil, skipDay: $0.skipDay)
             },
             blocked: scheduleNotice != .none
         )
@@ -383,12 +394,20 @@ final class AppStore {
             lastSuccess: lastSuccess,
             now: .now,
             scheduledWeekdays: scheduled,
-            calendar: cal
+            calendar: cal,
+            skippedDayKeys: Set(skippedMornings)
         )
         lastSuccess = .now
     }
 
     var routine: [String] { Routine.steps(routineSteps) }
+
+    /// Notes a morning skipped on purpose, or takes it back when the skip is undone.
+    func noteSkip(_ dayKey: String, on: Bool) {
+        var list = skippedMornings.filter { $0 != dayKey }
+        if on { list.append(dayKey) }
+        skippedMornings = Array(list.suffix(30))
+    }
 
     /// Called when the alarm's button opens the app. Used by the night test.
     func noteSnooze(at date: Date = .now) {

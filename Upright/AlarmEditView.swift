@@ -78,6 +78,10 @@ struct AlarmEditView: View {
         var draft = alarm
         draft.hour = c.hour ?? alarm.hour
         draft.minute = c.minute ?? alarm.minute
+        // Saving a new time or new days drops the skip, so the line does not count on it.
+        if let saved = store.alarms.first(where: { $0.id == alarm.id }), !saved.ringsLike(draft) {
+            draft.skipDay = nil
+        }
         guard let next = draft.nextFire() else { return nil }
         let minutes = Int((next.timeIntervalSinceNow / 60).rounded(.up))
         if minutes < 24 * 60 {
@@ -334,6 +338,13 @@ struct AlarmEditView: View {
         let label = alarm.label?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         alarm.label = label.isEmpty ? nil : label
         if !alarm.enabled && store.mayEnable(alarm) { alarm.enabled = true }
+        // A skip belongs to the time and days it was made for. A new time or new days ring as set.
+        // A stale key is dropped too, or a later time on that day would bring it back.
+        var droppedSkip: String?
+        if let saved = store.alarms.first(where: { $0.id == alarm.id }), !saved.ringsLike(alarm) {
+            droppedSkip = saved.skipped()?.dayKey
+            alarm.skipDay = nil
+        }
         saving = true
         Task {
             let result = await AlarmScheduler.sync(alarm)
@@ -349,6 +360,7 @@ struct AlarmEditView: View {
             } else {
                 store.alarms.append(result.item)
             }
+            if let droppedSkip { store.noteSkip(droppedSkip, on: false) }
             store.scheduleNotice = .none
             UINotificationFeedbackGenerator().notificationOccurred(.success)
             dismiss()

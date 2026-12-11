@@ -9045,6 +9045,40 @@
         }
       }
     },
+    "Skip %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ überspringen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saltar el %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passer le %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@をスキップ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ sabahını atla"
+          }
+        }
+      }
+    },
     "Skip for now": {
       "localizations": {
         "de": {
@@ -9109,6 +9143,108 @@
           "stringUnit": {
             "state": "translated",
             "value": "Denemeyi atla"
+          }
+        }
+      }
+    },
+    "Skipping %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ wird übersprungen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin alarma el %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas de réveil le %@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@はスキップします。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ atlanıyor."
+          }
+        }
+      }
+    },
+    "Skipping %@. Rings again %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ wird übersprungen. Klingelt wieder am %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin alarma el %@. Vuelve a sonar el %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas de réveil le %@. Il sonne à nouveau le %@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@はスキップします。次は%2$@に鳴ります。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ atlanıyor. %2$@ yine çalar."
+          }
+        }
+      }
+    },
+    "Skipping this close to the alarm takes your mission. It is the same proof as in the morning.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So kurz vor dem Wecker kostet das Überspringen deine Mission. Derselbe Nachweis wie am Morgen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tan cerca de la alarma, saltarla requiere tu misión. La misma prueba que por la mañana."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si près de l'alarme, passer demande votre mission. La même preuve que le matin."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アラームの直前にスキップするには、ミッションが必要です。朝と同じ方法で証明してください。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alarma bu kadar yakınken atlamak için görevini yapman gerekir. Sabahki kanıtın aynısı."
           }
         }
       }
@@ -11017,6 +11153,40 @@
         }
       }
     },
+    "That morning stays quiet. The alarm rings as usual after it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An diesem Morgen bleibt es still. Danach klingelt der Wecker wie gewohnt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esa mañana no suena. Después, la alarma suena como siempre."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce matin-là reste silencieux. Ensuite, l'alarme sonne comme d'habitude."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "その朝は鳴りません。その後はいつも通り鳴ります。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O sabah alarm çalmaz. Sonrasında her zamanki gibi çalar."
+          }
+        }
+      }
+    },
     "That tag could not be read. Try again.": {
       "localizations": {
         "de": {
@@ -11217,6 +11387,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alarm sadece görevini yataktan uzakta bitirince susar."
+          }
+        }
+      }
+    },
+    "The alarm rings that morning after all.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Wecker klingelt an diesem Morgen doch."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La alarma sonará esa mañana de todos modos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'alarme sonnera finalement ce matin-là."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "その朝もアラームが鳴ります。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alarm o sabah da çalar."
           }
         }
       }
@@ -12475,6 +12679,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ hedefinin altında."
+          }
+        }
+      }
+    },
+    "Undo": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rückgängig"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deshacer"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuler"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取り消す"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geri al"
           }
         }
       }
