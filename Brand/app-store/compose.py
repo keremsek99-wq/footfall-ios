@@ -206,11 +206,15 @@ def tracked_width(text, fnt, tracking):
     return fnt.getlength(text) + tracking * max(len(text) - 1, 0)
 
 
+# Japanese line breaking: these never start a line, so they stay on the line before.
+NO_LINE_START = set("、。，．・：；？！!?）」』〕】ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮーー〜…")
+
+
 def wrap(text, fnt, max_width, language):
     if language == "ja":
         lines, line = [], ""
         for ch in text:
-            if fnt.getlength(line + ch) > max_width and line:
+            if fnt.getlength(line + ch) > max_width and line and ch not in NO_LINE_START:
                 lines.append(line)
                 line = ch
             else:
@@ -401,7 +405,8 @@ def lost(raw, language):
     c = gradient([(0, "#3B2F86"), (0.7, NIGHT), (1, NIGHT)], radial=(0.5, 0.3, 0.75))
     y = px(270)
     place(c, phone(raw / "lost.png"), px(70), y + px(20), rotate=-3, shadow=PHONE_SHADOW)
-    for index, x, top, size, rot in [(0, 14, 380, 78, -12), (29, 330, 350, 78, 10), (19, 340, 580, 70, -8), (5, 14, 620, 70, 8), (15, 300, 770, 64, 14)]:
+    # Stickers stay off the phone's left edge, where the screen's title and grid start.
+    for index, x, top, size, rot in [(0, -16, 400, 78, -12), (29, 336, 330, 78, 10), (19, 346, 580, 70, -8), (5, -14, 640, 70, 8), (15, 306, 770, 64, 14)]:
         place(c, sticker(index, size), px(x), px(top), rotate=rot, shadow=CHIP_SHADOW)
     wave(c, "wave-lav")
     place(c, art("yorgan-sulk"), px(-30), px(752), shadow=SOFT)
