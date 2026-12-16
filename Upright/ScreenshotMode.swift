@@ -107,6 +107,13 @@ struct ScreenshotRoot: View {
             WidgetGallery()
         case "lost":
             LostAndFoundView()
+        case "missed":
+            VStack {
+                MissedMorningCard(alarm: AppStore.shared.alarms.first ?? AlarmItem()) {}
+                Spacer()
+            }
+            .padding(20)
+            .nightScreen()
         case "edit":
             AlarmEditView(alarm: store.alarms[0])
         case let name where Self.onboardingSteps.contains(name):

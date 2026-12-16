@@ -8637,6 +8637,40 @@
         }
       }
     },
+    "Pick a tougher mission": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daha zor bir görev seç"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Härtere Mission wählen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir une mission plus dure"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elegir una misión más dura"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "もっと手強いミッションを選ぶ"
+          }
+        }
+      }
+    },
     "Pick your mission": {
       "localizations": {
         "de": {
@@ -9279,6 +9313,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "レシート"
+          }
+        }
+      }
+    },
+    "Rematch: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rövanş: %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revanche: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revanche : %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revancha: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再戦: %@"
           }
         }
       }
@@ -15947,6 +16015,40 @@
         }
       }
     },
+    "Yorgan got you today.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bugün Yorgan kazandı."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heute hat Yorgan gewonnen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aujourd'hui, Yorgan a gagné."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoy ganó Yorgan."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日はヨルガンの勝ち。"
+          }
+        }
+      }
+    },
     "Yorgan hates this part.": {
       "localizations": {
         "tr": {
@@ -15977,6 +16079,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "ヨルガンはここが大嫌い。"
+          }
+        }
+      }
+    },
+    "Yorgan is gloating": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan böbürleniyor"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan triumphiert"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan jubile"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan presume"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ヨルガンは得意げ"
           }
         }
       }
@@ -16351,6 +16487,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ alarmın kuruldu. O ücretsiz kalır; gerisini Pro ekler."
+          }
+        }
+      }
+    },
+    "Your %@ alarm rang through every backup.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ alarmın bütün yedekleriyle çaldı."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Wecker um %@ hat alle Backups durchgeklingelt."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre alarme de %@ a sonné jusqu'au dernier rappel."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu alarma de las %@ sonó hasta el último aviso."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@のアラームはバックアップを全部鳴らしました。"
           }
         }
       }

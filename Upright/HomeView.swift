@@ -31,6 +31,9 @@ struct HomeView: View {
                 if let check = store.wakeCheck, check.fireDate > .now {
                     WakeCheckCard(check: check)
                 }
+                if !wonToday, let missed = store.missedMorning() {
+                    MissedMorningCard(alarm: missed.alarm) { editing = missed.alarm }
+                }
                 ForEach(store.alarms) { alarm in
                     AlarmRow(
                         alarm: alarm,
@@ -118,6 +121,17 @@ struct HomeView: View {
         .task { testBuild = await NightTestView.isTestBuild() }
     }
 
+    /// Yorgan's mood up top: sulking after a won morning, gloating after a lost one.
+    private var headerMood: Yorgan.Mood {
+        if wonToday { return .sulk }
+        return store.missedMorning() == nil ? .plotting : .smug
+    }
+
+    private var headerLine: LocalizedStringKey {
+        if wonToday { return "Yorgan is sulking" }
+        return store.missedMorning() == nil ? "Yorgan is plotting" : "Yorgan is gloating"
+    }
+
     private var header: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
@@ -140,9 +154,8 @@ struct HomeView: View {
                         .accessibilityLabel("Next alarm \(next.item.timeText)")
                     Spacer(minLength: 0)
                     VStack(alignment: .trailing, spacing: 0) {
-                        Text(wonToday ? LocalizedStringKey("Yorgan is sulking") : LocalizedStringKey("Yorgan is plotting"))
-                            .font(.caption.weight(.bold)).foregroundStyle(Theme.sun)
-                        Yorgan(mood: wonToday ? .sulk : .plotting, width: 110)
+                        Text(headerLine).font(.caption.weight(.bold)).foregroundStyle(Theme.sun)
+                        Yorgan(mood: headerMood, width: 110)
                     }
                 }
                 Text("Next alarm \(next.date.formatted(.relative(presentation: .named)))")
@@ -484,5 +497,41 @@ private struct WakeCheckCard: View {
     private func remainingLabel(_ t: TimeInterval) -> String {
         let total = Int(t)
         return String(localized: "\(total / 60) minutes \(total % 60) seconds remaining")
+    }
+}
+
+/// After a morning Yorgan won: the whole backup chain rang and no mission was finished.
+/// No guilt, a rematch, and a way to make tomorrow harder for him.
+struct MissedMorningCard: View {
+    let alarm: AlarmItem
+    let onTougher: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .center, spacing: 12) {
+                Yorgan(mood: .smug, width: 96)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Yorgan got you today.")
+                        .font(.title3.weight(.heavy)).foregroundStyle(Theme.ink)
+                    Text("Your \(alarm.timeText) alarm rang through every backup.")
+                        .font(.subheadline).foregroundStyle(Theme.inkDim)
+                }
+            }
+            if let next = alarm.nextFire() {
+                Text("Rematch: \(next.formatted(.dateTime.weekday(.abbreviated).hour().minute()))")
+                    .font(.subheadline.weight(.bold)).foregroundStyle(Theme.sun)
+            }
+            Button(action: onTougher) {
+                Text("Pick a tougher mission")
+                    .font(.headline).foregroundStyle(Theme.night)
+                    .frame(maxWidth: .infinity, minHeight: 50)
+                    .background(Theme.sun, in: Capsule())
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(18)
+        .background(Color.hex(0x3A1E24), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).stroke(Color.hex(0x6B3440), lineWidth: 1))
+        .accessibilityElement(children: .contain)
     }
 }

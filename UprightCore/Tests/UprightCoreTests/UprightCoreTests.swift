@@ -1717,3 +1717,51 @@ final class LostAndFoundTests: XCTestCase {
         XCTAssertEqual(LostAndFound.startingWins(recordedMornings: 0, streak: 3), 3)
     }
 }
+
+final class MissedMorningTests: XCTestCase {
+    private var calendar: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "UTC")!
+        return calendar
+    }
+    private let weekdays: Set<Int> = [2, 3, 4, 5, 6]
+    private let chain: TimeInterval = 30 * 60
+
+    private func date(_ text: String) -> Date { ISO8601DateFormatter().date(from: text)! }
+
+    private func missed(now: String, ringsSince: String? = nil, lastWin: String? = nil, skip: String? = nil) -> Date? {
+        MissedMorning.fire(hour: 7, minute: 0, weekdays: weekdays, skipDayKey: skip,
+                           ringsSince: ringsSince.map(date), lastWin: lastWin.map(date),
+                           now: date(now), chain: chain, calendar: calendar)
+    }
+
+    func testAChainThatRangOutWithoutAWinIsAMiss() {
+        // Wednesday 16 December 2026.
+        XCTAssertEqual(missed(now: "2026-12-16T09:00:00Z", lastWin: "2026-12-15T07:02:00Z"), date("2026-12-16T07:00:00Z"))
+    }
+
+    func testAWinAfterTheRingIsNotAMiss() {
+        XCTAssertNil(missed(now: "2026-12-16T09:00:00Z", lastWin: "2026-12-16T07:04:00Z"))
+    }
+
+    func testNotAMissWhileBackupsMayStillRing() {
+        XCTAssertNil(missed(now: "2026-12-16T07:20:00Z"))
+    }
+
+    func testAnAlarmSetAfterItsOwnTimeNeverRang() {
+        XCTAssertNil(missed(now: "2026-12-16T11:00:00Z", ringsSince: "2026-12-16T10:30:00Z"))
+    }
+
+    func testASkippedMorningIsNotAMiss() {
+        XCTAssertNil(missed(now: "2026-12-16T09:00:00Z", skip: "2026-12-16"))
+    }
+
+    func testADayWithoutARingIsNotAMiss() {
+        // Saturday 19 December: weekdays only.
+        XCTAssertNil(missed(now: "2026-12-19T09:00:00Z"))
+    }
+
+    func testYesterdaysRingIsNotTodaysMiss() {
+        XCTAssertNil(missed(now: "2026-12-16T06:30:00Z"))
+    }
+}

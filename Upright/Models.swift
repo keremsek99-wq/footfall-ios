@@ -103,6 +103,9 @@ struct AlarmItem: Codable, Identifiable, Equatable {
     /// One morning that stays quiet, as a day key ("2026-12-25"). See `SkipPlan`. Optional so
     /// alarms saved before skipping existed still load. Ignored once that morning's time has passed.
     var skipDay: String?
+    /// When the time and days were last set, or the alarm last turned on. A ring before this
+    /// never happened, so it cannot be a missed morning. Optional: alarms from 1.0 load as nil.
+    var ringsSince: Date?
 
     var timeText: String { String(format: "%02d:%02d", hour, minute) }
     var sound: AlarmTone { tone ?? .standard }
@@ -175,7 +178,46 @@ enum ScheduleNotice: Equatable {
 final class AppStore {
     static let shared = AppStore()
 
-    var alarms: [AlarmItem] = [] { didSet { save() } }
+    var alarms: [AlarmItem] = [] {
+        didSet {
+            // Assigned once, outside the loop. Whether or not this assignment runs didSet
+            // again, the second pass finds nothing to stamp.
+            if let stamped = stampedRingsSince(old: oldValue) { alarms = stamped }
+            save()
+        }
+    }
+
+    /// The alarms with `ringsSince` set on any that are new, moved to another time or day,
+    /// or turned back on. Nil when nothing needs a stamp.
+    private func stampedRingsSince(old: [AlarmItem]) -> [AlarmItem]? {
+        guard !loading else { return nil }
+        let now = Date.now
+        var result = alarms
+        var changed = false
+        for index in result.indices {
+            let item = result[index]
+            if let before = old.first(where: { $0.id == item.id }) {
+                guard !before.ringsLike(item) || (!before.enabled && item.enabled),
+                      item.ringsSince == before.ringsSince else { continue }
+            } else if item.ringsSince != nil {
+                continue
+            }
+            result[index].ringsSince = now
+            changed = true
+        }
+        return changed ? result : nil
+    }
+
+    /// Today's ring that Yorgan won: the whole backup chain rang and no mission was finished.
+    func missedMorning(now: Date = .now) -> (alarm: AlarmItem, fire: Date)? {
+        let chain = Double(BackupPlanner.backupCount) * BackupPlanner.spacing
+        return alarms.lazy.filter(\.enabled).compactMap { item -> (alarm: AlarmItem, fire: Date)? in
+            MissedMorning.fire(hour: item.hour, minute: item.minute, weekdays: item.weekdays,
+                               skipDayKey: item.skipDay, ringsSince: item.ringsSince,
+                               lastWin: self.lastSuccess, now: now, chain: chain, calendar: .current)
+                .map { (alarm: item, fire: $0) }
+        }.max { $0.fire < $1.fire }
+    }
     var anchorCode: String? { didSet { save() } }
     var onboarded = false { didSet { save() } }
     var isPro = false { didSet { save() } }
