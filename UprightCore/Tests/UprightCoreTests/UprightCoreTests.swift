@@ -1047,6 +1047,37 @@ final class StepDetectorTests: XCTestCase {
         XCTAssertLessThanOrEqual(counted, Int(5 / StepDetector.minimumGap) + 1)
     }
 
+    func testAVeryGentleWalkWithThePhoneHeldStillCounts() {
+        // Peaks near 0.08 g: under the old fixed bar of 0.10 g this counted nothing.
+        XCTAssertTrue((13...15).contains(steps(seconds: 10) { 0.08 * sin(2 * .pi * 1.4 * $0) }))
+    }
+
+    func testSittingUpInBedIsNotAWalk() {
+        let bumps = steps(seconds: 10) { time in
+            0.4 * exp(-pow((time - 3) / 0.12, 2)) + 0.3 * exp(-pow((time - 3.6) / 0.12, 2))
+        }
+        XCTAssertEqual(bumps, 0)
+    }
+
+    func testRollingOverNowAndThenIsNotAWalk() {
+        let turns = [2.0, 6.5, 11.0, 15.5]
+        let counted = steps(seconds: 18) { time in
+            turns.reduce(0) { $0 + 0.3 * exp(-pow((time - $1) / 0.15, 2)) }
+        }
+        XCTAssertEqual(counted, 0)
+    }
+
+    func testAShakeAtFourTimesASecondIsNotWalking() {
+        XCTAssertEqual(steps(seconds: 5) { 0.8 * sin(2 * .pi * 4 * $0) }, 0)
+    }
+
+    func testAPauseThenWalkingAgainCountsBothParts() {
+        let counted = steps(seconds: 16.5) { time in
+            (time < 6.25 || time >= 10.25) ? 0.12 * sin(2 * .pi * 1.6 * time) : 0
+        }
+        XCTAssertTrue((18...21).contains(counted))
+    }
+
     func testUpwardIsTheOppositeOfGravity() {
         let gravity = (x: 0.0, y: -1.0, z: 0.0)
         XCTAssertEqual(StepDetector.upward(acceleration: (x: 0, y: 0.3, z: 0), gravity: gravity), 0.3, accuracy: 0.0001)
@@ -1110,6 +1141,20 @@ final class LightCheckTests: XCTestCase {
         XCTAssertFalse(check.isComplete)
         XCTAssertGreaterThan(check.progress, 0.3)
         XCTAssertLessThan(check.progress, 0.6)
+    }
+
+    func testARoomThatStartedLitIsToldToFindTheLamp() {
+        let (lit, _) = run([(3.5, 2)])
+        XCTAssertTrue(lit.startedLit)
+        let (dark, _) = run([(-3, 2)])
+        XCTAssertFalse(dark.startedLit)
+    }
+
+    func testBrightnessFromExposureMatchesTheApexScale() {
+        // A dark bedroom: f/1.6, 1/30 s, ISO 1000. A lit room: f/1.6, 1/120 s, ISO 50.
+        XCTAssertEqual(LightCheck.brightness(aperture: 1.6, exposure: 1.0 / 30, iso: 1000) ?? 0, -2.06, accuracy: 0.01)
+        XCTAssertEqual(LightCheck.brightness(aperture: 1.6, exposure: 1.0 / 120, iso: 50) ?? 0, 4.26, accuracy: 0.01)
+        XCTAssertNil(LightCheck.brightness(aperture: 1.6, exposure: 0, iso: 50))
     }
 
     func testNonFiniteReadingsAreIgnored() {

@@ -104,13 +104,19 @@ extension LightMeter: AVCaptureVideoDataOutputSampleBufferDelegate {
         didOutput sampleBuffer: CMSampleBuffer,
         from connection: AVCaptureConnection
     ) {
-        guard let exif = CMGetAttachment(
-                sampleBuffer,
-                key: kCGImagePropertyExifDictionary,
-                attachmentModeOut: nil
-              ) as? [String: Any],
-              let value = exif[kCGImagePropertyExifBrightnessValue as String] as? NSNumber else { return }
-        let brightness = value.doubleValue
+        let exif = CMGetAttachment(sampleBuffer, key: kCGImagePropertyExifDictionary, attachmentModeOut: nil) as? [String: Any]
+        let brightness: Double
+        if let value = exif?[kCGImagePropertyExifBrightnessValue as String] as? NSNumber {
+            brightness = value.doubleValue
+        } else if let device = (connection.inputPorts.first?.input as? AVCaptureDeviceInput)?.device,
+                  let estimate = LightCheck.brightness(aperture: Double(device.lensAperture),
+                                                       exposure: device.exposureDuration.seconds,
+                                                       iso: Double(device.iso)) {
+            // Some frames carry no EXIF; the exposure the camera chose says the same thing.
+            brightness = estimate
+        } else {
+            return
+        }
         let time = CMSampleBufferGetPresentationTimeStamp(sampleBuffer).seconds
         Task { @MainActor in self.record(brightness, at: time) }
     }
@@ -151,6 +157,7 @@ struct LightMissionView: View {
         if meter.check.isComplete { return String(localized: "Lights on.") }
         if meter.check.isBright { return String(localized: "That's it. Hold it there.") }
         if meter.check.level == nil { return String(localized: "Starting the camera") }
+        if meter.check.startedLit { return String(localized: "Already lit. Point it at the lamp or the window.") }
         return meter.check.progress > 0.3 ? String(localized: "Brighter. Keep going.") : String(localized: "Still dark.")
     }
 

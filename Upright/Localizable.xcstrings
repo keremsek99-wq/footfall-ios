@@ -2415,6 +2415,40 @@
         }
       }
     },
+    "Already lit. Point it at the lamp or the window.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oda zaten aydınlık. Lambaya ya da pencereye tut."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schon hell. Halte es auf die Lampe oder das Fenster."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déjà éclairé. Visez la lampe ou la fenêtre."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya hay luz. Apunta a la lámpara o a la ventana."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すでに明るい部屋です。ライトか窓に向けてください。"
+          }
+        }
+      }
+    },
     "An example of a morning in Yorgan.": {
       "localizations": {
         "de": {
