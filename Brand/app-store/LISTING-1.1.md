@@ -1,8 +1,9 @@
-# App Store listing for 1.1 (Yorgan): draft for review
+# App Store listing for 1.1 (Yorgan)
 
-Not uploaded. Once Kerem approves, these go into the `Brand/app-store/<locale>/` files
-(about 35 files, so a bulk change that needs its own approval). Uploading them is a separate
-step at the 1.1 submission (`asc-register` → `metadata`), again with approval.
+Approved by Kerem on 16.12.2026 and written into the `Brand/app-store/<locale>/` files the same day
+(names, promotional texts and descriptions in all eight locales; English subtitle and keywords;
+review notes). Not uploaded: that is a separate step at the 1.1 submission (`asc-register` →
+`metadata`), with its own approval.
 Limits: name 30, subtitle 30, promotional text 170, keywords 100 characters.
 
 ## Names
