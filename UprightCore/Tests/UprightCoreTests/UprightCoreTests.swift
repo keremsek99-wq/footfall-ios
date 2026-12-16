@@ -1062,7 +1062,7 @@ final class StepDetectorTests: XCTestCase {
     func testRollingOverNowAndThenIsNotAWalk() {
         let turns = [2.0, 6.5, 11.0, 15.5]
         let counted = steps(seconds: 18) { time in
-            turns.reduce(0) { $0 + 0.3 * exp(-pow((time - $1) / 0.15, 2)) }
+            turns.reduce(0.0) { $0 + 0.3 * exp(-pow((time - $1) / 0.15, 2)) }
         }
         XCTAssertEqual(counted, 0)
     }
