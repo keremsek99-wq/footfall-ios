@@ -27,6 +27,12 @@ on:
 permissions:
   contents: write
 
+# A run takes about 35 minutes of a macOS runner. A newer push to the same pull request
+# makes the older images useless, so the older run stops.
+concurrency:
+  group: screenshots-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   capture:
     runs-on: xcode-27
