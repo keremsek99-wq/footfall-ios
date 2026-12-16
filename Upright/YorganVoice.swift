@@ -35,6 +35,8 @@ enum YorganLine {
     case sums
     /// Lost and found, while the collection is not complete.
     case collection
+    /// Yorgan's record (Insights), once there is a morning in it.
+    case record
 
     func text(_ attitude: Attitude) -> LocalizedStringKey {
         switch (self, attitude) {
@@ -53,6 +55,9 @@ enum YorganLine {
         case (.collection, .polite): return "You found that? I wondered where it went."
         case (.collection, .cheeky): return "Stop showing people this."
         case (.collection, .unhinged): return "Those were my things. MY THINGS."
+        case (.record, .polite): return "You're getting good at this. I'm proud. Sort of."
+        case (.record, .cheeky): return "Stop showing people this."
+        case (.record, .unhinged): return "DELETE THIS. DELETE ALL OF THIS."
         }
     }
 }

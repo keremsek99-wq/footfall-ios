@@ -1667,6 +1667,40 @@
         }
       }
     },
+    "A new round? Bring it.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni raunt mu? Gel bakalım."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Runde? Nur zu."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un nouveau round ? Vas-y."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Otro asalto? Adelante."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新しいラウンド？かかってきな。"
+          }
+        }
+      }
+    },
     "A reminder that the trial is ending.": {
       "localizations": {
         "de": {
@@ -3299,6 +3333,40 @@
         }
       }
     },
+    "Changing the rules? Cute.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kuralları mı değiştiriyorsun? Tatlı."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regeln ändern? Süß."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu changes les règles ? Mignon."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Cambiando las reglas? Qué mono."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ルール変更？かわいいね。"
+          }
+        }
+      }
+    },
     "Charging cable": {
       "localizations": {
         "tr": {
@@ -3737,6 +3805,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "パンくず"
+          }
+        }
+      }
+    },
+    "DELETE THIS. DELETE ALL OF THIS.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SİL BUNU. HEPSİNİ SİL."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LÖSCH DAS. LÖSCH ALLES."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EFFACE ÇA. EFFACE TOUT."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BORRA ESTO. BÓRRALO TODO."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "消して。全部消して。"
           }
         }
       }
@@ -8123,6 +8225,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bugün ödeme yok. %1$@ ücretsiz, sonra %2$@. İptal edilene kadar otomatik yenilenir."
+          }
+        }
+      }
+    },
+    "Nothing to see here yet. Good.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz görülecek bir şey yok. İyi."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch nichts zu sehen. Gut so."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien à voir pour l'instant. Tant mieux."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay nada que ver. Mejor."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まだ何もないね。よかった。"
           }
         }
       }
@@ -16967,6 +17103,40 @@
         }
       }
     },
+    "Yorgan's record": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan'ın sicili"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgans Bilanz"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le bilan de Yorgan"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El historial de Yorgan"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ヨルガンの戦績"
+          }
+        }
+      }
+    },
     "You can add more alarms later.": {
       "localizations": {
         "de": {
@@ -17065,6 +17235,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alarmdan sonra yatakta kaldığını söyledin. Yürümek seni kurulum gerektirmeden yataktan çıkarır. En katısı çapadır."
+          }
+        }
+      }
+    },
+    "You're getting good at this. I'm proud. Sort of.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu işte iyileşiyorsun. Gurur duyuyorum. Sayılır."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du wirst richtig gut. Ich bin stolz. Irgendwie."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu deviens bon. Je suis fier. En quelque sorte."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se te da cada vez mejor. Estoy orgulloso. Más o menos."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上手になってきたね。誇らしいよ。たぶん。"
           }
         }
       }

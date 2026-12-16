@@ -118,6 +118,13 @@ struct AlarmEditView: View {
                         }
                         .frame(maxWidth: .infinity)
 
+                        HStack(alignment: .bottom, spacing: 6) {
+                            Spacer(minLength: 0)
+                            SpeechBubble(text: isNew ? "A new round? Bring it." : "Changing the rules? Cute.",
+                                         tail: .trailing, maxWidth: 200)
+                            Yorgan(mood: .plotting, width: 72)
+                        }
+
                         days
 
                         if let note = weekendNote {

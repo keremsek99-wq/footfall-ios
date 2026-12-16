@@ -160,6 +160,7 @@ The bed is the opponent. Yorgan, a duvet with a pillow on his head, wants you ba
 - Widgets: `Yorgan.swift` lives in `Shared/` so the widget extension draws him too. The Home Screen widget shows him asleep when the next morning is covered and smug when it is not (`still: true`, one frame with the eyes open; widgets don't animate). Widget colours (`FaceColor`) now match the Yorgan palette.
 - Missed morning: when today's ring of a repeating alarm went through its whole backup chain (plus a minute) and no mission was finished after it, Home says "Yorgan got you today." with a rematch time and "Pick a tougher mission" (opens the editor), and Yorgan gloats in the header. Rule in `MissedMorning` (UprightCore). Each alarm records `ringsSince` (set when it is created, moved to another time or day, or turned back on), so an alarm set after its own time this morning is not a miss; alarms from 1.0 have none and count as set long ago. A skipped morning is not a miss.
 - App icon: "blocks the sun" (Kerem's pick, round 2 on the canvas), `Brand/app-icon.svg`.
+- Also with Yorgan: the record screen ("Yorgan's record", his line follows the attitude) and the alarm editor ("A new round? Bring it." / "Changing the rules? Cute.").
 - His attitude (Settings → Yorgan): Polite, Cheeky (default) or Unhinged. It changes only what he says during the walk, light and sums missions and in Lost and found (`YorganVoice.swift`); onboarding and the store images use the Cheeky lines. Missions stay just as hard. Stored as `attitude` in the app state.
 
 ## Skip a morning (1.1)
