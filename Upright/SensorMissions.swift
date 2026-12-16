@@ -143,6 +143,7 @@ struct StepMissionView: View {
     @StateObject private var counter: StepCounter
     @State private var offerSums = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(AppStore.self) private var store
 
     init(
         target: Int,
@@ -169,7 +170,7 @@ struct StepMissionView: View {
             ZStack(alignment: .topTrailing) {
                 Yorgan(mood: progress >= 0.7 ? .panic : .pleading, width: 270, reaching: true)
                     .padding(.top, 54)
-                SpeechBubble(text: progress >= 0.7 ? "Not the door. Anything but the door!" : "Nooo, come back. It's cold out there.",
+                SpeechBubble(text: (progress >= 0.7 ? YorganLine.walkLate : YorganLine.walkEarly).text(store.attitude),
                              tail: .leading, maxWidth: 210)
             }
             .frame(maxWidth: .infinity, alignment: .leading)

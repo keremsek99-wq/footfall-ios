@@ -230,6 +230,8 @@ final class AppStore {
     var floorTimes: [FloorTime] = [] { didSet { save() } }
     /// Won mornings, all time. Each one finds a thing in Lost and found.
     var wins = 0 { didSet { save() } }
+    /// How Yorgan talks during missions.
+    var attitude: Attitude = .cheeky { didSet { save() } }
     var profile = UserProfile() { didSet { save() } }
     var reviewRequested = false { didSet { save() } }
     /// "First minutes" after the mission. Steps are stored as typed; `routine` fills blanks with defaults.
@@ -276,6 +278,7 @@ final class AppStore {
         var reviewRequested: Bool?
         var floorTimes: [FloorTime]?
         var wins: Int?
+        var attitude: String?
         var routineOn: Bool?
         var routineSteps: [String]?
         var routineDays: [RoutineDay]?
@@ -319,6 +322,7 @@ final class AppStore {
         reviewRequested = s.reviewRequested ?? false
         floorTimes = Array((s.floorTimes ?? []).suffix(FloorTimes.kept))
         wins = s.wins ?? LostAndFound.startingWins(recordedMornings: floorTimes.count, streak: s.streak)
+        attitude = s.attitude.flatMap(Attitude.init(rawValue:)) ?? .cheeky
         routineOn = s.routineOn ?? true
         routineSteps = Routine.stored(s.routineSteps ?? ["", "", ""])
         routineDays = Array((s.routineDays ?? []).suffix(Routine.kept))
@@ -337,7 +341,7 @@ final class AppStore {
         guard !loading else { return }
         let s = Snapshot(alarms: alarms, anchorCode: anchorCode, onboarded: onboarded,
                          isPro: isPro, choseFree: choseFree, streak: streak, lastSuccess: lastSuccess, wakeCheck: wakeCheck,
-                         profile: profile, reviewRequested: reviewRequested, floorTimes: floorTimes, wins: wins,
+                         profile: profile, reviewRequested: reviewRequested, floorTimes: floorTimes, wins: wins, attitude: attitude.rawValue,
                          routineOn: routineOn, routineSteps: routineSteps, routineDays: routineDays,
                          nightRecords: nightRecords, missionOpenings: missionOpenings, snoozeLog: snoozeLog,
                          skippedMornings: skippedMornings, activeMissionAlarmID: activeMissionAlarmID, activeMissionSince: activeMissionSince)

@@ -152,6 +152,7 @@ struct LightMissionView: View {
     @StateObject private var meter = LightMeter()
     @State private var offerSums = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(AppStore.self) private var store
 
     private var status: String {
         if meter.check.isComplete { return String(localized: "Lights on.") }
@@ -166,7 +167,7 @@ struct LightMissionView: View {
             // Light is the one thing Yorgan cannot stand.
             HStack(alignment: .bottom, spacing: 6) {
                 Yorgan(mood: .hiss, width: 140)
-                SpeechBubble(text: "Aaargh! The light! Turn it off!", maxWidth: 180)
+                SpeechBubble(text: YorganLine.light.text(store.attitude), maxWidth: 180)
             }
             CameraPreview(session: meter.session)
                 .frame(maxWidth: .infinity)

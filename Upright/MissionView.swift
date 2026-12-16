@@ -318,6 +318,7 @@ struct MissionProof: View {
 }
 
 struct MathMissionView: View {
+    @Environment(AppStore.self) private var store
     var needed = 3
     let onSolved: () -> Void
     @State private var a = Int.random(in: 12...49)
@@ -331,7 +332,7 @@ struct MathMissionView: View {
         VStack(spacing: 24) {
             HStack(alignment: .bottom, spacing: 6) {
                 Yorgan(mood: .sulk, width: 100)
-                SpeechBubble(text: "Numbers? At this hour? Rude.", maxWidth: 190)
+                SpeechBubble(text: YorganLine.sums.text(store.attitude), maxWidth: 190)
                 Spacer(minLength: 0)
             }
             Text("\(solved) / \(needed)").font(Theme.label).kerning(2).foregroundStyle(Theme.inkDim)

@@ -91,7 +91,7 @@ struct LostAndFoundView: View {
                     Yorgan(mood: found >= LostAndFound.total ? .deflated : .sulk, width: 90)
                     SpeechBubble(text: found >= LostAndFound.total
                                  ? "The collection is complete. I have nothing left to lose."
-                                 : "Stop showing people this.",
+                                 : YorganLine.collection.text(store.attitude),
                                  maxWidth: 200)
                 }
                 .padding(.top, 10)

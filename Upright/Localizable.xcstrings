@@ -2109,6 +2109,40 @@
         }
       }
     },
+    "Ah, that's bright. Fair enough.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ah, ne aydınlık. Haklısın."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oh, ist das hell. Na gut."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ah, c'est lumineux. D'accord."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ay, qué luz. Está bien."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まぶしいね。わかったよ。"
+          }
+        }
+      }
+    },
     "Alarm": {
       "localizations": {
         "tr": {
@@ -2343,6 +2377,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alarmlar"
+          }
+        }
+      }
+    },
+    "All right, all right. Have a lovely day.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peki, peki. Güzel bir gün geçir."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schon gut, schon gut. Hab einen schönen Tag."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D'accord, d'accord. Belle journée à toi."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vale, vale. Que tengas un buen día."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "わかった、わかった。いい一日を。"
           }
         }
       }
@@ -2993,6 +3061,40 @@
         }
       }
     },
+    "COME BACK. I WILL WAIT. I HAVE NOTHING BUT TIME.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GERİ GEL. BEKLERİM. ZAMANIM BOL."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KOMM ZURÜCK. ICH WARTE. ICH HAB ALLE ZEIT DER WELT."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "REVIENS. J'ATTENDRAI. J'AI TOUT MON TEMPS."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VUELVE. TE ESPERARÉ. TENGO TODO EL TIEMPO DEL MUNDO."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "戻ってきて。待ってる。時間ならいくらでもある。"
+          }
+        }
+      }
+    },
     "Camera": {
       "localizations": {
         "de": {
@@ -3295,6 +3397,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Odanın aydınlık olduğunu kontrol eder. Hiçbir şey kaydedilmez."
+          }
+        }
+      }
+    },
+    "Cheeky": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şımarık"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frech"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effronté"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descarado"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "生意気"
           }
         }
       }
@@ -5169,6 +5305,74 @@
         }
       }
     },
+    "Have a lovely day. I'll be here.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güzel bir gün geçir. Ben buradayım."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hab einen schönen Tag. Ich bin hier."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belle journée. Je serai là."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Que tengas un buen día. Aquí estaré."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "いい一日を。ここで待ってるね。"
+          }
+        }
+      }
+    },
+    "His attitude": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tavrı"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seine Art"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son attitude"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Su actitud"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ヨルガンの態度"
+          }
+        }
+      }
+    },
     "Hold it there for 2 seconds": {
       "localizations": {
         "de": {
@@ -5675,6 +5879,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kapatıp yeniden uyuyorum"
+          }
+        }
+      }
+    },
+    "I'll keep your spot warm. Forever.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yerini sıcak tutarım. Sonsuza kadar."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ich halte deinen Platz warm. Für immer."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je te garde la place au chaud. Pour toujours."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Te guardo el sitio calentito. Para siempre."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "君の場所は温めておくよ。永遠に。"
           }
         }
       }
@@ -6359,6 +6597,40 @@
         }
       }
     },
+    "MY EYES! WHO INVENTED LIGHT?!": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GÖZLERİM! IŞIĞI KİM İCAT ETTİ?!"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MEINE AUGEN! WER HAT DAS LICHT ERFUNDEN?!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MES YEUX ! QUI A INVENTÉ LA LUMIÈRE ?!"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡MIS OJOS! ¿¡QUIÉN INVENTÓ LA LUZ!?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目が！光なんて誰が発明したの！？"
+          }
+        }
+      }
+    },
     "Manage subscription": {
       "localizations": {
         "de": {
@@ -6525,6 +6797,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Matematik"
+          }
+        }
+      }
+    },
+    "Math? At dawn? Who raised you?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matematik mi? Şafakta mı? Seni kim büyüttü?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mathe? Im Morgengrauen? Wer hat dich erzogen?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Des maths ? À l'aube ? Qui t'a élevé ?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Mates? ¿Al amanecer? ¿Quién te crió?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "算数？夜明けに？どんな育ち方したの？"
           }
         }
       }
@@ -6763,6 +7069,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Çok oynuyor. Hafta sonu dahil her gün tek bir kalkış saati, araştırmaların en çok desteklediği alışkanlık."
+          }
+        }
+      }
+    },
+    "NOT THE DOOR. I'M BEGGING YOU. NOT THE DOOR.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KAPI OLMAZ. YALVARIRIM. KAPI OLMAZ."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NICHT DIE TÜR. ICH FLEHE DICH AN. NICHT DIE TÜR."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PAS LA PORTE. JE T'EN SUPPLIE. PAS LA PORTE."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LA PUERTA NO. TE LO SUPLICO. LA PUERTA NO."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ドアはだめ。お願い。ドアだけは。"
           }
         }
       }
@@ -7787,6 +8127,40 @@
         }
       }
     },
+    "Numbers already? You're very diligent.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şimdiden işlem mi? Ne kadar çalışkansın."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schon Zahlen? Wie fleißig du bist."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déjà des calculs ? Quel sérieux."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Ya con números? Qué aplicado."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "もう計算？えらいね。"
+          }
+        }
+      }
+    },
     "Numbers? At this hour? Rude.": {
       "localizations": {
         "de": {
@@ -7919,6 +8293,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "オフ"
+          }
+        }
+      }
+    },
+    "Oh, you're getting up? Take a blanket at least.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalkıyor musun? Bari bir battaniye al."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oh, du stehst auf? Nimm wenigstens eine Decke mit."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oh, tu te lèves ? Prends au moins une couverture."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Te levantas? Llévate al menos una manta."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "起きるの？せめて毛布を持っていって。"
           }
         }
       }
@@ -8803,6 +9211,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kamerayı açık bir ışığa tut."
+          }
+        }
+      }
+    },
+    "Polite": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kibar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Höflich"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poli"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Educado"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "丁寧"
           }
         }
       }
@@ -13839,6 +14281,40 @@
         }
       }
     },
+    "Those were my things. MY THINGS.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onlar benim eşyalarımdı. BENİM."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das waren meine Sachen. MEINE SACHEN."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C'étaient mes affaires. MES AFFAIRES."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eran mis cosas. MIS COSAS."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "それ、ぼくの物だったのに。ぼくの！"
+          }
+        }
+      }
+    },
     "Three small steps after the alarm. Tap one to write your own; clear it to get the suggestion back.": {
       "localizations": {
         "tr": {
@@ -14757,6 +15233,40 @@
         }
       }
     },
+    "Unhinged": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çılgın"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durchgedreht"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déjanté"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desatado"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暴走"
+          }
+        }
+      }
+    },
     "Until the mission is done, it rings again every 3 minutes for half an hour.": {
       "localizations": {
         "de": {
@@ -15539,6 +16049,40 @@
         }
       }
     },
+    "What he says during missions. Mornings stay just as hard.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görevlerde söyledikleri. Sabahlar yine aynı zorlukta."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was er bei den Missionen sagt. Die Morgen bleiben genauso hart."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce qu'il dit pendant les missions. Les matins restent aussi durs."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo que dice durante las misiones. Las mañanas siguen igual de duras."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ミッション中のセリフが変わります。朝の厳しさは変わりません。"
+          }
+        }
+      }
+    },
     "What usually happens?": {
       "localizations": {
         "de": {
@@ -15811,6 +16355,40 @@
         }
       }
     },
+    "YORGAN": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YORGAN"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YORGAN"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YORGAN"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YORGAN"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ヨルガン"
+          }
+        }
+      }
+    },
     "YORGAN DROPPED": {
       "localizations": {
         "tr": {
@@ -15875,6 +16453,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "SÖYLEDİĞİN"
+          }
+        }
+      }
+    },
+    "YOU'LL BE BACK. THEY ALWAYS COME BACK.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DÖNECEKSİN. HEP DÖNERLER."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DU KOMMST ZURÜCK. ALLE KOMMEN ZURÜCK."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TU REVIENDRAS. ILS REVIENNENT TOUJOURS."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VOLVERÁS. SIEMPRE VUELVEN."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "戻ってくるさ。みんな戻ってくる。"
           }
         }
       }
@@ -16385,6 +16997,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Daha sonra başka alarmlar da ekleyebilirsin."
+          }
+        }
+      }
+    },
+    "You found that? I wondered where it went.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onu buldun mu? Nereye gitti diye merak ediyordum."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast das gefunden? Ich hab's schon gesucht."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu l'as trouvé ? Je me demandais où il était."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Lo encontraste? Me preguntaba dónde estaba."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "見つけたの？どこに行ったのかと思ってた。"
           }
         }
       }
