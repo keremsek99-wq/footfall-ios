@@ -131,9 +131,10 @@ Bir alarm, görevi, yedekleri ve uyanıklık kontrolüyle ücretsizdir. Yorgan P
 
 ## Other languages
 
-The de, fr, es and ja descriptions get the same three changes once this draft is approved:
-the new first paragraph, "Missions he hates" with one line of Yorgan per mission, the new
-Lost and found section, and Footfall replaced by Yorgan everywhere.
+The de, fr, es and ja descriptions get the same changes: the new first paragraph, the win line,
+"Missions he hates" with Yorgan's reaction on the walk and light lines, the new Lost and found
+section, and Footfall replaced by Yorgan. `python3 scripts/listing_1_1.py` prints them for review;
+`--write` applies them once this draft is approved.
 
 ## Also renamed at submission (App Store Connect, not in this repo's copy files)
 
