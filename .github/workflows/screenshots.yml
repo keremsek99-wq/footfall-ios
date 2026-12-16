@@ -20,6 +20,7 @@ on:
     paths:
       - "Upright/ScreenshotMode.swift"
       - ".github/workflows/screenshots.yml"
+      - "Brand/app-store/compose.py"
       - "**/*.xcstrings"
 
 # Write is used only to force-push the images to the assets/screenshots branch.
@@ -108,7 +109,7 @@ jobs:
           # Store images, one folder per store language (Brand/app-store/<locale>).
           for lang in en tr de fr es ja; do
             mkdir -p "shots/$lang"
-            for scene in dawn mission home sleep widgets ritual trial; do
+            for scene in mission light dawn lost widgets; do
               xcrun simctl launch --terminate-running-process "$UDID" com.keremsekerci.footfall \
                 -screenshot "$scene" -AppleLanguages "($lang)" -AppleLocale "$lang"
               sleep 8
@@ -132,12 +133,13 @@ jobs:
             echo "captured review/$lang"
           done
 
-      - name: Frame for the App Store
+      # Six images per language in the Yorgan style (Brand/app-store/compose.py).
+      - name: Compose for the App Store
         run: |
           set -euo pipefail
           python3 -m pip install --quiet --break-system-packages pillow
           for lang in en tr de fr es ja; do
-            python3 Brand/app-store/frame.py "shots/$lang" "framed/$lang" "$lang"
+            python3 Brand/app-store/compose.py "shots/$lang" "framed/$lang" "$lang"
           done
 
       - uses: actions/upload-artifact@v4
