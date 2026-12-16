@@ -17,11 +17,14 @@ struct MissionView: View {
     @State private var nextRing: Date?
     /// Drives the last part of the sunrise on the dawn screen.
     @State private var risen = false
+    /// What Yorgan dropped this morning, if the win found something new.
+    @State private var foundItem: Int?
 
     /// `showResult` opens on the dawn screen. Only the screenshot mode uses it.
     init(alarm: AlarmItem, showResult: Bool = false) {
         self.alarm = alarm
         _done = State(initialValue: showResult)
+        _foundItem = State(initialValue: showResult ? 7 : nil)
         let now = Date.now
         let fire = MorningDebt.lastFire(
             hour: alarm.hour,
@@ -96,6 +99,9 @@ struct MissionView: View {
                     }
                     Text("Day \(store.streak)").font(Theme.label).kerning(1)
                         .foregroundStyle(Theme.dawnInk.opacity(0.6)).padding(.top, 4)
+                    if let foundItem {
+                        FoundItemCard(index: foundItem).padding(.vertical, 6)
+                    }
                     switch store.snoozes(on: .now) {
                     case 0:
                         EmptyView()
@@ -161,7 +167,9 @@ struct MissionView: View {
         MorningHaptics.footfall()
         store.settleMission()
         store.recordFloorTime(firedAt: start, seconds: FloorTimes.seconds(from: start, to: .now))
+        let winsBefore = store.wins
         store.recordSuccess()
+        foundItem = LostAndFound.newlyFound(winsBefore: winsBefore, winsAfter: store.wins)
         Task {
             // If a wake check was pending, this mission was triggered by (or pre-empts) it:
             // settle it and do not start another one.

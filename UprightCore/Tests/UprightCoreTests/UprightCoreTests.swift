@@ -1648,3 +1648,27 @@ final class SkipPlanTests: XCTestCase {
         )
     }
 }
+
+final class LostAndFoundTests: XCTestCase {
+    func testOneThingPerWinUpToThirty() {
+        XCTAssertEqual(LostAndFound.found(wins: 0), 0)
+        XCTAssertEqual(LostAndFound.found(wins: 7), 7)
+        XCTAssertEqual(LostAndFound.found(wins: 45), 30)
+        XCTAssertEqual(LostAndFound.found(wins: -2), 0)
+    }
+
+    func testTheFirstWinFindsTheFirstThing() {
+        XCTAssertEqual(LostAndFound.newlyFound(winsBefore: 0, winsAfter: 1), 0)
+        XCTAssertEqual(LostAndFound.newlyFound(winsBefore: 29, winsAfter: 30), 29)
+    }
+
+    func testNoNewThingWithoutANewWinOrAfterTheLast() {
+        XCTAssertNil(LostAndFound.newlyFound(winsBefore: 5, winsAfter: 5))
+        XCTAssertNil(LostAndFound.newlyFound(winsBefore: 30, winsAfter: 31))
+    }
+
+    func testEarlierUsersStartWithTheirMornings() {
+        XCTAssertEqual(LostAndFound.startingWins(recordedMornings: 12, streak: 4), 12)
+        XCTAssertEqual(LostAndFound.startingWins(recordedMornings: 0, streak: 3), 3)
+    }
+}

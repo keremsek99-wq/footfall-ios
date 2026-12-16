@@ -153,8 +153,9 @@ The bed is the opponent. Yorgan, a duvet with a pillow on his head, wants you ba
 
 - `Upright/Yorgan.swift`: the mascot, drawn in a `Canvas` from the same SVG paths as the design canvas (a small path parser, `SVGPath`). Ten moods (`Yorgan.Mood`): sweet, plotting, pleading, panic, deflated, smug, sulk, hiss, nervous, asleep, and an arm that reaches out. He breathes on a 4-second loop and blinks every 4.3 seconds; Reduce Motion stops both. Tapping him squashes him. Decorative for VoiceOver: what he says is in the `SpeechBubble` next to him.
 - Palette (`Theme`): night #17142E, surface #241F45, line #3A3463, ink #F4F1FF, dim #C9C4F2, sun #FF7A3D, dawn #FFF4E2. `ProgressTrack` and `LiveChip` are shared by the missions.
-- Where he is so far: first onboarding screen and try-out, Home header (plotting, sulking after a won morning, smug with no alarm), walk mission (reaching, panics near the end, live "counting every step" chip), light mission (hissing, large camera window, meter with a target mark), sums, the win screen ("Yorgan lost. Again."), paywall.
-- Still to come from the canvas: the rest of onboarding in the new look, ringing and snoozed screens, missed morning, lost-and-found collection, attitude setting, widgets, app icon.
+- Where he is so far: onboarding (meet him and the try-out; time page "When does round one start?" with a comment that changes with the up-time answer; permissions "Yorgan hates this part."; the promise, now "Hold to promise", with a nervous Yorgan), Home header (plotting, sulking after a won morning, smug with no alarm), walk mission (reaching, panics near the end, live "counting every step" chip), light mission (hissing, large camera window, meter with a target mark), sums, the win screen ("Yorgan lost. Again."), paywall.
+- Lost and found: every won morning Yorgan drops one of 30 things, in a fixed order (`LostAndFound` in UprightCore; the 30 drawings are generated from `scripts/lost_items.py` into `Upright/LostItems.swift`). The win screen shows what he dropped; Home has a row with the latest find; the collection is a sheet. The 30th is the other sock. The count is `AppStore.wins`, all-time won mornings; people who used 1.0 start with one win per recorded morning.
+- Still to come from the canvas: ringing and snoozed screens, missed morning, attitude setting, widgets, app icon.
 
 ## Skip a morning (1.1)
 

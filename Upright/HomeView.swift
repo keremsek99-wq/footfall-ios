@@ -8,6 +8,7 @@ struct HomeView: View {
     @State private var showSettings = false
     @State private var showInsights = false
     @State private var showPro = false
+    @State private var showLost = false
     @State private var testBuild = false
     /// A skip asked for close to the ring. It is set once the mission is done.
     @State private var skipProof: SkipRequest?
@@ -64,6 +65,8 @@ struct HomeView: View {
                     .buttonStyle(.plain)
                     .accessibilityHint(store.isPro ? LocalizedStringKey("Opens insights: 30 days and how steady your wake-up time is.")
                                                    : LocalizedStringKey("Insights come with Footfall Pro."))
+                Button { showLost = true } label: { LostAndFoundRow() }
+                    .buttonStyle(.plain)
                 if store.routineOn, FloorTimes.today(store.floorTimes, now: .now, calendar: .current) != nil {
                     Card {
                         RoutineList(ink: Theme.ink, dim: Theme.inkDim, surface: Theme.night, line: Theme.line)
@@ -78,6 +81,9 @@ struct HomeView: View {
         }
         .sheet(isPresented: $showInsights) {
             InsightsView()
+        }
+        .sheet(isPresented: $showLost) {
+            LostAndFoundView()
         }
         .sheet(isPresented: $showSettings) {
             SettingsView()
@@ -134,7 +140,7 @@ struct HomeView: View {
                         .accessibilityLabel("Next alarm \(next.item.timeText)")
                     Spacer(minLength: 0)
                     VStack(alignment: .trailing, spacing: 0) {
-                        Text(wonToday ? "Yorgan is sulking" : "Yorgan is plotting")
+                        Text(wonToday ? LocalizedStringKey("Yorgan is sulking") : LocalizedStringKey("Yorgan is plotting"))
                             .font(.caption.weight(.bold)).foregroundStyle(Theme.sun)
                         Yorgan(mood: wonToday ? .sulk : .plotting, width: 110)
                     }

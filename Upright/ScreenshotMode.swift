@@ -59,6 +59,7 @@ enum ScreenshotMode {
         store.profile = profile
         store.alarms = [weekday, weekend]
         store.streak = 7
+        store.wins = 8
         store.lastSuccess = now
         store.routineDays = [RoutineDay(dayKey: DayKey.make(now, calendar: calendar), done: [0, 1])]
         store.anchorCode = "5012345678900"
@@ -104,6 +105,8 @@ struct ScreenshotRoot: View {
             InsightsView(startAtBottom: true)
         case "widgets":
             WidgetGallery()
+        case "lost":
+            LostAndFoundView()
         case "edit":
             AlarmEditView(alarm: store.alarms[0])
         case let name where Self.onboardingSteps.contains(name):
