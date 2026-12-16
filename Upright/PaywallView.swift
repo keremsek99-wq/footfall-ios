@@ -87,7 +87,12 @@ struct PaywallView: View {
 
     private var hero: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(onContinueFree == nil ? LocalizedStringKey("FOOTFALL PRO") : LocalizedStringKey("YOUR PLAN")).font(Theme.label).kerning(2).foregroundStyle(Theme.sun)
+            HStack(alignment: .bottom) {
+                Text(onContinueFree == nil ? LocalizedStringKey("FOOTFALL PRO") : LocalizedStringKey("YOUR PLAN")).font(Theme.label).kerning(2).foregroundStyle(Theme.sun)
+                Spacer(minLength: 0)
+                // A plan that works is Yorgan's worst news.
+                Yorgan(mood: .panic, width: 96)
+            }
             if onContinueFree == nil {
                 Text("More alarms, your record,\nevery sound.")
                     .font(Theme.title).foregroundStyle(Theme.ink)

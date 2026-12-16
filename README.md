@@ -147,6 +147,15 @@ Off by default. The alarm editor allows it once or twice per morning (`AlarmItem
 
 To test on the phone (not covered by G0): set Twice, let it ring, tap Snooze twice. Each snooze is silent until the next backup; the third ring shows Start mission. Then quit the app for two alarm mornings and check that Snooze on the main alarm keeps it ringing.
 
+## Yorgan (1.1 redesign)
+
+The bed is the opponent. Yorgan, a duvet with a pillow on his head, wants you back under him; Footfall is on your side. Decided 16.12.2026 (direction A of three on the design canvas "Footfall redesign — Yorgan"; direction C becomes a separate app later).
+
+- `Upright/Yorgan.swift`: the mascot, drawn in a `Canvas` from the same SVG paths as the design canvas (a small path parser, `SVGPath`). Ten moods (`Yorgan.Mood`): sweet, plotting, pleading, panic, deflated, smug, sulk, hiss, nervous, asleep, and an arm that reaches out. He breathes on a 4-second loop and blinks every 4.3 seconds; Reduce Motion stops both. Tapping him squashes him. Decorative for VoiceOver: what he says is in the `SpeechBubble` next to him.
+- Palette (`Theme`): night #17142E, surface #241F45, line #3A3463, ink #F4F1FF, dim #C9C4F2, sun #FF7A3D, dawn #FFF4E2. `ProgressTrack` and `LiveChip` are shared by the missions.
+- Where he is so far: first onboarding screen and try-out, Home header (plotting, sulking after a won morning, smug with no alarm), walk mission (reaching, panics near the end, live "counting every step" chip), light mission (hissing, large camera window, meter with a target mark), sums, the win screen ("Yorgan lost. Again."), paywall.
+- Still to come from the canvas: the rest of onboarding in the new look, ringing and snoozed screens, missed morning, lost-and-found collection, attitude setting, widgets, app icon.
+
 ## Skip a morning (1.1)
 
 One morning of a repeating alarm can stay quiet: a holiday, a day off, an early flight. Home shows "Skip Fri 25 Dec" under each repeating alarm that is on; once skipped, the card says "Skipping Fri 25 Dec. Rings again Mon 28 Dec." with Undo. One skip per alarm at a time, always the next ring. A one-off alarm has no Skip; it is turned off instead. Free and Pro alike.

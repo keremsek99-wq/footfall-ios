@@ -73,8 +73,12 @@ struct MissionView: View {
         return VStack(spacing: 12) {
             ScrollView {
                 VStack(spacing: 12) {
-                    SunRise(progress: risen ? 1 : 0.55, width: 120, floor: Theme.dawnInk)
+                    Yorgan(mood: .deflated, width: 180)
                         .onAppear { risen = true }
+                    Text(store.streak > 1 ? "Yorgan lost. Again." : "Yorgan lost.")
+                        .font(.system(size: 34, weight: .heavy, design: .rounded)).foregroundStyle(Theme.dawnInk)
+                        .multilineTextAlignment(.center)
+                        .accessibilityAddTraits(.isHeader)
                     Text("FEET ON THE FLOOR IN").font(Theme.label).kerning(2)
                         .foregroundStyle(Theme.dawnInk.opacity(0.6))
                     if let today {
@@ -316,7 +320,12 @@ struct MathMissionView: View {
     @FocusState private var focused: Bool
 
     var body: some View {
-        VStack(spacing: 28) {
+        VStack(spacing: 24) {
+            HStack(alignment: .bottom, spacing: 6) {
+                Yorgan(mood: .sulk, width: 100)
+                SpeechBubble(text: "Numbers? At this hour? Rude.", maxWidth: 190)
+                Spacer(minLength: 0)
+            }
             Text("\(solved) / \(needed)").font(Theme.label).kerning(2).foregroundStyle(Theme.inkDim)
                 .accessibilityLabel("\(solved) of \(needed) solved")
             Text("\(a) + \(b)").font(Theme.numeral(72)).foregroundStyle(Theme.ink)

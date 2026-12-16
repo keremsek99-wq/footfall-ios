@@ -1769,6 +1769,40 @@
         }
       }
     },
+    "Aaargh! The light! Turn it off!": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aaargh! Das Licht! Mach es aus!"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Aaargh! ¡La luz! ¡Apágala!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aaargh ! La lumière ! Éteignez-la !"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "うわぁ!光だ!消して!"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aaah! Işık! Kapat şunu!"
+          }
+        }
+      }
+    },
     "About %lld hours a year back, estimated from your answer.": {
       "localizations": {
         "de": {
@@ -2653,6 +2687,40 @@
         }
       }
     },
+    "Bright enough": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hell genug"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suficiente luz"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Assez lumineux"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "十分明るい"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeterince aydınlık"
+          }
+        }
+      }
+    },
     "Brighter. Keep going.": {
       "localizations": {
         "de": {
@@ -2683,6 +2751,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Daha aydınlık. Devam et."
+          }
+        }
+      }
+    },
+    "CAMERA · NOTHING IS SAVED": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KAMERA · NICHTS WIRD GESPEICHERT"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CÁMARA · NO SE GUARDA NADA"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CAMÉRA · RIEN N'EST ENREGISTRÉ"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カメラ・何も保存されません"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KAMERA · HİÇBİR ŞEY KAYDEDİLMEZ"
           }
         }
       }
@@ -3163,6 +3265,74 @@
         }
       }
     },
+    "Counting every step": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zählt jeden Schritt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contando cada paso"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque pas est compté"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一歩ずつカウント中"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her adım sayılıyor"
+          }
+        }
+      }
+    },
+    "Dark room": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dunkler Raum"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Habitación oscura"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pièce sombre"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暗い部屋"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Karanlık oda"
+          }
+        }
+      }
+    },
     "Day": {
       "localizations": {
         "de": {
@@ -3639,6 +3809,40 @@
         }
       }
     },
+    "Every morning it's you against Yorgan. The alarm stops only when your feet are on the floor. Try it now: walk ten steps.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeden Morgen heißt es: du gegen Yorgan. Der Wecker hört erst auf, wenn deine Füße auf dem Boden sind. Probier es jetzt: zehn Schritte."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada mañana eres tú contra Yorgan. La alarma solo se detiene cuando tus pies tocan el suelo. Pruébalo ahora: diez pasos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque matin, c'est vous contre Yorgan. L'alarme ne s'arrête que lorsque vos pieds touchent le sol. Essayez maintenant : dix pas."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "毎朝、君とヨルガンの勝負。足が床につくまでアラームは止まりません。今すぐ試して:10歩歩こう。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her sabah sen ve Yorgan karşı karşıyasınız. Alarm ancak ayakların yere bastığında susar. Şimdi dene: on adım yürü."
+          }
+        }
+      }
+    },
     "Every sound": {
       "localizations": {
         "de": {
@@ -3839,6 +4043,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ içinde ayaktaydım"
+          }
+        }
+      }
+    },
+    "Fine. You win. This time.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na gut. Du gewinnst. Dieses Mal."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vale. Ganas tú. Por esta vez."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bon. Vous gagnez. Pour cette fois."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "わかったよ。今回は君の勝ち。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peki. Kazandın. Bu seferlik."
+          }
+        }
+      }
+    },
+    "Five more minutes? I'll keep you warm forever.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch fünf Minuten? Ich halte dich für immer warm."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Cinco minutos más? Te mantendré calentito para siempre."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encore cinq minutes ? Je vous garde au chaud pour toujours."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "あと5分?ずっとぬくぬくさせてあげる。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beş dakika daha? Seni sonsuza dek sıcacık tutarım."
           }
         }
       }
@@ -4455,6 +4727,40 @@
         }
       }
     },
+    "Hold it there for 2 seconds": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 Sekunden so halten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantenlo así 2 segundos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gardez-le ainsi 2 secondes"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "そのまま2秒キープ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 saniye öyle tut"
+          }
+        }
+      }
+    },
     "Hold the button to commit. Footfall keeps the time every morning and shows it to you.": {
       "localizations": {
         "de": {
@@ -4553,6 +4859,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "iPhone'unun üst kısmını çapa etiketine yaklaştır."
+          }
+        }
+      }
+    },
+    "Hold to beat Yorgan": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halten, um Yorgan zu besiegen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantén pulsado para vencer a Yorgan"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maintenez pour battre Yorgan"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "長押しでヨルガンに勝つ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan'ı yenmek için basılı tut"
           }
         }
       }
@@ -5033,6 +5373,40 @@
         }
       }
     },
+    "Keep walking": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geh weiter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sigue caminando"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuez à marcher"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "歩き続けて"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yürümeye devam"
+          }
+        }
+      }
+    },
     "LIGHTS ON": {
       "localizations": {
         "de": {
@@ -5301,6 +5675,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Doğru görünüyor"
+          }
+        }
+      }
+    },
+    "MEET YORGAN": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DAS IST YORGAN"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CONOCE A YORGAN"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VOICI YORGAN"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ヨルガンです"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YORGAN'LA TANIŞ"
           }
         }
       }
@@ -6087,6 +6495,40 @@
         }
       }
     },
+    "No alarm set. Yorgan wins by default.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Wecker gestellt. Yorgan gewinnt kampflos."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay alarma. Yorgan gana por abandono."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune alarme. Yorgan gagne par forfait."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アラーム未設定。ヨルガンの不戦勝。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alarm yok. Yorgan hükmen kazanıyor."
+          }
+        }
+      }
+    },
     "No backups. Open Footfall.": {
       "localizations": {
         "de": {
@@ -6287,6 +6729,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Henüz süre yok"
+          }
+        }
+      }
+    },
+    "Nooo, come back. It's cold out there.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neeein, komm zurück. Draußen ist es kalt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nooo, vuelve. Fuera hace frío."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nooon, reviens. Il fait froid dehors."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "やだ、戻ってきて。外は寒いよ。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yooo, geri gel. Dışarısı soğuk."
           }
         }
       }
@@ -6495,6 +6971,40 @@
         }
       }
     },
+    "Not the door. Anything but the door!": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht die Tür. Alles, nur nicht die Tür!"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La puerta no. ¡Todo menos la puerta!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas la porte. Tout sauf la porte !"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ドアはダメ。ドアだけはやめて!"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapı olmaz. Kapı hariç her şey!"
+          }
+        }
+      }
+    },
     "Nothing to pay today. Free for %@, then %@. Renews automatically until cancelled.": {
       "localizations": {
         "de": {
@@ -6525,6 +7035,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bugün ödeme yok. %1$@ ücretsiz, sonra %2$@. İptal edilene kadar otomatik yenilenir."
+          }
+        }
+      }
+    },
+    "Numbers? At this hour? Rude.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechnen? Um diese Uhrzeit? Frech."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Números? ¿A estas horas? Qué grosero."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Des calculs ? À cette heure-ci ? Malpoli."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "計算?こんな時間に?ひどい。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matematik mi? Bu saatte? Ayıp."
           }
         }
       }
@@ -7681,6 +8225,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Okunuyor"
+          }
+        }
+      }
+    },
+    "Reading the light live": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licht wird live gemessen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Midiendo la luz en directo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lumière mesurée en direct"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "光をリアルタイムで計測中"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Işık canlı ölçülüyor"
           }
         }
       }
@@ -12377,6 +12955,40 @@
         }
       }
     },
+    "Turn on the main light or open the curtains, then point the phone at it. A bright screen in your hand doesn't count.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mach das Hauptlicht an oder öffne die Vorhänge und richte das Handy darauf. Ein heller Bildschirm in der Hand zählt nicht."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enciende la luz principal o abre las cortinas y apunta el teléfono hacia ella. Una pantalla brillante en la mano no cuenta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allumez la lumière principale ou ouvrez les rideaux, puis pointez le téléphone vers elle. Un écran lumineux dans votre main ne compte pas."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メインの照明をつけるかカーテンを開けて、スマホを向けましょう。手元の明るい画面は数えません。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ana ışığı aç ya da perdeleri aç, sonra telefonu ona doğru tut. Elindeki parlak bir ekran sayılmaz."
+          }
+        }
+      }
+    },
     "Turn on the main light or open the curtains. Light is one of the best-studied ways to shake off grogginess. Nothing to set up.": {
       "localizations": {
         "de": {
@@ -12921,6 +13533,40 @@
         }
       }
     },
+    "Waiting for your first step": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warte auf deinen ersten Schritt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esperando tu primer paso"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En attente de votre premier pas"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最初の一歩を待っています"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlk adımın bekleniyor"
+          }
+        }
+      }
+    },
     "Wake check": {
       "localizations": {
         "de": {
@@ -13121,6 +13767,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yürü ve uyan"
+          }
+        }
+      }
+    },
+    "Walk out of the bedroom, phone in your hand. Standing still or shaking the phone doesn't count.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geh mit dem Handy in der Hand aus dem Schlafzimmer. Stillstehen oder Schütteln zählt nicht."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sal del dormitorio con el teléfono en la mano. Quedarte quieto o agitar el teléfono no cuenta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sortez de la chambre, téléphone en main. Rester immobile ou secouer le téléphone ne compte pas."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スマホを手に寝室を出ましょう。立ち止まったり、スマホを振ったりしても数えません。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telefon elinde, yatak odasından çık. Yerinde durmak ya da telefonu sallamak sayılmaz."
           }
         }
       }
@@ -13703,6 +14383,142 @@
         }
       }
     },
+    "Yorgan is plotting": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan schmiedet Pläne"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan está tramando algo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan complote"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ヨルガンは作戦中"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan plan kuruyor"
+          }
+        }
+      }
+    },
+    "Yorgan is sulking": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan schmollt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan está enfurruñado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan boude"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ヨルガンはすねている"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan küstü"
+          }
+        }
+      }
+    },
+    "Yorgan lost.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan hat verloren."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan perdió."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan a perdu."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ヨルガンの負け。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan kaybetti."
+          }
+        }
+      }
+    },
+    "Yorgan lost. Again.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan hat verloren. Schon wieder."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan perdió. Otra vez."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan a perdu. Encore."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ヨルガンの負け。また。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan kaybetti. Yine."
+          }
+        }
+      }
+    },
     "You can add more alarms later.": {
       "localizations": {
         "de": {
@@ -13971,6 +14787,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yedek alarmların sonraki sabahı kapsamıyor."
+          }
+        }
+      }
+    },
+    "Your bed wants you back.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Bett will dich zurück."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu cama te quiere de vuelta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre lit vous réclame."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ベッドが君を呼び戻そうとしている。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yatağın seni geri istiyor."
           }
         }
       }
@@ -14349,6 +15199,40 @@
         }
       }
     },
+    "step to get out of reach": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schritt bis außer Reichweite"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "paso para escapar de su alcance"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pas pour lui échapper"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "歩で手の届かないところへ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "adımda elinden kurtul"
+          }
+        }
+      }
+    },
     "step to go": {
       "localizations": {
         "de": {
@@ -14379,6 +15263,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "adım kaldı"
+          }
+        }
+      }
+    },
+    "steps to get out of reach": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schritte bis außer Reichweite"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pasos para escapar de su alcance"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pas pour lui échapper"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "歩で手の届かないところへ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "adımda elinden kurtul"
           }
         }
       }

@@ -127,12 +127,18 @@ struct OnboardingView: View {
     // MARK: 1. Try it
 
     private var trialPage: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Wordmark(size: 28)
-            Text("The alarm stops when you are on your feet.")
-                .font(Theme.title).foregroundStyle(Theme.ink)
+        VStack(alignment: .leading, spacing: 14) {
+            // Meet the opponent first. After the try-out he is flat on the floor.
+            HStack(alignment: .bottom, spacing: 4) {
+                Yorgan(mood: trialSeconds == nil ? .sweet : .deflated, width: 150)
+                SpeechBubble(text: trialSeconds == nil ? "Five more minutes? I'll keep you warm forever." : "Fine. You win. This time.",
+                             maxWidth: 180)
+            }
+            Text("MEET YORGAN").font(Theme.label).kerning(2).foregroundStyle(Theme.sun)
+            Text("Your bed wants you back.")
+                .font(.system(size: 34, weight: .heavy, design: .rounded)).foregroundStyle(Theme.ink)
                 .accessibilityAddTraits(.isHeader)
-            Text("Try it now: walk ten steps and the sun comes up. Tomorrow it is the only way to end the alarm.")
+            Text("Every morning it's you against Yorgan. The alarm stops only when your feet are on the floor. Try it now: walk ten steps.")
                 .font(Theme.body).foregroundStyle(Theme.inkDim)
             TryOut { seconds in trialSeconds = seconds }
                 .frame(maxWidth: .infinity)
@@ -532,7 +538,7 @@ private struct TryOut: View {
 
     var body: some View {
         VStack(spacing: 16) {
-            SunRise(progress: progress, width: 220)
+            ProgressTrack(progress: progress)
                 .padding(.top, 8)
             if let seconds {
                 VStack(spacing: 4) {
@@ -549,7 +555,7 @@ private struct TryOut: View {
                 Text("Stand up and walk. Phone in your hand.")
                     .font(Theme.body).foregroundStyle(Theme.inkDim)
             } else {
-                HoldButton(title: "Hold to raise the sun") {
+                HoldButton(title: "Hold to beat Yorgan") {
                     held = true
                     finish()
                 }
