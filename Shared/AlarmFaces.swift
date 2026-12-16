@@ -4,9 +4,9 @@ import WidgetKit
 
 /// Theme colours for views compiled into the widget extension too. Same values as `Theme`.
 enum FaceColor {
-    static let night = Color(red: 0.043, green: 0.043, blue: 0.059)     // #0B0B0F
-    static let sun = Color(red: 1.0, green: 0.416, blue: 0.169)         // #FF6A2B
-    static let dawn = Color(red: 1.0, green: 0.953, blue: 0.898)        // #FFF3E5
+    static let night = Color(red: 0.090, green: 0.078, blue: 0.180)     // #17142E
+    static let sun = Color(red: 1.0, green: 0.478, blue: 0.239)         // #FF7A3D
+    static let dawn = Color(red: 1.0, green: 0.957, blue: 0.886)        // #FFF4E2
     static let warning = Color(red: 1.0, green: 0.78, blue: 0.29)      // #FFC74A
 }
 
@@ -170,7 +170,7 @@ struct SmallFace: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             HStack(alignment: .top) {
-                HorizonMark(width: 34)
+                Yorgan(mood: face.ready ? .asleep : .smug, width: 56, still: true)
                 Spacer(minLength: 0)
                 if face.warns {
                     Image(systemName: face.symbol)

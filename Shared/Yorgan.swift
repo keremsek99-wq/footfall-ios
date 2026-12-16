@@ -13,6 +13,8 @@ struct Yorgan: View {
     var width: CGFloat = 200
     /// An arm stretched to the right, reaching for the person who is leaving.
     var reaching = false
+    /// One still frame, eyes open: widgets, where nothing animates.
+    var still = false
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var squash = false
@@ -21,12 +23,28 @@ struct Yorgan: View {
     private var scale: CGFloat { width / boxWidth }
 
     var body: some View {
+        if still {
+            frame(at: Self.restTime)
+                .frame(width: width, height: 160 * scale)
+                .accessibilityHidden(true)
+        } else {
+            animated
+        }
+    }
+
+    /// A moment with the eyes open and the breath at its fullest. Time 0 falls inside a blink.
+    private static let restTime: TimeInterval = 1
+
+    private func frame(at time: TimeInterval) -> some View {
+        Canvas { canvas, _ in
+            canvas.scaleBy(x: scale, y: scale)
+            draw(in: &canvas, time: time)
+        }
+    }
+
+    private var animated: some View {
         TimelineView(.animation(minimumInterval: 1.0 / 30, paused: reduceMotion)) { context in
-            let t = context.date.timeIntervalSinceReferenceDate
-            Canvas { canvas, _ in
-                canvas.scaleBy(x: scale, y: scale)
-                draw(in: &canvas, time: reduceMotion ? 0 : t)
-            }
+            frame(at: reduceMotion ? Self.restTime : context.date.timeIntervalSinceReferenceDate)
         }
         .frame(width: width, height: 160 * scale)
         .scaleEffect(x: squash ? 1.08 : 1, y: squash ? 0.9 : 1, anchor: .bottom)

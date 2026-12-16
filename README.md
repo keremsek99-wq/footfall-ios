@@ -155,7 +155,8 @@ The bed is the opponent. Yorgan, a duvet with a pillow on his head, wants you ba
 - Palette (`Theme`): night #17142E, surface #241F45, line #3A3463, ink #F4F1FF, dim #C9C4F2, sun #FF7A3D, dawn #FFF4E2. `ProgressTrack` and `LiveChip` are shared by the missions.
 - Where he is so far: onboarding (meet him and the try-out; time page "When does round one start?" with a comment that changes with the up-time answer; permissions "Yorgan hates this part."; the promise, now "Hold to promise", with a nervous Yorgan), Home header (plotting, sulking after a won morning, smug with no alarm), walk mission (reaching, panics near the end, live "counting every step" chip), light mission (hissing, large camera window, meter with a target mark), sums, the win screen ("Yorgan lost. Again."), paywall.
 - Lost and found: every won morning Yorgan drops one of 30 things, in a fixed order (`LostAndFound` in UprightCore; the 30 drawings are generated from `scripts/lost_items.py` into `Upright/LostItems.swift`). The win screen shows what he dropped; Home has a row with the latest find; the collection is a sheet. The 30th is the other sock. The count is `AppStore.wins`, all-time won mornings; people who used 1.0 start with one win per recorded morning.
-- Still to come from the canvas: ringing and snoozed screens, missed morning, attitude setting, widgets, app icon.
+- Widgets: `Yorgan.swift` lives in `Shared/` so the widget extension draws him too. The Home Screen widget shows him asleep when the next morning is covered and smug when it is not (`still: true`, one frame with the eyes open; widgets don't animate). Widget colours (`FaceColor`) now match the Yorgan palette.
+- Still to come from the canvas: missed morning, attitude setting, app icon (options on the canvas for Kerem to pick).
 
 ## Skip a morning (1.1)
 
