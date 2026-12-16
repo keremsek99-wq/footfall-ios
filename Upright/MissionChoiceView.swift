@@ -195,7 +195,7 @@ struct SoundChoiceView: View {
             case .set:
                 Text("Ringing in 10 seconds.").font(.footnote).foregroundStyle(Theme.sun)
             case .failed:
-                Text("The test did not schedule. Check that alarms are allowed for Footfall in Settings.")
+                Text("The test did not schedule. Check that alarms are allowed for Yorgan in Settings.")
                     .font(.footnote).foregroundStyle(Theme.warning)
             case .idle, .waiting:
                 EmptyView()

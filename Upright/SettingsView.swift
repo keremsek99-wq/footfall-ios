@@ -20,7 +20,7 @@ struct SettingsView: View {
     private var version: String {
         let short = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
         let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""
-        return "Footfall \(short) (\(build))"
+        return "Yorgan \(short) (\(build))"
     }
 
     var body: some View {
@@ -77,7 +77,7 @@ struct SettingsView: View {
                     }
                     heading("PLAN")
                     if !store.isPro {
-                        Button { showPro = true } label: { row("Footfall Pro", "sun.horizon") }
+                        Button { showPro = true } label: { row("Yorgan Pro", "sun.horizon") }
                         Text("Free: one alarm, with its mission, backups and wake check.")
                             .font(.footnote).foregroundStyle(Theme.inkDim)
                     }
@@ -150,6 +150,6 @@ struct SettingsView: View {
             return
         }
         await EntitlementRefresh.apply(to: store)
-        message = store.isPro ? String(localized: "Your plan is active.") : String(localized: "No active Footfall plan was found for this Apple Account.")
+        message = store.isPro ? String(localized: "Your plan is active.") : String(localized: "No active Yorgan plan was found for this Apple Account.")
     }
 }

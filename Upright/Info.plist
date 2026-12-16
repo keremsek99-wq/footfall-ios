@@ -7,25 +7,25 @@
 		<string>com.keremsekerci.footfall.backup-horizon</string>
 	</array>
 	<key>CFBundleDisplayName</key>
-	<string>Footfall</string>
+	<string>Yorgan</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSAlarmKitUsageDescription</key>
-	<string>Footfall schedules the alarms you create and keeps ringing until you prove you are out of bed.</string>
+	<string>Yorgan schedules the alarms you create and keeps ringing until you prove you are out of bed.</string>
 	<key>NFCReaderUsageDescription</key>
-	<string>Footfall reads the identifier of your anchor tag to end the alarm. Nothing is written to the tag.</string>
+	<string>Yorgan reads the identifier of your anchor tag to end the alarm. Nothing is written to the tag.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Footfall uses the camera to scan your anchor barcode, to check that the room is lit, and to match a photo of a spot away from your bed. Nothing is recorded or uploaded.</string>
+	<string>Yorgan uses the camera to scan your anchor barcode, to check that the room is lit, and to match a photo of a spot away from your bed. Nothing is recorded or uploaded.</string>
 	<key>com.apple.developer.nfc.readersession.iso7816.select-identifiers</key>
 	<array>
 		<string>D2760000850101</string>
 	</array>
 	<key>NSHealthShareUsageDescription</key>
-	<string>Footfall reads your sleep from Health to show how it affects your mornings. Sleep data stays on this iPhone and is not stored by Footfall.</string>
+	<string>Yorgan reads your sleep from Health to show how it affects your mornings. Sleep data stays on this iPhone and is not stored by Yorgan.</string>
 	<key>NSHealthUpdateUsageDescription</key>
-	<string>Footfall does not write to Health. It only reads your sleep to show how it affects your mornings.</string>
+	<string>Yorgan does not write to Health. It only reads your sleep to show how it affects your mornings.</string>
 	<key>NSMotionUsageDescription</key>
-	<string>Footfall counts your steps to end the alarm. Step counts stay on this phone.</string>
+	<string>Yorgan counts your steps to end the alarm. Step counts stay on this phone.</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<key>UIAppFonts</key>

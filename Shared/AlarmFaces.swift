@@ -44,7 +44,7 @@ struct AlarmFace {
     }
 
     var day: String {
-        guard let fire else { return "Footfall" }
+        guard let fire else { return "Yorgan" }
         switch AlarmBoard.day(of: fire, at: now, calendar: calendar) {
         case .today: return String(localized: "Today")
         case .tomorrow: return String(localized: "Tomorrow")
@@ -53,12 +53,12 @@ struct AlarmFace {
     }
 
     var line: String {
-        guard known else { return String(localized: "Open Footfall") }
+        guard known else { return String(localized: "Open Yorgan") }
         switch status {
         case .noAlarm: return String(localized: "No alarm set")
         case .ready: return String(localized: "Ready, backups armed")
-        case .unarmed: return String(localized: "No backups. Open Footfall.")
-        case .blocked: return String(localized: "Not scheduled. Open Footfall.")
+        case .unarmed: return String(localized: "No backups. Open Yorgan.")
+        case .blocked: return String(localized: "Not scheduled. Open Yorgan.")
         }
     }
 

@@ -64,7 +64,7 @@ struct HomeView: View {
                 Button { if store.isPro { showInsights = true } else { showPro = true } } label: { FloorTimeCard() }
                     .buttonStyle(.plain)
                     .accessibilityHint(store.isPro ? LocalizedStringKey("Opens insights: 30 days and how steady your wake-up time is.")
-                                                   : LocalizedStringKey("Insights come with Footfall Pro."))
+                                                   : LocalizedStringKey("Insights come with Yorgan Pro."))
                 Button { showLost = true } label: { LostAndFoundRow() }
                     .buttonStyle(.plain)
                 if store.routineOn, FloorTimes.today(store.floorTimes, now: .now, calendar: .current) != nil {

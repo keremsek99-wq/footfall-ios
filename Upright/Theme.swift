@@ -31,11 +31,11 @@ struct Wordmark: View {
     var color: Color = Theme.ink
 
     var body: some View {
-        Text("footfall")
+        Text("yorgan")
             .font(.custom("Nunito-Black", size: size))
             .tracking(size * -0.035)
             .foregroundStyle(color)
-            .accessibilityLabel("Footfall")
+            .accessibilityLabel("Yorgan")
     }
 }
 

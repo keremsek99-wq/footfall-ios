@@ -69,138 +69,138 @@
         }
       }
     },
-    "No backups. Open Footfall.": {
+    "No backups. Open Yorgan.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keine Backups. Öffne Footfall."
+            "value": "Keine Backups. Öffne Yorgan."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sin respaldo. Abre Footfall."
+            "value": "Sin respaldo. Abre Yorgan."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pas d’alarmes de secours. Ouvrez Footfall."
+            "value": "Pas d’alarmes de secours. Ouvrez Yorgan."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "バックアップなし。Footfallを開いてください。"
+            "value": "バックアップなし。Yorganを開いてください。"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yedek yok. Footfall'u aç."
+            "value": "Yedek yok. Yorgan'ı aç."
           }
         }
       }
     },
-    "Not scheduled. Open Footfall.": {
+    "Not scheduled. Open Yorgan.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nicht geplant. Öffne Footfall."
+            "value": "Nicht geplant. Öffne Yorgan."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No programada. Abre Footfall."
+            "value": "No programada. Abre Yorgan."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Non programmée. Ouvrez Footfall."
+            "value": "Non programmée. Ouvrez Yorgan."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "セットされていません。Footfallを開いてください。"
+            "value": "セットされていません。Yorganを開いてください。"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kurulmadı. Footfall'u aç."
+            "value": "Kurulmadı. Yorgan'ı aç."
           }
         }
       }
     },
-    "Open Footfall": {
+    "Open Yorgan": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Footfall öffnen"
+            "value": "Yorgan öffnen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir Footfall"
+            "value": "Abrir Yorgan"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrir Footfall"
+            "value": "Ouvrir Yorgan"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Footfallを開く"
+            "value": "Yorganを開く"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Footfall'u aç"
+            "value": "Yorgan'ı aç"
           }
         }
       }
     },
-    "Open Footfall to finish your mission.": {
+    "Open Yorgan to finish your mission.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Öffne Footfall, um deine Aufgabe zu beenden."
+            "value": "Öffne Yorgan, um deine Aufgabe zu beenden."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abre Footfall para terminar tu misión."
+            "value": "Abre Yorgan para terminar tu misión."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrez Footfall pour terminer votre mission."
+            "value": "Ouvrez Yorgan pour terminer votre mission."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Footfallを開いてミッションを終わらせてください。"
+            "value": "Yorganを開いてミッションを終わらせてください。"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Görevini bitirmek için Footfall'u aç."
+            "value": "Görevini bitirmek için Yorgan'ı aç."
           }
         }
       }
@@ -443,36 +443,36 @@
         }
       }
     },
-    "When Footfall rings next, and whether that morning is covered.": {
+    "When Yorgan rings next, and whether that morning is covered.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wann Footfall als Nächstes klingelt und ob der Morgen abgesichert ist."
+            "value": "Wann Yorgan als Nächstes klingelt und ob der Morgen abgesichert ist."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cuándo suena Footfall la próxima vez y si esa mañana está cubierta."
+            "value": "Cuándo suena Yorgan la próxima vez y si esa mañana está cubierta."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quand Footfall sonne ensuite, et si ce matin-là est couvert."
+            "value": "Quand Yorgan sonne ensuite, et si ce matin-là est couvert."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Footfallが次にいつ鳴るか、その朝がカバーされているか。"
+            "value": "Yorganが次にいつ鳴るか、その朝がカバーされているか。"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Footfall'un ne zaman çalacağı ve o sabahın yedeklerle korunup korunmadığı."
+            "value": "Yorgan'ın ne zaman çalacağı ve o sabahın yedeklerle korunup korunmadığı."
           }
         }
       }

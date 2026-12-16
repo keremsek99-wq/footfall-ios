@@ -162,7 +162,7 @@ struct InsightsView: View {
                 Text("SLEEP AND GETTING UP · 30 DAYS").font(Theme.label).kerning(2).foregroundStyle(Theme.sun)
                 switch sleep {
                 case .notConnected:
-                    Text("See whether short nights make your mornings slower. Footfall reads your sleep from Health on this iPhone, only to show it here.")
+                    Text("See whether short nights make your mornings slower. Yorgan reads your sleep from Health on this iPhone, only to show it here.")
                         .font(Theme.body).foregroundStyle(Theme.inkDim)
                     Button {
                         Task {

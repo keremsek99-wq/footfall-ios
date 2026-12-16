@@ -2245,70 +2245,70 @@
         }
       }
     },
-    "Alarm permission is off. Turn it on for Footfall in Settings, then come back.": {
+    "Alarm permission is off. Turn it on for Yorgan in Settings, then come back.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Weckerberechtigung ist aus. Schalte sie für Footfall in den Einstellungen ein und komm dann zurück."
+            "value": "Die Weckerberechtigung ist aus. Schalte sie für Yorgan in den Einstellungen ein und komm dann zurück."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El permiso de alarmas está desactivado. Actívalo para Footfall en Ajustes y vuelve."
+            "value": "El permiso de alarmas está desactivado. Actívalo para Yorgan en Ajustes y vuelve."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "L’autorisation des alarmes est désactivée. Activez-la pour Footfall dans Réglages, puis revenez."
+            "value": "L’autorisation des alarmes est désactivée. Activez-la pour Yorgan dans Réglages, puis revenez."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "アラームの許可がオフです。設定でFootfallをオンにしてから戻ってください。"
+            "value": "アラームの許可がオフです。設定でYorganをオンにしてから戻ってください。"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alarm izni kapalı. Ayarlar'dan Footfall için aç, sonra geri dön."
+            "value": "Alarm izni kapalı. Ayarlar'dan Yorgan için aç, sonra geri dön."
           }
         }
       }
     },
-    "Alarm permission is off. Turn it on for Footfall in Settings, then hold again.": {
+    "Alarm permission is off. Turn it on for Yorgan in Settings, then hold again.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Weckerberechtigung ist aus. Schalte sie für Footfall in den Einstellungen ein und halte dann erneut gedrückt."
+            "value": "Die Weckerberechtigung ist aus. Schalte sie für Yorgan in den Einstellungen ein und halte dann erneut gedrückt."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El permiso de alarmas está desactivado. Actívalo para Footfall en Ajustes y vuelve a mantener pulsado."
+            "value": "El permiso de alarmas está desactivado. Actívalo para Yorgan en Ajustes y vuelve a mantener pulsado."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "L’autorisation des alarmes est désactivée. Activez-la pour Footfall dans Réglages, puis maintenez à nouveau."
+            "value": "L’autorisation des alarmes est désactivée. Activez-la pour Yorgan dans Réglages, puis maintenez à nouveau."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "アラームの許可がオフです。設定でFootfallをオンにしてから、もう一度長押ししてください。"
+            "value": "アラームの許可がオフです。設定でYorganをオンにしてから、もう一度長押ししてください。"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alarm izni kapalı. Ayarlar'dan Footfall için aç, sonra yeniden basılı tut."
+            "value": "Alarm izni kapalı. Ayarlar'dan Yorgan için aç, sonra yeniden basılı tut."
           }
         }
       }
@@ -2415,36 +2415,36 @@
         }
       }
     },
-    "An example of a morning in Footfall.": {
+    "An example of a morning in Yorgan.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ein Beispielmorgen mit Footfall."
+            "value": "Ein Beispielmorgen mit Yorgan."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un ejemplo de una mañana con Footfall."
+            "value": "Un ejemplo de una mañana con Yorgan."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un exemple de matin avec Footfall."
+            "value": "Un exemple de matin avec Yorgan."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Footfallでの朝の一例。"
+            "value": "Yorganでの朝の一例。"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Footfall'da örnek bir sabah."
+            "value": "Yorgan'da örnek bir sabah."
           }
         }
       }
@@ -4557,142 +4557,6 @@
         }
       }
     },
-    "Footfall Pro": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Footfall Pro"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Footfall Pro"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Footfall Pro"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Footfall Pro"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Footfall Pro"
-          }
-        }
-      }
-    },
-    "Footfall rings %@, but the backups are not armed. Open Footfall to fix it.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Footfall klingelt %@, aber die Backups sind nicht aktiv. Öffne Footfall, um das zu beheben."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Footfall suena %@, pero las alarmas de respaldo no están activadas. Abre Footfall para arreglarlo."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Footfall sonne %@, mais les alarmes de secours ne sont pas armées. Ouvrez Footfall pour corriger."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Footfallは%@に鳴りますが、バックアップが設定されていません。Footfallを開いて直してください。"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Footfall %@ çalacak, ama yedekler kurulu değil. Düzeltmek için Footfall'u aç."
-          }
-        }
-      }
-    },
-    "Footfall times every morning, from the first ring to your feet on the floor, and helps you bring that number down.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Footfall misst jeden Morgen die Zeit vom ersten Klingeln, bis deine Füße den Boden berühren, und hilft dir, sie zu senken."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Footfall cronometra cada mañana, desde el primer timbre hasta que tus pies tocan el suelo, y te ayuda a bajar ese número."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Footfall chronomètre chaque matin, de la première sonnerie à vos pieds par terre, et vous aide à faire baisser ce temps."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Footfallは毎朝、最初のアラームから足が床につくまでの時間を計り、その数字を縮める手助けをします。"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Footfall her sabahı, ilk çalıştan ayakların yere basana kadar ölçer ve bu süreyi kısaltmana yardım eder."
-          }
-        }
-      }
-    },
-    "Footfall tones start quieter and get louder over the first 20 seconds.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Footfall-Töne beginnen leiser und werden in den ersten 20 Sekunden lauter."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Los sonidos de Footfall empiezan bajos y suben durante los primeros 20 segundos."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Les sons Footfall commencent doucement et montent pendant les 20 premières secondes."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Footfallのサウンドは小さく始まり、最初の20秒で大きくなります。"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Footfall sesleri kısık başlar ve ilk 20 saniyede yükselir."
-          }
-        }
-      }
-    },
     "Free: one alarm, with its mission, backups and wake check.": {
       "localizations": {
         "de": {
@@ -5305,36 +5169,36 @@
         }
       }
     },
-    "Hold the button to commit. Footfall keeps the time every morning and shows it to you.": {
+    "Hold the button to commit. Yorgan keeps the time every morning and shows it to you.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Halte den Knopf gedrückt, um dich festzulegen. Footfall misst jeden Morgen die Zeit und zeigt sie dir."
+            "value": "Halte den Knopf gedrückt, um dich festzulegen. Yorgan misst jeden Morgen die Zeit und zeigt sie dir."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mantén pulsado el botón para comprometerte. Footfall mide el tiempo cada mañana y te lo muestra."
+            "value": "Mantén pulsado el botón para comprometerte. Yorgan mide el tiempo cada mañana y te lo muestra."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Maintenez le bouton pour vous engager. Footfall chronomètre chaque matin et vous montre le temps."
+            "value": "Maintenez le bouton pour vous engager. Yorgan chronomètre chaque matin et vous montre le temps."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ボタンを長押しして決めましょう。Footfallは毎朝の時間を計って表示します。"
+            "value": "ボタンを長押しして決めましょう。Yorganは毎朝の時間を計って表示します。"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Söz vermek için düğmeyi basılı tut. Footfall her sabah süreni tutar ve sana gösterir."
+            "value": "Söz vermek için düğmeyi basılı tut. Yorgan her sabah süreni tutar ve sana gösterir."
           }
         }
       }
@@ -5849,36 +5713,36 @@
         }
       }
     },
-    "Insights come with Footfall Pro.": {
+    "Insights come with Yorgan Pro.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Einblicke gibt es mit Footfall Pro."
+            "value": "Einblicke gibt es mit Yorgan Pro."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Las estadísticas vienen con Footfall Pro."
+            "value": "Las estadísticas vienen con Yorgan Pro."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les statistiques sont incluses dans Footfall Pro."
+            "value": "Les statistiques sont incluses dans Yorgan Pro."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "インサイトはFootfall Proで使えます。"
+            "value": "インサイトはYorgan Proで使えます。"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "İçgörüler Footfall Pro ile gelir."
+            "value": "İçgörüler Yorgan Pro ile gelir."
           }
         }
       }
@@ -7107,36 +6971,36 @@
         }
       }
     },
-    "Next, iOS asks to let Footfall ring as an alarm.": {
+    "Next, iOS asks to let Yorgan ring as an alarm.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Als Nächstes fragt iOS, ob Footfall als Wecker klingeln darf."
+            "value": "Als Nächstes fragt iOS, ob Yorgan als Wecker klingeln darf."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "A continuación, iOS pedirá permiso para que Footfall suene como alarma."
+            "value": "A continuación, iOS pedirá permiso para que Yorgan suene como alarma."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ensuite, iOS vous demande de laisser Footfall sonner comme une alarme."
+            "value": "Ensuite, iOS vous demande de laisser Yorgan sonner comme une alarme."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "次に、Footfallをアラームとして鳴らす許可をiOSが求めます。"
+            "value": "次に、Yorganをアラームとして鳴らす許可をiOSが求めます。"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ardından iOS, Footfall'un alarm olarak çalmasına izin isteyecek."
+            "value": "Ardından iOS, Yorgan'ın alarm olarak çalmasına izin isteyecek."
           }
         }
       }
@@ -7175,70 +7039,70 @@
         }
       }
     },
-    "No active Footfall plan was found for this Apple Account.": {
+    "No active Yorgan plan was found for this Apple Account.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Für diesen Apple Account wurde kein aktiver Footfall-Plan gefunden."
+            "value": "Für diesen Apple Account wurde kein aktiver Yorgan-Plan gefunden."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se encontró ningún plan activo de Footfall para esta cuenta de Apple."
+            "value": "No se encontró ningún plan activo de Yorgan para esta cuenta de Apple."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aucune formule Footfall active n’a été trouvée pour ce compte Apple."
+            "value": "Aucune formule Yorgan active n’a été trouvée pour ce compte Apple."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "このApple Accountで有効なFootfallのプランが見つかりませんでした。"
+            "value": "このApple Accountで有効なYorganのプランが見つかりませんでした。"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu Apple Hesabı'nda etkin bir Footfall planı bulunamadı."
+            "value": "Bu Apple Hesabı'nda etkin bir Yorgan planı bulunamadı."
           }
         }
       }
     },
-    "No alarm is set in Footfall.": {
+    "No alarm is set in Yorgan.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "In Footfall ist kein Wecker gestellt."
+            "value": "In Yorgan ist kein Wecker gestellt."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No hay ninguna alarma en Footfall."
+            "value": "No hay ninguna alarma en Yorgan."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aucune alarme n’est réglée dans Footfall."
+            "value": "Aucune alarme n’est réglée dans Yorgan."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Footfallにアラームが設定されていません。"
+            "value": "Yorganにアラームが設定されていません。"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Footfall'da kurulu alarm yok."
+            "value": "Yorgan'da kurulu alarm yok."
           }
         }
       }
@@ -7311,36 +7175,36 @@
         }
       }
     },
-    "No backups. Open Footfall.": {
+    "No backups. Open Yorgan.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keine Backups. Öffne Footfall."
+            "value": "Keine Backups. Öffne Yorgan."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sin respaldo. Abre Footfall."
+            "value": "Sin respaldo. Abre Yorgan."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pas d’alarmes de secours. Ouvrez Footfall."
+            "value": "Pas d’alarmes de secours. Ouvrez Yorgan."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "バックアップなし。Footfallを開いてください。"
+            "value": "バックアップなし。Yorganを開いてください。"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yedek yok. Footfall'u aç."
+            "value": "Yedek yok. Yorgan'ı aç."
           }
         }
       }
@@ -7753,36 +7617,36 @@
         }
       }
     },
-    "Not scheduled. Open Footfall.": {
+    "Not scheduled. Open Yorgan.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nicht geplant. Öffne Footfall."
+            "value": "Nicht geplant. Öffne Yorgan."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No programada. Abre Footfall."
+            "value": "No programada. Abre Yorgan."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Non programmée. Ouvrez Footfall."
+            "value": "Non programmée. Ouvrez Yorgan."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "セットされていません。Footfallを開いてください。"
+            "value": "セットされていません。Yorganを開いてください。"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kurulmadı. Footfall'u aç."
+            "value": "Kurulmadı. Yorgan'ı aç."
           }
         }
       }
@@ -8127,74 +7991,6 @@
         }
       }
     },
-    "Open Footfall": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Footfall öffnen"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abrir Footfall"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ouvrir Footfall"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Footfallを開く"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Footfall'u aç"
-          }
-        }
-      }
-    },
-    "Open Footfall to finish your mission.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Öffne Footfall, um deine Aufgabe zu beenden."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abre Footfall para terminar tu misión."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ouvrez Footfall pour terminer votre mission."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Footfallを開いてミッションを終わらせてください。"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Görevini bitirmek için Footfall'u aç."
-          }
-        }
-      }
-    },
     "Open Settings": {
       "localizations": {
         "de": {
@@ -8229,6 +8025,74 @@
         }
       }
     },
+    "Open Yorgan": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan öffnen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir Yorgan"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir Yorgan"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorganを開く"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan'ı aç"
+          }
+        }
+      }
+    },
+    "Open Yorgan to finish your mission.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne Yorgan, um deine Aufgabe zu beenden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre Yorgan para terminar tu misión."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez Yorgan pour terminer votre mission."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorganを開いてミッションを終わらせてください。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görevini bitirmek için Yorgan'ı aç."
+          }
+        }
+      }
+    },
     "Open the curtains or step outside": {
       "localizations": {
         "de": {
@@ -8259,40 +8123,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Perdeleri aç ya da dışarı çık"
-          }
-        }
-      }
-    },
-    "Opens Footfall on the morning mission.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Öffnet Footfall mit der Morgenaufgabe."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abre Footfall en la misión de la mañana."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ouvre Footfall sur la mission du matin."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "朝のミッションでFootfallを開きます。"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Footfall'u sabah görevinde açar."
           }
         }
       }
@@ -8361,6 +8191,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gece testinin bulunduğu Ayarlar'ı açar."
+          }
+        }
+      }
+    },
+    "Opens Yorgan on the morning mission.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffnet Yorgan mit der Morgenaufgabe."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre Yorgan en la misión de la mañana."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvre Yorgan sur la mission du matin."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "朝のミッションでYorganを開きます。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan'ı sabah görevinde açar."
           }
         }
       }
@@ -8807,36 +8671,36 @@
         }
       }
     },
-    "Plays a preview. Comes with Footfall Pro.": {
+    "Plays a preview. Comes with Yorgan Pro.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spielt eine Vorschau ab. Gehört zu Footfall Pro."
+            "value": "Spielt eine Vorschau ab. Gehört zu Yorgan Pro."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reproduce una muestra. Viene con Footfall Pro."
+            "value": "Reproduce una muestra. Viene con Yorgan Pro."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Joue un aperçu. Inclus dans Footfall Pro."
+            "value": "Joue un aperçu. Inclus dans Yorgan Pro."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "試聴します。Footfall Proで使えます。"
+            "value": "試聴します。Yorgan Proで使えます。"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Önizleme çalar. Footfall Pro ile gelir."
+            "value": "Önizleme çalar. Yorgan Pro ile gelir."
           }
         }
       }
@@ -9283,40 +9147,6 @@
         }
       }
     },
-    "Ready. Footfall rings %@, then every 3 minutes until you are up.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bereit. Footfall klingelt %@, dann alle 3 Minuten, bis du auf bist."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lista. Footfall suena %@ y luego cada 3 minutos hasta que estés en pie."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prête. Footfall sonne %@, puis toutes les 3 minutes jusqu’à ce que vous soyez debout."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "準備OK。Footfallは%@に鳴り、起きるまで3分ごとに鳴ります。"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hazır. Footfall %@ çalar, sonra sen kalkana kadar 3 dakikada bir tekrar eder."
-          }
-        }
-      }
-    },
     "Ready. It rings through Silent and Focus, then every 3 minutes until you are up.": {
       "localizations": {
         "de": {
@@ -9347,6 +9177,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hazır. Sessiz ve Odak modunda da çalar, sen kalkana kadar 3 dakikada bir tekrar eder."
+          }
+        }
+      }
+    },
+    "Ready. Yorgan rings %@, then every 3 minutes until you are up.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereit. Yorgan klingelt %@, dann alle 3 Minuten, bis du auf bist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lista. Yorgan suena %@ y luego cada 3 minutos hasta que estés en pie."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prête. Yorgan sonne %@, puis toutes les 3 minutes jusqu’à ce que vous soyez debout."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "準備OK。Yorganは%@に鳴り、起きるまで3分ごとに鳴ります。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hazır. Yorgan %@ çalar, sonra sen kalkana kadar 3 dakikada bir tekrar eder."
           }
         }
       }
@@ -9997,36 +9861,36 @@
         }
       }
     },
-    "Says when Footfall rings next and whether its backups are armed.": {
+    "Says when Yorgan rings next and whether its backups are armed.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sagt, wann Footfall als Nächstes klingelt und ob die Backups aktiv sind."
+            "value": "Sagt, wann Yorgan als Nächstes klingelt und ob die Backups aktiv sind."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dice cuándo suena Footfall la próxima vez y si su respaldo está activado."
+            "value": "Dice cuándo suena Yorgan la próxima vez y si su respaldo está activado."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Indique quand Footfall sonne ensuite et si ses alarmes de secours sont armées."
+            "value": "Indique quand Yorgan sonne ensuite et si ses alarmes de secours sont armées."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Footfallが次にいつ鳴るか、バックアップが設定されているかを伝えます。"
+            "value": "Yorganが次にいつ鳴るか、バックアップが設定されているかを伝えます。"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Footfall'un ne zaman çalacağını ve yedeklerin kurulu olup olmadığını söyler."
+            "value": "Yorgan'ın ne zaman çalacağını ve yedeklerin kurulu olup olmadığını söyler."
           }
         }
       }
@@ -10201,36 +10065,36 @@
         }
       }
     },
-    "See whether short nights make your mornings slower. Footfall reads your sleep from Health on this iPhone, only to show it here.": {
+    "See whether short nights make your mornings slower. Yorgan reads your sleep from Health on this iPhone, only to show it here.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Finde heraus, ob kurze Nächte deine Morgen langsamer machen. Footfall liest deinen Schlaf aus Health auf diesem iPhone, nur um ihn hier zu zeigen."
+            "value": "Finde heraus, ob kurze Nächte deine Morgen langsamer machen. Yorgan liest deinen Schlaf aus Health auf diesem iPhone, nur um ihn hier zu zeigen."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Comprueba si las noches cortas hacen más lentas tus mañanas. Footfall lee tu sueño en Salud en este iPhone, solo para mostrarlo aquí."
+            "value": "Comprueba si las noches cortas hacen más lentas tus mañanas. Yorgan lee tu sueño en Salud en este iPhone, solo para mostrarlo aquí."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Voyez si les nuits courtes ralentissent vos matins. Footfall lit votre sommeil dans Santé sur cet iPhone, uniquement pour l’afficher ici."
+            "value": "Voyez si les nuits courtes ralentissent vos matins. Yorgan lit votre sommeil dans Santé sur cet iPhone, uniquement pour l’afficher ici."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "短い夜が朝を遅くしているかを確かめましょう。FootfallはこのiPhoneのヘルスケアから睡眠を読み取り、ここに表示するためだけに使います。"
+            "value": "短い夜が朝を遅くしているかを確かめましょう。YorganはこのiPhoneのヘルスケアから睡眠を読み取り、ここに表示するためだけに使います。"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kısa gecelerin sabahlarını yavaşlatıp yavaşlatmadığını gör. Footfall uykunu bu iPhone'daki Sağlık'tan okur, yalnızca burada göstermek için."
+            "value": "Kısa gecelerin sabahlarını yavaşlatıp yavaşlatmadığını gör. Yorgan uykunu bu iPhone'daki Sağlık'tan okur, yalnızca burada göstermek için."
           }
         }
       }
@@ -10575,36 +10439,36 @@
         }
       }
     },
-    "Silences Footfall until the next ring.": {
+    "Silences Yorgan until the next ring.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Footfall'u bir sonraki çalışa kadar susturur."
+            "value": "Yorgan'ı bir sonraki çalışa kadar susturur."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Schaltet Footfall bis zum nächsten Klingeln stumm."
+            "value": "Schaltet Yorgan bis zum nächsten Klingeln stumm."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fait taire Footfall jusqu'à la prochaine sonnerie."
+            "value": "Fait taire Yorgan jusqu'à la prochaine sonnerie."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Silencia Footfall hasta el siguiente aviso."
+            "value": "Silencia Yorgan hasta el siguiente aviso."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "次に鳴るまでFootfallを止めます。"
+            "value": "次に鳴るまでYorganを止めます。"
           }
         }
       }
@@ -11493,36 +11357,36 @@
         }
       }
     },
-    "Start Footfall": {
+    "Start Yorgan": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Footfall starten"
+            "value": "Yorgan starten"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Empezar con Footfall"
+            "value": "Empezar con Yorgan"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Démarrer Footfall"
+            "value": "Démarrer Yorgan"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Footfallを始める"
+            "value": "Yorganを始める"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Footfall'u başlat"
+            "value": "Yorgan'ı başlat"
           }
         }
       }
@@ -12615,30 +12479,30 @@
         }
       }
     },
-    "Test alarm. This is how Footfall sounds in the morning.": {
+    "Test alarm. This is how Yorgan sounds in the morning.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deneme alarmı. Footfall sabah böyle çalar."
+            "value": "Deneme alarmı. Yorgan sabah böyle çalar."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Testwecker. So klingt Footfall am Morgen."
+            "value": "Testwecker. So klingt Yorgan am Morgen."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alarme de test. Voici comment Footfall sonne le matin."
+            "value": "Alarme de test. Voici comment Yorgan sonne le matin."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alarma de prueba. Así suena Footfall por la mañana."
+            "value": "Alarma de prueba. Así suena Yorgan por la mañana."
           }
         },
         "ja": {
@@ -12955,36 +12819,36 @@
         }
       }
     },
-    "That is your time to floor. Footfall measures it every morning, from the first ring.": {
+    "That is your time to floor. Yorgan measures it every morning, from the first ring.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Das ist deine Zeit bis zum Boden. Footfall misst sie jeden Morgen ab dem ersten Klingeln."
+            "value": "Das ist deine Zeit bis zum Boden. Yorgan misst sie jeden Morgen ab dem ersten Klingeln."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ese es tu tiempo hasta el suelo. Footfall lo mide cada mañana desde el primer timbre."
+            "value": "Ese es tu tiempo hasta el suelo. Yorgan lo mide cada mañana desde el primer timbre."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "C’est votre temps jusqu’au sol. Footfall le mesure chaque matin, dès la première sonnerie."
+            "value": "C’est votre temps jusqu’au sol. Yorgan le mesure chaque matin, dès la première sonnerie."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "これが床までの時間です。Footfallは毎朝、最初のアラームから計ります。"
+            "value": "これが床までの時間です。Yorganは毎朝、最初のアラームから計ります。"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu, ayağa kalkma süren. Footfall bunu her sabah, ilk çalıştan itibaren ölçer."
+            "value": "Bu, ayağa kalkma süren. Yorgan bunu her sabah, ilk çalıştan itibaren ölçer."
           }
         }
       }
@@ -13601,36 +13465,36 @@
         }
       }
     },
-    "The test did not schedule. Check that alarms are allowed for Footfall in Settings.": {
+    "The test did not schedule. Check that alarms are allowed for Yorgan in Settings.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deneme kurulamadı. Ayarlar'da Footfall için alarm izninin açık olduğuna bak."
+            "value": "Deneme kurulamadı. Ayarlar'da Yorgan için alarm izninin açık olduğuna bak."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der Test wurde nicht geplant. Prüfe in den Einstellungen, ob Footfall Wecker stellen darf."
+            "value": "Der Test wurde nicht geplant. Prüfe in den Einstellungen, ob Yorgan Wecker stellen darf."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le test n’a pas été programmé. Vérifiez dans Réglages que Footfall peut programmer des alarmes."
+            "value": "Le test n’a pas été programmé. Vérifiez dans Réglages que Yorgan peut programmer des alarmes."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "La prueba no se programó. Comprueba en Ajustes que Footfall puede programar alarmas."
+            "value": "La prueba no se programó. Comprueba en Ajustes que Yorgan puede programar alarmas."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "テストを設定できませんでした。設定でFootfallのアラームが許可されているか確認してください。"
+            "value": "テストを設定できませんでした。設定でYorganのアラームが許可されているか確認してください。"
           }
         }
       }
@@ -16015,6 +15879,40 @@
         }
       }
     },
+    "Yorgan Pro": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan Pro"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan Pro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan Pro"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan Pro"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan Pro"
+          }
+        }
+      }
+    },
     "Yorgan hates this part.": {
       "localizations": {
         "tr": {
@@ -16181,6 +16079,108 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yorgan kaybetti. Yine."
+          }
+        }
+      }
+    },
+    "Yorgan rings %@, but the backups are not armed. Open Yorgan to fix it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan klingelt %@, aber die Backups sind nicht aktiv. Öffne Yorgan, um das zu beheben."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan suena %@, pero las alarmas de respaldo no están activadas. Abre Yorgan para arreglarlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan sonne %@, mais les alarmes de secours ne sont pas armées. Ouvrez Yorgan pour corriger."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorganは%@に鳴りますが、バックアップが設定されていません。Yorganを開いて直してください。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan %@ çalacak, ama yedekler kurulu değil. Düzeltmek için Yorgan'ı aç."
+          }
+        }
+      }
+    },
+    "Yorgan times every morning, from the first ring to your feet on the floor, and helps you bring that number down.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan misst jeden Morgen die Zeit vom ersten Klingeln, bis deine Füße den Boden berühren, und hilft dir, sie zu senken."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan cronometra cada mañana, desde el primer timbre hasta que tus pies tocan el suelo, y te ayuda a bajar ese número."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan chronomètre chaque matin, de la première sonnerie à vos pieds par terre, et vous aide à faire baisser ce temps."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorganは毎朝、最初のアラームから足が床につくまでの時間を計り、その数字を縮める手助けをします。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan her sabahı, ilk çalıştan ayakların yere basana kadar ölçer ve bu süreyi kısaltmana yardım eder."
+          }
+        }
+      }
+    },
+    "Yorgan tones start quieter and get louder over the first 20 seconds.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan-Töne beginnen leiser und werden in den ersten 20 Sekunden lauter."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los sonidos de Yorgan empiezan bajos y suben durante los primeros 20 segundos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les sons Yorgan commencent doucement et montent pendant les 20 premières secondes."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorganのサウンドは小さく始まり、最初の20秒で大きくなります。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgan sesleri kısık başlar ve ilk 20 saniyede yükselir."
           }
         }
       }
@@ -16355,36 +16355,36 @@
         }
       }
     },
-    "Your Footfall trial ends tomorrow": {
+    "Your Yorgan trial ends tomorrow": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dein Footfall-Test endet morgen"
+            "value": "Dein Yorgan-Test endet morgen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tu prueba de Footfall termina mañana"
+            "value": "Tu prueba de Yorgan termina mañana"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Votre essai Footfall se termine demain"
+            "value": "Votre essai Yorgan se termine demain"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Footfallの無料体験は明日終了します"
+            "value": "Yorganの無料体験は明日終了します"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Footfall denemen yarın bitiyor"
+            "value": "Yorgan denemen yarın bitiyor"
           }
         }
       }
@@ -16797,36 +16797,36 @@
         }
       }
     },
-    "iOS asks once. Without the alarm permission Footfall cannot wake you.": {
+    "iOS asks once. Without the alarm permission Yorgan cannot wake you.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "iOS fragt einmal. Ohne die Weckerberechtigung kann Footfall dich nicht wecken."
+            "value": "iOS fragt einmal. Ohne die Weckerberechtigung kann Yorgan dich nicht wecken."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "iOS lo pregunta una vez. Sin el permiso de alarmas, Footfall no puede despertarte."
+            "value": "iOS lo pregunta una vez. Sin el permiso de alarmas, Yorgan no puede despertarte."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "iOS demande une seule fois. Sans l’autorisation des alarmes, Footfall ne peut pas vous réveiller."
+            "value": "iOS demande une seule fois. Sans l’autorisation des alarmes, Yorgan ne peut pas vous réveiller."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "iOSが確認するのは一度だけです。アラームの許可がないとFootfallはあなたを起こせません。"
+            "value": "iOSが確認するのは一度だけです。アラームの許可がないとYorganはあなたを起こせません。"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "iOS bir kez soracak. Alarm izni olmadan Footfall seni uyandıramaz."
+            "value": "iOS bir kez soracak. Alarm izni olmadan Yorgan seni uyandıramaz."
           }
         }
       }

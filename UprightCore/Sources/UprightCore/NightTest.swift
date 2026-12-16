@@ -27,13 +27,13 @@ public enum NightCondition: String, Codable, CaseIterable, Sendable {
         case .focus:
             return "Turn on the Sleep Focus or Do Not Disturb. The alarm should still ring and show on the lock screen."
         case .forceQuit:
-            return "Swipe Footfall away in the app switcher before bed. The alarm is held by iOS and should still ring."
+            return "Swipe Yorgan away in the app switcher before bed. The alarm is held by iOS and should still ring."
         case .lowPower:
             return "Turn on Low Power Mode in Control Center and leave the phone off the charger."
         case .ignoreMission:
             return "In the morning, tap Stop and do not open the mission. A backup should ring every 3 minutes. Note how many rang, then finish the mission."
         case .restart:
-            return "Restart the phone before bed and do not open Footfall afterwards."
+            return "Restart the phone before bed and do not open Yorgan afterwards."
         }
     }
 }
@@ -144,7 +144,7 @@ public enum NightTest {
         formatter.dateFormat = "dd.MM.yyyy HH:mm:ss"
         formatter.locale = Locale(identifier: "en_US_POSIX")
         func time(_ date: Date?) -> String { date.map(formatter.string(from:)) ?? "-" }
-        var lines = ["Footfall night test", "Device: \(device)", "iOS: \(system)", "Build: \(build)",
+        var lines = ["Yorgan night test", "Device: \(device)", "iOS: \(system)", "Build: \(build)",
                      status(records).text, ""]
         for record in records {
             lines.append("\(record.dayKey) · \(record.condition.title)")

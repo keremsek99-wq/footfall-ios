@@ -48,7 +48,7 @@ targets:
         DEVELOPMENT_TEAM: Y2QMC43SDB
         CODE_SIGN_STYLE: Automatic
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        INFOPLIST_KEY_CFBundleDisplayName: Footfall
+        INFOPLIST_KEY_CFBundleDisplayName: Yorgan
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_FILE: Upright/Info.plist
         # NFC tag reading for the anchor. Automatic signing adds the capability to the App ID.
@@ -80,7 +80,7 @@ targets:
         CODE_SIGN_STYLE: Automatic
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_FILE: Widgets/Info.plist
-        INFOPLIST_KEY_CFBundleDisplayName: Footfall
+        INFOPLIST_KEY_CFBundleDisplayName: Yorgan
         IPHONEOS_DEPLOYMENT_TARGET: "26.0"
         SKIP_INSTALL: YES
   UprightTests:

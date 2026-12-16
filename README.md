@@ -149,6 +149,8 @@ To test on the phone (not covered by G0): set Twice, let it ring, tap Snooze twi
 
 ## Yorgan (1.1 redesign)
 
+Name: the app is called Yorgan from 1.1 (store name "Yorgan: Alarm vs Your Bed", decided by Kerem 16.12.2026). In the app every user-facing "Footfall" is now "Yorgan", in all five languages (Turkish suffixes follow Yorgan: Yorgan'ı, Yorgan'ın). Unchanged on purpose: bundle id `com.keremsekerci.footfall`, the widget kind `FootfallNextAlarm` (existing widgets keep working), stored keys (`footfall.*`), sound file names, type names, the repo and the support, privacy and terms URLs. Still to change with the 1.1 submission, each with approval: the App Store name, subtitle and description (`Brand/app-store/<locale>`), screenshots, the in-app purchase display names, and the name on the privacy and terms pages (`docs/`).
+
 The bed is the opponent. Yorgan, a duvet with a pillow on his head, wants you back under him; Footfall is on your side. Decided 16.12.2026 (direction A of three on the design canvas "Footfall redesign — Yorgan"; direction C becomes a separate app later).
 
 - `Upright/Yorgan.swift`: the mascot, drawn in a `Canvas` from the same SVG paths as the design canvas (a small path parser, `SVGPath`). Ten moods (`Yorgan.Mood`): sweet, plotting, pleading, panic, deflated, smug, sulk, hiss, nervous, asleep, and an arm that reaches out. He breathes on a 4-second loop and blinks every 4.3 seconds; Reduce Motion stops both. Tapping him squashes him. Decorative for VoiceOver: what he says is in the `SpeechBubble` next to him.

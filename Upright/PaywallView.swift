@@ -178,7 +178,7 @@ struct PaywallView: View {
     }
 
     private var ctaTitle: LocalizedStringKey {
-        guard let offer = introOffer else { return "Start Footfall" }
+        guard let offer = introOffer else { return "Start Yorgan" }
         return "Start my free \(periodText(offer.period))"
     }
 
@@ -364,7 +364,7 @@ struct PaywallView: View {
         }
         await EntitlementRefresh.apply(to: store)
         if !store.isPro {
-            message = String(localized: "No active Footfall plan was found for this Apple Account.")
+            message = String(localized: "No active Yorgan plan was found for this Apple Account.")
         } else if onContinueFree == nil {
             dismiss()
         }
@@ -392,7 +392,7 @@ enum TrialReminder {
         let granted = (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false
         guard granted else { return }
         let content = UNMutableNotificationContent()
-        content.title = String(localized: "Your Footfall trial ends tomorrow")
+        content.title = String(localized: "Your Yorgan trial ends tomorrow")
         content.body = String(localized: "Then it is \(after). Cancel in Settings before then and you pay nothing.")
         content.sound = .default
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: max(fire.timeIntervalSinceNow, 60), repeats: false)

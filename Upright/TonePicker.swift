@@ -80,9 +80,9 @@ struct TonePicker: View {
                         .stroke(selected ? Theme.sun : Theme.line, lineWidth: selected ? 1.5 : 1))
                 }
                 .accessibilityAddTraits(selected ? .isSelected : [])
-                .accessibilityHint(isLocked ? "Plays a preview. Comes with Footfall Pro." : (option.fileName == nil ? "" : "Plays a preview."))
+                .accessibilityHint(isLocked ? "Plays a preview. Comes with Yorgan Pro." : (option.fileName == nil ? "" : "Plays a preview."))
             }
-            Text("Footfall tones start quieter and get louder over the first 20 seconds.")
+            Text("Yorgan tones start quieter and get louder over the first 20 seconds.")
                 .font(.footnote).foregroundStyle(Theme.inkDim)
         }
         .onDisappear { preview.stop() }

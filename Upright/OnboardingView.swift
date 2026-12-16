@@ -253,7 +253,7 @@ struct OnboardingView: View {
     private var permissionsPage: some View {
         VStack(alignment: .leading, spacing: 12) {
             page(String(localized: "Yorgan hates this part."),
-                 String(localized: "iOS asks once. Without the alarm permission Footfall cannot wake you."))
+                 String(localized: "iOS asks once. Without the alarm permission Yorgan cannot wake you."))
             permissionRow(
                 symbol: "alarm.fill",
                 title: String(localized: "Alarms"),
@@ -269,7 +269,7 @@ struct OnboardingView: View {
                 )
             }
             if permissions.alarm == .denied {
-                Label("Alarm permission is off. Turn it on for Footfall in Settings, then come back.",
+                Label("Alarm permission is off. Turn it on for Yorgan in Settings, then come back.",
                       systemImage: "exclamationmark.triangle.fill")
                     .font(Theme.body).foregroundStyle(Theme.warning)
             }
@@ -331,7 +331,7 @@ struct OnboardingView: View {
                     .font(.footnote).foregroundStyle(Theme.inkDim)
             }
             if permissions.alarm == .denied {
-                Label("Alarm permission is off. Turn it on for Footfall in Settings, then hold again.",
+                Label("Alarm permission is off. Turn it on for Yorgan in Settings, then hold again.",
                       systemImage: "exclamationmark.triangle.fill")
                     .font(Theme.body).foregroundStyle(Theme.warning)
             }
@@ -563,7 +563,7 @@ private struct TryOut: View {
                 VStack(spacing: 4) {
                     Text(FloorTimes.clock(seconds)).font(Theme.numeral(56)).foregroundStyle(Theme.ink)
                         .accessibilityLabel(FloorTimes.spoken(seconds))
-                    Text("That is your time to floor. Footfall measures it every morning, from the first ring.")
+                    Text("That is your time to floor. Yorgan measures it every morning, from the first ring.")
                         .font(Theme.body).foregroundStyle(Theme.inkDim)
                         .multilineTextAlignment(.center)
                 }
