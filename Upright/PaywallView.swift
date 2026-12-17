@@ -239,7 +239,7 @@ struct PaywallView: View {
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(spacing: 8) {
-                        Text(product.displayName).font(.headline).foregroundStyle(Theme.ink)
+                        Text(planName(product)).font(.headline).foregroundStyle(Theme.ink)
                         if let percent = saving(product) {
                             Text("Save \(percent)%")
                                 .font(.caption.weight(.bold)).foregroundStyle(Theme.night)
@@ -263,7 +263,7 @@ struct PaywallView: View {
             .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous)
                 .stroke(isSelected ? Theme.sun : Theme.line, lineWidth: isSelected ? 1.5 : 1))
         }
-        .accessibilityLabel("\(product.displayName), \(priceLine(product))")
+        .accessibilityLabel("\(planName(product)), \(priceLine(product))")
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
@@ -272,6 +272,19 @@ struct PaywallView: View {
     private func isYearly(_ product: Product) -> Bool {
         guard let period = product.subscription?.subscriptionPeriod else { return false }
         return period.unit == .year && period.value == 1
+    }
+
+    /// The plan's name comes from the app, not from App Store Connect, so the card reads
+    /// the same in every language whatever the purchase is called there.
+    private func planName(_ product: Product) -> String {
+        guard let period = product.subscription?.subscriptionPeriod else {
+            return String(localized: "Lifetime")
+        }
+        switch (period.unit, period.value) {
+        case (.year, 1): return String(localized: "Yearly")
+        case (.month, 1): return String(localized: "Monthly")
+        default: return product.displayName
+        }
     }
 
     private func priceLine(_ product: Product) -> String {
