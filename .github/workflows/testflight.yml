@@ -138,6 +138,10 @@ jobs:
             <true/>
             <key>destination</key>
             <string>export</string>
+            <!-- Off: the export must not raise the build number on its own. On 17.12.2026 it
+                 silently turned 26 into 27 and 27 into 28, so the log and the store disagreed. -->
+            <key>manageAppVersionAndBuildNumber</key>
+            <false/>
           </dict>
           </plist>
           PLIST
@@ -149,6 +153,10 @@ jobs:
             -authenticationKeyPath "$HOME/private_keys/AuthKey_${ASC_KEY_ID}.p8" \
             -authenticationKeyID "$ASC_KEY_ID" \
             -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+          # The numbers that actually go to App Store Connect, read from the exported app.
+          unzip -o -q "$RUNNER_TEMP/export/Upright.ipa" "Payload/*.app/Info.plist" -d "$RUNNER_TEMP/ipa"
+          plist=$(ls "$RUNNER_TEMP"/ipa/Payload/*.app/Info.plist)
+          echo "Uploading version $(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$plist") build $(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$plist")"
           set +e
           xcrun altool --upload-app \
             --type ios \
