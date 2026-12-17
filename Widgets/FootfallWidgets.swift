@@ -96,9 +96,9 @@ struct AlarmActivity: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: AlarmAttributes<UprightMetadata>.self) { context in
             HStack(spacing: 12) {
-                Image(systemName: "alarm.fill")
-                    .font(.title2)
-                    .foregroundStyle(Palette.sun)
+                // The morning's opponent, pleading, on the Lock Screen while the alarm runs.
+                Yorgan(mood: .pleading, width: 64, still: true)
+                    .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(context.attributes.presentation.alert.title)
                         .font(.headline)
@@ -115,7 +115,8 @@ struct AlarmActivity: Widget {
         } dynamicIsland: { context in
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
-                    Image(systemName: "alarm.fill").foregroundStyle(Palette.sun)
+                    Yorgan(mood: .pleading, width: 44, still: true)
+                        .accessibilityHidden(true)
                 }
                 DynamicIslandExpandedRegion(.center) {
                     Text(context.attributes.presentation.alert.title)

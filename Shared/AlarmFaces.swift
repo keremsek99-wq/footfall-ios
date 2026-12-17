@@ -183,7 +183,7 @@ struct SmallFace: View {
                 .font(.system(.footnote, design: .rounded, weight: .semibold))
                 .foregroundStyle(.white.opacity(0.6))
             Text(face.time)
-                .font(.system(size: 46, weight: .heavy, design: .rounded))
+                .font(.custom("BricolageGrotesque-Display", fixedSize: 46))
                 .monospacedDigit()
                 .foregroundStyle(.white)
                 .lineLimit(1)

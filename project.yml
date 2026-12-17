@@ -71,6 +71,8 @@ targets:
     sources:
       - path: Widgets
       - path: Shared
+      - path: Brand/fonts/BricolageGrotesque-Display.ttf
+        buildPhase: resources
     dependencies:
       - package: UprightCore
         product: UprightCore

@@ -4,6 +4,10 @@
 <dict>
 	<key>CFBundleDisplayName</key>
 	<string>Yorgan</string>
+	<key>UIAppFonts</key>
+	<array>
+		<string>BricolageGrotesque-Display.ttf</string>
+	</array>
 	<key>NSExtension</key>
 	<dict>
 		<key>NSExtensionPointIdentifier</key>
