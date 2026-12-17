@@ -30,7 +30,9 @@ permissions:
 
 jobs:
   register:
-    runs-on: macos-15
+    # API calls only (Python), so a Linux runner: macOS runners were queuing for 15+ minutes
+    # and dropping jobs on 17.12.2026.
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
