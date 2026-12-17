@@ -1,7 +1,7 @@
 """Send version 1.1 of Yorgan to App Review, with the newest processed 1.1 build.
 
 Steps: find the 1.1 version that is being prepared, keep its release manual (approval does
-not publish; Kerem presses Release), attach the newest VALID 1.1 build, send any purchase
+not publish; Kerem presses Release), attach the VALID 1.1 build with the CFBundleVersion in BUILD_NUMBER, send any purchase
 that App Store Connect marks ready to submit (the renamed display names), then create a review
 submission with the version and submit it. Prints each state. Never prints the key values.
 
@@ -36,14 +36,19 @@ def the_version(app_id):
 
 
 def newest_build(app_id):
+    # BUILD_NUMBER pins the exact CFBundleVersion, so an older 1.1 build is never sent by mistake.
+    wanted = os.environ.get("BUILD_NUMBER", "").strip()
+    if not wanted.isdigit():
+        print("BUILD_NUMBER is required (the CFBundleVersion to send, e.g. 27)")
+        return None
     path = (f"/v1/builds?filter[app]={app_id}&filter[preReleaseVersion.version]={VERSION}"
-            "&filter[processingState]=VALID&sort=-uploadedDate&limit=1")
+            f"&filter[version]={wanted}&filter[processingState]=VALID&sort=-uploadedDate&limit=1")
     status, payload = call("GET", path)
     if not show("newest valid build", status, payload):
         return None
     data = payload.get("data") or []
     if not data:
-        print(f"no processed {VERSION} build yet")
+        print(f"no processed {VERSION} ({wanted}) build yet")
         return None
     build = data[0]
     print(f"build {build['attributes'].get('version')} uploaded {build['attributes'].get('uploadedDate')}")
