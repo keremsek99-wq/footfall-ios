@@ -87,12 +87,15 @@ struct PaywallView: View {
 
     private var hero: some View {
         VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .bottom) {
-                Text(onContinueFree == nil ? LocalizedStringKey("FOOTFALL PRO") : LocalizedStringKey("YOUR PLAN")).font(Theme.label).kerning(2).foregroundStyle(Theme.sun)
+            // A plan that works is Yorgan's worst news.
+            HStack(alignment: .bottom, spacing: 6) {
                 Spacer(minLength: 0)
-                // A plan that works is Yorgan's worst news.
+                SpeechBubble(text: onContinueFree == nil ? "Pro? Now it's personal." : "A plan? That's cheating.",
+                             tail: .trailing, maxWidth: 190)
                 Yorgan(mood: .panic, width: 96)
             }
+            .padding(.trailing, onContinueFree == nil ? 36 : 0)
+            Text(onContinueFree == nil ? LocalizedStringKey("YORGAN PRO") : LocalizedStringKey("YOUR PLAN")).font(Theme.label).kerning(2).foregroundStyle(Theme.sun)
             if onContinueFree == nil {
                 Text("More alarms, your record,\nevery sound.")
                     .font(Theme.title).foregroundStyle(Theme.ink)
@@ -148,18 +151,14 @@ struct PaywallView: View {
 
     private func trialCard(_ steps: [(String, String)]) -> some View {
         Card {
-            VStack(alignment: .leading, spacing: 12) {
-                ForEach(steps, id: \.0) { step in
-                    HStack(alignment: .top, spacing: 10) {
-                        Circle().fill(Theme.sun).frame(width: 8, height: 8).padding(.top, 7)
-                            .accessibilityHidden(true)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(step.0).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.ink)
-                            Text(step.1).font(.footnote).foregroundStyle(Theme.inkDim)
-                        }
-                    }
-                    .accessibilityElement(children: .combine)
+            VStack(alignment: .leading, spacing: 0) {
+                let symbols = ["lock.open.fill", remind ? "bell.fill" : "calendar", "creditcard.fill"]
+                ForEach(Array(steps.enumerated()), id: \.offset) { index, step in
+                    TimelineStep(title: step.0, detail: step.1,
+                                 symbol: symbols[min(index, symbols.count - 1)],
+                                 first: index == 0, last: index == steps.count - 1)
                 }
+                Divider().overlay(Theme.line).padding(.vertical, 10)
                 Toggle(isOn: $remind) {
                     Text("Remind me a day before it ends").font(.subheadline).foregroundStyle(Theme.ink)
                 }

@@ -179,12 +179,12 @@ struct StepMissionView: View {
                     .contentTransition(.numericText(countsDown: true))
                     .animation(reduceMotion ? nil : .snappy, value: counter.mission.remaining)
                 Text(counter.mission.remaining == 1 ? "step to get out of reach" : "steps to get out of reach")
-                    .font(.system(.title3, design: .rounded, weight: .bold)).foregroundStyle(Theme.ink)
+                    .font(Theme.subtitle).foregroundStyle(Theme.ink)
             }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("\(counter.mission.count) of \(counter.mission.target) steps")
             .accessibilityAddTraits(.updatesFrequently)
-            ProgressTrack(progress: progress)
+            EscapeTrack(progress: progress, count: counter.mission.count, target: counter.mission.target)
             TimelineView(.periodic(from: .now, by: 1)) { context in
                 LiveChip(live: lastStepAt.map { context.date.timeIntervalSince($0) < 4 } ?? false,
                          liveText: "Counting every step",

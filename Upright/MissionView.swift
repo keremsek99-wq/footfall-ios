@@ -47,7 +47,7 @@ struct MissionView: View {
                 success
             } else {
                 VStack(spacing: 0) {
-                    FloorClockHeader(start: start)
+                    FloorClockHeader(start: start, round: String(localized: "ROUND \(store.wins + 1) · \(alarm.mission.roundName)"))
                     if let nextRing {
                         NextRingLine(at: nextRing)
                     }
@@ -79,7 +79,7 @@ struct MissionView: View {
                     Yorgan(mood: .deflated, width: 180)
                         .onAppear { risen = true }
                     Text(store.streak > 1 ? "Yorgan lost. Again." : "Yorgan lost.")
-                        .font(.system(size: 34, weight: .heavy, design: .rounded)).foregroundStyle(Theme.dawnInk)
+                        .font(Theme.display(34)).foregroundStyle(Theme.dawnInk)
                         .multilineTextAlignment(.center)
                         .accessibilityAddTraits(.isHeader)
                     Text("FEET ON THE FLOOR IN").font(Theme.label).kerning(2)
@@ -193,12 +193,15 @@ struct MissionView: View {
 struct FloorClockHeader: View {
     let start: Date
     var label = String(localized: "SINCE THE ALARM")
+    /// "ROUND 8 · ESCAPE WALK". Shown instead of the label when set; the label is still read aloud.
+    var round: String?
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { context in
             let seconds = FloorTimes.seconds(from: start, to: context.date)
             VStack(spacing: 2) {
-                Text(label).font(Theme.label).kerning(2).foregroundStyle(Theme.inkDim)
+                Text(round ?? label).font(Theme.label).kerning(2).foregroundStyle(Theme.inkDim)
+                    .lineLimit(1).minimumScaleFactor(0.8)
                 Text(FloorTimes.clock(seconds)).font(Theme.numeral(34)).foregroundStyle(Theme.sun)
             }
             .frame(maxWidth: .infinity)
@@ -319,6 +322,7 @@ struct MissionProof: View {
 
 struct MathMissionView: View {
     @Environment(AppStore.self) private var store
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     var needed = 3
     let onSolved: () -> Void
     @State private var a = Int.random(in: 12...49)
@@ -326,10 +330,11 @@ struct MathMissionView: View {
     @State private var answer = ""
     @State private var solved = 0
     @State private var wrong = false
-    @FocusState private var focused: Bool
+    /// Counts wrong answers, so each one shakes the field and buzzes once.
+    @State private var misses = 0
 
     var body: some View {
-        VStack(spacing: 24) {
+        VStack(spacing: 18) {
             HStack(alignment: .bottom, spacing: 6) {
                 Yorgan(mood: .sulk, width: 100)
                 SpeechBubble(text: YorganLine.sums.text(store.attitude), maxWidth: 190)
@@ -338,22 +343,34 @@ struct MathMissionView: View {
             Text("\(solved) / \(needed)").font(Theme.label).kerning(2).foregroundStyle(Theme.inkDim)
                 .accessibilityLabel("\(solved) of \(needed) solved")
             Text("\(a) + \(b)").font(Theme.numeral(72)).foregroundStyle(Theme.ink)
+                .minimumScaleFactor(0.7).lineLimit(1)
                 .accessibilityLabel("\(a) plus \(b)")
-            TextField("Answer", text: $answer)
-                .keyboardType(.numberPad)
-                .multilineTextAlignment(.center)
-                .font(Theme.numeral(44))
-                .foregroundStyle(wrong ? Theme.sun : Theme.ink)
-                .padding().background(Theme.surface)
-                .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-                .accessibilityLabel("Answer")
+            Text(verbatim: answer.isEmpty ? "?" : answer)
+                .font(Theme.numeral(48))
+                .foregroundStyle(wrong ? Theme.sun : (answer.isEmpty ? Theme.inkDim : Theme.ink))
+                .frame(maxWidth: .infinity)
+                .frame(height: 78)
+                .background(Theme.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .stroke(wrong ? Theme.sun : Theme.line, lineWidth: wrong ? 1.5 : 1))
+                .modifier(Shake(animatableData: CGFloat(misses)))
+                .animation(reduceMotion ? nil : .linear(duration: 0.35), value: misses)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(answer.isEmpty ? Text("Answer") : Text(verbatim: answer))
                 .accessibilityHint(wrong ? "That answer is wrong." : "Type the sum.")
-                .focused($focused)
-            PrimaryButton(title: "Check", enabled: !answer.isEmpty, action: check)
-            Spacer()
+            Spacer(minLength: 0)
+            NumberPad(
+                onDigit: { digit in
+                    guard answer.count < 3 else { return }
+                    wrong = false
+                    answer.append(String(digit))
+                },
+                onDelete: { if !answer.isEmpty { answer.removeLast() } }
+            )
         }
         .padding(24)
-        .onAppear { focused = true }
+        .sensoryFeedback(.error, trigger: misses)
+        .sensoryFeedback(.success, trigger: solved)
         .onChange(of: answer) { _, value in
             // Checks as soon as the typed answer has as many digits as the right one.
             if value.count >= String(a + b).count { check() }
@@ -369,6 +386,7 @@ struct MathMissionView: View {
             b = Int.random(in: 12...49)
         } else {
             wrong = true
+            misses += 1
             AccessibilityNotification.Announcement(String(localized: "Wrong answer.")).post()
         }
         answer = ""

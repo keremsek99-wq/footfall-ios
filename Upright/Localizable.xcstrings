@@ -1701,6 +1701,74 @@
         }
       }
     },
+    "A photo of the sink? I'm not jealous.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Foto vom Waschbecken? Ich bin nicht eifersüchtig."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Una foto del lavabo? No estoy celoso."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une photo du lavabo ? Je ne suis pas jaloux."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "洗面台の写真?別に嫉妬してないし。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lavabonun fotoğrafı mı? Kıskanmıyorum."
+          }
+        }
+      }
+    },
+    "A plan? That's cheating.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Plan? Das ist geschummelt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Un plan? Eso es trampa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un plan ? C’est de la triche."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プラン?それはずるい。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan mı? Bu hile."
+          }
+        }
+      }
+    },
     "A reminder that the trial is ending.": {
       "localizations": {
         "de": {
@@ -1799,6 +1867,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hızlanan yumuşak bir melodi. Önerilen: melodik alarmlar daha az sersemlikle ilişkili"
+          }
+        }
+      }
+    },
+    "ANCHOR SCAN": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ANKER-SCAN"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ESCANEO DEL ANCLA"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SCAN DE L’ANCRE"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アンカーのスキャン"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ÇAPA TARAMA"
           }
         }
       }
@@ -2823,6 +2925,40 @@
         }
       }
     },
+    "Bed": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bett"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cama"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lit"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ベッド"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yatak"
+          }
+        }
+      }
+    },
     "Bells with a gentle start": {
       "localizations": {
         "de": {
@@ -3809,6 +3945,40 @@
         }
       }
     },
+    "Delete": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Löschen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effacer"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "削除"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sil"
+          }
+        }
+      }
+    },
     "DELETE THIS. DELETE ALL OF THIS.": {
       "localizations": {
         "tr": {
@@ -4149,6 +4319,40 @@
         }
       }
     },
+    "Door": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tür"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puerta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porte"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ドア"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapı"
+          }
+        }
+      }
+    },
     "Drink a glass of water": {
       "localizations": {
         "de": {
@@ -4349,6 +4553,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu alarmı düzenler."
+          }
+        }
+      }
+    },
+    "ESCAPE WALK": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FLUCHTWEG"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CAMINATA DE ESCAPE"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MARCHE D’ÉVASION"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "脱出ウォーク"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KAÇIŞ YÜRÜYÜŞÜ"
           }
         }
       }
@@ -4621,40 +4859,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "İLK DAKİKALAR"
-          }
-        }
-      }
-    },
-    "FOOTFALL PRO": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FOOTFALL PRO"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FOOTFALL PRO"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FOOTFALL PRO"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FOOTFALL PRO"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FOOTFALL PRO"
           }
         }
       }
@@ -6223,6 +6427,40 @@
         }
       }
     },
+    "LET THE LIGHT IN": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LICHT REIN"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DEJA ENTRAR LA LUZ"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LAISSEZ ENTRER LA LUMIÈRE"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "光を入れる"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IŞIĞI İÇERİ AL"
+          }
+        }
+      }
+    },
     "Lifetime": {
       "localizations": {
         "de": {
@@ -7243,6 +7481,40 @@
         }
       }
     },
+    "NEXT ROUND": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NÄCHSTE RUNDE"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PRÓXIMA RONDA"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PROCHAINE MANCHE"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "次のラウンド"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SONRAKİ TUR"
+          }
+        }
+      }
+    },
     "NOT THE DOOR. I'M BEGGING YOU. NOT THE DOOR.": {
       "localizations": {
         "tr": {
@@ -8225,6 +8497,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kapı olmaz. Kapı hariç her şey!"
+          }
+        }
+      }
+    },
+    "Not the light. Anything but the light.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht das Licht. Alles, nur nicht das Licht."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La luz no. Cualquier cosa menos la luz."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas la lumière. Tout sauf la lumière."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "光だけはやめて。光以外なら何でもいいから。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Işık olmaz. Ne olursa ama ışık olmaz."
           }
         }
       }
@@ -9589,6 +9895,40 @@
         }
       }
     },
+    "Pro? Now it's personal.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro? Jetzt wird's persönlich."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Pro? Ahora es personal."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro ? Là, ça devient personnel."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro?もう個人的な戦いだね。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro mu? Artık bu kişisel."
+          }
+        }
+      }
+    },
     "Prove it now or the alarm rings again.": {
       "localizations": {
         "de": {
@@ -10401,6 +10741,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Saat uygulaması gibi Sessiz ve Odak modunda da çalar."
+          }
+        }
+      }
+    },
+    "ROUND %lld · %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RUNDE %lld · %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RONDA %lld · %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MANCHE %lld · %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ラウンド%lld · %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TUR %lld · %@"
           }
         }
       }
@@ -12717,6 +13091,74 @@
         }
       }
     },
+    "SUMS": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RECHNEN"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SUMAS"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CALCULS"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "計算"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İŞLEMLER"
+          }
+        }
+      }
+    },
+    "Sums? I'll stay right here, warm.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechnen? Ich bleib schön hier, warm."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Sumas? Yo me quedo aquí, calentito."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Des calculs ? Je reste là, au chaud."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "計算?ぼくはここで、ぬくぬく待ってるよ。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İşlem mi? Ben burada sıcacık beklerim."
+          }
+        }
+      }
+    },
     "Sunrise": {
       "localizations": {
         "de": {
@@ -12815,6 +13257,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "TEST"
+          }
+        }
+      }
+    },
+    "The kitchen? That's so far from me.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Küche? Die ist so weit weg von mir."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿La cocina? Eso está lejísimos de mí."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La cuisine ? C’est si loin de moi."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キッチン?ぼくから遠すぎるよ。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mutfak mı? Orası benden çok uzak."
           }
         }
       }
@@ -15641,6 +16117,40 @@
         }
       }
     },
+    "Walking? At this hour? Cruel.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laufen? Um diese Uhrzeit? Grausam."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Caminar? ¿A estas horas? Qué cruel."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcher ? À cette heure-ci ? Cruel."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "歩く?こんな時間に?ひどい。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yürümek mi? Bu saatte? Acımasızsın."
+          }
+        }
+      }
+    },
     "WHAT IT ADDS UP TO": {
       "localizations": {
         "de": {
@@ -16657,6 +17167,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "ヨルガンの落とし物"
+          }
+        }
+      }
+    },
+    "YORGAN PRO": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YORGAN PRO"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YORGAN PRO"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YORGAN PRO"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YORGAN PRO"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YORGAN PRO"
           }
         }
       }

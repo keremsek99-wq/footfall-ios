@@ -8,8 +8,8 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.1"
-    CURRENT_PROJECT_VERSION: "27"
+    MARKETING_VERSION: "1.2"
+    CURRENT_PROJECT_VERSION: "28"
     CODE_SIGN_STYLE: Automatic
     TARGETED_DEVICE_FAMILY: "1"
     IPHONEOS_DEPLOYMENT_TARGET: "26.0"
@@ -32,6 +32,10 @@ targets:
         buildPhase: resources
       - path: Shared
       - path: Brand/fonts/Nunito-Black.ttf
+        buildPhase: resources
+      - path: Brand/fonts/BricolageGrotesque-Display.ttf
+        buildPhase: resources
+      - path: Brand/fonts/BricolageGrotesque-Title.ttf
         buildPhase: resources
     dependencies:
       - package: UprightCore
@@ -67,6 +71,8 @@ targets:
     sources:
       - path: Widgets
       - path: Shared
+      - path: Brand/fonts/BricolageGrotesque-Display.ttf
+        buildPhase: resources
     dependencies:
       - package: UprightCore
         product: UprightCore
