@@ -87,7 +87,12 @@ struct PaywallView: View {
 
     private var hero: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(onContinueFree == nil ? LocalizedStringKey("FOOTFALL PRO") : LocalizedStringKey("YOUR PLAN")).font(Theme.label).kerning(2).foregroundStyle(Theme.sun)
+            HStack(alignment: .bottom) {
+                Text(onContinueFree == nil ? LocalizedStringKey("FOOTFALL PRO") : LocalizedStringKey("YOUR PLAN")).font(Theme.label).kerning(2).foregroundStyle(Theme.sun)
+                Spacer(minLength: 0)
+                // A plan that works is Yorgan's worst news.
+                Yorgan(mood: .panic, width: 96)
+            }
             if onContinueFree == nil {
                 Text("More alarms, your record,\nevery sound.")
                     .font(Theme.title).foregroundStyle(Theme.ink)
@@ -173,7 +178,7 @@ struct PaywallView: View {
     }
 
     private var ctaTitle: LocalizedStringKey {
-        guard let offer = introOffer else { return "Start Footfall" }
+        guard let offer = introOffer else { return "Start Yorgan" }
         return "Start my free \(periodText(offer.period))"
     }
 
@@ -359,7 +364,7 @@ struct PaywallView: View {
         }
         await EntitlementRefresh.apply(to: store)
         if !store.isPro {
-            message = String(localized: "No active Footfall plan was found for this Apple Account.")
+            message = String(localized: "No active Yorgan plan was found for this Apple Account.")
         } else if onContinueFree == nil {
             dismiss()
         }
@@ -387,7 +392,7 @@ enum TrialReminder {
         let granted = (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false
         guard granted else { return }
         let content = UNMutableNotificationContent()
-        content.title = String(localized: "Your Footfall trial ends tomorrow")
+        content.title = String(localized: "Your Yorgan trial ends tomorrow")
         content.body = String(localized: "Then it is \(after). Cancel in Settings before then and you pay nothing.")
         content.sound = .default
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: max(fire.timeIntervalSinceNow, 60), repeats: false)

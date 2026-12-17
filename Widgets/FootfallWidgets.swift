@@ -87,7 +87,7 @@ struct NextAlarmWidget: Widget {
             NextAlarmView(entry: entry)
         }
         .configurationDisplayName("Next alarm")
-        .description("When Footfall rings next, and whether that morning is covered.")
+        .description("When Yorgan rings next, and whether that morning is covered.")
         .supportedFamilies([.accessoryRectangular, .accessoryCircular, .accessoryInline, .systemSmall])
     }
 }
@@ -103,7 +103,7 @@ struct AlarmActivity: Widget {
                     Text(context.attributes.presentation.alert.title)
                         .font(.headline)
                         .foregroundStyle(.white)
-                    Text("Open Footfall to finish your mission.")
+                    Text("Open Yorgan to finish your mission.")
                         .font(.subheadline)
                         .foregroundStyle(.white.opacity(0.7))
                 }
@@ -123,7 +123,7 @@ struct AlarmActivity: Widget {
                         .lineLimit(1)
                 }
                 DynamicIslandExpandedRegion(.bottom) {
-                    Text("Open Footfall to finish your mission.")
+                    Text("Open Yorgan to finish your mission.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }

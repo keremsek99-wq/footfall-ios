@@ -8,8 +8,8 @@ import UprightCore
 /// `openAppWhenRun` is deprecated in iOS 26. `supportedModes` asks for the app
 /// before `perform` runs. The Stop button itself cannot be removed.
 struct OpenMissionIntent: LiveActivityIntent {
-    static var title: LocalizedStringResource = "Open Footfall"
-    static var description = IntentDescription("Opens Footfall on the morning mission.")
+    static var title: LocalizedStringResource = "Open Yorgan"
+    static var description = IntentDescription("Opens Yorgan on the morning mission.")
     static var supportedModes: IntentModes { .foreground(.immediate) }
 
     @Parameter(title: "Alarm ID")
@@ -34,7 +34,7 @@ struct OpenMissionIntent: LiveActivityIntent {
 /// Runs without opening the app. See `AlarmScheduler.snooze()`.
 struct SnoozeIntent: LiveActivityIntent {
     static var title: LocalizedStringResource = "Snooze"
-    static var description = IntentDescription("Silences Footfall until the next ring.")
+    static var description = IntentDescription("Silences Yorgan until the next ring.")
     static var isDiscoverable: Bool { false }
 
     @Parameter(title: "Alarm ID")
@@ -171,7 +171,7 @@ enum AlarmScheduler {
             sound = .default
         }
         let alert = AlarmPresentation.Alert(
-            title: "Test alarm. This is how Footfall sounds in the morning.",
+            title: "Test alarm. This is how Yorgan sounds in the morning.",
             stopButton: AlarmButton(text: "Stop", textColor: Theme.dawnInk, systemImageName: "stop.circle")
         )
         let attributes = AlarmAttributes(

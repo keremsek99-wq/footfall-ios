@@ -48,49 +48,89 @@ public enum ToneFiles {
 /// The system pedometer is accurate but reports late and can stay at zero for a short walk
 /// around a bedroom. The mission takes whichever of the two is higher.
 /// Feed it upward acceleration in g (gravity removed), sampled at about 50 Hz.
+///
+/// The bar adapts to the walk: half of the recent peak, never under `floor`. A fixed bar of
+/// 0.10 g missed sleepy walks with the phone held still in the hand (peaks near 0.08 g).
+/// Steps count only in rhythm: the first `rhythm` footfalls must come within `rhythmGap` of
+/// each other, then they count all at once. Sitting up or rolling over is one or two bumps.
+/// Peaks closer than `minimumGap` are a shake: nothing counts for `shakeHold`.
 public struct StepDetector: Equatable, Sendable {
-    /// Smoothed upward acceleration that counts as a footfall. A slow, sleepy walk with the
-    /// phone in the hand peaks near 0.15 g; a phone lying still stays under 0.03 g.
-    public static let threshold = 0.10
-    /// The signal must fall back under this before the next footfall can count.
-    public static let rearm = 0.03
-    /// Faster than about three steps a second is not walking.
+    /// Under this the phone is lying still or someone is breathing next to it.
+    public static let floor = 0.045
+    /// Share of the recent peak a footfall has to reach.
+    public static let peakShare = 0.5
+    /// After a footfall the signal must fall under this share of the bar before the next one.
+    public static let rearmShare = 0.3
+    /// How fast the remembered peak fades, per sample at 50 Hz (about 1.4 s to half).
+    public static let peakDecay = 0.99
+    /// Faster than about three steps a second is not walking: it is a shake.
     public static let minimumGap: TimeInterval = 0.30
-    /// A raw sample above this is a shake, not a step. Nothing counts for `shakeHold` after it.
-    public static let shake = 2.0
+    /// Footfalls that start a walk must come at least this often.
+    public static let rhythmGap: TimeInterval = 1.5
+    /// A longer pause ends the walk; the next steps have to find the rhythm again.
+    public static let pause: TimeInterval = 2.0
+    /// Footfalls in rhythm before any of them count.
+    public static let rhythm = 3
+    /// A raw sample above this is a shake, not a step.
+    public static let shake = 1.5
     public static let shakeHold: TimeInterval = 0.6
     /// Weight of the newest sample in the low-pass filter, at 50 Hz.
     public static let smoothing = 0.35
 
     public private(set) var steps = 0
     private var smoothed = 0.0
+    private var peak = 0.0
     private var armed = true
-    private var lastStep: TimeInterval = -.greatestFiniteMagnitude
+    private var walking = false
+    private var pending = 0
+    private var lastFootfall: TimeInterval = -.greatestFiniteMagnitude
     private var quietUntil: TimeInterval = -.greatestFiniteMagnitude
 
     public init() {}
 
-    /// Returns true when this sample completed a step.
+    /// The bar a footfall has to clear right now.
+    public var bar: Double { max(Self.floor, Self.peakShare * peak) }
+
+    /// Returns true when this sample added to the count.
     @discardableResult
     public mutating func add(upward acceleration: Double, at time: TimeInterval) -> Bool {
         if abs(acceleration) > Self.shake {
-            quietUntil = time + Self.shakeHold
-            armed = false
-            smoothed = 0
+            settleAfterShake(at: time)
             return false
         }
         smoothed += Self.smoothing * (acceleration - smoothed)
+        peak = max(smoothed, peak * Self.peakDecay)
         if !armed {
-            if smoothed < Self.rearm { armed = true }
+            if smoothed < Self.rearmShare * bar { armed = true }
             return false
         }
-        guard time >= quietUntil,
-              smoothed > Self.threshold,
-              time - lastStep >= Self.minimumGap else { return false }
-        steps += 1
-        lastStep = time
+        guard time >= quietUntil, smoothed > bar else { return false }
+        let gap = time - lastFootfall
+        lastFootfall = time
         armed = false
+        if gap < Self.minimumGap {
+            settleAfterShake(at: time)
+            return false
+        }
+        if walking, gap <= Self.pause {
+            steps += 1
+            return true
+        }
+        walking = false
+        pending = (pending > 0 && gap <= Self.rhythmGap) ? pending + 1 : 1
+        guard pending >= Self.rhythm else { return false }
+        steps += pending
+        pending = 0
+        walking = true
         return true
+    }
+
+    private mutating func settleAfterShake(at time: TimeInterval) {
+        quietUntil = time + Self.shakeHold
+        armed = false
+        smoothed = 0
+        pending = 0
+        walking = false
     }
 
     /// Upward component of the user's acceleration: the opposite of its projection on gravity.
@@ -145,6 +185,20 @@ public struct LightCheck: Equatable, Sendable {
 
     /// True while the room is bright enough and the hold is running.
     public var isBright: Bool { brightSince != nil }
+
+    /// The room was already lit when the camera started, so only the lamp or the window passes.
+    public var startedLit: Bool {
+        guard let darkest else { return false }
+        return darkest + Self.rise >= Self.daylight
+    }
+
+    /// Scene brightness worked out from the camera's exposure, for frames that come without
+    /// EXIF: APEX Bv = Av + Tv - Sv, with Av = 2 log2(N), Tv = -log2(t), Sv = log2(ISO / 3.125).
+    public static func brightness(aperture: Double, exposure: TimeInterval, iso: Double) -> Double? {
+        guard aperture > 0, exposure > 0, iso > 0,
+              aperture.isFinite, exposure.isFinite, iso.isFinite else { return nil }
+        return 2 * log2(aperture) - log2(exposure) - log2(iso / 3.125)
+    }
 
     @discardableResult
     public mutating func add(brightness: Double, at time: TimeInterval) -> Bool {

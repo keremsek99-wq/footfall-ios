@@ -113,7 +113,7 @@ struct OnboardingView: View {
             }
         case .commit:
             VStack(spacing: 10) {
-                HoldButton(title: "Hold to commit", enabled: !committing, onComplete: commit)
+                HoldButton(title: "Hold to promise", enabled: !committing, onComplete: commit)
                 Text("Holding arms this alarm. Then the plans; one alarm is always free.")
                     .font(.footnote).foregroundStyle(Theme.inkDim)
                     .multilineTextAlignment(.center)
@@ -127,12 +127,18 @@ struct OnboardingView: View {
     // MARK: 1. Try it
 
     private var trialPage: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Wordmark(size: 28)
-            Text("The alarm stops when you are on your feet.")
-                .font(Theme.title).foregroundStyle(Theme.ink)
+        VStack(alignment: .leading, spacing: 14) {
+            // Meet the opponent first. After the try-out he is flat on the floor.
+            HStack(alignment: .bottom, spacing: 4) {
+                Yorgan(mood: trialSeconds == nil ? .sweet : .deflated, width: 150)
+                SpeechBubble(text: trialSeconds == nil ? "Five more minutes? I'll keep you warm forever." : "Fine. You win. This time.",
+                             maxWidth: 180)
+            }
+            Text("MEET YORGAN").font(Theme.label).kerning(2).foregroundStyle(Theme.sun)
+            Text("Your bed wants you back.")
+                .font(.system(size: 34, weight: .heavy, design: .rounded)).foregroundStyle(Theme.ink)
                 .accessibilityAddTraits(.isHeader)
-            Text("Try it now: walk ten steps and the sun comes up. Tomorrow it is the only way to end the alarm.")
+            Text("Every morning it's you against Yorgan. The alarm stops only when your feet are on the floor. Try it now: walk ten steps.")
                 .font(Theme.body).foregroundStyle(Theme.inkDim)
             TryOut { seconds in trialSeconds = seconds }
                 .frame(maxWidth: .infinity)
@@ -143,7 +149,8 @@ struct OnboardingView: View {
 
     private var timePage: some View {
         VStack(alignment: .leading, spacing: 16) {
-            page(String(localized: "When do you need to be up?"), String(localized: "You can add more alarms later."))
+            page(String(localized: "When does round one start?"),
+                 String(localized: "The time you need to be up. You can add more alarms later."))
             Card {
                 DatePicker("", selection: $wake, displayedComponents: .hourAndMinute)
                     .datePickerStyle(.wheel).labelsHidden().frame(maxWidth: .infinity)
@@ -157,7 +164,23 @@ struct OnboardingView: View {
                   systemImage: "info.circle")
                 .font(.footnote).foregroundStyle(Theme.inkDim)
             upTimeQuestion.padding(.top, 8)
+            yorganSays(timeLine, mood: profile.minutesToUp == nil ? .plotting : .sweet)
         }
+    }
+
+    private var timeLine: LocalizedStringKey {
+        guard let minutes = profile.minutesToUp else { return "That early? Bold of you." }
+        return minutes < 5 ? "Under five? We'll see about that." : "That long? I like you already."
+    }
+
+    /// Yorgan in the corner, commenting. Decorative: the page says everything he does, plainly.
+    private func yorganSays(_ line: LocalizedStringKey, mood: Yorgan.Mood) -> some View {
+        HStack(alignment: .bottom, spacing: 6) {
+            Spacer(minLength: 0)
+            SpeechBubble(text: line, tail: .trailing, maxWidth: 200)
+            Yorgan(mood: mood, width: 100)
+        }
+        .padding(.top, 8)
     }
 
     /// One optional tap. The plans page turns it into "From 5–15 minutes to 2:00".
@@ -229,8 +252,8 @@ struct OnboardingView: View {
 
     private var permissionsPage: some View {
         VStack(alignment: .leading, spacing: 12) {
-            page(String(localized: "Let it ring"),
-                 String(localized: "iOS asks once. Without the alarm permission Footfall cannot wake you."))
+            page(String(localized: "Yorgan hates this part."),
+                 String(localized: "iOS asks once. Without the alarm permission Yorgan cannot wake you."))
             permissionRow(
                 symbol: "alarm.fill",
                 title: String(localized: "Alarms"),
@@ -246,10 +269,11 @@ struct OnboardingView: View {
                 )
             }
             if permissions.alarm == .denied {
-                Label("Alarm permission is off. Turn it on for Footfall in Settings, then come back.",
+                Label("Alarm permission is off. Turn it on for Yorgan in Settings, then come back.",
                       systemImage: "exclamationmark.triangle.fill")
                     .font(Theme.body).foregroundStyle(Theme.warning)
             }
+            yorganSays("Not the loud one. Anything but the loud one.", mood: .sulk)
         }
         .onAppear { permissions.refresh(mission: draft.mission) }
     }
@@ -307,10 +331,11 @@ struct OnboardingView: View {
                     .font(.footnote).foregroundStyle(Theme.inkDim)
             }
             if permissions.alarm == .denied {
-                Label("Alarm permission is off. Turn it on for Footfall in Settings, then hold again.",
+                Label("Alarm permission is off. Turn it on for Yorgan in Settings, then hold again.",
                       systemImage: "exclamationmark.triangle.fill")
                     .font(Theme.body).foregroundStyle(Theme.warning)
             }
+            yorganSays("Wait. You're serious about this?", mood: .nervous)
         }
     }
 
@@ -532,13 +557,13 @@ private struct TryOut: View {
 
     var body: some View {
         VStack(spacing: 16) {
-            SunRise(progress: progress, width: 220)
+            ProgressTrack(progress: progress)
                 .padding(.top, 8)
             if let seconds {
                 VStack(spacing: 4) {
                     Text(FloorTimes.clock(seconds)).font(Theme.numeral(56)).foregroundStyle(Theme.ink)
                         .accessibilityLabel(FloorTimes.spoken(seconds))
-                    Text("That is your time to floor. Footfall measures it every morning, from the first ring.")
+                    Text("That is your time to floor. Yorgan measures it every morning, from the first ring.")
                         .font(Theme.body).foregroundStyle(Theme.inkDim)
                         .multilineTextAlignment(.center)
                 }
@@ -549,7 +574,7 @@ private struct TryOut: View {
                 Text("Stand up and walk. Phone in your hand.")
                     .font(Theme.body).foregroundStyle(Theme.inkDim)
             } else {
-                HoldButton(title: "Hold to raise the sun") {
+                HoldButton(title: "Hold to beat Yorgan") {
                     held = true
                     finish()
                 }

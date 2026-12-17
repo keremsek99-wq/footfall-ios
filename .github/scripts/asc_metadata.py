@@ -1,6 +1,5 @@
-"""Fill the App Store listing for Footfall from Brand/app-store and the framed screenshots.
-
-Run for the January 2027 release, after the G0 night test (see README, Release plan).
+"""Fill the App Store listing for Yorgan (formerly Footfall) from Brand/app-store and the framed
+screenshots. Version 1.1: also "What's New" from whats_new.txt.
 Nothing here is public until the version is submitted and released.
 
 Sets per store language (LOCALES): name, subtitle, privacy URL, description, keywords,
@@ -38,7 +37,7 @@ LOCALES = {
     "ja": ("ja", "ja"),
 }
 PRIMARY = "en-US"
-VERSION = "1.0"
+VERSION = "1.1"
 SITE = "https://keremsek99-wq.github.io/footfall-ios"
 
 
@@ -237,6 +236,8 @@ def set_version_copy(localization_id, locale):
                 "description": text("description.txt", locale),
                 "keywords": text("keywords.txt", locale),
                 "promotionalText": text("promotional_text.txt", locale),
+                **({"whatsNew": text("whats_new.txt", locale)}
+                   if (ROOT / "Brand/app-store" / LOCALES[locale][0] / "whats_new.txt").exists() else {}),
                 "supportUrl": SITE + "/",
                 "marketingUrl": SITE + "/",
             },

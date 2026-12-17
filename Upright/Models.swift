@@ -103,6 +103,9 @@ struct AlarmItem: Codable, Identifiable, Equatable {
     /// One morning that stays quiet, as a day key ("2026-12-25"). See `SkipPlan`. Optional so
     /// alarms saved before skipping existed still load. Ignored once that morning's time has passed.
     var skipDay: String?
+    /// When the time and days were last set, or the alarm last turned on. A ring before this
+    /// never happened, so it cannot be a missed morning. Optional: alarms from 1.0 load as nil.
+    var ringsSince: Date?
 
     var timeText: String { String(format: "%02d:%02d", hour, minute) }
     var sound: AlarmTone { tone ?? .standard }
@@ -175,7 +178,46 @@ enum ScheduleNotice: Equatable {
 final class AppStore {
     static let shared = AppStore()
 
-    var alarms: [AlarmItem] = [] { didSet { save() } }
+    var alarms: [AlarmItem] = [] {
+        didSet {
+            // Assigned once, outside the loop. Whether or not this assignment runs didSet
+            // again, the second pass finds nothing to stamp.
+            if let stamped = stampedRingsSince(old: oldValue) { alarms = stamped }
+            save()
+        }
+    }
+
+    /// The alarms with `ringsSince` set on any that are new, moved to another time or day,
+    /// or turned back on. Nil when nothing needs a stamp.
+    private func stampedRingsSince(old: [AlarmItem]) -> [AlarmItem]? {
+        guard !loading else { return nil }
+        let now = Date.now
+        var result = alarms
+        var changed = false
+        for index in result.indices {
+            let item = result[index]
+            if let before = old.first(where: { $0.id == item.id }) {
+                guard !before.ringsLike(item) || (!before.enabled && item.enabled),
+                      item.ringsSince == before.ringsSince else { continue }
+            } else if item.ringsSince != nil {
+                continue
+            }
+            result[index].ringsSince = now
+            changed = true
+        }
+        return changed ? result : nil
+    }
+
+    /// Today's ring that Yorgan won: the whole backup chain rang and no mission was finished.
+    func missedMorning(now: Date = .now) -> (alarm: AlarmItem, fire: Date)? {
+        let chain = Double(BackupPlanner.backupCount) * BackupPlanner.spacing
+        return alarms.lazy.filter(\.enabled).compactMap { item -> (alarm: AlarmItem, fire: Date)? in
+            MissedMorning.fire(hour: item.hour, minute: item.minute, weekdays: item.weekdays,
+                               skipDayKey: item.skipDay, ringsSince: item.ringsSince,
+                               lastWin: self.lastSuccess, now: now, chain: chain, calendar: .current)
+                .map { (alarm: item, fire: $0) }
+        }.max { $0.fire < $1.fire }
+    }
     var anchorCode: String? { didSet { save() } }
     var onboarded = false { didSet { save() } }
     var isPro = false { didSet { save() } }
@@ -186,6 +228,10 @@ final class AppStore {
     var wakeCheck: PendingWakeCheck? { didSet { save() } }
     /// Time from the alarm to the finished mission, one entry per morning.
     var floorTimes: [FloorTime] = [] { didSet { save() } }
+    /// Won mornings, all time. Each one finds a thing in Lost and found.
+    var wins = 0 { didSet { save() } }
+    /// How Yorgan talks during missions.
+    var attitude: Attitude = .cheeky { didSet { save() } }
     var profile = UserProfile() { didSet { save() } }
     var reviewRequested = false { didSet { save() } }
     /// "First minutes" after the mission. Steps are stored as typed; `routine` fills blanks with defaults.
@@ -231,6 +277,8 @@ final class AppStore {
         var profile: UserProfile?
         var reviewRequested: Bool?
         var floorTimes: [FloorTime]?
+        var wins: Int?
+        var attitude: String?
         var routineOn: Bool?
         var routineSteps: [String]?
         var routineDays: [RoutineDay]?
@@ -273,6 +321,8 @@ final class AppStore {
         profile = s.profile ?? UserProfile()
         reviewRequested = s.reviewRequested ?? false
         floorTimes = Array((s.floorTimes ?? []).suffix(FloorTimes.kept))
+        wins = s.wins ?? LostAndFound.startingWins(recordedMornings: floorTimes.count, streak: s.streak)
+        attitude = s.attitude.flatMap(Attitude.init(rawValue:)) ?? .cheeky
         routineOn = s.routineOn ?? true
         routineSteps = Routine.stored(s.routineSteps ?? ["", "", ""])
         routineDays = Array((s.routineDays ?? []).suffix(Routine.kept))
@@ -291,7 +341,7 @@ final class AppStore {
         guard !loading else { return }
         let s = Snapshot(alarms: alarms, anchorCode: anchorCode, onboarded: onboarded,
                          isPro: isPro, choseFree: choseFree, streak: streak, lastSuccess: lastSuccess, wakeCheck: wakeCheck,
-                         profile: profile, reviewRequested: reviewRequested, floorTimes: floorTimes,
+                         profile: profile, reviewRequested: reviewRequested, floorTimes: floorTimes, wins: wins, attitude: attitude.rawValue,
                          routineOn: routineOn, routineSteps: routineSteps, routineDays: routineDays,
                          nightRecords: nightRecords, missionOpenings: missionOpenings, snoozeLog: snoozeLog,
                          skippedMornings: skippedMornings, activeMissionAlarmID: activeMissionAlarmID, activeMissionSince: activeMissionSince)
@@ -387,6 +437,7 @@ final class AppStore {
     func recordSuccess() {
         let cal = Calendar.current
         if let last = lastSuccess, cal.isDateInToday(last) { return }
+        wins += 1
         // Mornings with no alarm set (a weekend on a weekday alarm) do not break the streak.
         let scheduled = alarms.filter(\.enabled).reduce(into: Set<Int>()) { $0.formUnion($1.weekdays) }
         streak = MorningStreak.next(

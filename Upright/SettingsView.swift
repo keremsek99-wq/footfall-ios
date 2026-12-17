@@ -20,7 +20,7 @@ struct SettingsView: View {
     private var version: String {
         let short = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
         let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""
-        return "Footfall \(short) (\(build))"
+        return "Yorgan \(short) (\(build))"
     }
 
     var body: some View {
@@ -44,6 +44,24 @@ struct SettingsView: View {
                         }
                     }
                     Text("Time from the first ring to your feet on the floor.")
+                        .font(.footnote).foregroundStyle(Theme.inkDim)
+                    heading("YORGAN")
+                    Card {
+                        VStack(alignment: .leading, spacing: 12) {
+                            Text("His attitude").font(Theme.body).foregroundStyle(Theme.ink)
+                            Picker("His attitude", selection: Binding(get: { store.attitude }, set: { store.attitude = $0 })) {
+                                ForEach(Attitude.allCases) { attitude in
+                                    Text(attitude.label).tag(attitude)
+                                }
+                            }
+                            .pickerStyle(.segmented)
+                            HStack(alignment: .bottom, spacing: 8) {
+                                Yorgan(mood: store.attitude == .unhinged ? .panic : (store.attitude == .polite ? .sweet : .plotting), width: 70)
+                                SpeechBubble(text: store.attitude.sample, maxWidth: 220)
+                            }
+                        }
+                    }
+                    Text("What he says during missions. Mornings stay just as hard.")
                         .font(.footnote).foregroundStyle(Theme.inkDim)
                     heading("FIRST MINUTES")
                     Card {
@@ -77,7 +95,7 @@ struct SettingsView: View {
                     }
                     heading("PLAN")
                     if !store.isPro {
-                        Button { showPro = true } label: { row("Footfall Pro", "sun.horizon") }
+                        Button { showPro = true } label: { row("Yorgan Pro", "sun.horizon") }
                         Text("Free: one alarm, with its mission, backups and wake check.")
                             .font(.footnote).foregroundStyle(Theme.inkDim)
                     }
@@ -150,6 +168,6 @@ struct SettingsView: View {
             return
         }
         await EntitlementRefresh.apply(to: store)
-        message = store.isPro ? String(localized: "Your plan is active.") : String(localized: "No active Footfall plan was found for this Apple Account.")
+        message = store.isPro ? String(localized: "Your plan is active.") : String(localized: "No active Yorgan plan was found for this Apple Account.")
     }
 }

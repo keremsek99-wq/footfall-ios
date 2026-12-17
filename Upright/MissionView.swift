@@ -17,11 +17,14 @@ struct MissionView: View {
     @State private var nextRing: Date?
     /// Drives the last part of the sunrise on the dawn screen.
     @State private var risen = false
+    /// What Yorgan dropped this morning, if the win found something new.
+    @State private var foundItem: Int?
 
     /// `showResult` opens on the dawn screen. Only the screenshot mode uses it.
     init(alarm: AlarmItem, showResult: Bool = false) {
         self.alarm = alarm
         _done = State(initialValue: showResult)
+        _foundItem = State(initialValue: showResult ? 7 : nil)
         let now = Date.now
         let fire = MorningDebt.lastFire(
             hour: alarm.hour,
@@ -73,8 +76,12 @@ struct MissionView: View {
         return VStack(spacing: 12) {
             ScrollView {
                 VStack(spacing: 12) {
-                    SunRise(progress: risen ? 1 : 0.55, width: 120, floor: Theme.dawnInk)
+                    Yorgan(mood: .deflated, width: 180)
                         .onAppear { risen = true }
+                    Text(store.streak > 1 ? "Yorgan lost. Again." : "Yorgan lost.")
+                        .font(.system(size: 34, weight: .heavy, design: .rounded)).foregroundStyle(Theme.dawnInk)
+                        .multilineTextAlignment(.center)
+                        .accessibilityAddTraits(.isHeader)
                     Text("FEET ON THE FLOOR IN").font(Theme.label).kerning(2)
                         .foregroundStyle(Theme.dawnInk.opacity(0.6))
                     if let today {
@@ -92,6 +99,9 @@ struct MissionView: View {
                     }
                     Text("Day \(store.streak)").font(Theme.label).kerning(1)
                         .foregroundStyle(Theme.dawnInk.opacity(0.6)).padding(.top, 4)
+                    if let foundItem {
+                        FoundItemCard(index: foundItem).padding(.vertical, 6)
+                    }
                     switch store.snoozes(on: .now) {
                     case 0:
                         EmptyView()
@@ -157,7 +167,9 @@ struct MissionView: View {
         MorningHaptics.footfall()
         store.settleMission()
         store.recordFloorTime(firedAt: start, seconds: FloorTimes.seconds(from: start, to: .now))
+        let winsBefore = store.wins
         store.recordSuccess()
+        foundItem = LostAndFound.newlyFound(winsBefore: winsBefore, winsAfter: store.wins)
         Task {
             // If a wake check was pending, this mission was triggered by (or pre-empts) it:
             // settle it and do not start another one.
@@ -306,6 +318,7 @@ struct MissionProof: View {
 }
 
 struct MathMissionView: View {
+    @Environment(AppStore.self) private var store
     var needed = 3
     let onSolved: () -> Void
     @State private var a = Int.random(in: 12...49)
@@ -316,7 +329,12 @@ struct MathMissionView: View {
     @FocusState private var focused: Bool
 
     var body: some View {
-        VStack(spacing: 28) {
+        VStack(spacing: 24) {
+            HStack(alignment: .bottom, spacing: 6) {
+                Yorgan(mood: .sulk, width: 100)
+                SpeechBubble(text: YorganLine.sums.text(store.attitude), maxWidth: 190)
+                Spacer(minLength: 0)
+            }
             Text("\(solved) / \(needed)").font(Theme.label).kerning(2).foregroundStyle(Theme.inkDim)
                 .accessibilityLabel("\(solved) of \(needed) solved")
             Text("\(a) + \(b)").font(Theme.numeral(72)).foregroundStyle(Theme.ink)

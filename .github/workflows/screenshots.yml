@@ -20,11 +20,18 @@ on:
     paths:
       - "Upright/ScreenshotMode.swift"
       - ".github/workflows/screenshots.yml"
+      - "Brand/app-store/compose.py"
       - "**/*.xcstrings"
 
 # Write is used only to force-push the images to the assets/screenshots branch.
 permissions:
   contents: write
+
+# A run takes about 35 minutes of a macOS runner. A newer push to the same pull request
+# makes the older images useless, so the older run stops.
+concurrency:
+  group: screenshots-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   capture:
@@ -108,7 +115,7 @@ jobs:
           # Store images, one folder per store language (Brand/app-store/<locale>).
           for lang in en tr de fr es ja; do
             mkdir -p "shots/$lang"
-            for scene in dawn mission home sleep widgets ritual trial; do
+            for scene in mission light dawn lost widgets; do
               xcrun simctl launch --terminate-running-process "$UDID" com.keremsekerci.footfall \
                 -screenshot "$scene" -AppleLanguages "($lang)" -AppleLocale "$lang"
               sleep 8
@@ -120,7 +127,7 @@ jobs:
           # Every screen, in every app language, for design review. Not App Store images.
           # A manual run can ask for fewer, e.g. review_langs=en review_scenes=paywall.
           langs="${REVIEW_LANGS:-en tr de fr es ja}"
-          scenes="${REVIEW_SCENES:-trial time ritual permissions commit paywall pro home insights sleep widgets edit settings mission light math dawn}"
+          scenes="${REVIEW_SCENES:-trial time ritual permissions commit paywall pro home lost missed insights sleep widgets edit settings mission light math dawn}"
           for lang in $langs; do
             mkdir -p "review/$lang"
             for scene in $scenes; do
@@ -132,12 +139,13 @@ jobs:
             echo "captured review/$lang"
           done
 
-      - name: Frame for the App Store
+      # Six images per language in the Yorgan style (Brand/app-store/compose.py).
+      - name: Compose for the App Store
         run: |
           set -euo pipefail
           python3 -m pip install --quiet --break-system-packages pillow
           for lang in en tr de fr es ja; do
-            python3 Brand/app-store/frame.py "shots/$lang" "framed/$lang" "$lang"
+            python3 Brand/app-store/compose.py "shots/$lang" "framed/$lang" "$lang"
           done
 
       - uses: actions/upload-artifact@v4

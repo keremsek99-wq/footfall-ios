@@ -143,6 +143,7 @@ struct StepMissionView: View {
     @StateObject private var counter: StepCounter
     @State private var offerSums = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(AppStore.self) private var store
 
     init(
         target: Int,
@@ -160,34 +161,49 @@ struct StepMissionView: View {
         Double(counter.mission.count) / Double(counter.mission.target)
     }
 
+    /// When the last step came in. The chip says "counting" while steps keep arriving.
+    @State private var lastStepAt: Date?
+
     var body: some View {
-        VStack(spacing: 20) {
-            Text("WALK IT OFF").font(Theme.label).kerning(2).foregroundStyle(Theme.sun)
-            // Each step raises the sun; at the target it rests on the floor, as in the app icon.
-            VStack(spacing: 6) {
-                SunRise(progress: progress, width: 200)
-                Text("\(counter.mission.remaining)").font(Theme.numeral(64)).foregroundStyle(Theme.ink)
+        VStack(alignment: .leading, spacing: 16) {
+            // Yorgan reaches for the person walking away; near the door he panics.
+            ZStack(alignment: .topTrailing) {
+                Yorgan(mood: progress >= 0.7 ? .panic : .pleading, width: 270, reaching: true)
+                    .padding(.top, 54)
+                SpeechBubble(text: (progress >= 0.7 ? YorganLine.walkLate : YorganLine.walkEarly).text(store.attitude),
+                             tail: .leading, maxWidth: 210)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("\(counter.mission.remaining)").font(Theme.numeral(88)).foregroundStyle(Theme.ink)
                     .contentTransition(.numericText(countsDown: true))
                     .animation(reduceMotion ? nil : .snappy, value: counter.mission.remaining)
-                Text(counter.mission.remaining == 1 ? "step to go" : "steps to go")
-                    .font(Theme.body).foregroundStyle(Theme.inkDim)
+                Text(counter.mission.remaining == 1 ? "step to get out of reach" : "steps to get out of reach")
+                    .font(.system(.title3, design: .rounded, weight: .bold)).foregroundStyle(Theme.ink)
             }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("\(counter.mission.count) of \(counter.mission.target) steps")
             .accessibilityAddTraits(.updatesFrequently)
-            Text("Get out of bed and walk. Phone in your hand or your pocket. Every step counts the moment you take it.")
-                .font(Theme.body).foregroundStyle(Theme.inkDim).multilineTextAlignment(.center)
+            ProgressTrack(progress: progress)
+            TimelineView(.periodic(from: .now, by: 1)) { context in
+                LiveChip(live: lastStepAt.map { context.date.timeIntervalSince($0) < 4 } ?? false,
+                         liveText: "Counting every step",
+                         waitingText: counter.mission.count == 0 ? "Waiting for your first step" : "Keep walking")
+            }
+            Text("Walk out of the bedroom, phone in your hand. Standing still or shaking the phone doesn't count.")
+                .font(Theme.body).foregroundStyle(Theme.inkDim)
             if offerSums {
                 Button("Steps not counting? Solve sums instead", action: onGiveUp)
                     .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.sun)
                     .frame(minHeight: 44)
             }
-            Spacer()
+            Spacer(minLength: 0)
         }
         .padding(24)
         .sensoryFeedback(.impact(weight: .light, intensity: 0.7), trigger: counter.mission.count)
         .onAppear { counter.start(onDone: onDone, onUnavailable: onUnavailable) }
         .onDisappear { counter.stop() }
+        .onChange(of: counter.mission.count) { _, _ in lastStepAt = .now }
         .task(id: counter.mission.count) {
             // The offer appears after a stall and stays once shown.
             guard !offerSums else { return }

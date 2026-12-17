@@ -24,6 +24,11 @@ struct InsightsView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
+                    HStack(alignment: .bottom, spacing: 8) {
+                        Yorgan(mood: list.isEmpty ? .smug : .sulk, width: 96)
+                        SpeechBubble(text: list.isEmpty ? "Nothing to see here yet. Good." : YorganLine.record.text(store.attitude),
+                                     maxWidth: 200)
+                    }
                     if list.isEmpty {
                         Card {
                             Text("Your first alarm morning starts this record.")
@@ -46,7 +51,7 @@ struct InsightsView: View {
             .task {
                 if SleepSource.asked || screenshot { await loadSleep() }
             }
-            .navigationTitle("Insights")
+            .navigationTitle("Yorgan's record")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
@@ -162,7 +167,7 @@ struct InsightsView: View {
                 Text("SLEEP AND GETTING UP · 30 DAYS").font(Theme.label).kerning(2).foregroundStyle(Theme.sun)
                 switch sleep {
                 case .notConnected:
-                    Text("See whether short nights make your mornings slower. Footfall reads your sleep from Health on this iPhone, only to show it here.")
+                    Text("See whether short nights make your mornings slower. Yorgan reads your sleep from Health on this iPhone, only to show it here.")
                         .font(Theme.body).foregroundStyle(Theme.inkDim)
                     Button {
                         Task {

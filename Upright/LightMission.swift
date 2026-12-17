@@ -104,13 +104,19 @@ extension LightMeter: AVCaptureVideoDataOutputSampleBufferDelegate {
         didOutput sampleBuffer: CMSampleBuffer,
         from connection: AVCaptureConnection
     ) {
-        guard let exif = CMGetAttachment(
-                sampleBuffer,
-                key: kCGImagePropertyExifDictionary,
-                attachmentModeOut: nil
-              ) as? [String: Any],
-              let value = exif[kCGImagePropertyExifBrightnessValue as String] as? NSNumber else { return }
-        let brightness = value.doubleValue
+        let exif = CMGetAttachment(sampleBuffer, key: kCGImagePropertyExifDictionary, attachmentModeOut: nil) as? [String: Any]
+        let brightness: Double
+        if let value = exif?[kCGImagePropertyExifBrightnessValue as String] as? NSNumber {
+            brightness = value.doubleValue
+        } else if let device = (connection.inputPorts.first?.input as? AVCaptureDeviceInput)?.device,
+                  let estimate = LightCheck.brightness(aperture: Double(device.lensAperture),
+                                                       exposure: device.exposureDuration.seconds,
+                                                       iso: Double(device.iso)) {
+            // Some frames carry no EXIF; the exposure the camera chose says the same thing.
+            brightness = estimate
+        } else {
+            return
+        }
         let time = CMSampleBufferGetPresentationTimeStamp(sampleBuffer).seconds
         Task { @MainActor in self.record(brightness, at: time) }
     }
@@ -146,40 +152,59 @@ struct LightMissionView: View {
     @StateObject private var meter = LightMeter()
     @State private var offerSums = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(AppStore.self) private var store
 
     private var status: String {
         if meter.check.isComplete { return String(localized: "Lights on.") }
         if meter.check.isBright { return String(localized: "That's it. Hold it there.") }
         if meter.check.level == nil { return String(localized: "Starting the camera") }
+        if meter.check.startedLit { return String(localized: "Already lit. Point it at the lamp or the window.") }
         return meter.check.progress > 0.3 ? String(localized: "Brighter. Keep going.") : String(localized: "Still dark.")
     }
 
     var body: some View {
-        VStack(spacing: 20) {
-            Text("LIGHTS ON").font(Theme.label).kerning(2).foregroundStyle(Theme.sun)
-            // The sun rises with the room's brightness. The camera window shows where the phone points.
-            VStack(spacing: 12) {
-                SunRise(progress: meter.check.progress, width: 200)
-                CameraPreview(session: meter.session)
-                    .frame(width: 120, height: 72)
-                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .stroke(meter.check.isBright ? Theme.sun : Theme.line, lineWidth: 1.5))
-                    .accessibilityHidden(true)
+        VStack(alignment: .leading, spacing: 16) {
+            // Light is the one thing Yorgan cannot stand.
+            HStack(alignment: .bottom, spacing: 6) {
+                Yorgan(mood: .hiss, width: 140)
+                SpeechBubble(text: YorganLine.light.text(store.attitude), maxWidth: 180)
+            }
+            CameraPreview(session: meter.session)
+                .frame(maxWidth: .infinity)
+                .frame(height: 170)
+                .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous)
+                    .stroke(meter.check.isBright ? Theme.sun : Theme.line, lineWidth: 2))
+                .overlay(alignment: .topLeading) {
+                    Text("CAMERA · NOTHING IS SAVED").font(.caption2.weight(.bold)).kerning(1)
+                        .foregroundStyle(.white.opacity(0.85)).padding(12)
+                }
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 8) {
+                HStack {
+                    Text("Dark room")
+                    Spacer()
+                    Text("Bright enough")
+                }
+                .font(.footnote).foregroundStyle(Theme.inkDim)
+                ProgressTrack(progress: meter.check.progress * 0.88, mark: 0.88)
             }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(status)
             .accessibilityValue("\(Int(meter.check.progress * 100)) percent of the light needed")
             .accessibilityAddTraits(.updatesFrequently)
             Text(status).font(Theme.title).foregroundStyle(Theme.ink)
-            Text("Turn on the main light or open the curtains, then point the camera at it.")
-                .font(Theme.body).foregroundStyle(Theme.inkDim).multilineTextAlignment(.center)
+            LiveChip(live: meter.check.level != nil,
+                     liveText: meter.check.isBright ? "Hold it there for 2 seconds" : "Reading the light live",
+                     waitingText: "Starting the camera")
+            Text("Turn on the main light or open the curtains, then point the phone at it. A bright screen in your hand doesn't count.")
+                .font(Theme.body).foregroundStyle(Theme.inkDim)
             if offerSums {
                 Button("No light to turn on? Solve sums instead", action: onGiveUp)
                     .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.sun)
                     .frame(minHeight: 44)
             }
-            Spacer()
+            Spacer(minLength: 0)
         }
         .padding(24)
         .sensoryFeedback(.success, trigger: meter.check.isBright) { _, bright in bright }

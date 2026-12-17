@@ -8,6 +8,7 @@ struct HomeView: View {
     @State private var showSettings = false
     @State private var showInsights = false
     @State private var showPro = false
+    @State private var showLost = false
     @State private var testBuild = false
     /// A skip asked for close to the ring. It is set once the mission is done.
     @State private var skipProof: SkipRequest?
@@ -29,6 +30,9 @@ struct HomeView: View {
                 }
                 if let check = store.wakeCheck, check.fireDate > .now {
                     WakeCheckCard(check: check)
+                }
+                if !wonToday, let missed = store.missedMorning() {
+                    MissedMorningCard(alarm: missed.alarm) { editing = missed.alarm }
                 }
                 ForEach(store.alarms) { alarm in
                     AlarmRow(
@@ -63,7 +67,9 @@ struct HomeView: View {
                 Button { if store.isPro { showInsights = true } else { showPro = true } } label: { FloorTimeCard() }
                     .buttonStyle(.plain)
                     .accessibilityHint(store.isPro ? LocalizedStringKey("Opens insights: 30 days and how steady your wake-up time is.")
-                                                   : LocalizedStringKey("Insights come with Footfall Pro."))
+                                                   : LocalizedStringKey("Insights come with Yorgan Pro."))
+                Button { showLost = true } label: { LostAndFoundRow() }
+                    .buttonStyle(.plain)
                 if store.routineOn, FloorTimes.today(store.floorTimes, now: .now, calendar: .current) != nil {
                     Card {
                         RoutineList(ink: Theme.ink, dim: Theme.inkDim, surface: Theme.night, line: Theme.line)
@@ -78,6 +84,9 @@ struct HomeView: View {
         }
         .sheet(isPresented: $showInsights) {
             InsightsView()
+        }
+        .sheet(isPresented: $showLost) {
+            LostAndFoundView()
         }
         .sheet(isPresented: $showSettings) {
             SettingsView()
@@ -112,6 +121,17 @@ struct HomeView: View {
         .task { testBuild = await NightTestView.isTestBuild() }
     }
 
+    /// Yorgan's mood up top: sulking after a won morning, gloating after a lost one.
+    private var headerMood: Yorgan.Mood {
+        if wonToday { return .sulk }
+        return store.missedMorning() == nil ? .plotting : .smug
+    }
+
+    private var headerLine: LocalizedStringKey {
+        if wonToday { return "Yorgan is sulking" }
+        return store.missedMorning() == nil ? "Yorgan is plotting" : "Yorgan is gloating"
+    }
+
     private var header: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
@@ -128,9 +148,16 @@ struct HomeView: View {
                     .font(Theme.body).foregroundStyle(Theme.warning)
             }
             if let next = store.nextAlarm {
-                Text(next.item.timeText).font(Theme.numeral(84)).foregroundStyle(Theme.ink)
-                    .minimumScaleFactor(0.6).lineLimit(1)
-                    .accessibilityLabel("Next alarm \(next.item.timeText)")
+                HStack(alignment: .bottom, spacing: 8) {
+                    Text(next.item.timeText).font(Theme.numeral(84)).foregroundStyle(Theme.ink)
+                        .minimumScaleFactor(0.6).lineLimit(1)
+                        .accessibilityLabel("Next alarm \(next.item.timeText)")
+                    Spacer(minLength: 0)
+                    VStack(alignment: .trailing, spacing: 0) {
+                        Text(headerLine).font(.caption.weight(.bold)).foregroundStyle(Theme.sun)
+                        Yorgan(mood: headerMood, width: 110)
+                    }
+                }
                 Text("Next alarm \(next.date.formatted(.relative(presentation: .named)))")
                     .font(Theme.body).foregroundStyle(Theme.inkDim)
                 // Answers "will it ring tomorrow?" in one line: ready, or what is wrong.
@@ -149,10 +176,19 @@ struct HomeView: View {
                     }
                 }
             } else {
-                Text("--:--").font(Theme.numeral(84)).foregroundStyle(Theme.inkDim)
-                Text("No alarm set").font(Theme.body).foregroundStyle(Theme.inkDim)
+                HStack(alignment: .bottom) {
+                    Text("--:--").font(Theme.numeral(84)).foregroundStyle(Theme.inkDim)
+                    Spacer(minLength: 0)
+                    Yorgan(mood: .smug, width: 110)
+                }
+                Text("No alarm set. Yorgan wins by default.").font(Theme.body).foregroundStyle(Theme.inkDim)
             }
         }
+    }
+
+    /// This morning's mission is done: Yorgan sulks until the evening.
+    private var wonToday: Bool {
+        FloorTimes.today(store.floorTimes, now: .now, calendar: .current) != nil
     }
 
     private var backupGap: String { String(localized: "Your backups are not covering the next morning.") }
@@ -461,5 +497,41 @@ private struct WakeCheckCard: View {
     private func remainingLabel(_ t: TimeInterval) -> String {
         let total = Int(t)
         return String(localized: "\(total / 60) minutes \(total % 60) seconds remaining")
+    }
+}
+
+/// After a morning Yorgan won: the whole backup chain rang and no mission was finished.
+/// No guilt, a rematch, and a way to make tomorrow harder for him.
+struct MissedMorningCard: View {
+    let alarm: AlarmItem
+    let onTougher: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .center, spacing: 12) {
+                Yorgan(mood: .smug, width: 96)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Yorgan got you today.")
+                        .font(.title3.weight(.heavy)).foregroundStyle(Theme.ink)
+                    Text("Your \(alarm.timeText) alarm rang through every backup.")
+                        .font(.subheadline).foregroundStyle(Theme.inkDim)
+                }
+            }
+            if let next = alarm.nextFire() {
+                Text("Rematch: \(next.formatted(.dateTime.weekday(.abbreviated).hour().minute()))")
+                    .font(.subheadline.weight(.bold)).foregroundStyle(Theme.sun)
+            }
+            Button(action: onTougher) {
+                Text("Pick a tougher mission")
+                    .font(.headline).foregroundStyle(Theme.night)
+                    .frame(maxWidth: .infinity, minHeight: 50)
+                    .background(Theme.sun, in: Capsule())
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(18)
+        .background(Color.hex(0x3A1E24), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).stroke(Color.hex(0x6B3440), lineWidth: 1))
+        .accessibilityElement(children: .contain)
     }
 }
