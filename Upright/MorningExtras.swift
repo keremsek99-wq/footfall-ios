@@ -59,7 +59,7 @@ struct ShareCard: View {
                 .font(.system(size: 15, weight: .semibold, design: .rounded)).kerning(2.5)
                 .foregroundStyle(Theme.dawnInk.opacity(0.6))
             Text(FloorTimes.clock(seconds))
-                .font(.system(size: 120, weight: .heavy, design: .rounded).monospacedDigit())
+                .font(Theme.numeral(120))
                 .foregroundStyle(Theme.dawnInk)
                 .minimumScaleFactor(0.5).lineLimit(1)
             if let target, seconds <= target {

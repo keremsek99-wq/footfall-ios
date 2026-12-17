@@ -61,3 +61,26 @@ enum YorganLine {
         }
     }
 }
+
+extension YorganLine {
+    /// What Yorgan thinks of the mission being picked. One voice: these appear while setting up,
+    /// before an attitude has been chosen.
+    static func choice(_ kind: MissionKind) -> LocalizedStringKey {
+        switch kind {
+        case .steps: return "Walking? At this hour? Cruel."
+        case .light: return "Not the light. Anything but the light."
+        case .anchor: return "The kitchen? That's so far from me."
+        case .photo: return "A photo of the sink? I'm not jealous."
+        case .math: return "Sums? I'll stay right here, warm."
+        }
+    }
+
+    /// Yorgan's mood for the same moment: the stricter the mission, the more worried he is.
+    static func choiceMood(_ kind: MissionKind) -> Yorgan.Mood {
+        switch kind {
+        case .anchor, .photo: return .panic
+        case .steps, .light: return .nervous
+        case .math: return .smug
+        }
+    }
+}

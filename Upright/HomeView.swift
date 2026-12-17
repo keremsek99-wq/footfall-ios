@@ -148,6 +148,9 @@ struct HomeView: View {
                     .font(Theme.body).foregroundStyle(Theme.warning)
             }
             if let next = store.nextAlarm {
+                Text("NEXT ROUND").font(Theme.label).kerning(2).foregroundStyle(Theme.sun)
+                    .padding(.top, 4)
+                    .accessibilityHidden(true)
                 HStack(alignment: .bottom, spacing: 8) {
                     Text(next.item.timeText).font(Theme.numeral(84)).foregroundStyle(Theme.ink)
                         .minimumScaleFactor(0.6).lineLimit(1)

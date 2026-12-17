@@ -136,7 +136,7 @@ struct OnboardingView: View {
             }
             Text("MEET YORGAN").font(Theme.label).kerning(2).foregroundStyle(Theme.sun)
             Text("Your bed wants you back.")
-                .font(.system(size: 34, weight: .heavy, design: .rounded)).foregroundStyle(Theme.ink)
+                .font(Theme.display(34)).foregroundStyle(Theme.ink)
                 .accessibilityAddTraits(.isHeader)
             Text("Every morning it's you against Yorgan. The alarm stops only when your feet are on the floor. Try it now: walk ten steps.")
                 .font(Theme.body).foregroundStyle(Theme.inkDim)
@@ -222,6 +222,7 @@ struct OnboardingView: View {
             if draft.mission == .anchor {
                 anchorSetup.padding(.top, 8)
             }
+            yorganSays(YorganLine.choice(draft.mission), mood: YorganLine.choiceMood(draft.mission))
         }
     }
 
@@ -557,7 +558,8 @@ private struct TryOut: View {
 
     var body: some View {
         VStack(spacing: 16) {
-            ProgressTrack(progress: progress)
+            EscapeTrack(progress: progress, count: seconds != nil || held ? counter.mission.target : counter.mission.count,
+                        target: counter.mission.target, showsCount: false)
                 .padding(.top, 8)
             if let seconds {
                 VStack(spacing: 4) {
@@ -571,6 +573,7 @@ private struct TryOut: View {
                 Text("\(counter.mission.count) of \(counter.mission.target) steps")
                     .font(Theme.title).foregroundStyle(Theme.ink)
                     .contentTransition(.numericText())
+                    .accessibilityAddTraits(.updatesFrequently)
                 Text("Stand up and walk. Phone in your hand.")
                     .font(Theme.body).foregroundStyle(Theme.inkDim)
             } else {

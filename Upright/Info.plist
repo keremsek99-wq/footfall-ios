@@ -31,6 +31,8 @@
 	<key>UIAppFonts</key>
 	<array>
 		<string>Nunito-Black.ttf</string>
+		<string>BricolageGrotesque-Display.ttf</string>
+		<string>BricolageGrotesque-Title.ttf</string>
 	</array>
 	<key>UIBackgroundModes</key>
 	<array>

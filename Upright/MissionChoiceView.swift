@@ -61,7 +61,13 @@ struct MissionChoiceView: View {
             VStack(alignment: .leading, spacing: 10) {
                 Text("The alarm ends when this is done. Walking needs no setup. The anchor is the strictest.")
                     .font(.subheadline).foregroundStyle(Theme.inkDim)
-                    .padding(.bottom, 6)
+                HStack(alignment: .bottom, spacing: 6) {
+                    Spacer(minLength: 0)
+                    SpeechBubble(text: YorganLine.choice(mission), tail: .trailing, maxWidth: 210)
+                    Yorgan(mood: YorganLine.choiceMood(mission), width: 84)
+                }
+                .padding(.bottom, 6)
+                .animation(.snappy, value: mission)
                 ForEach(MissionKind.editorOrder) { kind in
                     ChoiceCard(title: kind.title, detail: kind.detail, symbol: kind.symbol,
                                selected: mission == kind) { choose(kind) }

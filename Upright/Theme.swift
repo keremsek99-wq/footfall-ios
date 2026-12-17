@@ -17,11 +17,19 @@ enum Theme {
     static let dawn = Color(red: 1.0, green: 0.957, blue: 0.886)         // #FFF4E2
     static let dawnInk = Color(red: 0.169, green: 0.129, blue: 0.094)    // #2B2118
 
+    /// Clocks and counts. Bricolage Grotesque, the store's typeface, with tabular digits so a
+    /// running clock does not jitter. Fixed size: these are already the largest thing on screen.
     static func numeral(_ size: CGFloat) -> Font {
-        .system(size: size, weight: .heavy, design: .rounded).monospacedDigit()
+        .custom("BricolageGrotesque-Display", fixedSize: size).monospacedDigit()
     }
-    // Text styles, so these follow the Dynamic Type size set in Settings.
-    static let title = Font.system(.title, design: .rounded, weight: .bold)
+    /// Hero lines ("Yorgan lost.", "Your bed wants you back."). Scales with Dynamic Type.
+    static func display(_ size: CGFloat) -> Font {
+        .custom("BricolageGrotesque-Display", size: size, relativeTo: .largeTitle)
+    }
+    // Text styles, so these follow the Dynamic Type size set in Settings. Letters Bricolage
+    // lacks (Japanese) fall back to the system font.
+    static let title = Font.custom("BricolageGrotesque-Title", size: 28, relativeTo: .title)
+    static let subtitle = Font.custom("BricolageGrotesque-Title", size: 21, relativeTo: .title3)
     static let body = Font.system(.body, design: .rounded)
     static let label = Font.system(.footnote, design: .rounded, weight: .semibold)
 }

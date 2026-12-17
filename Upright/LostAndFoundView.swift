@@ -77,7 +77,7 @@ struct LostAndFoundView: View {
                         .font(.subheadline.weight(.bold)).foregroundStyle(Theme.inkDim)
                 }
                 Text("Lost and found")
-                    .font(.system(size: 36, weight: .heavy, design: .rounded)).foregroundStyle(Theme.ink)
+                    .font(Theme.display(36)).foregroundStyle(Theme.ink)
                     .accessibilityAddTraits(.isHeader)
                 Text("Everything Yorgan dropped running away. One thing per win.")
                     .font(Theme.body).foregroundStyle(Theme.inkDim)
