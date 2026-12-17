@@ -1,5 +1,6 @@
 Yorgan'la tanış: yatağın, artık her sabahın kötü karakteri.
 • Yeni görünüm. Yorgan her göreve tepki veriyor: odadan çıkarken yalvarıyor, ışığa tıslıyor, kazanınca böbürleniyor.
+• Her görev bir tur: yürüyüşte yataktan kapıya kaçış çizgisi, işlemler için uygulama içi tuş takımı ve seçtiğin göreve Yorgan'ın yorumu.
 • Kayıp eşya: kazandığın her sabah 30 eşyadan birini düşürüyor. Sonuncusu öbür çorap.
 • Yürüme artık yavaş, uykulu adımları da sayıyor; yatakta dönmeyi saymıyor.
 • Işık görevi oda zaten aydınlıksa söylüyor ve ışığı daha güvenilir okuyor.

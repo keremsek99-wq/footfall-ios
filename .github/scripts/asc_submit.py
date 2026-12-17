@@ -15,7 +15,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from asc_subscriptions import LIFETIME, call, errors, find_app, pages  # noqa: E402
 
-VERSION = "1.1"
+VERSION = "1.2"
 EDITABLE = ("PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED")
 
 

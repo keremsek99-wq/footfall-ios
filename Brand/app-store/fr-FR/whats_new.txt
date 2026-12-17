@@ -1,5 +1,6 @@
 Voici Yorgan : votre lit, désormais le méchant de chaque matin.
 • Nouveau look. Yorgan réagit à chaque mission : il supplie quand vous sortez, siffle devant la lumière et jubile quand il gagne.
+• Chaque mission est une manche : une ligne d'évasion du lit à la porte pour la marche, un pavé numérique pour les calculs et l'avis de Yorgan sur la mission choisie.
 • Objets trouvés : à chaque matin gagné, il perd l'un de 30 objets. Le dernier, c'est l'autre chaussette.
 • La marche compte désormais les pas lents et endormis, et ignore les retournements dans le lit.
 • La mission lumière vous dit quand la pièce était déjà éclairée, et mesure la lumière de façon plus fiable.
