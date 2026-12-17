@@ -1,0 +1,9 @@
+Voici Yorgan : votre lit, désormais le méchant de chaque matin.
+• Nouveau look. Yorgan réagit à chaque mission : il supplie quand vous sortez, siffle devant la lumière et jubile quand il gagne.
+• Objets trouvés : à chaque matin gagné, il perd l'un de 30 objets. Le dernier, c'est l'autre chaussette.
+• La marche compte désormais les pas lents et endormis, et ignore les retournements dans le lit.
+• La mission lumière vous dit quand la pièce était déjà éclairée, et mesure la lumière de façon plus fiable.
+• Un matin manqué ? L'accueil propose une revanche et une mission plus dure.
+• Choisissez son attitude : Poli, Effronté ou Déjanté.
+• Sautez la prochaine sonnerie quand vous n'en avez pas besoin.
+• Footfall s'appelle désormais Yorgan.

@@ -37,13 +37,13 @@ PRODUCTS = [
         # Turkey keeps the earlier ratio to the US price (999.99 TRY for $39.99).
         "local": {"TUR": "749.99"},
         "localizations": {
-            "en-US": ("Footfall Pro Yearly", "Unlimited mission alarms. Billed yearly."),
-            "tr": ("Footfall Pro Yıllık", "Sınırsız görevli alarm. Yıllık ödenir."),
-            "de-DE": ("Footfall Pro Jährlich", "Unbegrenzte Wecker mit Aufgabe. Jährlich."),
-            "fr-FR": ("Footfall Pro Annuel", "Alarmes à mission illimitées. Annuel."),
-            "es-ES": ("Footfall Pro Anual", "Alarmas con misión ilimitadas. Anual."),
-            "es-MX": ("Footfall Pro Anual", "Alarmas con misión ilimitadas. Anual."),
-            "ja": ("Footfall Pro 年額", "ミッション付きアラームが無制限。年額払い。"),
+            "en-US": ("Yorgan Pro Yearly", "Unlimited mission alarms. Billed yearly."),
+            "tr": ("Yorgan Pro Yıllık", "Sınırsız görevli alarm. Yıllık ödenir."),
+            "de-DE": ("Yorgan Pro Jährlich", "Unbegrenzte Wecker mit Aufgabe. Jährlich."),
+            "fr-FR": ("Yorgan Pro Annuel", "Alarmes à mission illimitées. Annuel."),
+            "es-ES": ("Yorgan Pro Anual", "Alarmas con misión ilimitadas. Anual."),
+            "es-MX": ("Yorgan Pro Anual", "Alarmas con misión ilimitadas. Anual."),
+            "ja": ("Yorgan Pro 年額", "ミッション付きアラームが無制限。年額払い。"),
         },
     },
     {
@@ -56,13 +56,13 @@ PRODUCTS = [
         "description": "Unlimited mission alarms. Billed monthly.",
         "local": {"TUR": "99.99"},
         "localizations": {
-            "en-US": ("Footfall Pro Monthly", "Unlimited mission alarms. Billed monthly."),
-            "tr": ("Footfall Pro Aylık", "Sınırsız görevli alarm. Aylık ödenir."),
-            "de-DE": ("Footfall Pro Monatlich", "Unbegrenzte Wecker mit Aufgabe. Monatlich."),
-            "fr-FR": ("Footfall Pro Mensuel", "Alarmes à mission illimitées. Mensuel."),
-            "es-ES": ("Footfall Pro Mensual", "Alarmas con misión ilimitadas. Mensual."),
-            "es-MX": ("Footfall Pro Mensual", "Alarmas con misión ilimitadas. Mensual."),
-            "ja": ("Footfall Pro 月額", "ミッション付きアラームが無制限。月額払い。"),
+            "en-US": ("Yorgan Pro Monthly", "Unlimited mission alarms. Billed monthly."),
+            "tr": ("Yorgan Pro Aylık", "Sınırsız görevli alarm. Aylık ödenir."),
+            "de-DE": ("Yorgan Pro Monatlich", "Unbegrenzte Wecker mit Aufgabe. Monatlich."),
+            "fr-FR": ("Yorgan Pro Mensuel", "Alarmes à mission illimitées. Mensuel."),
+            "es-ES": ("Yorgan Pro Mensual", "Alarmas con misión ilimitadas. Mensual."),
+            "es-MX": ("Yorgan Pro Mensual", "Alarmas con misión ilimitadas. Mensual."),
+            "ja": ("Yorgan Pro 月額", "ミッション付きアラームが無制限。月額払い。"),
         },
     },
 ]
@@ -73,20 +73,20 @@ LIFETIME = {
     "price": "59.99",
     "local": {"TUR": "1499.99"},
     "localizations": {
-        "en-US": ("Footfall Pro Lifetime", "Every Pro feature, paid once."),
-        "tr": ("Footfall Pro Ömür Boyu", "Tüm Pro özellikler, tek ödeme."),
-        "de-DE": ("Footfall Pro Lebenslang", "Alle Pro-Funktionen, einmal bezahlt."),
-        "fr-FR": ("Footfall Pro à vie", "Toutes les fonctions Pro, payées une fois."),
-        "es-ES": ("Footfall Pro de por vida", "Todo Pro con un solo pago."),
-        "es-MX": ("Footfall Pro de por vida", "Todo Pro con un solo pago."),
-        "ja": ("Footfall Pro 買い切り", "すべてのPro機能を一度の支払いで。"),
+        "en-US": ("Yorgan Pro Lifetime", "Every Pro feature, paid once."),
+        "tr": ("Yorgan Pro Ömür Boyu", "Tüm Pro özellikler, tek ödeme."),
+        "de-DE": ("Yorgan Pro Lebenslang", "Alle Pro-Funktionen, einmal bezahlt."),
+        "fr-FR": ("Yorgan Pro à vie", "Toutes les fonctions Pro, payées une fois."),
+        "es-ES": ("Yorgan Pro de por vida", "Todo Pro con un solo pago."),
+        "es-MX": ("Yorgan Pro de por vida", "Todo Pro con un solo pago."),
+        "ja": ("Yorgan Pro 買い切り", "すべてのPro機能を一度の支払いで。"),
     },
 }
 
 # What App Review needs to find and test the purchases. Set on every product.
 REVIEW_NOTE = (
-    "The plans are on the Footfall paywall. It appears right after onboarding (hold the button on the "
-    "last step), and later from Settings > Footfall Pro, from Add alarm when one alarm already exists, "
+    "The plans are on the Yorgan paywall. It appears right after onboarding (hold the button on the "
+    "last step), and later from Settings > Yorgan Pro, from Add alarm when one alarm already exists, "
     "and from the Insights card on Home. Yearly, monthly and lifetime are listed there; Restore Purchases "
     "is under the plans. One alarm works without a purchase."
 )
@@ -97,7 +97,7 @@ REVIEW_NOTE = (
 REVIEW_SHOT = os.environ.get("REVIEW_SHOT", "")
 
 GROUP_LOCALIZATIONS = {
-    locale: ("Footfall Pro", "Footfall Alarm")
+    locale: ("Yorgan Pro", "Yorgan")
     for locale in ("en-US", "tr", "de-DE", "fr-FR", "es-ES", "es-MX", "ja")
 }
 
@@ -210,10 +210,18 @@ def ensure_group_localization(group_id):
     status, payload = call("GET", f"/v1/subscriptionGroups/{group_id}/subscriptionGroupLocalizations?limit=50")
     if not report("group localizations list", status, payload):
         return
-    have = {item["attributes"].get("locale") for item in payload.get("data") or []}
+    have = {item["attributes"].get("locale"): item for item in payload.get("data") or []}
     for locale, (name, app_name) in GROUP_LOCALIZATIONS.items():
-        if locale in have:
-            print(f"group localization exists locale={locale}")
+        item = have.get(locale)
+        if item:
+            attrs = item["attributes"]
+            if attrs.get("name") == name and attrs.get("customAppName") == app_name:
+                print(f"group localization current locale={locale}")
+                continue
+            status, payload = call("PATCH", f"/v1/subscriptionGroupLocalizations/{item['id']}", {
+                "data": {"type": "subscriptionGroupLocalizations", "id": item["id"],
+                         "attributes": {"name": name, "customAppName": app_name}}})
+            report(f"group localization update {locale}", status, payload)
             continue
         status, payload = call(
             "POST",
@@ -843,6 +851,9 @@ def main():
     if group_id is None:
         return 1
     ensure_group_localization(group_id)
+    # NAMES_ONLY=1: only the shown names and descriptions, nothing about prices, trial,
+    # availability or review assets (used for the 1.1 rename to Yorgan).
+    names_only = os.environ.get("NAMES_ONLY") == "1"
     ids = []
     for product in PRODUCTS:
         print(f"--- {product['productId']}")
@@ -851,6 +862,8 @@ def main():
             continue
         ids.append((sub_id, product))
         ensure_localization(sub_id, product)
+        if names_only:
+            continue
         ensure_availability(sub_id, product)
         ensure_prices(sub_id, product)
         ensure_local_prices(sub_id, product)
@@ -860,6 +873,7 @@ def main():
     iap_id = ensure_lifetime(app_id)
     if iap_id:
         ensure_lifetime_localizations(iap_id)
+    if iap_id and not names_only:
         ensure_lifetime_availability(iap_id)
         ensure_lifetime_prices(iap_id)
         ensure_lifetime_review_assets(iap_id)
