@@ -14,6 +14,7 @@ language, e.g. framed/en, framed/tr), and optionally REVIEW_PHONE. Never prints 
 import hashlib
 import os
 import sys
+import time
 from pathlib import Path
 
 import requests
@@ -61,6 +62,17 @@ def editable_app_info(app_id):
     return None
 
 
+def wait_for_app_info(app_id, tries=6, delay=5):
+    """The editable app info appears only once a new version exists, sometimes a moment later."""
+    for attempt in range(tries):
+        info_id = editable_app_info(app_id)
+        if info_id:
+            return info_id
+        if attempt < tries - 1:
+            time.sleep(delay)
+    return None
+
+
 def set_categories(info_id):
     status, payload = call("PATCH", f"/v1/appInfos/{info_id}", {
         "data": {
@@ -76,6 +88,7 @@ def set_categories(info_id):
 
 
 def set_info_localization(info_id, locale):
+    """True when the name was written, False when it was not."""
     found = None
     for item, _ in pages(f"/v1/appInfos/{info_id}/appInfoLocalizations"):
         if item["attributes"].get("locale") == locale:
@@ -94,7 +107,7 @@ def set_info_localization(info_id, locale):
             }
         })
         if show(f"{locale} name, subtitle, privacy URL (new)", status, payload):
-            return
+            return True
         # The name may be taken. Create the language without it; the next run sets the rest.
         attributes.pop("name")
         status, payload = call("POST", "/v1/appInfoLocalizations", {
@@ -105,17 +118,19 @@ def set_info_localization(info_id, locale):
             }
         })
         show(f"{locale} subtitle, privacy URL (new, name not set)", status, payload)
-        return
+        return False
     status, payload = call("PATCH", f"/v1/appInfoLocalizations/{found}", {
         "data": {"type": "appInfoLocalizations", "id": found, "attributes": attributes}
     })
-    if not show(f"{locale} name, subtitle, privacy URL", status, payload):
-        # The name may be taken. Keep the current name and set the rest.
-        attributes.pop("name")
-        status, payload = call("PATCH", f"/v1/appInfoLocalizations/{found}", {
-            "data": {"type": "appInfoLocalizations", "id": found, "attributes": attributes}
-        })
-        show(f"{locale} subtitle, privacy URL (name kept)", status, payload)
+    if show(f"{locale} name, subtitle, privacy URL", status, payload):
+        return True
+    # The name may be taken. Keep the current name and set the rest.
+    attributes.pop("name")
+    status, payload = call("PATCH", f"/v1/appInfoLocalizations/{found}", {
+        "data": {"type": "appInfoLocalizations", "id": found, "attributes": attributes}
+    })
+    show(f"{locale} subtitle, privacy URL (name kept)", status, payload)
+    return False
 
 
 def set_age_rating(info_id):
@@ -367,22 +382,26 @@ def main():
     app_id = find_app()
     if app_id is None:
         return 1
-    info_id = editable_app_info(app_id)
-    if info_id:
-        set_categories(info_id)
-        for locale in LOCALES:
-            set_info_localization(info_id, locale)
-        set_age_rating(info_id)
-    else:
-        print("no editable app info")
-    ensure_free(app_id)
+    # The version comes first: without one that is being prepared there is no editable app info,
+    # and the names and subtitles would be skipped (1.2.1, 25.12.2026).
     version_id, current = editable_version(app_id)
     if version_id is None:
         return 1
+    failed = False
+    info_id = wait_for_app_info(app_id)
+    if info_id:
+        set_categories(info_id)
+        for locale in LOCALES:
+            if not set_info_localization(info_id, locale):
+                failed = True
+        set_age_rating(info_id)
+    else:
+        print("no editable app info: names and subtitles were NOT written")
+        failed = True
+    ensure_free(app_id)
     set_version_string(version_id, current)
     set_release_type(version_id)
     shots = os.environ.get("SHOTS_DIR")
-    failed = False
     for locale, (_, shots_lang) in LOCALES.items():
         localization_id = version_localization(version_id, locale)
         if localization_id is None:
