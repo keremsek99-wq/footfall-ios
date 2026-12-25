@@ -37,7 +37,7 @@ LOCALES = {
     "ja": ("ja", "ja"),
 }
 PRIMARY = "en-US"
-VERSION = "1.2"
+VERSION = "1.2.1"
 SITE = "https://keremsek99-wq.github.io/footfall-ios"
 
 
