@@ -95,6 +95,7 @@ The app's version is 1.0 (TestFlight builds until 25 said 0.3.0, and App Store v
 | 10.12 ✓ | Approved 20:57 and released the same minute from Kerem's account: 1.0 is live on the App Store with the three products |
 | 11–17.12 | G0 on 1.0 continues as live monitoring: seven nights, both phones. A miss means a 1.0.1 fix from `988a00a` straight away. Daytime: edit and save an armed alarm, snooze, test ring with the phone locked and on Silent |
 | next | 1.1 (skip a morning, #58) to TestFlight, a few nights with a skipped morning on the phones, then App Review |
+| 1.2.1 | Store-text release: English name "Yorgan: Heavy Sleeper Alarm", same app code as 1.2 (28), build 29. Steps in `Brand/app-store/LISTING-1.2.1.md` |
 | after 1.1 | External TestFlight (`beta`, `beta-submit`) for the next builds |
 
 Build 1.0 (26) was built from `988a00a`. Commits after it on `main` up to `2dfc44b` are tooling and docs only. A fix found in G0 branches from `988a00a` (`fix/1.0-…`), not from `main`, so it does not carry 1.1 work; the TestFlight workflow is dispatched on that branch with build 27 or later.
@@ -150,7 +151,7 @@ To test on the phone (not covered by G0): set Twice, let it ring, tap Snooze twi
 
 ## Yorgan (1.1 redesign)
 
-Name: the app is called Yorgan from 1.1 (store name "Yorgan: Alarm vs Your Bed", decided by Kerem 16.12.2026; English name for the version after 1.2: "Yorgan: Heavy Sleeper Alarm", decided 25.12.2026, see `Brand/app-store/LISTING-NEXT.md`). In the app every user-facing "Footfall" is now "Yorgan", in all five languages (Turkish suffixes follow Yorgan: Yorgan'ı, Yorgan'ın). Unchanged on purpose: bundle id `com.keremsekerci.footfall`, the widget kind `FootfallNextAlarm` (existing widgets keep working), stored keys (`footfall.*`), sound file names, type names, the repo and the support, privacy and terms URLs. Still to change with the 1.1 submission, each with approval: uploading the new App Store name, subtitle and description (already in `Brand/app-store/<locale>`, approved 16.12.2026; see `LISTING-1.1.md`), screenshots, the in-app purchase display names, and the name on the privacy and terms pages (`docs/`).
+Name: the app is called Yorgan from 1.1 (store name "Yorgan: Alarm vs Your Bed", decided by Kerem 16.12.2026; English name from 1.2.1: "Yorgan: Heavy Sleeper Alarm", decided 25.12.2026, see `Brand/app-store/LISTING-1.2.1.md`). In the app every user-facing "Footfall" is now "Yorgan", in all five languages (Turkish suffixes follow Yorgan: Yorgan'ı, Yorgan'ın). Unchanged on purpose: bundle id `com.keremsekerci.footfall`, the widget kind `FootfallNextAlarm` (existing widgets keep working), stored keys (`footfall.*`), sound file names, type names, the repo and the support, privacy and terms URLs. Still to change with the 1.1 submission, each with approval: uploading the new App Store name, subtitle and description (already in `Brand/app-store/<locale>`, approved 16.12.2026; see `LISTING-1.1.md`), screenshots, the in-app purchase display names, and the name on the privacy and terms pages (`docs/`).
 
 The bed is the opponent. Yorgan, a duvet with a pillow on his head, wants you back under him; Footfall is on your side. Decided 16.12.2026 (direction A of three on the design canvas "Footfall redesign — Yorgan"; direction C becomes a separate app later).
 

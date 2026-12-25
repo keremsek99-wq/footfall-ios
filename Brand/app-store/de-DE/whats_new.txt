@@ -1,10 +1,1 @@
-Das ist Yorgan: dein Bett, ab jetzt der Bösewicht jedes Morgens.
-• Neuer Look. Yorgan reagiert auf jede Mission: Er fleht, wenn du gehst, faucht das Licht an und triumphiert, wenn er gewinnt.
-• Jede Mission ist eine Runde: eine Fluchtlinie vom Bett zur Tür beim Gehen, ein eigenes Tastenfeld fürs Rechnen und Yorgans Meinung zu deiner Mission.
-• Fundbüro: An jedem gewonnenen Morgen verliert er eins von 30 Dingen. Das letzte ist die andere Socke.
-• Gehen zählt jetzt auch sanfte, verschlafene Schritte und ignoriert das Umdrehen im Bett.
-• Die Lichtmission sagt dir, wenn der Raum schon hell war, und misst das Licht zuverlässiger.
-• Einen Morgen verpasst? Der Startbildschirm bietet eine Revanche und eine härtere Mission.
-• Wähle seine Art: Höflich, Frech oder Durchgedreht.
-• Überspring das nächste Klingeln, wenn du es nicht brauchst.
-• Footfall heißt jetzt Yorgan.
+Ein kleines Wartungsupdate. Deine Wecker, Missionen und dein Fundbüro bleiben genau so, wie sie waren.

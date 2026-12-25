@@ -1,10 +1,1 @@
-Te presentamos a Yorgan: tu cama, ahora el villano de cada mañana.
-• Nuevo aspecto. Yorgan reacciona a cada misión: suplica cuando sales, bufa ante la luz y presume cuando gana.
-• Cada misión es una ronda: una línea de escape de la cama a la puerta al caminar, un teclado propio para las sumas y la opinión de Yorgan sobre la misión que eliges.
-• Objetos perdidos: cada mañana que ganas, se le cae una de 30 cosas. La última es el otro calcetín.
-• Caminar ahora cuenta los pasos lentos y dormidos, e ignora cuando te das la vuelta en la cama.
-• La misión de luz te avisa si la habitación ya estaba iluminada y mide la luz con más fiabilidad.
-• ¿Perdiste una mañana? El inicio te ofrece la revancha y una misión más dura.
-• Elige su actitud: Educado, Descarado o Desatado.
-• Salta el próximo aviso cuando no lo necesites.
-• Footfall ahora se llama Yorgan.
+Una pequeña actualización de mantenimiento. Tus alarmas, misiones y objetos perdidos siguen exactamente igual.
